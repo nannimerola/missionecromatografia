@@ -224,8 +224,9 @@
             ]),
             C.group("Colonna", [
                 C.choice("technique", "Tecnica di separazione", [["glc", "GLC · ripartizione"], ["gsc", "GSC · adsorbimento"]]),
-                C.choice("column", "Struttura", [["wcot", "Capillare WCOT"], ["plot", "Capillare PLOT"],
-                    ["packed", "Impaccata"], ["micro", "Microimpaccata"]]),
+                C.choice("column", "Struttura", s => [["wcot", "Capillare WCOT"], ["plot", "Capillare PLOT"],
+                    ["packed", "Impaccata"], ["micro", "Microimpaccata"]]
+                    .filter(([key]) => key !== (s.technique === "glc" ? "plot" : "wcot"))),
                 C.choice("phase", "Fase stazionaria", s => Object.entries(phases)
                     .filter(([, p]) => p[1] === s.technique && p[2].includes(s.column)).map(([key, p]) => [key, p[0]])),
                 C.range("length", "Lunghezza", 1, 60, 1, "m", true),

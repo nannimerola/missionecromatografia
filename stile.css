@@ -207,3 +207,6 @@ footer{max-width:1340px;margin:auto;padding:0 1.25rem 1.6rem;color:var(--muted);
 #scheda-tecnica a{font-size:.86rem}
 #apri-dettaglio-fisico{margin:.25rem .25rem .25rem 0}
 #camera-info button+button{margin-left:.35rem}
+
+.colonna-attiva{padding:.5rem .62rem;margin:.5rem 0;background:#eaf5f2;border-radius:6px;font-size:.81rem;line-height:1.45}
+.specifiche-colonna>summary{font-size:.87rem;font-weight:650;cursor:pointer;margin-bottom:.5rem;color:#204e5a}
