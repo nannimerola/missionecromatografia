@@ -7,9 +7,12 @@
     const stationary = {
         silica: {label: "Silice", pore: 0.43, density: 0.56, capacity: 4.1},
         alumina: {label: "Allumina", pore: 0.40, density: 0.68, capacity: 4.7},
-        c18: {label: "C18 · fase inversa", pore: 0.45, density: 0.53, capacity: 5.2}
+        c18: {label: "C18 · fase inversa", pore: 0.45, density: 0.53, capacity: 5.2},
+        carbonate: {label: "Carbonato di calcio", pore: 0.43, density: 0.65, capacity: 4.0}
     };
     const mobile = {
+        petroleum: {names: ["Etere di petrolio", "Acetato di etile"], ref: 0, force: 0.10,
+            viscosity: 0.84, selectivity: [-0.02, -0.07, 0.09, 0, 0]},
         etoac: {names: ["Eptano", "Acetato di etile"], ref: 10, force: 0, viscosity: 1, selectivity: [0, 0, 0, 0, 0]},
         acetone: {names: ["Eptano", "Acetone"], ref: 10, force: 0.08, viscosity: 0.91, selectivity: [0.04, -0.07, 0.08, -0.12, -0.06]},
         ipa: {names: ["Eptano", "Isopropanolo"], ref: 10, force: 0.17, viscosity: 1.24, selectivity: [0.12, 0.08, -0.10, 0.045, -0.09]},
@@ -68,7 +71,22 @@
                 c("Acido benzoico", 0.90, [3.05, 3.48, 0.68])]
         }
     };
-    const solventsFor = s => (s.phase === "c18" ? ["acn", "ethanol", "methanol"] : ["etoac", "acetone", "ipa"])
+    samples.tswett = {
+        name: "Esperimento di Tswett · pigmenti su carbonato di calcio",
+        note: "Caso storico, dal capitolo 18. Segui una banda gialla e due verdi attraverso il carbonato di calcio.",
+        settings: {...defaults, phase: "carbonate", eluent: "petroleum", strength: 0,
+            length: 22, flow: 1.4, grain: 85, load: 9, window: 17}, target: 1,
+        compounds: [
+            {...c("β-Carotene", 0.85, [0.55, 0.75, 2.45, 0.48]), color: "#f3ab33"},
+            {...c("Clorofilla a", 1.2, [1.73, 1.85, 2.14, 1.91]), color: "#1d9169"},
+            {...c("Clorofilla b", 0.8, [2.77, 3.10, 1.76, 3.35]), color: "#789930"}
+        ]
+    };
+    const compatibleEluents = {
+        silica: ["etoac", "acetone", "ipa"], alumina: ["etoac", "acetone", "ipa"],
+        c18: ["acn", "ethanol", "methanol"], carbonate: ["petroleum", "etoac"]
+    };
+    const solventsFor = s => compatibleEluents[s.phase]
         .map(key => [key, mobile[key].names.join(" + ")]);
     const half = Math.sqrt(2 * Math.log(2));
 
@@ -151,7 +169,7 @@
         samples,
         update(s, key) {
             if (key !== "phase" || solventsFor(s).some(([option]) => option === s.eluent)) return;
-            s.eluent = s.phase === "c18" ? "acn" : "etoac";
+            s.eluent = compatibleEluents[s.phase][0];
             s.strength = mobile[s.eluent].ref;
         },
         simulate(s, sample) {
@@ -169,7 +187,7 @@
             const excess = Math.max(0, loadRatio - 0.78);
             const speed = s.flow / (phase.pore * area);
             const temperature = Math.exp(-(s.temperature - 22) * 0.015);
-            const modifierShare = Math.min(1, s.strength / solvent.ref);
+            const modifierShare = Math.min(1, s.strength / Math.max(1, solvent.ref));
             const baseViscosity = s.phase === "c18" ? 1.1 : 0.88;
             const viscosity = baseViscosity + (solvent.viscosity - baseViscosity) * modifierShare;
             const resistance = (s.length / 20) * (speed / 5.3) * (110 / s.grain) ** 2 * temperature * viscosity;
@@ -180,7 +198,9 @@
                 const strength = (s.strength - solvent.ref) * (0.024 + Math.min(i, 4) * 0.0025) + solvent.force * modifierShare;
                 const specific = sample.eluentResponse?.[s.eluent]?.[i] || 0;
                 const solventEffect = (specific + solvent.selectivity[i]) * modifierShare;
-                const linearK = compound.retention[phaseIndex] * Math.exp(-strength + solventEffect) * temperature;
+                // For the older model mixtures, the carbonate uses the silica parameters as a fallback.
+                const retention = compound.retention[phaseIndex] ?? compound.retention[0];
+                const linearK = retention * Math.exp(-strength + solventEffect) * temperature;
                 const k = linearK / (1 + excess * (0.23 + relativeMass * 0.25));
                 const volume = holdUp * (1 + k);
                 const width = Math.hypot(inputSpread, volume * 0.065 * (s.grain / 110) ** 0.95
@@ -194,7 +214,7 @@
                 return {name: compound.name, originalIndex: i, volume, time: volume / s.flow,
                     correctedVolume: volume - holdUp, correctedTime: (volume - holdUp) / s.flow,
                     width, before, after, height, halfWidth, k, distribution: k * holdUp / phaseVolume,
-                    mass: s.load * relativeMass, color: colors[i]};
+                    mass: s.load * relativeMass, color: compound.color ?? colors[i]};
             }).sort((a, b) => a.volume - b.volume);
             const detected = peaks.filter(p => p.volume + 2.2 * p.after <= endVolume);
             const pairs = detected.slice(1).map((peak, i) => {

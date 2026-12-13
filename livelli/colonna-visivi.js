@@ -4,7 +4,6 @@
 {
     const C = Crom;
     const {line, box, ball, text, axes, context} = C.drawing;
-    const colors = ["#9a650f", "#b74727", "#08786c", "#7056b4", "#a93d83"];
     const ink = "#36515f";
     const mint = "#8ee4ce";
 
@@ -15,7 +14,7 @@
         const length = 111 + 2.4 * r.settings.length;
         const bottom = top + length;
         const volume = elapsed * r.settings.flow;
-        const bedColor = {silica: "#eadbb6", alumina: "#f0e2d4", c18: "#c6d9d4"}[r.settings.phase];
+        const bedColor = {silica: "#eadbb6", alumina: "#f0e2d4", c18: "#c6d9d4", carbonate: "#f0e9d8"}[r.settings.phase];
         box(g, center - 61, 32, 122, 34, "#1c586a", "#77b7bc");
         box(g, center - width / 2, top, width, length, bedColor, "#92b9bf", 6);
         for (let y = top + 8; y < bottom - 4; y += 9) {
@@ -97,14 +96,14 @@
             }
             values.sort((a, b) => a - b);
             if (!comparison) r.peaks.forEach(p => {
-                const color = colors[p.originalIndex];
+                const color = p.color;
                 line(g, values.map(v => [a.x(coord(r, v)), a.y(p.mass * C.peakSignal(p, v))]), color, 1.4, [4, 3]);
             });
             line(g, values.map(v => [a.x(coord(r, v)), a.y(signal(r, v))]), accent[i], 2.2, i ? [6, 3] : []);
             if (!comparison && elapsed >= r.end) r.detected.forEach((p, index) => {
                 const x = a.x(coord(r, p.volume));
                 const y = Math.max(a.top + 10, a.y(signal(r, p.volume)) - 10 - 8 * (index % 2));
-                text(g, String(index + 1), x, y, colors[p.originalIndex], 12);
+                text(g, String(index + 1), x, y, p.color, 12);
             });
         });
         g.restore();
@@ -130,7 +129,7 @@
                 let stacked = 0;
                 row.forEach((share, j) => {
                     const mass = share * r.peaks[j].mass;
-                    g.fillStyle = comparison ? (i ? "#b22a63" : "#146da0") : colors[r.peaks[j].originalIndex];
+                    g.fillStyle = comparison ? (i ? "#b22a63" : "#146da0") : r.peaks[j].color;
                     g.fillRect(x, a.y(stacked + mass), bar, a.y(stacked) - a.y(stacked + mass));
                     stacked += mass;
                 });
