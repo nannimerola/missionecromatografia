@@ -292,7 +292,7 @@
             const peaks = sample.compounds.map((compound, i) => {
                 const kAt = (time, position = 0) => {
                     let k = s.mode === "rp" && compound.rp ? compound.rp : compound.k;
-                    if (s.mode === "sec") return expectedMode === "sec" ? k * (scale[i] ?? scale.at(-1)) : 0.68 + 0.018 * i;
+                    if (s.mode === "sec") return expectedMode === "sec" ? k * (scale[i] ?? scale.at(-1)) : 0.68 + 0.018 * (compound.chiral ? 0 : i);
                     if (s.mode !== expectedMode && !(s.mode === "rp" && sample === samples.ferro)) k = 0.24 + (compound.chiral ? 0 : i) * 0.024;
                     if (compound.chiral) k *= s.mode === "chiral" ? compound.chiral : 1;
                     if (compound.pka && s.mode === "rp") {
