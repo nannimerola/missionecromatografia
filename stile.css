@@ -1,0 +1,174 @@
+
+:root{color-scheme:light;--ink:#172a38;--muted:#4b6170;--paper:#f0f3f3;--line:#d5dfe2;--teal:#086756;--dark:#102a38;--glow:#a0eed2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 system-ui,sans-serif}
+button,select,input{font:inherit}
+button,select{cursor:pointer}
+button{color:var(--ink);background:#fff;border:1px solid #aebfc6;border-radius:8px;padding:.56rem .8rem;font-weight:650;line-height:1.2}
+button:hover:not(:disabled){background:#e8f4f0;border-color:var(--teal)}
+button[aria-pressed=true]{background:#e0f3ec;color:#075341;border-color:#65a896}
+button:disabled{opacity:.47;cursor:default}
+:focus-visible{outline:3px solid #087cbd;outline-offset:3px}
+.banner{background:#102a38;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.35rem max(1.25rem,calc((100vw - 1300px)/2));border-bottom:4px solid #53b99b}
+.mast{display:flex;align-items:center;gap:1rem}
+.marca{display:grid;place-items:center;width:54px;height:54px;background:#1f4550;color:var(--glow);font-size:2.6rem;line-height:1;border:1px solid #43857e;border-radius:12px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(1.2rem,4vw,2rem);line-height:1.05;letter-spacing:-.03em}
+.mast p{color:#c3d8df;font-size:.95rem;margin-top:.35rem}
+.modalita,.azioni{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap}
+.livelli{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;max-width:1340px;margin:0 auto;padding:1rem 1.25rem 0}
+.livelli button{text-align:left;min-height:48px}
+.livelli button span{margin-right:.5rem;color:var(--teal);font-variant-numeric:tabular-nums}
+main{max-width:1340px;margin:auto;padding:1rem 1.25rem 1.75rem}
+.missione{display:flex;justify-content:space-between;align-items:end;gap:1rem;margin:.75rem 0 1.2rem}
+.missione .azioni{flex-shrink:0}
+.contesto{text-transform:uppercase;letter-spacing:.11em;font-size:.73rem;font-weight:800;color:var(--teal);margin-bottom:.28rem}
+h2{font-size:clamp(1.55rem,4vw,2.4rem);line-height:1.05;letter-spacing:-.03em;margin:0 0 .45rem}
+.missione p:last-child{color:var(--muted);max-width:72ch}
+.primario{background:var(--teal);border-color:var(--teal);color:white}
+.primario:hover:not(:disabled){background:#075544;color:white}
+.banco{display:grid;grid-template-columns:minmax(230px,300px) minmax(0,1fr);gap:1rem;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.controlli,.verifica{padding:1rem}
+h3{font-size:1.05rem}
+.controlli h3{margin-bottom:.7rem}
+label{display:block;font-weight:650;font-size:.92rem}
+select,input[type=number]{display:block;width:100%;margin-top:.22rem;padding:.42rem .52rem;border:1px solid #aebfc6;border-radius:6px;color:var(--ink);background:white;min-width:0}
+fieldset{border:0;border-top:1px solid var(--line);margin:1rem 0 0;padding:.52rem 0 0}
+legend{font-size:.77rem;text-transform:uppercase;letter-spacing:.08em;font-weight:800;color:#335666;padding-right:.3rem}
+fieldset label+label{margin-top:.55rem}
+.nota,.micro{color:var(--muted);font-size:.84rem;margin-top:.25rem}
+.contatore{display:flex;justify-content:space-between;gap:.3rem}
+input[type=range]{width:100%;margin:.28rem 0 0;accent-color:var(--teal)}
+.testo{margin-top:1rem;background:#f4f8f7}
+.osservazioni{display:grid;gap:1rem;min-width:0}
+.testata,.sotto-scena{display:flex;align-items:center;justify-content:space-between;gap:.65rem;padding:.65rem .9rem;flex-wrap:wrap}
+#tempo{color:var(--teal);font-size:.85rem;font-weight:750;font-variant-numeric:tabular-nums}
+.scena{position:relative;background:var(--dark)}
+.viste-strumento{display:flex;gap:.45rem;flex-wrap:wrap;padding:0 .9rem .65rem}
+.scena-fisica{background:#edf1f0;border-block:1px solid var(--line);padding:.75rem .9rem}
+.modello-intestazione{display:flex;align-items:end;justify-content:space-between;gap:.55rem;flex-wrap:wrap;margin-bottom:.75rem}
+.modello-intestazione label{min-width:min(100%,240px)}
+.modello-intestazione a{font-size:.84rem;color:var(--teal);font-weight:650}
+.banco-fisico{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(190px,1fr);gap:.65rem}
+.foto-strumento{position:relative;overflow:hidden;aspect-ratio:3/2;background:#e8ebea;border:1px solid #c8d2d3;border-radius:10px;align-self:start}
+.foto-strumento img{display:block;width:200%;height:200%;max-width:none;position:absolute;left:var(--foto-x,0%);top:var(--foto-y,0%);object-fit:fill}
+#valvola-banco{position:absolute;left:76%;top:48%;width:21%;text-align:center;pointer-events:none;color:#223f48;font-size:clamp(.55rem,1vw,.77rem);font-weight:750}
+#valvola-banco svg{display:block;width:min(100%,85px);margin:auto}
+#punti-strumento{position:absolute;inset:0;pointer-events:none}
+#punti-strumento button{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;border:2px solid #fff;background:#173c48;color:#fff;box-shadow:0 1px 5px #16303b80;width:29px;height:29px;border-radius:50%;padding:0;font:700 13px/1 system-ui}
+#punti-strumento button[aria-pressed=true]{background:#a54b1b;color:white;box-shadow:0 0 0 2px #a54b1b}
+.ispezione-strumento{padding:.62rem;background:#fff;border:1px solid #c8d2d3;border-radius:10px}
+.elenco-componenti{display:flex;flex-wrap:wrap;gap:.3rem}
+.elenco-componenti button{font-size:.78rem;padding:.28rem .4rem}
+#scheda-componente{font-size:.88rem;margin:.5rem 0}
+#scheda-componente h4{margin:0 0 .23rem;font-size:1rem}
+#scheda-componente p+p{margin-top:.25rem}
+#vai-controllo-fisico{font-size:.82rem}
+.vano-forno-gc{position:absolute;perspective:540px;pointer-events:none;transition:visibility .32s}
+.vano-forno-gc svg{display:block;width:100%;height:100%}
+.anta-forno{position:absolute;inset:0;border:1px solid #778387;border-radius:4px;background:linear-gradient(112deg,#354347,#202a2d);transform-origin:left center;transition:transform .32s ease;backface-visibility:visible}
+[data-front=classico] .anta-forno{background:linear-gradient(112deg,#d8d1c0,#908e80)}
+[data-front=chiaro] .anta-forno{background:linear-gradient(112deg,#d9dcdf,#909799)}
+.vano-forno-gc:not(.aperto){visibility:hidden}
+.vano-forno-gc.aperto .anta-forno{transform:rotateY(-101deg)}
+#chiudi-forno-gc{font-size:.82rem;margin-top:.4rem}
+#dettaglio-componente{width:min(92vw,510px);max-height:90vh;padding:0;border:1px solid #92a8ae;border-radius:13px;color:var(--ink);box-shadow:0 12px 45px #0e233751}
+#dettaglio-componente::backdrop{background:#122c414f}
+.dettaglio-componente-corpo{padding:.8rem 1rem 1rem}
+.dettaglio-componente-testata{display:flex;align-items:center;justify-content:space-between;gap:.45rem;margin-bottom:.6rem}
+#disegno-componente{background:#f3f8f6;border:1px solid #bfd4cf;border-radius:9px;margin-bottom:.65rem}
+#disegno-componente svg{display:block;width:100%;height:auto;max-height:41vh}
+#disegno-componente text{font:600 13px system-ui;fill:#24434d;text-anchor:middle}
+#disegno-componente .corpo{fill:#fff;stroke:#718f96;stroke-width:2}
+#disegno-componente .caldo{fill:#f4e3d6;stroke:#ac7554;stroke-width:2}
+#disegno-componente .fase{fill:#c5e1d7;stroke:#6f988e;stroke-width:1.2}
+#disegno-componente .granulo{fill:#78ab9c}
+#disegno-componente .flusso,#disegno-componente .freccia-cmp{fill:none;stroke:#08786e;stroke-width:2.5}
+#disegno-componente .freccia-cmp{marker-end:url(#punta-cmp)}
+#disegno-componente .tubo{fill:none;stroke:#738e95;stroke-width:1.4}
+#disegno-componente .campione{fill:none;stroke:#a45227;stroke-width:2.3}
+#disegno-componente .molecola,#disegno-componente .fiamma{fill:#d68239;stroke:#a45227;stroke-width:1.4}
+#disegno-componente .punto{fill:#edf5f2;stroke:#718f96;stroke-width:2}
+#disegno-componente .nucleo{fill:#ece6dc;stroke:#9c8b7b;stroke-width:1.2}
+#disegno-componente .microforo{fill:#fff;stroke:#527e76;stroke-width:1.2}
+#disegno-componente .traiettoria-cmp{fill:none;stroke:none}
+#disegno-componente .tracciante-cmp{fill:#c6582e;stroke:#fff;stroke-width:1.65}
+#disegno-componente .secondario-cmp{fill:#5e4d9d;stroke:#fff;stroke-width:1.35}
+#controlli-meccanismo{margin-bottom:.65rem}
+#fase-meccanismo{min-height:3em;font-size:.88rem;margin-bottom:.5rem}
+#vai-controllo-dettaglio{margin-top:.65rem}
+@media(prefers-reduced-motion:reduce){.anta-forno,.vano-forno-gc{transition:none}}
+.fisico-nota{margin-top:.6rem}
+@media(max-width:850px){.banco-fisico{grid-template-columns:1fr}}
+@media(max-width:625px){#punti-strumento button{width:24px;height:24px;font-size:11px}}
+canvas{display:block;width:100%;height:100%}
+#strumento{height:clamp(265px,33vw,395px)}
+.componenti{position:absolute;inset:0;pointer-events:none}
+.componenti button{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;font-size:clamp(.65rem,1.1vw,.86rem);padding:.35rem .45rem;max-width:26%;background:#163847;color:#f2fffc;border-color:#4b7985;white-space:normal}
+.componenti button:hover{background:#255865;color:white}
+.sotto-scena{padding-block:.5rem;font-size:.86rem;color:var(--muted)}
+.sotto-scena p{flex:1}
+.sotto-scena label{display:flex;align-items:center;gap:.4rem;font-size:.8rem}
+.sotto-scena select{width:auto;margin:0;padding:.22rem}
+.riproduzione{min-width:min(100%,235px);display:grid;gap:.12rem}
+.riproduzione label{justify-content:space-between}
+.riproduzione input{margin:0}
+.riproduzione output{color:var(--teal);font-weight:750}
+.riproduzione small{color:var(--muted)}
+.camera-info{padding:.75rem .9rem;background:#e8f4f0;border-bottom:1px solid var(--line);font-size:.9rem}
+.camera-info button{margin-top:.45rem}
+.componenti button[aria-expanded=true]{background:#26715e;border-color:#9be0ca}
+.lettura-planare{display:flex;align-items:end;gap:.85rem;flex-wrap:wrap;margin-top:.55rem}
+.lettura-planare label{min-width:min(200px,100%)}
+.consigliere{margin-top:.7rem;display:grid;gap:.45rem}
+#cerca-metodo{color:#075746;border-color:#82ad9e;background:#eef7f3}
+#proposta-metodo:not(:empty){border:1px solid #acd0c4;border-radius:8px;padding:.55rem .65rem;background:#f1f8f5;font-size:.84rem}
+#proposta-metodo p+p{margin-top:.35rem}
+#proposta-metodo ul{padding-left:1.15rem;margin:.35rem 0}
+#proposta-metodo details{padding:.35rem 0;margin:.35rem 0;border-top:1px solid #d5e5df}
+#proposta-metodo button{margin-top:.45rem}
+.premio .testata{background:#edf5f2}
+#stelle-corsa{font-weight:750;color:#145b4c;font-variant-numeric:tabular-nums}
+#dettaglio-premi{padding:.75rem .9rem}
+.obiettivi-corsa{padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:.5rem;list-style:none}
+.obiettivi-corsa li{padding:.5rem .62rem;border:1px solid var(--line);border-radius:8px;font-size:.84rem}
+.obiettivi-corsa li.ottenuto{border-color:#7caf9c;background:#eef8f3}
+.obiettivi-corsa .prestazione{margin-top:.18rem;font-variant-numeric:tabular-nums}
+.obiettivi-corsa strong{display:block;color:#1c5b4c}
+.premio .micro{margin-top:.5rem}
+.metodo-equilibrato{margin-top:.55rem;color:#145746;font-weight:750}
+#grafico-wrap{border-top:1px solid var(--line);padding:.35rem .55rem 0;height:260px}
+#programma{height:268px;padding-inline:.55rem;border-top:1px solid var(--line)}
+#programma.singolo{height:145px}
+#programma.provette{height:184px}
+#asse-colonna-wrap{margin:.25rem .9rem .65rem;max-width:250px}
+.colonna-capacita{margin:.45rem 0}
+.colonna-capacita progress{display:block;width:min(100%,370px);accent-color:var(--teal);height:12px}
+.colonna-capacita.sovraccarico progress{accent-color:#974a27}
+.colonna-formule p+p{margin-top:.35rem}
+.legenda-colonna{display:flex;flex-wrap:wrap;gap:.45rem .8rem;margin:.5rem 0;font-size:.81rem}
+.legenda-colonna span::before{content:"";display:inline-block;width:.7rem;height:.7rem;margin-right:.28rem;background:var(--composto);border:1px solid #728782;border-radius:2px}
+.spettro{height:175px}
+.standard{margin-top:.55rem;max-width:320px}
+#dati:not(:empty),details{padding:.75rem .9rem;border-top:1px solid var(--line)}
+.tabella{overflow-x:auto;margin-top:.5rem}
+table{width:100%;border-collapse:collapse;font-size:.87rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.34rem .5rem;border-bottom:1px solid var(--line)}
+th{color:#365766;background:#f4f7f7}
+details summary{cursor:pointer;font-weight:700}
+#eff-corpo{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,1fr);gap:.8rem;margin-top:.45rem}
+#curva{height:195px}
+#formule{font-size:.87rem}
+#formule p+p{margin-top:.35rem}
+.verifica p{margin:.45rem 0}
+.risposte,.frazioni,.misure{display:flex;flex-wrap:wrap;gap:.5rem;align-items:end;margin:.55rem 0}
+.misure input{max-width:105px}
+#esito{color:#075746;font-weight:650}
+footer{max-width:1340px;margin:auto;padding:0 1.25rem 1.6rem;color:var(--muted);font-size:.84rem}
+[hidden]{display:none!important}
+@media(max-width:850px){.banco{grid-template-columns:minmax(185px,224px) minmax(0,1fr)}.missione{align-items:start;flex-direction:column}#eff-corpo{grid-template-columns:1fr}}
+@media(max-width:625px){.banco{grid-template-columns:1fr}.livelli{grid-template-columns:repeat(2,1fr)}.banner{align-items:start;flex-direction:column}.mast p{font-size:.83rem}#strumento{height:285px}.controlli fieldset{margin-top:.7rem}}
+
+.rampa-forno{margin:.75rem 0;padding:.48rem .6rem .58rem;border:1px solid var(--line);border-radius:8px;min-width:0}
+.riepilogo-forno{background:#edf6f1;border-radius:8px;padding:.6rem;font-size:.81rem;line-height:1.55}

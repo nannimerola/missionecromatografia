@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Missione Cromatografia</title>
+<link rel="stylesheet" href="stile.css">
+<script defer src="lib/modello.js"></script>
+<script defer src="lib/visivi.js"></script>
+<script defer src="livelli/carta.js"></script>
+<script defer src="livelli/planare-visivi.js"></script>
+<script defer src="livelli/colonna.js"></script>
+<script defer src="livelli/colonna-visivi.js"></script>
+<script defer src="livelli/gc.js"></script>
+<script defer src="livelli/hplc.js"></script>
+<script defer src="lib/premi.js"></script>
+<script defer src="lib/consigliere.js"></script>
+<script defer src="lib/componenti-grafici.js"></script>
+<script defer src="lib/meccanismi.js"></script>
+<script defer src="lib/animazione-dettagli.js"></script>
+<script defer src="lib/vista-fisica.js"></script>
+<script defer src="lib/banco.js"></script>
+</head>
+<body>
+<header class="banner">
+  <div class="mast"><span class="marca" aria-hidden="true">⌁</span><div><h1>Missione Cromatografia</h1><p>Laboratorio interattivo di chimica analitica</p></div></div>
+  <div class="modalita" aria-label="Modalità del laboratorio">
+    <button id="guidata" aria-pressed="true">Guidata</button><button id="esperta" aria-pressed="false">Esperta</button>
+  </div>
+</header>
+<nav class="livelli" id="livelli" aria-label="Livelli"></nav>
+<main>
+  <section class="missione" aria-labelledby="titolo">
+    <div><p class="contesto" id="contesto"></p><h2 id="titolo"></h2><p id="missione"></p></div>
+    <div class="azioni"><button id="avvia" class="primario">▶ Avvia corsa</button><button id="pausa" disabled>Pausa</button><button id="passo" disabled>+ Passo</button><button id="reset-corsa" disabled>Azzera corsa</button></div>
+  </section>
+  <div class="banco">
+    <aside class="card controlli" aria-labelledby="pannello">
+      <h3 id="pannello" tabindex="-1">Configurazione</h3>
+      <label id="campione-wrap">Campione<select id="campione"></select></label>
+      <p class="nota" id="campione-nota"></p>
+      <div class="consigliere">
+        <button id="cerca-metodo" type="button" aria-controls="proposta-metodo">Trova un metodo migliore</button>
+        <div id="proposta-metodo" aria-live="polite"></div>
+      </div>
+      <div id="impostazioni"></div>
+      <button id="ripristina" class="testo">Ripristina impostazioni</button>
+    </aside>
+    <div class="osservazioni">
+      <section class="card strumento">
+        <div class="testata"><h3 id="strumento-titolo">Strumento</h3><span id="tempo">Pronto</span></div>
+        <div id="viste-strumento" class="viste-strumento" aria-label="Vista dello strumento" hidden>
+          <button type="button" id="vista-schema" aria-pressed="true" aria-controls="scena-schema">Schema animato</button>
+          <button type="button" id="vista-fisica" aria-pressed="false" aria-controls="scena-fisica">Vista fisica</button>
+        </div>
+        <div class="scena" id="scena-schema">
+          <canvas id="strumento" role="img"></canvas>
+          <div id="componenti" class="componenti" aria-label="Componenti dello strumento"></div>
+        </div>
+        <div id="scena-fisica" class="scena-fisica" hidden>
+          <div class="modello-intestazione">
+            <label for="modello-fisico">Modello di riferimento<select id="modello-fisico"></select></label>
+            <a id="scheda-produttore" target="_blank" rel="noopener noreferrer">Scheda del produttore ↗</a>
+          </div>
+          <div class="banco-fisico">
+            <div class="foto-strumento" id="cornice-strumento">
+              <img id="foto-strumento" alt="" width="1536" height="1024">
+              <div id="valvola-banco" aria-hidden="true" hidden>
+                <svg viewBox="0 0 90 64">
+                  <rect x="4" y="12" width="82" height="48" rx="8" fill="#dbe4e2" stroke="#71878c" stroke-width="2"/>
+                  <circle cx="45" cy="36" r="16" fill="#546870" stroke="#243e48" stroke-width="2"/>
+                  <path d="M45 37V16h14" fill="none" stroke="#ef9b67" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M20 24h6m-6 12h6m-6 12h6m38-24h6m-6 12h6m-6 12h6" stroke="#243e48" stroke-width="2"/>
+                </svg>
+                <span>Valvola a sei vie</span>
+              </div>
+              <div id="vano-forno-gc" class="vano-forno-gc" aria-hidden="true" hidden>
+                <svg viewBox="0 0 340 200" preserveAspectRatio="none">
+                  <rect x="2" y="2" width="336" height="196" rx="8" fill="#283438" stroke="#607276" stroke-width="4"/>
+                  <rect x="20" y="15" width="300" height="170" rx="10" fill="#48575a" stroke="#bac8c5" stroke-width="2"/>
+                  <circle cx="181" cy="104" r="52" fill="#344043" stroke="#7f8e90" stroke-width="2"/>
+                  <path d="M87 35v23h73a50 50 0 1 1-50 50 44 44 0 1 1 45 45 38 38 0 1 1 38-38 28 28 0 1 1-28-28h63V35" fill="none" stroke="#e1a95e" stroke-width="3"/>
+                  <path d="M46 154v16h250v-16" fill="none" stroke="#a1b4b1" stroke-width="2"/>
+                  <circle cx="280" cy="53" r="6" fill="#91d9ad"/>
+                </svg>
+                <span class="anta-forno"></span>
+              </div>
+              <div id="punti-strumento" aria-label="Punti di ispezione"></div>
+            </div>
+            <div class="ispezione-strumento">
+              <div id="elenco-componenti" class="elenco-componenti" aria-label="Componenti da ispezionare"></div>
+              <div id="scheda-componente" aria-live="polite"></div>
+              <button type="button" id="vai-controllo-fisico">Vai ai comandi</button>
+              <button type="button" id="chiudi-forno-gc" hidden>Chiudi portello</button>
+            </div>
+          </div>
+          <p class="micro fisico-nota">Premi un numero sulla foto per aprire il dettaglio. Le posizioni dei moduli sono indicative nella ricostruzione.</p>
+        </div>
+        <div id="camera-info" class="camera-info" hidden></div>
+        <div class="sotto-scena">
+          <p id="stato" role="status"></p>
+          <div class="riproduzione">
+            <label for="velocita">Velocità del tempo <output id="fattore-tempo" for="velocita"></output></label>
+            <input id="velocita" type="range" min="0" max="15" value="8" step="1" aria-describedby="stima-tempo">
+            <small id="stima-tempo"></small>
+          </div>
+        </div>
+      </section>
+      <section id="grafici" class="card">
+        <div class="testata"><h3 id="grafico-titolo">Cromatogramma</h3><div class="azioni"><button id="salva-a" disabled>Salva A</button><button id="salva-b" disabled>Salva B</button><button id="confronta" disabled aria-pressed="false">Confronta A/B</button></div></div>
+        <label id="asse-colonna-wrap" hidden>Asse del cromatogramma
+          <select id="asse-colonna"><option value="volume">Volume di eluizione (mL)</option><option value="time">Tempo di corsa (min)</option></select>
+        </label>
+        <div id="grafico-wrap"><canvas id="grafico" role="img"></canvas></div>
+        <div id="dati"></div>
+        <details id="efficienza"><summary>Efficienza e formule</summary><div id="eff-corpo"><canvas id="curva" role="img"></canvas><div id="formule"></div></div></details>
+      </section>
+      <section id="premi" class="card premio" aria-labelledby="titolo-premi" hidden>
+        <div class="testata"><h3 id="titolo-premi">Premi della corsa</h3><span id="stelle-corsa"></span></div>
+        <div id="dettaglio-premi" aria-live="polite"></div>
+      </section>
+      <section class="card verifica" aria-labelledby="verifica-titolo">
+        <h3 id="verifica-titolo">Completa la missione</h3>
+        <div id="prova"></div>
+        <p id="esito" role="status"></p>
+      </section>
+    </div>
+  </div>
+</main>
+<dialog id="dettaglio-componente" aria-labelledby="titolo-dettaglio-componente">
+  <div class="dettaglio-componente-corpo">
+    <div class="dettaglio-componente-testata">
+      <h3 id="titolo-dettaglio-componente">Dettaglio componente</h3>
+      <button type="button" id="chiudi-dettaglio" aria-label="Chiudi dettaglio">✕</button>
+    </div>
+    <div id="disegno-componente" role="img"></div>
+    <div id="controlli-meccanismo" hidden>
+      <p id="fase-meccanismo" aria-live="polite"></p>
+      <div class="azioni">
+        <button type="button" class="primario" id="avvia-meccanismo" aria-pressed="false">Avvia animazione</button>
+        <button type="button" id="passo-meccanismo">Passo successivo</button>
+      </div>
+    </div>
+    <p id="descrizione-dettaglio"></p>
+    <p id="valori-dettaglio" class="micro"></p>
+    <button type="button" id="vai-controllo-dettaglio">Vai ai comandi</button>
+  </div>
+</dialog>
+<footer>Modello didattico · Le corse simulano tendenze e risultati riproducibili. I valori appartengono agli strumenti virtuali.</footer>
+</body>
+</html>
