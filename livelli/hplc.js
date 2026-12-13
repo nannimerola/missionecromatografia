@@ -6,21 +6,37 @@
     const c = C.compound;
     const chemistries = {
         c18: ["C18", "rp", [1, 1, 1]], c8: ["C8", "rp", [0.83, 0.75, 0.61]],
-        phenyl: ["Fenile", "rp", [0.81, 1.15, 0.94]], silica: ["Silice", "np", [1, 1, 1]],
-        amide: ["Amide", "hilic", [1, 1, 1]], zwit: ["Zwitterionica", "hilic", [1.12, 0.78, 1.1]],
+        phenyl: ["Fenile", "rp", [0.81, 1.15, 0.94]],
+        biphenyl: ["Bifenile", "rp", [0.78, 1.33, 1.06, 1.20]],
+        cyanoRP: ["Ciano · fase inversa", "rp", [0.64, 0.84, 0.71, 0.68]],
+        silica: ["Silice", "np", [1, 1, 1]],
+        cyano: ["Ciano · fase normale", "np", [0.82, 0.94, 1.12]],
+        diol: ["Diolo · fase normale", "np", [0.78, 1.10, 0.93]],
+        amino: ["Amminopropile · fase normale", "np", [0.72, 0.94, 1.25]],
+        amide: ["Amide", "hilic", [1, 1, 1]],
+        diolHilic: ["Diolo · HILIC", "hilic", [0.79, 0.97, 0.91]],
+        aminoHilic: ["Amminopropile · HILIC", "hilic", [1.12, 0.99, 1.28]], zwit: ["Zwitterionica", "hilic", [1.12, 0.78, 1.1]],
         anion: ["Scambio anionico", "ion", [1, 1, 1]], cation: ["Scambio cationico", "ion", [0.13, 0.1, 0.07]],
-        sec: ["SEC · particelle porose", "sec", [1, 1, 1]]
+        chiralPolymer: ["Polisaccaride derivatizzato · fase chirale", "chiral", [1, 1, 1]],
+        sec: ["SEC · silice porosa diolica", "sec", [1, 1, 1]],
+        secPolymer: ["SEC · polimero poroso reticolato", "sec", [1.2, 1.08, 0.9]]
     };
-    const modeNames = {rp: "Fase inversa", np: "Fase normale", hilic: "HILIC", ion: "Scambio ionico", sec: "Esclusione dimensionale"};
-    const defaultColumn = {rp: "c18", np: "silica", hilic: "amide", ion: "anion", sec: "sec"};
+    const packing = {
+        porous: {label: "Particelle totalmente porose", void: 0.66, paths: 1, transfer: 1},
+        shell: {label: "Particelle superficiali porose (core-shell)", void: 0.58, paths: 0.86, transfer: 0.61},
+        pellicular: {label: "Microparticelle pellicolari classiche", void: 0.47, paths: 1.08, transfer: 0.58}
+    };
+    const modeNames = {rp: "Fase inversa", np: "Fase normale", hilic: "HILIC", ion: "Scambio ionico", sec: "Esclusione dimensionale", chiral: "Separazione chirale"};
+    const defaultColumn = {rp: "c18", np: "silica", hilic: "amide", ion: "anion", sec: "sec", chiral: "chiralPolymer"};
     const solvents = {
         rp: [["acn", "Tampone acquoso + acetonitrile"], ["meoh", "Tampone acquoso + metanolo"], ["water", "Acqua + acetonitrile"]],
         np: [["etoac", "Eptano + acetato di etile"], ["ipa", "Eptano + isopropanolo"]],
         hilic: [["hacn", "Acetonitrile + tampone acquoso"], ["hwater", "Acetonitrile + acqua"]],
         ion: [["salt", "Tampone + concentrato salino"], ["carbonate", "Acqua + concentrato di carbonato"], ["carbonateFixed", "Carbonato di sodio a concentrazione fissa"]],
-        sec: [["secBuffer", "Tampone acquoso SEC"]]
+        sec: [["secBuffer", "Tampone acquoso SEC"]],
+        chiral: [["ipa", "Eptano + isopropanolo"]]
     };
-    const compositions = {rp: [20, 42, 75], np: [12, 35, 70], hilic: [12, 22, 38], ion: [18, 38, 70], sec: [0, 0, 0]};
+    const compositions = {rp: [20, 42, 75], np: [12, 35, 70], hilic: [12, 22, 38], ion: [18, 38, 70], sec: [0, 0, 0], chiral: [10, 25, 50]};
     const bases = {
         mode: "rp", column: "c18", solvent: "acn", pump: "binary", gradient: "iso",
         start: 20, middle: 42, finish: 75, hold: 0.6, knot: 4, stop: 7, flush: 0.5, equil: 2,
@@ -99,6 +115,32 @@
             expected: ["dad"]
         }
     };
+    samples.parabens = {
+        name: "Quattro parabeni nelle creme · C18 / UV",
+        note: "Serie omologa di conservanti. Confronta la lunghezza della catena alchilica e l’effetto dell’acetonitrile sulla ritenzione.",
+        compounds: [["Metilparabene", 2.3], ["Etilparabene", 3.8], ["Propilparabene", 6.4], ["Butilparabene", 10.1]]
+            .map(([name, k]) => c(name, 1, {k, uv: 254, strength: 0.91})),
+        settings: {...bases, length: 100, diameter: 4.6, grain: 5, flow: 1, wavelength: 254, start: 40},
+        expected: ["dad"]
+    };
+    samples.coffee = {
+        name: "Caffeina nelle bevande · curva di taratura",
+        note: "Quantifica la caffeina del campione diluito dieci volte. Usa la retta virtuale e riporta il risultato nella bevanda.",
+        compounds: [c("Componente di matrice A", 0.7, {k: 0.9, uv: 247, strength: 0.38}),
+            c("Caffeina", 1, {k: 3.8, uv: 274, strength: 1.0}),
+            c("Componente di matrice B", 0.55, {k: 6.2, uv: 263, strength: 0.48})],
+        settings: {...bases, solvent: "meoh", start: 20, wavelength: 274},
+        expected: ["dad"]
+    };
+    samples.enantiomers = {
+        name: "Racemo di 1-feniletanolo · fase chirale",
+        note: "Confronta i due enantiomeri. In un sistema achirale hanno la stessa ritenzione nel modello.",
+        compounds: [c("(R)-1-Feniletanolo", 1, {k: 1.7, chiral: 1, uv: 258, strength: 0.8}),
+            c("(S)-1-Feniletanolo", 1, {k: 1.7, chiral: 1.38, uv: 258, strength: 0.8})],
+        settings: {...bases, mode: "chiral", column: "chiralPolymer", solvent: "ipa", start: 10,
+            flow: 0.8, length: 150, wavelength: 258},
+        expected: ["dad"]
+    };
     const gradient = s => s.gradient !== "iso" && bActive(s);
     const bActive = s => s.mode !== "sec" && s.solvent !== "carbonateFixed";
     const additionalSolvents = s => s.pump === "quat" && s.mode === "rp";
@@ -145,9 +187,13 @@
             C.group("Colonna", [
                 choice("mode", "Meccanismo", Object.entries(modeNames)),
                 choice("column", "Fase stazionaria", s => Object.entries(chemistries).filter(([, p]) => p[1] === s.mode).map(([k, p]) => [k, p[0]])),
+                {...choice("packing", "Struttura dell’impaccamento", s => Object.entries(packing)
+                    .filter(([key]) => s.mode !== "sec" || key === "porous").map(([key, spec]) => [key, spec.label])), default: "porous"},
                 range("length", "Lunghezza", 50, 300, 10, "mm", true),
                 range("diameter", "Diametro interno", 2, 4.6, 0.1, "mm", true),
-                choice("grain", "Particelle", [[10, "10 µm"], [9, "9 µm"], [5, "5 µm"], [3, "3 µm"], [1.7, "1,7 µm"]], true),
+                choice("grain", "Particelle", s => ({
+                    porous: [10, 9, 5, 3, 2.7, 1.7], shell: [5, 3, 2.7], pellicular: [40, 25, 10]
+                })[s.packing ?? "porous"].map(d => [d, String(d).replace(".", ",") + " µm"]), true),
                 range("temp", "Temperatura", 20, 60, 1, "°C", true)
             ]),
             C.group("Rivelatore", [
@@ -164,11 +210,16 @@
                 s.carbonateMm ??= 9;
                 s.gradient = "iso";
             }
+            if (key === "packing") s.grain = {porous: 5, shell: 2.7, pellicular: 25}[s.packing];
             if (key !== "mode") return;
             s.column = defaultColumn[s.mode];
             s.solvent = solvents[s.mode][0][0];
             [s.start, s.middle, s.finish] = compositions[s.mode];
-            if (s.mode === "sec") s.gradient = "iso";
+            if (s.mode === "sec") {
+                s.gradient = "iso";
+                if (s.packing && s.packing !== "porous") s.grain = 5;
+                s.packing = "porous";
+            }
         },
         simulate(s, sample) {
             const base = {kind: "hplc", end: 1, settings: s, sample, peaks: [], series: []};
@@ -197,14 +248,15 @@
                 ? [dwell, dwell + s.hold, dwell + s.knot, dwell + s.stop, dwell + s.stop + s.flush] : [];
             const programEnd = programTimes.at(-1) || 0;
             const injectionVolume = C.hplcInjectionVolume(s);
-            const section = Math.PI * (s.diameter / 2) ** 2 * 0.66;
+            const support = packing[s.packing ?? "porous"];
+            const section = Math.PI * (s.diameter / 2) ** 2 * support.void;
             const u = s.flow * 1000 / (60 * section);
             const holdUp = s.length / u / 60;
             const solventFactor = {acn: 1, meoh: 1.34, water: 1, etoac: 0.66, ipa: 1.12,
                 hacn: 0.75, hwater: 0.68, salt: 1.1, carbonate: 1.03, carbonateFixed: 1.03, secBuffer: 1.1}[s.solvent];
             const ratio = s.grain / 5;
             const efficiency = {
-                a: 10 * ratio, b: 4.5 / solventFactor, c: 1.35 * ratio ** 2 * solventFactor,
+                a: 10 * ratio * support.paths, b: 4.5 / solventFactor, c: 1.35 * ratio ** 2 * solventFactor * support.transfer,
                 u, max: Math.max(7, u * 1.12), uUnit: "mm/s", hUnit: "µm", length: s.length * 1000,
                 mode: "Van Deemter", valid: !gradient(s)
             };
@@ -240,19 +292,21 @@
             const peaks = sample.compounds.map((compound, i) => {
                 const kAt = (time, position = 0) => {
                     let k = s.mode === "rp" && compound.rp ? compound.rp : compound.k;
-                    if (s.mode === "sec") return expectedMode === "sec" ? k : 0.68 + 0.018 * i;
-                    if (s.mode !== expectedMode && !(s.mode === "rp" && sample === samples.ferro)) k = 0.24 + i * 0.024;
+                    if (s.mode === "sec") return expectedMode === "sec" ? k * (scale[i] ?? scale.at(-1)) : 0.68 + 0.018 * i;
+                    if (s.mode !== expectedMode && !(s.mode === "rp" && sample === samples.ferro)) k = 0.24 + (compound.chiral ? 0 : i) * 0.024;
+                    if (compound.chiral) k *= s.mode === "chiral" ? compound.chiral : 1;
                     if (compound.pka && s.mode === "rp") {
                         const neutral = 1 / (1 + 10 ** (s.ph - compound.pka));
                         const ionicRetention = compound.ionRetention ?? 0.26;
                         k *= neutral + (1 - neutral) * ionicRetention;
                     }
-                    const modifier = {acn: 0, meoh: [-4, 3, -1][i], water: 0, etoac: 0, ipa: 6,
+                    const affinityIndex = compound.chiral ? 0 : i;
+                    const modifier = {acn: 0, meoh: [-4, 3, -1][affinityIndex], water: 0, etoac: 0, ipa: 6,
                         hacn: 0, hwater: -3, salt: -5, carbonate: 0}[s.solvent] || 0;
                     const ref = compositions[s.mode][0];
                     const pct = s.solvent === "carbonateFixed" ? ref + 22 * Math.log((s.carbonateMm ?? 9) / 9)
-                        : deliveredAt(time - position * holdUp) + modifier + third * (s.solvent === "meoh" ? 1.15 : [0.83, 1.2, 0.98][i]);
-                    return k * scale[i] * Math.exp(-0.037 * (pct - ref) - 0.014 * (s.temp - 30));
+                        : deliveredAt(time - position * holdUp) + modifier + third * (s.solvent === "meoh" ? 1.15 : ([0.83, 1.2, 0.98][affinityIndex] ?? 1));
+                    return k * (scale[affinityIndex] ?? scale.at(-1)) * Math.exp(-0.037 * (pct - ref) - 0.014 * (s.temp - 30));
                 };
                 const time = gradient(s) ? C.migrate(holdUp, kAt, [...programTimes, programEnd + holdUp]) : holdUp * (1 + kAt(0));
                 const volume = injectionVolume / 1000 / s.flow;
@@ -275,6 +329,20 @@
             if (!passed) {
                 ui.say(ui.root, "Obiettivo · tutti i picchi distinguibili con Rs minimo ≥ 1,5, rivelatore adatto e pressione entro il limite.");
                 ui.button(ui.root, "Valuta il metodo", () => ui.feedback("La corsa non raggiunge ancora tutti gli obiettivi. Controlla coppia critica, rivelatore e fase stazionaria."));
+                return;
+            }
+            if (sample === samples.coffee && run.settings.detector === "dad") {
+                const peak = run.detected.find(p => p.name === "Caffeina");
+                const dilution = 10;
+                const sensitivity = peak.strength * C.gauss(run.settings.wavelength, peak.uv, 24) * run.injectionVolume / 120;
+                ui.say(ui.root, "Retta del simulatore A = " + C.n(sensitivity, 5) + " × c. Usa l’area in tabella, poi moltiplica c per " + dilution + ".");
+                const form = ui.form(ui.root, [["c", "Caffeina nella bevanda (mg/L)"]], "Verifica");
+                form.addEventListener("submit", event => {
+                    event.preventDefault();
+                    const given = form.querySelector("input").valueAsNumber;
+                    ui.feedback(Math.abs(given - 120) <= 2 ? "Missione completata. Hai corretto il risultato per la diluizione."
+                        : "Dividi l’area per la pendenza, poi applica il fattore di diluizione.");
+                });
                 return;
             }
             if (sample !== samples.meds || run.settings.detector !== "dad") {

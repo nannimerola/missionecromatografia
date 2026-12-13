@@ -18,6 +18,10 @@
     const revealed = (name, color, k, affinity = 0.4) =>
         ({name, color, k, affinity, amount: 1, bias: [0, 0, 0, 0, 0, 0, 0, 0]});
     const dyes = {
+        tar: revealed("Tartrazina E102", "#ce991d", [0.03, 0.39, 0.50]),
+        quin: revealed("Giallo di chinolina E104", "#d4a135", [0.62, 0.97, 1.12]),
+        sunset: revealed("Giallo tramonto E110", "#c86124", [-0.67, -0.46, 0.03]),
+        crocin: revealed("Crocine dello zafferano", "#b36924", [1.01, 1.08, 1.24]),
         glu: revealed("Glucosio", "#956112", [0.9, 1.0, 1.18]),
         fru: revealed("Fruttosio", "#a67427", [0.22, 0.17, 0.43]),
         suc: revealed("Saccarosio", "#855128", [1.37, 1.82, 2.04], 0.67),
@@ -59,6 +63,12 @@
         aspartame: realSample("Aspartame e amminoacidi · TLC", "Confronta l’aspartame e due prodotti della sua idrolisi. Le macchie colorate sono una rappresentazione didattica della rivelazione con ninidrina.", ["asp", "phe", "apm"], "aspartame", "silica", "#8659af"),
         acids: realSample("Acidi carbossilici C₂, C₄ e C₆ · carta", "Confronta tre membri della serie omologa, come sali di ammonio. Le macchie rappresentano la rivelazione, non il colore dei composti.", ["c2", "c4", "c6"], "acids", "paper", "#a67323")
     };
+
+    samples.foodTLC = realSample("Coloranti alimentari · ricerca dell’eluente", "Confronta E102, E104 ed E110 come standard e cerca una miscela che separi le tre macchie.",
+        ["tar", "quin", "sunset"], "etWater", "silica", "#c88524");
+    samples.saffron = realSample("Zafferano · sospetto di adulterazione", "Confronta l’estratto incognito con riferimenti di crocine e coloranti. La variante virtuale riguarda i coloranti, una parte del laboratorio del libro.",
+        ["crocin", "sunset"], "acWater", "silica", "#d78124");
+    samples.saffron.references = ["crocin", "sunset", "tar"];
 
     function compoundPeak(dye, support, strengths, i, load) {
         const {solvency, bias} = strengths;

@@ -194,3 +194,5 @@ footer{max-width:1340px;margin:auto;padding:0 1.25rem 1.6rem;color:var(--muted);
 .indice-ritenzione form{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));align-items:end;gap:.5rem;margin:.5rem 0}
 .indice-ritenzione form label{display:block}
 .indice-ritenzione output{font-weight:750}
+
+.specifiche-colonna{margin-top:.65rem}

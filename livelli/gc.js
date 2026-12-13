@@ -5,10 +5,12 @@
     const C = Crom;
     const c = C.compound;
     const phases = {
-        nonpolar: ["Film poco polare · polisilossano", "glc", ["wcot", "packed", "micro"]],
+        nonpolar: ["Polisilossano poco polare · 5% fenile", "glc", ["wcot", "packed", "micro"]],
+        dimethyl: ["Dimetilpolisilossano · apolare", "glc", ["wcot", "packed", "micro"]],
         polar: ["Film polare · PEG", "glc", ["wcot", "packed", "micro"]],
         sieve: ["Setaccio molecolare", "gsc", ["plot", "packed", "micro"]],
         porous: ["Polimero poroso", "gsc", ["plot", "packed", "micro"]],
+        porapak: ["Porapak Q · polimero poroso impaccato", "gsc", ["packed", "micro"]],
         alumina: ["Allumina", "gsc", ["plot", "packed", "micro"]]
     };
     const dimensions = {wcot: [30, 0.25], plot: [25, 0.53], packed: [3, 2], micro: [2, 0.8]};
@@ -90,6 +92,19 @@
         note: "Stessa miscela e stesso forno del caso su 5% fenile. Cambia la fase stazionaria e confronta i tempi dei tre terpeni.",
         settings: {...samples.fragrance.settings, phase: "polar"}
     };
+    samples.alcohols = {
+        name: "Quattro alcoli · Porapak Q e fattori di risposta",
+        note: "Confronta le percentuali delle aree con quelle corrette usando fattori di risposta relativi all’etanolo.",
+        compounds: [c("Metanolo", 1, {k: 16, f: 0.38, tcd: 0.47, polarity: 0.79}),
+            c("Etanolo", 2, {k: 35, f: 0.62, tcd: 0.64, polarity: 0.96}),
+            c("2-Propanolo", 3, {k: 65, f: 0.79, tcd: 0.78, polarity: 0.73}),
+            c("2-Metil-1-propanolo", 3, {k: 110, f: 0.93, tcd: 0.91, polarity: 0.70})],
+        settings: {...bases, technique: "gsc", column: "packed", phase: "porapak", length: 2, diameter: 2,
+            velocity: 13, inlet: "oncolumn", injection: 1.5, inletTemp: 220, detector: "tcd", detectorTemp: 220,
+            oven: "iso", temp: 180},
+        expected: ["tcd", "fid"]
+    };
+    const limits = {sieve: 280, porous: 240, porapak: 240, alumina: 220, polar: 245, nonpolar: 300, dimethyl: 300};
     const split = s => s.inlet === "split" || s.inlet === "ptv";
     const heated = s => ["split", "splitless", "ptv", "headspace"].includes(s.inlet);
     const ramp = s => s.oven === "ramp";
@@ -119,7 +134,9 @@
 
     C.gcOvenProgram = function (s) {
         const points = [[0, s.temp]];
-        if (!ramp(s)) return {points, stages: [], end: 0};
+        const limit = limits[s.phase];
+        if (!ramp(s)) return {points, stages: [], end: 0,
+            error: s.temp > limit ? "Il forno supera il limite termico della fase simulata (" + limit + " °C)." : undefined};
         const segments = [];
         let time = 0;
         let start = s.temp;
@@ -148,7 +165,6 @@
             time += s.holdFinal;
             points.push([time, start]);
         }
-        const limit = {sieve: 280, porous: 240, alumina: 220, polar: 245, nonpolar: 300}[s.phase];
         if (!error && start > limit + 1e-8) error = "Il forno supera il limite termico della fase simulata (" + limit + " °C).";
         return {points, stages: segments, end: time, error};
     };
@@ -199,7 +215,7 @@
             ]),
             C.group("Forno", [
                 C.choice("oven", "Programma", [["iso", "Isoterma"], ["ramp", "Programma a due rampe"]]),
-                number("temp", "Temperatura iniziale", 30, 170, "°C"),
+                number("temp", "Temperatura iniziale", 30, 250, "°C"),
                 number("hold", "Permanenza iniziale", 0, 15, "min", ramp),
                 ...stageFields(stages[0], 0),
                 number("hold2", "Permanenza intermedia", 0, 3, "min", ramp),
@@ -210,7 +226,8 @@
                 C.choice("technique", "Tecnica di separazione", [["glc", "GLC · ripartizione"], ["gsc", "GSC · adsorbimento"]]),
                 C.choice("column", "Struttura", [["wcot", "Capillare WCOT"], ["plot", "Capillare PLOT"],
                     ["packed", "Impaccata"], ["micro", "Microimpaccata"]]),
-                C.choice("phase", "Fase stazionaria", Object.entries(phases).map(([key, p]) => [key, p[0]])),
+                C.choice("phase", "Fase stazionaria", s => Object.entries(phases)
+                    .filter(([, p]) => p[1] === s.technique && p[2].includes(s.column)).map(([key, p]) => [key, p[0]])),
                 C.range("length", "Lunghezza", 1, 60, 1, "m", true),
                 C.range("diameter", "Diametro interno", 0.1, 3, 0.01, "mm", true),
                 C.range("film", "Spessore del film WCOT", 0.1, 2, 0.01, "µm", true, s => s.column === "wcot")
@@ -275,7 +292,8 @@
             const peaks = sample.compounds.map((compound, i) => {
                 let selectivity = 1;
                 if (s.phase === "polar") selectivity = (0.65 + compound.polarity * 1.35);
-                if (s.phase === "porous") selectivity = 0.77 + (1 - compound.polarity) * 0.65;
+                if (s.phase === "dimethyl") selectivity = 1.04 - 0.18 * compound.polarity;
+                if (s.phase === "porous" || s.phase === "porapak") selectivity = 0.77 + (1 - compound.polarity) * 0.65;
                 if (s.phase === "alumina") selectivity = 1 + compound.polarity * 0.65;
                 if (gasSample !== (s.technique === "gsc")) selectivity *= gasSample ? 0.035 : 2.2;
                 if (s.phase === "sieve" && sample === samples.light) selectivity *= 2.8;
@@ -289,7 +307,7 @@
                     }, programTimes);
                 const temperatureResponse = gasDetector(s) ? C.clamp((s.detectorTemp - 70) / 140, 0.15, 1) : 1;
                 const response = {
-                    fid: compound.f * s.aux / (s.aux + 4), tcd: 0.64,
+                    fid: compound.f * s.aux / (s.aux + 4), tcd: compound.tcd ?? 0.64,
                     ecd: (compound.ec || 0) * s.aux / (s.aux + 4), ms: 0.8
                 }[s.detector] * suitability * vapour * temperatureResponse * inletLoss * s.injection;
                 const load = Math.max(0, s.injection * suitability * inletLoss - (open ? 1.5 : 3.3));
@@ -318,6 +336,23 @@
                 const etoh = run.detected.find(peak => peak.name === "Etanolo");
                 if (meoh && etoh) ui.say(a, "Rapporto di aree MeOH/EtOH del modello = "
                     + C.n(meoh.area / etoh.area, 4) + ". Per tradurlo in concentrazione occorre la curva di taratura.");
+            }
+            if (sample === samples.alcohols && passed) {
+                const relative = run.settings.detector === "tcd" ? "tcd" : "f";
+                const ref = run.detected.find(peak => peak.name === "Etanolo");
+                const rawTotal = run.detected.reduce((sum, peak) => sum + peak.area, 0);
+                const corrected = run.detected.map(peak => peak.area / (peak[relative] / ref[relative]));
+                const total = corrected.reduce((sum, value) => sum + value, 0);
+                const table = ui.add(a, "table");
+                const header = ui.add(ui.add(table, "thead"), "tr");
+                ["Alcol", "% area grezza", "Risposta relativa", "% corretta"].forEach(x => ui.add(header, "th", x));
+                const body = ui.add(table, "tbody");
+                run.detected.forEach((peak, i) => {
+                    const row = ui.add(body, "tr");
+                    [peak.name, C.n(100 * peak.area / rawTotal), C.n(peak[relative] / ref[relative], 3),
+                        C.n(100 * corrected[i] / total)].forEach(x => ui.add(row, "td", x));
+                });
+                ui.say(a, "Dividi ogni area per il fattore di risposta relativo prima di normalizzare. Le risposte sono simulate.");
             }
             ui.button(a, "Valuta il metodo", () => ui.feedback(passed
                 ? "Missione completata. Il metodo risolve i picchi utili. Salva la corsa e confronta una seconda configurazione."
