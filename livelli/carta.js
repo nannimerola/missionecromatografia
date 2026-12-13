@@ -4,16 +4,29 @@
 {
     const C = Crom;
     const supports = {
-        paper: {name: "Carta · cellulosa", time: 12, strength: [0.74, 0.9, 0.6, 0.34]},
-        silica: {name: "TLC · silice", time: 9, strength: [1.32, 0.83, 0.51, 0.16]},
-        alumina: {name: "TLC · allumina", time: 10, strength: [1.43, 0.79, 0.49, 0.13]}
+        paper: {name: "Carta · cellulosa", time: 12, strength: [0.74, 0.9, 0.6, 0.34, 0.84, 0.75, 0.9, 0.97]},
+        silica: {name: "TLC · silice", time: 9, strength: [1.32, 0.83, 0.51, 0.16, 0.78, 0.67, 1.2, 1.33]},
+        alumina: {name: "TLC · allumina", time: 10, strength: [1.43, 0.79, 0.49, 0.13, 0.74, 0.65, 1.12, 1.25]}
     };
-    const solvents = ["Acqua", "Alcol etilico", "Acetone", "Acetato di etile"];
+    const solvents = ["Acqua", "Alcol etilico", "Acetone", "Acetato di etile", "Isopropanolo", "1-butanolo", "Acido acetico", "Soluzione ammoniacale"];
     const eluents = {
         water: [0], ethanol: [1], acetone: [2], acetate: [3],
-        etWater: [1, 0], acWater: [2, 0], etAc: [1, 2], acetateEt: [3, 1], acetateAc: [3, 2]
+        etWater: [1, 0], acWater: [2, 0], etAc: [1, 2], acetateEt: [3, 1], acetateAc: [3, 2],
+        wineSugars: [3, 4, 0], aspartame: [5, 6, 0], acids: [5, 7]
     };
+    const fixedEluents = {wineSugars: [0.65, 0.30, 0.05], aspartame: [0.60, 0.20, 0.20], acids: [0.60, 0.40]};
+    const revealed = (name, color, k, affinity = 0.4) =>
+        ({name, color, k, affinity, amount: 1, bias: [0, 0, 0, 0, 0, 0, 0, 0]});
     const dyes = {
+        glu: revealed("Glucosio", "#956112", [0.9, 1.0, 1.18]),
+        fru: revealed("Fruttosio", "#a67427", [0.22, 0.17, 0.43]),
+        suc: revealed("Saccarosio", "#855128", [1.37, 1.82, 2.04], 0.67),
+        asp: revealed("Acido aspartico", "#7848a3", [1.25, 1.55, 1.8], 0.62),
+        phe: revealed("Fenilalanina", "#7546a4", [-0.08, 0.05, 0.15]),
+        apm: revealed("Aspartame", "#674f9a", [0.56, 0.66, 0.71]),
+        c2: revealed("Acetato", "#aa6e0d", [1.05, 1.37, 1.49]),
+        c4: revealed("Butanoato", "#aa6e0d", [0.08, 0.57, 0.75]),
+        c6: revealed("Esanoato", "#aa6e0d", [-0.81, -0.17, 0.38]),
         y: {name: "Giallo", color: "#b1630b", k: [-0.73, -0.57, -0.34], affinity: 0.18, bias: [0.10, 0.15, 0.26, 0.28], amount: 0.9},
         o: {name: "Arancio", color: "#c44320", k: [-0.36, -0.16, 0.29], affinity: 0.35, bias: [0.28, 0.15, 0.07, 0.19], amount: 0.94},
         r: {name: "Rosso", color: "#ac2539", k: [0.18, 0.31, 0.69], affinity: 0.42, bias: [0.11, 0.12, -0.02, 0.10], amount: 1.05},
@@ -31,19 +44,26 @@
         note: "Confronta l’incognito al centro con gli standard. La linea di deposizione è a 1,1 cm.",
         settings: setup
     });
+    function realSample(name, note, contents, eluent, support, color) {
+        return {name, note, contents, references: contents, color,
+            identifiable: "composti", settings: {...setup, support, eluent, load: 1}};
+    }
     const samples = {
         purple: specimen("viola", "#673e87", ["m", "b"], ["b", "m", "r"]),
         orange: specimen("arancione", "#b25220", ["y", "r"], ["y", "o", "r"]),
         magenta: specimen("porpora", "#832857", ["m", "v"], ["o", "m", "v"]),
         brown: specimen("marrone", "#724026", ["y", "r", "v"], ["y", "r", "v"]),
         green: specimen("verde", "#326760", ["y", "b"], ["y", "g", "b"]),
-        black: specimen("nero", "#34304c", ["o", "g", "v"], ["o", "g", "v"])
+        black: specimen("nero", "#34304c", ["o", "g", "v"], ["o", "g", "v"]),
+        wineSugars: realSample("Zuccheri del vino · TLC", "Glucosio, fruttosio e saccarosio. Le tinte simulano la visualizzazione dopo la rivelazione, perché gli zuccheri sono incolori.", ["glu", "fru", "suc"], "wineSugars", "silica", "#966824"),
+        aspartame: realSample("Aspartame e amminoacidi · TLC", "Confronta l’aspartame e due prodotti della sua idrolisi. Le macchie colorate sono una rappresentazione didattica della rivelazione con ninidrina.", ["asp", "phe", "apm"], "aspartame", "silica", "#8659af"),
+        acids: realSample("Acidi carbossilici C₂, C₄ e C₆ · carta", "Confronta tre membri della serie omologa, come sali di ammonio. Le macchie rappresentano la rivelazione, non il colore dei composti.", ["c2", "c4", "c6"], "acids", "paper", "#a67323")
     };
 
     function compoundPeak(dye, support, strengths, i, load) {
         const {solvency, bias} = strengths;
         const logRetention = dye.k[i] - (solvency - 0.69) * 2.45
-            - bias.reduce((sum, amount, index) => sum + amount * dye.bias[index], 0);
+            - bias.reduce((sum, amount, index) => sum + amount * (dye.bias[index] ?? 0), 0);
         const rf = C.clamp(1 / (1 + Math.exp(logRetention)), 0.035, 0.965);
         const spread = (support === "paper" ? 0.018 : 0.0135) + 0.0045 * load;
         const adsorption = support === "paper" ? 0.55 : support === "silica" ? 1 : 1.16;
@@ -74,7 +94,7 @@
         label: "Carta / TLC",
         context: "Livello 1 · Cromatografia planare",
         title: "L’inchiostro sotto esame",
-        mission: "Sviluppa una striscia o una lastrina TLC. Migliora il cromatogramma e usa i riferimenti per individuare i coloranti compatibili.",
+        mission: "Sviluppa una striscia o una lastrina TLC. Migliora il cromatogramma e usa i riferimenti per individuare i componenti compatibili.",
         apparatus: "Camera di sviluppo e tracce sul supporto",
         graphic: "Striscia sviluppata e cromatogramma",
         groups: [
@@ -83,8 +103,8 @@
             ]),
             C.group("Eluente", [
                 C.choice("eluent", "Solvente o miscela", Object.entries(eluents).map(([key, x]) =>
-                    [key, x.map(i => solvents[i]).join(" + ")])),
-                C.range("blend", "Secondo solvente della miscela", 5, 95, 5, "% v/v", false, s => eluents[s.eluent].length > 1)
+                    [key, x.map((i, j) => solvents[i] + (fixedEluents[key] ? " " + Math.round(100 * fixedEluents[key][j]) + "%" : "")).join(" + ")])),
+                C.range("blend", "Secondo solvente della miscela", 5, 95, 5, "% v/v", false, s => eluents[s.eluent].length === 2 && !fixedEluents[s.eluent])
             ]),
             C.group("Camera", [
                 C.range("level", "Altezza del solvente", 0.1, 2, 0.1, "cm"),
@@ -96,9 +116,9 @@
         simulate(s, sample) {
             const support = supports[s.support];
             const pair = eluents[s.eluent];
-            const bias = [0, 0, 0, 0];
-            bias[pair[0]] = pair.length > 1 ? 1 - s.blend / 100 : 1;
-            if (pair.length > 1) bias[pair[1]] = s.blend / 100;
+            const bias = solvents.map(() => 0);
+            const fractions = fixedEluents[s.eluent] ?? (pair.length === 2 ? [1 - s.blend / 100, s.blend / 100] : [1]);
+            pair.forEach((solvent, index) => { bias[solvent] = fractions[index]; });
             const solvency = support.strength.reduce((sum, value, i) => sum + value * bias[i], 0);
             const strengths = {solvency, bias};
             const index = Object.keys(supports).indexOf(s.support);

@@ -17,7 +17,7 @@
         rp: [["acn", "Tampone acquoso + acetonitrile"], ["meoh", "Tampone acquoso + metanolo"], ["water", "Acqua + acetonitrile"]],
         np: [["etoac", "Eptano + acetato di etile"], ["ipa", "Eptano + isopropanolo"]],
         hilic: [["hacn", "Acetonitrile + tampone acquoso"], ["hwater", "Acetonitrile + acqua"]],
-        ion: [["salt", "Tampone + concentrato salino"], ["carbonate", "Acqua + concentrato di carbonato"]],
+        ion: [["salt", "Tampone + concentrato salino"], ["carbonate", "Acqua + concentrato di carbonato"], ["carbonateFixed", "Carbonato di sodio a concentrazione fissa"]],
         sec: [["secBuffer", "Tampone acquoso SEC"]]
     };
     const compositions = {rp: [20, 42, 75], np: [12, 35, 70], hilic: [12, 22, 38], ion: [18, 38, 70], sec: [0, 0, 0]};
@@ -77,10 +77,30 @@
                 c("Antracene", 0.62, {k: 5.7, uv: 253, strength: 1.2, fl: [250, 400]})],
             settings: {...bases, start: 32, detector: "fld", excitation: 265, emission: 340},
             expected: ["fld", "dad"]
+        },
+        epa300: {
+            name: "Anioni nell’acqua · EPA 300.1 (tre analiti)",
+            note: "Confronta i tempi di cloruro, nitrato e solfato con la tabella sperimentale. Il caso virtuale comprende tre degli otto picchi del riferimento.",
+            compounds: [c("Cloruro", 1.05, {k: 2.604, uv: 0, strength: 0, cond: 0.85, ions: [35, 37]}),
+                c("Nitrato", 0.92, {k: 6.593, uv: 210, strength: 0.46, cond: 0.86, ions: [62]}),
+                c("Solfato", 1.2, {k: 9.410, uv: 0, strength: 0, cond: 1.08, ions: [97]})],
+            settings: {...bases, mode: "ion", column: "anion", solvent: "carbonateFixed", carbonateMm: 9,
+                length: 250, diameter: 2, grain: 9, flow: 0.4, injectionMode: "manual", loop: 10, detector: "cond"},
+            expected: ["cond"]
+        },
+        medsReference: {
+            name: "Paracetamolo, caffeina e aspirina · metodo C18/UV",
+            note: "Metodo isocratico con poco acetonitrile. Confronta il modello con le condizioni pubblicate e valuta la coppia critica.",
+            compounds: [c("Paracetamolo", 1.2, {k: 4.9, uv: 245, strength: 0.94, ions: [152, 110]}),
+                c("Caffeina", 1, {k: 7.8, uv: 273, strength: 1.05, ions: [195, 138]}),
+                c("Acido acetilsalicilico", 1.3, {k: 55, uv: 235, strength: 0.8, pka: 3.5, ionRetention: 0.13, ions: [179, 137]})],
+            settings: {...bases, diameter: 2.1, length: 100, grain: 5, flow: 1.5, ph: 4.65, start: 5.5,
+                injection: 10, wavelength: 254, limit: 420},
+            expected: ["dad"]
         }
     };
-    const gradient = s => s.gradient !== "iso" && s.mode !== "sec";
-    const bActive = s => s.mode !== "sec";
+    const gradient = s => s.gradient !== "iso" && bActive(s);
+    const bActive = s => s.mode !== "sec" && s.solvent !== "carbonateFixed";
     const additionalSolvents = s => s.pump === "quat" && s.mode === "rp";
     C.hplcInjectionVolume = s => s.injectionMode === "manual" ? s.loop : s.injection;
     const range = C.range;
@@ -96,14 +116,15 @@
         groups: [
             C.group("Solventi", [
                 choice("solvent", "Canali A e B", s => solvents[s.mode]),
-                range("ph", "pH della componente acquosa", 2, 10, 0.1, "", true, s => s.mode !== "np" && s.solvent !== "water")
+                range("ph", "pH della componente acquosa", 2, 10, 0.05, "", true, s => ["rp", "hilic"].includes(s.mode) && s.solvent !== "water"),
+                {...range("carbonateMm", "Carbonato di sodio", 3, 18, 0.5, "mmol/L", false, s => s.solvent === "carbonateFixed"), default: 9}
             ]),
             C.group("Pompa", [
                 choice("pump", "Miscelazione", [["binary", "Binaria · alta pressione"], ["quat", "Quaternaria · bassa pressione"]], true),
                 range("third", "Canale C · secondo modificatore organico", 0, 20, 2, "%", true, additionalSolvents),
                 range("fourth", "Canale D · tampone più concentrato", 0, 20, 2, "%", true, additionalSolvents),
                 choice("gradient", "Eluizione", [["iso", "Isocratica"], ["linear", "Gradiente a due rampe"], ["step", "Gradiente a gradini"]], false, bActive),
-                range("start", "Canale B iniziale", 0, 95, 1, "%", false, bActive),
+                range("start", "Canale B iniziale", 0, 95, 0.5, "%", false, bActive),
                 range("middle", "Canale B intermedio", 0, 95, 1, "%", true, gradient),
                 range("finish", "Canale B finale", 0, 95, 1, "%", false, gradient),
                 range("hold", "Permanenza iniziale", 0, 2, 0.2, "min", true, gradient),
@@ -125,8 +146,8 @@
                 choice("mode", "Meccanismo", Object.entries(modeNames)),
                 choice("column", "Fase stazionaria", s => Object.entries(chemistries).filter(([, p]) => p[1] === s.mode).map(([k, p]) => [k, p[0]])),
                 range("length", "Lunghezza", 50, 300, 10, "mm", true),
-                range("diameter", "Diametro interno", 2.1, 4.6, 0.1, "mm", true),
-                choice("grain", "Particelle", [[10, "10 µm"], [5, "5 µm"], [3, "3 µm"], [1.7, "1,7 µm"]], true),
+                range("diameter", "Diametro interno", 2, 4.6, 0.1, "mm", true),
+                choice("grain", "Particelle", [[10, "10 µm"], [9, "9 µm"], [5, "5 µm"], [3, "3 µm"], [1.7, "1,7 µm"]], true),
                 range("temp", "Temperatura", 20, 60, 1, "°C", true)
             ]),
             C.group("Rivelatore", [
@@ -139,6 +160,10 @@
             ])
         ],
         update(s, key) {
+            if (key === "solvent" && s.solvent === "carbonateFixed") {
+                s.carbonateMm ??= 9;
+                s.gradient = "iso";
+            }
             if (key !== "mode") return;
             s.column = defaultColumn[s.mode];
             s.solvent = solvents[s.mode][0][0];
@@ -176,7 +201,7 @@
             const u = s.flow * 1000 / (60 * section);
             const holdUp = s.length / u / 60;
             const solventFactor = {acn: 1, meoh: 1.34, water: 1, etoac: 0.66, ipa: 1.12,
-                hacn: 0.75, hwater: 0.68, salt: 1.1, carbonate: 1.03, secBuffer: 1.1}[s.solvent];
+                hacn: 0.75, hwater: 0.68, salt: 1.1, carbonate: 1.03, carbonateFixed: 1.03, secBuffer: 1.1}[s.solvent];
             const ratio = s.grain / 5;
             const efficiency = {
                 a: 10 * ratio, b: 4.5 / solventFactor, c: 1.35 * ratio ** 2 * solventFactor,
@@ -191,7 +216,9 @@
             const maxPressure = Math.max(...Array.from({length: 100}, (_, i) => pressure(i * programEnd / 99)));
             const series = [
                 {label: "Pressione · bar", color: "#995027", value: pressure, max: Math.max(s.limit, maxPressure) * 1.08},
-                {label: "Canale B in colonna · %", color: "#17745e", value: deliveredAt, max: 100}
+                s.solvent === "carbonateFixed"
+                    ? {label: "Carbonato di sodio · mmol/L", color: "#17745e", value: () => s.carbonateMm ?? 9, max: 20}
+                    : {label: "Canale B all’ingresso della colonna · %", color: "#17745e", value: deliveredAt, max: 100}
             ];
             if (gradient(s)) series.push({label: "Canale B al miscelatore · %", color: "#5353a0", value: programmedAt, max: 100});
             const extra = additionalSolvents(s) ? {third, fourth, solvent: s.solvent === "meoh" ? "acetonitrile" : "metanolo"} : null;
@@ -211,18 +238,23 @@
                 return compound.ions ? 0.88 : 0.22;
             };
             const peaks = sample.compounds.map((compound, i) => {
-                const kAt = time => {
+                const kAt = (time, position = 0) => {
                     let k = s.mode === "rp" && compound.rp ? compound.rp : compound.k;
                     if (s.mode === "sec") return expectedMode === "sec" ? k : 0.68 + 0.018 * i;
                     if (s.mode !== expectedMode && !(s.mode === "rp" && sample === samples.ferro)) k = 0.24 + i * 0.024;
-                    if (compound.pka && s.mode === "rp") k *= 0.26 + 0.74 / (1 + 10 ** (s.ph - compound.pka));
+                    if (compound.pka && s.mode === "rp") {
+                        const neutral = 1 / (1 + 10 ** (s.ph - compound.pka));
+                        const ionicRetention = compound.ionRetention ?? 0.26;
+                        k *= neutral + (1 - neutral) * ionicRetention;
+                    }
                     const modifier = {acn: 0, meoh: [-4, 3, -1][i], water: 0, etoac: 0, ipa: 6,
                         hacn: 0, hwater: -3, salt: -5, carbonate: 0}[s.solvent] || 0;
-                    const pct = deliveredAt(time) + modifier + third * (s.solvent === "meoh" ? 1.15 : [0.83, 1.2, 0.98][i]);
                     const ref = compositions[s.mode][0];
+                    const pct = s.solvent === "carbonateFixed" ? ref + 22 * Math.log((s.carbonateMm ?? 9) / 9)
+                        : deliveredAt(time - position * holdUp) + modifier + third * (s.solvent === "meoh" ? 1.15 : [0.83, 1.2, 0.98][i]);
                     return k * scale[i] * Math.exp(-0.037 * (pct - ref) - 0.014 * (s.temp - 30));
                 };
-                const time = gradient(s) ? C.migrate(holdUp, kAt, programTimes) : holdUp * (1 + kAt(0));
+                const time = gradient(s) ? C.migrate(holdUp, kAt, [...programTimes, programEnd + holdUp]) : holdUp * (1 + kAt(0));
                 const volume = injectionVolume / 1000 / s.flow;
                 const injectionSigma = Math.hypot(0.008, volume * (s.sampleSolvent === "strong" ? 0.78 : 0.33));
                 const response = responseAt(compound) * injectionVolume / 10;

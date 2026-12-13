@@ -53,6 +53,19 @@
             compounds: [c("Toluene", 1, [0.57, 0.67, 2.57]), c("Benzoato di metile", 1.05, [1.05, 1.16, 1.68]),
                 c("Acetofenone", 0.9, [1.37, 1.43, 1.28]), c("Fenolo", 1.0, [2.13, 2.52, 0.91]),
                 c("Vanillina", 0.8, [3.42, 3.02, 0.59])]
+        },
+        pigmentPair: {
+            name: "β-carotene e luteina · frazionamento su silice",
+            note: "Confronta un carotene idrocarburico e una xantofilla con due gruppi –OH. La composizione dell’eluente cambia ritenzione e purezza delle frazioni.",
+            settings: {...defaults, load: 10, flow: 1.2, grain: 85, window: 12}, target: 1,
+            compounds: [c("β-Carotene", 1.2, [0.48, 0.71, 2.62]), c("Luteina", 1, [1.84, 1.57, 1.26])]
+        },
+        benzoates: {
+            name: "Benzoati e acido benzoico · adsorbimento",
+            note: "Miscela modello: confronta esteri e acido carbossilico. Osserva gli effetti sulla raccolta quando rinforzi l’eluente.",
+            settings: {...defaults, length: 28, load: 9, flow: 1.2, window: 18}, target: 1,
+            compounds: [c("Benzoato di etile", 1.1, [0.88, 1.06, 1.95]), c("Benzoato di metile", 0.95, [1.25, 1.34, 1.62]),
+                c("Acido benzoico", 0.90, [3.05, 3.48, 0.68])]
         }
     };
     const solventsFor = s => (s.phase === "c18" ? ["acn", "ethanol", "methanol"] : ["etoac", "acetone", "ipa"])

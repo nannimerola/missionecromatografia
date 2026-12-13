@@ -172,3 +172,25 @@ footer{max-width:1340px;margin:auto;padding:0 1.25rem 1.6rem;color:var(--muted);
 
 .rampa-forno{margin:.75rem 0;padding:.48rem .6rem .58rem;border:1px solid var(--line);border-radius:8px;min-width:0}
 .riepilogo-forno{background:#edf6f1;border-radius:8px;padding:.6rem;font-size:.81rem;line-height:1.55}
+
+.scheda-metodo{margin:.65rem 0;padding:.48rem .6rem;border:1px solid var(--line);border-radius:8px;background:#f4faf8}
+.scheda-metodo summary,.teoria>summary{cursor:pointer;font-weight:750;color:#164b4b}
+#dati-metodo{font-size:.84rem;margin-top:.5rem}
+#dati-metodo dt{font-weight:750}
+#dati-metodo dd{margin:0 0 .45rem}
+.teoria{padding:.75rem .95rem}
+#teoria-corpo h4{margin:.8rem 0 .22rem;color:#28566a}
+#teoria-corpo p{max-width:85ch}
+.percorso-metodo{display:flex;flex-wrap:wrap;gap:.45rem;list-style-position:inside;margin:.7rem 0;padding:0}
+.percorso-metodo li{padding:.28rem .52rem;background:#edf5f4;border:1px solid #cededc;border-radius:7px;font-size:.84rem}
+.fonti-metodo{padding-left:1.15rem;margin:.5rem 0 0;overflow-wrap:anywhere}
+.riferimento-tempi{margin:.8rem 0;font-size:.78rem}
+.riferimento-tempi figcaption{font-weight:700}
+.marcatori-tempi{position:relative;margin:.4rem 0 0;border-bottom:2px solid #71949f;height:24px}
+.marcatori-tempi span{position:absolute;bottom:0;transform:translateX(-50%);padding:0 .06rem;border-bottom:8px solid #427c81;font:700 .65rem system-ui;color:#20484d}
+.asse-tempi{display:flex;justify-content:space-between}
+.riferimento-tempi ol{padding-left:1.15rem;margin:.45rem 0}
+.indice-ritenzione{margin:.75rem 0}
+.indice-ritenzione form{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));align-items:end;gap:.5rem;margin:.5rem 0}
+.indice-ritenzione form label{display:block}
+.indice-ritenzione output{font-weight:750}

@@ -16,7 +16,7 @@
         technique: "glc", column: "wcot", phase: "nonpolar", length: 30, diameter: 0.25, film: 0.25,
         gas: "he", control: "flow", velocity: 32, inlet: "split", inletTemp: 230, injection: 1,
         split: 20, purge: 0.7, detector: "fid", detectorTemp: 260, aux: 30,
-        oven: "ramp", temp: 65, hold: 0.6, ramp: 12, middle: 145, hold2: 0.2, ramp2: 15, final: 190,
+        oven: "ramp", temp: 65, hold: 0.6, ramp: 12, middle: 145, hold2: 0.2, ramp2: 15, final: 190, holdFinal: 0,
         inletFinal: 260, inletRamp: 120
     };
     const samples = {
@@ -61,7 +61,34 @@
             settings: {...bases, detector: "ecd", inlet: "splitless", oven: "iso", temp: 57},
             targetsByDetector: {ecd: 2},
             expected: ["ecd", "ms"]
+        },
+        methanol: {
+            name: "Metanolo ed etanolo · GC-FID su PEG",
+            note: "Confronta le aree di metanolo ed etanolo. L'etanolo è il riferimento già presente nella matrice; la quantificazione richiede una taratura sperimentale.",
+            compounds: [c("Metanolo", 0.045, {k: 1.8, f: 0.38, polarity: 0.79, ions: [31, 32]}),
+                c("Etanolo", 1.1, {k: 3.2, f: 0.62, polarity: 0.96, ions: [31, 45, 46]}),
+                c("1-Propanolo", 0.18, {k: 5.3, f: 0.80, polarity: 0.79, ions: [31, 42, 60]})],
+            settings: {...bases, phase: "polar", diameter: 0.53, film: 2, gas: "n2", velocity: 20,
+                inletTemp: 230, detectorTemp: 260, temp: 60, hold: 12, middle: 200, ramp: 10,
+                hold2: 0, final: 200, holdFinal: 10},
+            expected: ["fid"]
+        },
+        fragrance: {
+            name: "Terpeni di fragranza · GC-MS su 5% fenile",
+            note: "Sottoinsieme di tre composti di una miscela di allergeni. Confronta la fase poco polare con il PEG, osservando l'ordine di eluizione.",
+            compounds: [c("α-Pinene", 0.8, {k: 17, f: 1, polarity: 0.1, ions: [93, 91, 77]}),
+                c("Limonene", 1.0, {k: 28, f: 1, polarity: 0.2, ions: [68, 93, 136]}),
+                c("Linalolo", 0.72, {k: 41, f: 0.82, polarity: 0.85, ions: [71, 93, 121]})],
+            settings: {...bases, detector: "ms", length: 20, diameter: 0.18, film: 0.18, velocity: 65,
+                split: 10, temp: 50, hold: 0.5, middle: 200, ramp: 7, hold2: 0, final: 240, ramp2: 25, holdFinal: 10},
+            expected: ["ms"]
         }
+    };
+    samples.fragranceWax = {
+        ...samples.fragrance,
+        name: "Terpeni di fragranza · GC-MS su PEG",
+        note: "Stessa miscela e stesso forno del caso su 5% fenile. Cambia la fase stazionaria e confronta i tempi dei tre terpeni.",
+        settings: {...samples.fragrance.settings, phase: "polar"}
     };
     const split = s => s.inlet === "split" || s.inlet === "ptv";
     const heated = s => ["split", "splitless", "ptv", "headspace"].includes(s.inlet);
@@ -117,6 +144,10 @@
             if (duration > 0) points.push([time, target]);
             start = target;
         }
+        if (s.holdFinal > 0) {
+            time += s.holdFinal;
+            points.push([time, start]);
+        }
         const limit = {sieve: 280, porous: 240, alumina: 220, polar: 245, nonpolar: 300}[s.phase];
         if (!error && start > limit + 1e-8) error = "Il forno supera il limite termico della fase simulata (" + limit + " °C).";
         return {points, stages: segments, end: time, error};
@@ -169,10 +200,11 @@
             C.group("Forno", [
                 C.choice("oven", "Programma", [["iso", "Isoterma"], ["ramp", "Programma a due rampe"]]),
                 number("temp", "Temperatura iniziale", 30, 170, "°C"),
-                number("hold", "Permanenza iniziale", 0, 3, "min", ramp),
+                number("hold", "Permanenza iniziale", 0, 15, "min", ramp),
                 ...stageFields(stages[0], 0),
                 number("hold2", "Permanenza intermedia", 0, 3, "min", ramp),
-                ...stageFields(stages[1], 1)
+                ...stageFields(stages[1], 1),
+                {...number("holdFinal", "Permanenza finale", 0, 15, "min", ramp), heading: "Fine programma"}
             ]),
             C.group("Colonna", [
                 C.choice("technique", "Tecnica di separazione", [["glc", "GLC · ripartizione"], ["gsc", "GSC · adsorbimento"]]),
@@ -181,7 +213,7 @@
                 C.choice("phase", "Fase stazionaria", Object.entries(phases).map(([key, p]) => [key, p[0]])),
                 C.range("length", "Lunghezza", 1, 60, 1, "m", true),
                 C.range("diameter", "Diametro interno", 0.1, 3, 0.01, "mm", true),
-                C.range("film", "Spessore del film WCOT", 0.1, 2, 0.05, "µm", true, s => s.column === "wcot")
+                C.range("film", "Spessore del film WCOT", 0.1, 2, 0.01, "µm", true, s => s.column === "wcot")
             ]),
             C.group("Rivelatore", [
                 C.choice("detector", "Rivelatore", [["fid", "FID"], ["tcd", "TCD"], ["ecd", "ECD"], ["ms", "MS"]]),
@@ -247,7 +279,8 @@
                 if (s.phase === "alumina") selectivity = 1 + compound.polarity * 0.65;
                 if (gasSample !== (s.technique === "gsc")) selectivity *= gasSample ? 0.035 : 2.2;
                 if (s.phase === "sieve" && sample === samples.light) selectivity *= 2.8;
-                if (s.column === "wcot") selectivity *= Math.sqrt(s.film / 0.25);
+                // Thin-film phase ratio, relative to the 0.25 mm / 0.25 µm reference capillary.
+                if (s.column === "wcot") selectivity *= (s.film / 0.25) / (s.diameter / 0.25);
                 const kAt = time => compound.k * selectivity * Math.exp((55 - ovenAt(time)) / 33);
                 const time = s.oven === "iso" ? holdUp * (1 + kAt(0)) :
                     C.migrate(holdUp, t => {
@@ -280,6 +313,12 @@
             const target = sample === samples.halo ? 2 : sample.compounds.length;
             const passed = run.detected.length >= target && run.critical >= 1.5 && sample.expected.includes(run.settings.detector);
             ui.say(a, "Obiettivo · almeno " + target + " picchi utili, Rs minimo ≥ 1,5 e un rivelatore adatto alla miscela.");
+            if (sample === samples.methanol && run.settings.detector === "fid") {
+                const meoh = run.detected.find(peak => peak.name === "Metanolo");
+                const etoh = run.detected.find(peak => peak.name === "Etanolo");
+                if (meoh && etoh) ui.say(a, "Rapporto di aree MeOH/EtOH del modello = "
+                    + C.n(meoh.area / etoh.area, 4) + ". Per tradurlo in concentrazione occorre la curva di taratura.");
+            }
             ui.button(a, "Valuta il metodo", () => ui.feedback(passed
                 ? "Missione completata. Il metodo risolve i picchi utili. Salva la corsa e confronta una seconda configurazione."
                 : "Controlla quali composti arrivano al rivelatore e quale coppia limita la separazione. Prova a cambiare un solo parametro."));
