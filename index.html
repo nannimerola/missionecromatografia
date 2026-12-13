@@ -20,6 +20,7 @@
 <script defer src="lib/componenti-grafici.js"></script>
 <script defer src="lib/meccanismi.js"></script>
 <script defer src="lib/animazione-dettagli.js"></script>
+<script defer src="lib/schede-componenti.js"></script>
 <script defer src="lib/vista-fisica.js"></script>
 <script defer src="lib/banco.js"></script>
 </head>
@@ -96,6 +97,7 @@
             <div class="ispezione-strumento">
               <div id="elenco-componenti" class="elenco-componenti" aria-label="Componenti da ispezionare"></div>
               <div id="scheda-componente" aria-live="polite"></div>
+              <button type="button" id="apri-dettaglio-fisico">Apri schema e scheda tecnica</button>
               <button type="button" id="vai-controllo-fisico">Vai ai comandi</button>
               <button type="button" id="chiudi-forno-gc" hidden>Chiudi portello</button>
             </div>
@@ -152,7 +154,7 @@
       </div>
     </div>
     <p id="descrizione-dettaglio"></p>
-    <p id="valori-dettaglio" class="micro"></p>
+    <section id="scheda-tecnica" aria-label="Scheda tecnica del componente"></section>
     <button type="button" id="vai-controllo-dettaglio">Vai ai comandi</button>
   </div>
 </dialog>

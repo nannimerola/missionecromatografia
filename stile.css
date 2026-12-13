@@ -196,3 +196,14 @@ footer{max-width:1340px;margin:auto;padding:0 1.25rem 1.6rem;color:var(--muted);
 .indice-ritenzione output{font-weight:750}
 
 .specifiche-colonna{margin-top:.65rem}
+
+#dettaglio-componente{width:min(94vw,640px)}
+#scheda-tecnica h4{margin:.75rem 0 .3rem;color:#204e5a}
+#scheda-tecnica dl{margin:.45rem 0 .75rem}
+#scheda-tecnica dt{font-weight:750;margin:.45rem 0 .1rem}
+#scheda-tecnica dd{margin:0;color:#253f48}
+#scheda-tecnica dl.impostazioni-componente{display:grid;grid-template-columns:minmax(7rem,1fr) minmax(0,2fr);gap:.22rem .65rem;background:#edf6f4;border-radius:.55rem;padding:.5rem .65rem}
+#scheda-tecnica .impostazioni-componente dt{margin:0}
+#scheda-tecnica a{font-size:.86rem}
+#apri-dettaglio-fisico{margin:.25rem .25rem .25rem 0}
+#camera-info button+button{margin-left:.35rem}
