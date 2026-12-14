@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La banda dei colori · Chimica in musica</title>
+<style>
+:root{color-scheme:light;--ink:#17243d;--muted:#415575;--paper:#f8f5ed;--navy:#17243d;--green:#066356;--line:#c9d6dd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{width:min(1100px,100%);margin:auto;padding:clamp(.65rem,3vw,1.8rem)}
+button{font:inherit;color:inherit;cursor:pointer;background:#fff;border:2px solid #becbd4;border-radius:.85rem;padding:.53rem .8rem;font-weight:720;min-height:44px}
+button:focus-visible{outline:3px solid #0b5caa;outline-offset:3px}
+button[aria-pressed=true]{border-color:#087365;background:#dcf4e9;color:#064c43}
+button:disabled{opacity:.52;cursor:default}
+.primary{background:#09695e;color:#fff;border-color:#09695e}
+h1,h2,h3,p{margin:0}
+header{display:flex;align-items:center;justify-content:space-between;gap:.8rem;margin-bottom:.9rem}
+header h1{font-size:clamp(1.5rem,5vw,2.7rem);line-height:1.04;letter-spacing:-.04em}
+header p,.intro p{color:var(--muted)}
+.brand{display:flex;gap:.7rem;align-items:center}
+.brandmark{position:relative;width:52px;height:53px;flex:none;border-radius:20px 20px 22px 22px;background:#ffdd7d;border:2px solid #936620;box-shadow:inset 0 -7px #f6bf55;display:grid;place-items:center;font-size:1.45rem;color:#573825}
+.levels{display:flex;gap:.38rem;flex-wrap:wrap;margin-bottom:.75rem}
+.levels button{flex:1}
+.levels button[aria-current=step]{background:var(--navy);color:white;border-color:var(--navy)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:1.1rem;overflow:hidden}
+.intro{padding:.75rem 1rem}
+.intro #race-mix{margin-top:.25rem;color:#43296e;font-weight:750}
+.intro h2{font-size:clamp(1.23rem,3vw,1.75rem)}
+.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(255px,1fr);gap:.8rem;align-items:start}
+.scene{height:clamp(250px,40vw,345px);position:relative;overflow:hidden;background:#e8f4f4;border-block:1px solid var(--line)}
+.label{position:absolute;font-size:.81rem;font-weight:750;color:#23455a}
+.device{position:absolute}
+.paper .device,.column .device{left:31%;right:31%;top:13%;bottom:10%}
+.paper .device{border:2px solid #aebfc2;background:#fffef0;border-radius:.4rem;background-image:repeating-linear-gradient(0deg,#faf9ea 0,#faf9ea 5px,#fffdf1 5px,#fffdf1 9px)}
+.column .device{left:40%;right:40%;background:#fff8df;border:3px solid #7499a6;border-radius:1.5rem;box-shadow:inset 5px 0 #f4e2aa,inset -5px 0 #f4e2aa}
+.column .device:before,.column .device:after{content:"";position:absolute;background:#d6e8ed;border:2px solid #7499a6;left:25%;right:25%;height:13%;border-radius:.5rem}
+.column .device:before{top:-11%}.column .device:after{bottom:-11%}
+.origin,.front{position:absolute;left:32%;right:32%;border-top:2px dashed #75909a}
+.front{border-color:#176eaa}
+.paper .pool{position:absolute;bottom:0;height:12%;width:100%;background:#abd8f2a0}
+.mixed-spot{position:absolute;left:50%;top:80%;width:62px;height:31px;transform:translate(-50%,-50%);border-radius:48%;background:#513752;border:3px solid #392637;box-shadow:0 0 0 4px #a785ab70;z-index:2}
+.instrument .device{top:38%;height:24%;left:10%;right:11%;border:5px solid #7396a0;background:#f8f1d7;border-radius:44px;box-shadow:inset 0 0 0 5px #fff9e6}
+.detector{position:absolute;left:85%;top:30%;height:40%;width:12%;display:grid;place-items:center;color:#fff;font-size:clamp(.77rem,2vw,1.1rem);background:#294f64;border:3px solid #568091;border-radius:.75rem}
+.detector.active{background:#087767;box-shadow:0 0 0 6px #79ecd18c}
+.detector-icon{font-size:clamp(1.1rem,3.8vw,2.3rem)}
+.scene .label span{display:inline-block;background:#ffffffb5;border-radius:.45rem;padding:.1rem .27rem}
+.sprite{position:relative;width:40px;height:39px;border:2px solid var(--edge);background:var(--tone);border-radius:var(--shape);box-shadow:inset 0 -7px #00000014,0 3px 4px #20354a26;display:inline-grid;place-items:center;color:#142238;flex:none}
+.sprite:before{content:"";position:absolute;left:8px;top:10px;width:5px;height:7px;border-radius:50%;background:#18233a;box-shadow:14px 0 #18233a}
+.sprite:after{content:"";position:absolute;left:15px;top:18px;width:8px;height:5px;border-bottom:2px solid #18233a;border-radius:50%}
+.sprite b{position:absolute;bottom:1px;font-size:.67rem}
+.sprite.s0{--shape:48% 52% 50% 50%}
+.sprite.s1{--shape:21%}
+.sprite.s2{--shape:50% 50% 24% 24%}
+.sprite.s3{--shape:32% 32% 50% 50%}
+.actor,.band{position:absolute;transform:translate(-50%,-50%);pointer-events:none}
+.actor{z-index:2}
+.band{border-radius:50%;border:2px solid currentColor;width:19%;height:11%;opacity:.58}
+.column .band{width:18%;height:8%}.instrument .band{width:8%;height:20%;border-radius:.5rem}
+.caption{padding:.6rem .9rem;display:flex;gap:.32rem;justify-content:center;flex-wrap:wrap}
+.caption button{display:inline-flex;align-items:center;gap:.32rem;padding:.27rem .5rem;min-height:42px}
+.caption .sprite{transform:scale(.75);margin:-4px}
+.caption small,.micro{color:var(--muted)}
+canvas{display:block;width:100%;height:135px}
+.race-chart{margin:0;background:#f4f9ff}
+.race-chart h3{margin:0;padding:.45rem .8rem 0;font-size:1rem;color:#224570}
+.paper-scan{position:absolute;left:29%;right:29%;height:2px;z-index:4;background:#09695e;box-shadow:0 0 0 1px #fff;pointer-events:none}
+.game-controls{padding:.75rem .85rem}
+fieldset{min-width:0;margin:0 0 .58rem;padding:0;border:0}
+legend{font-weight:780;margin-bottom:.22rem}
+.choices{display:flex;flex-wrap:wrap;gap:.35rem}
+.choices button{flex:1 1 85px;text-align:left}
+.actions{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.7rem}
+.message{margin-top:.7rem;padding:.65rem .7rem;border-radius:.7rem;background:#edf5ff;border:1px solid #c7d9ed;min-height:3.85rem}
+.message[data-tone=ok]{background:#e2f6e8;border-color:#97c7a6}
+.message[data-tone=retry]{background:#fff3dc;border-color:#e4c487}
+.quiz{margin-top:.7rem}
+.quiz h3{margin-bottom:.28rem;font-size:1rem}
+.quiz button{display:block;text-align:left;width:100%;margin-top:.28rem}
+details{margin-top:.85rem;color:var(--muted);padding:0 .25rem}
+summary{cursor:pointer;font-weight:750;color:var(--ink)}
+[hidden]{display:none!important}
+@media(max-width:750px){.layout{grid-template-columns:1fr}.scene{height:285px}.levels button{flex:1 1 90px}.game-controls{padding:.65rem}.label{font-size:.72rem}}
+@media(max-width:395px){header p,.brandmark{display:none}.scene{height:255px}.actor{scale:.86}.detector{left:83%;width:14%}}
+
+body{background:radial-gradient(ellipse at 86% 6%,#f2dfff 0,transparent 35%),radial-gradient(ellipse at 10% 12%,#d1f4ef 0,transparent 36%),#f7f3ff}
+.brandmark{transform:rotate(-8deg);width:59px;height:58px;font-size:1.75rem;box-shadow:inset 0 -7px #f4ac52,0 5px #d9874636}
+.brandmark:after{content:"";position:absolute;inset:auto 10px 6px;border-bottom:3px solid #8a4b30;border-radius:50%;height:8px}
+header h1{color:#272459;text-shadow:0 2px #fff}
+.levels button{box-shadow:0 3px #dce1ed;border-color:#aab8cf}
+.levels button[aria-current=step]{background:#4b3489;border-color:#332764;box-shadow:0 3px #2c2354}
+.panel{box-shadow:0 6px 0 #7760a41e;border:2px solid #c9cce0}
+.scene{isolation:isolate;background:radial-gradient(circle at 50% 34%,#f8fffe,#d0eaf9 68%,#c9ddf9 100%)}
+.scene:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(90deg,transparent 0 42px,#fff9 43px 45px),repeating-linear-gradient(0deg,transparent 0 42px,#fff9 43px 45px);opacity:.52}
+.scene:after{content:"";position:absolute;inset:auto 0 0;height:7%;background:#a2c6e8;border-top:3px solid #8eb6d9;z-index:-1}
+.paper .device,.column .device,.instrument .device{box-shadow:inset 0 0 14px #9fb5a730,0 6px 0 #42648429}
+.paper .device{border:3px solid #91adbc}
+.column .device{background:repeating-linear-gradient(130deg,#fff9da 0 7px,#fdf2c9 7px 14px)}
+.instrument .device{background:repeating-linear-gradient(130deg,#f9f1fb 0 9px,#e6def5 9px 18px);border-color:#776cad}
+.instrument.flowing .device,.column.flowing .device{animation:flow 1.8s linear infinite}
+@keyframes flow{to{background-position:76px 0}}
+.actor>.sprite{width:50px;height:48px;outline:2px solid #ffffff99;z-index:1}
+.actor>.sprite:before{left:10px;top:11px;width:7px;height:9px;box-shadow:19px 0 #18233a}
+.actor>.sprite:after{left:19px;top:20px;width:9px;height:7px}
+.actor>.sprite b{bottom:2px;font-size:.81rem}
+.actor i{position:absolute;background:var(--tone);border:2px solid var(--edge);display:block}
+.actor i.hands{inset:16px -8px auto;height:13px;border-radius:40%;z-index:-1}
+.actor i.feet{left:5px;right:5px;height:12px;bottom:-6px;border-radius:45%;z-index:-1}
+.actor em{position:absolute;left:8px;top:5px;border-top:3px solid #fff9;border-radius:7px;width:11px}
+.scene.flowing .actor>.sprite{animation:scamper .55s infinite alternate ease-in-out}
+.scene.flowing .actor:nth-of-type(4n)>.sprite{animation-delay:-.28s}
+@keyframes scamper{from{transform:translateY(-2px) rotate(-8deg)}to{transform:translateY(3px) rotate(8deg)}}
+.actor[data-arrived=true]>.sprite{animation:cheer .52s ease-out both}
+@keyframes cheer{38%{transform:translateY(-12px) rotate(-13deg) scale(1.09)}75%{transform:rotate(8deg)}}
+.actor[data-arrived=true] .note{animation:note .88s ease-out both}
+.note{position:absolute;z-index:4;left:62%;top:-24px;padding:.13rem .38rem;background:#fff2b3;border:1px solid #95631a;border-radius:1rem;font:800 .95rem system-ui;color:#482760;opacity:0;white-space:nowrap}
+@keyframes note{15%,45%{opacity:1}to{opacity:0;transform:translate(8px,-25px) rotate(-15deg)}}
+.drop{position:absolute;z-index:1;pointer-events:none;color:#0870ae;font-size:1.55rem;font-weight:800;text-shadow:0 2px white}
+.phase span{background:#ffedab;color:#663d14;padding:.2rem .48rem}
+.detector{background:#3e337e;border-color:#7264ac;box-shadow:0 5px #27275355}
+.detector.active{background:#096f55}
+.meter{height:.42rem;background:#dce1f0}
+.meter div{height:100%;width:0;background:linear-gradient(90deg,#7350bf,#2678bb,#16916b);border-radius:0 1rem 1rem 0}
+.message[data-tone=ok]{box-shadow:inset 4px 0 #14825e}
+.message[data-tone=retry]{box-shadow:inset 4px 0 #bc7424}
+.music-link{display:inline-block;margin:.35rem 0 0;color:#513487;font-weight:760;text-underline-offset:.2em}
+.music{margin-top:1rem;padding:clamp(.75rem,2.4vw,1.2rem);background:#faf5ff;scroll-margin-top:1rem}
+.music h2{color:#382563;font-size:clamp(1.35rem,4vw,1.85rem)}
+.music h3{margin-top:.65rem}
+.music p + p{margin-top:.35rem}
+.music-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin-top:.7rem}
+.music-card{padding:.75rem;border:1px solid #d5c7e9;border-radius:.9rem;background:white}
+.music-card .actions{margin-top:.45rem}
+.music-card strong{color:#402d73}
+.music-keys{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.6rem}
+.music-key{display:flex;gap:.32rem;align-items:center;padding:.3rem .6rem}
+.music-key small{display:block;color:var(--muted);font-weight:550}
+.music-key.sounding,.caption button.sounding{background:#ffedab;border-color:#95631a;box-shadow:0 3px #ddaa49}
+.music-key.sounding .sprite,.caption button.sounding .sprite{animation:cheer .52s ease-out}
+.music-quiz{margin-top:.75rem}
+.music-quiz .message{min-height:0}
+@media(max-width:520px){.music-compare{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+
+.staff{padding:.45rem 0 .25rem;background:#fff9eb;border-top:1px solid #e8d7b4}
+.staff h3,.staff p{margin:0 .8rem}
+.staff h3{font-size:1rem;color:#43296e}
+.staff p{font-size:.79rem;color:#554363}
+.music .staff{margin-top:.65rem;border:1px solid #e8d7b4;border-radius:.85rem}
+.staff-scroll{position:relative;height:119px}
+.staff-clef{position:absolute;top:15px;left:5px;font:45px/1 "Segoe UI Symbol","Noto Music","Bravura",serif;color:#3e3160}
+.staff-track{position:absolute;inset:0 17px 0 34px}
+.staff-lines{position:absolute;inset:26px 0 auto;height:65px;background:repeating-linear-gradient(to bottom,#8b7b9b 0 1px,transparent 1px 16px)}
+.staff-note,.staff-guide{position:absolute;left:var(--x)}
+.staff-guide{top:0;bottom:10px;border-left:1px dashed var(--color);opacity:.45}
+.staff-note{top:var(--y);height:10px;width:14px;transform:translate(-50%,-50%);z-index:1}
+.staff-note::before{content:"";position:absolute;inset:0;background:var(--color);border-radius:50%;transform:rotate(-22deg)}
+.staff-note::after{content:"";position:absolute;right:0;bottom:5px;width:2px;height:23px;background:var(--color)}
+.staff-note.high::after{right:auto;left:0;bottom:auto;top:5px}
+.staff-note.ledger i{position:absolute;z-index:-1;left:-4px;right:-4px;top:4px;border-top:1px solid #594769}
+.staff-note.current::before{outline:2px solid #eac45c;outline-offset:2px}
+.practice-head{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap;padding:0 .8rem}
+.practice-head h3{margin:0}
+.practice-actions{display:flex;flex-wrap:wrap;gap:.35rem}
+.practice-head button{min-height:44px;padding:.3rem .6rem;font-size:.85rem}
+.practice-help{padding-top:.2rem}
+.practice-direction{margin-top:.45rem!important;font-weight:750;color:#43296e!important}
+.practice-scroll{overflow-x:auto;overscroll-behavior-inline:contain}
+.practice-scroll:focus-visible{outline:2px solid #513487;outline-offset:-2px}
+.practice-scroll .staff-scroll{height:153px;min-width:calc(51px + var(--slots,6) * 46px);width:max(100%,calc(51px + var(--slots,6) * 46px))}
+.practice-scroll .staff-clef{z-index:1}
+.staff-slots{position:absolute;inset:0;display:grid;grid-template-columns:repeat(var(--slots,6),minmax(0,1fr))}
+.staff-slot{position:relative;text-align:center;border-left:1px dashed #e2d3bb;color:#685878}
+.staff-slot:last-child{border-right:1px dashed #e2d3bb}
+.staff-slot.active{background:#ffecad77}
+.staff-slot .slot-number{position:absolute;top:3px;inset-inline:0;font-size:.72rem;font-weight:700}
+.staff-slot .slot-name{position:absolute;top:117px;inset-inline:0;font-size:.75rem;line-height:1.08;font-weight:800}
+.staff-slot .slot-name span{display:inline-block;margin-inline:.12rem;white-space:nowrap}
+.piano{display:inline-grid;grid-template-columns:repeat(9,minmax(0,1fr));position:relative;flex:none;vertical-align:middle;isolation:isolate;border:1px solid #332653;border-radius:.25rem;background:#332653;gap:1px;overflow:hidden}
+.piano.mini{width:3.6rem;height:1.55rem}
+.chord-picker{display:flex;align-items:center;gap:.45rem .65rem;flex-wrap:wrap;margin-top:.85rem}
+.chord-picker select{font:inherit;font-weight:700;color:#382563;background:#fff;border:2px solid #aa97c5;border-radius:.65rem;min-height:44px;padding:.3rem .6rem}
+.chord-picker output{font-weight:750;color:#43296e}
+.piano-white{position:relative;min-width:0;background:#fff;border-radius:0 0 .11rem .11rem}
+.piano-white.black-after::after{
+    content:"";position:absolute;z-index:2;top:0;left:71%;height:57%;width:60%;border-radius:0 0 2px 2px;background:#332653;pointer-events:none
+}
+.piano-white.marked{background:var(--piano-fill);box-shadow:inset 0 -3px var(--piano-ink)}
+.piano-example{display:inline-flex;align-items:center;gap:.45rem}
+.piano-arpeggio{display:inline-flex;gap:.17rem;align-items:center}
+.piano-arpeggio .piano.mini{width:2.55rem;height:1.2rem}
+.piano-arpeggio b{font-size:.77rem}
+.piano.live{display:grid;width:min(100%,24rem);height:5.1rem;margin-top:.6rem;overflow:visible}
+.piano.live .piano-white{display:flex;align-items:end;justify-content:center;padding:.3rem .07rem;color:#554666;font-size:clamp(.65rem,2.4vw,.88rem);font-weight:750}
+.piano.live button.piano-white{min-height:44px;border:0;border-bottom:4px solid var(--piano-ink);color:var(--piano-ink);background:var(--piano-fill)}
+.piano.live button.piano-white:focus-visible{outline-offset:-3px}
+.piano.live button.piano-white.sounding{background:var(--piano-ink);color:#fff;border-color:#332653}
+.site-back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:.6rem;color:#513487;font-weight:750;text-underline-offset:.2em}
+</style>
+</head>
+<body>
+<main>
+<a class="site-back" href="../">Torna a Missione Cromatografia</a>
+<header>
+<div class="brand"><div class="brandmark" aria-hidden="true">♫</div><div><h1>La banda dei colori</h1><p>Un gioco di cromatografia</p></div></div>
+<button type="button" id="sound" aria-pressed="true">♫ Audio</button>
+</header>
+<nav class="levels" id="levels" aria-label="Livelli"></nav>
+<section class="layout" aria-label="Gioco">
+<div class="panel">
+<div class="intro"><h2 id="title"></h2><p id="prompt"></p><p id="race-mix"></p><a class="music-link" href="#musica">♫ Suona con la banda</a></div>
+<div class="scene" id="scene" role="img"></div>
+<div class="meter" aria-hidden="true"><div id="progress"></div></div>
+<section class="race-chart" aria-labelledby="chart-title">
+<h3 id="chart-title">Cromatogramma</h3>
+<canvas id="chart" role="img" aria-labelledby="chart-title" aria-describedby="race-staff-help"></canvas>
+</section>
+<section class="staff" aria-labelledby="race-staff-title">
+<h3 id="race-staff-title">Pentagramma della corsa</h3>
+<p id="race-staff-help">Segui le note da sinistra a destra.</p>
+<div class="staff-scroll" id="race-staff" role="img" aria-label="Pentagramma vuoto">
+<span class="staff-clef" aria-hidden="true">𝄞</span>
+<div class="staff-track" aria-hidden="true"><div class="staff-lines"></div><div class="staff-events"></div></div>
+</div>
+</section>
+<div id="legend" class="caption" aria-label="Personaggi e note"></div>
+</div>
+<div class="panel game-controls">
+<div id="choices"></div>
+<div class="actions">
+<button type="button" class="primary" id="start">▶ Avvia</button>
+<button type="button" id="replay" hidden>↻ Ripeti</button>
+<button type="button" id="next" hidden>Avanti →</button>
+</div>
+<p class="message" id="message" role="status"></p>
+<div id="quiz" class="quiz" hidden></div>
+</div>
+</section>
+<section class="panel music" id="musica" aria-labelledby="music-title">
+<h2 id="music-title">Suona con la banda</h2>
+<p>Fai cantare i pupazzi. Dal rosso al giallo, la voce sale dal <strong>Do</strong> più grave al <strong>Sol</strong> più acuto.</p>
+<div class="music-keys" id="music-keys" aria-label="Le tre note della banda"></div>
+<div class="piano live" id="piano" role="group" aria-label="Pianoforte. Suona una nota premendo un tasto bianco."></div>
+<section class="staff" aria-labelledby="music-staff-title">
+<div class="practice-head"><h3 id="music-staff-title">Pentagramma della banda</h3>
+<div class="practice-actions">
+<button type="button" class="primary" id="play-sequence" disabled>▶ Riascolta la sequenza</button>
+<button type="button" id="clear-staff" disabled>Cancella note</button>
+</div></div>
+<p class="practice-help" id="music-staff-help">Tocca un pupazzo o un tasto colorato. A ogni tocco la nota va nella casella successiva. Nella stessa casella, le note suonano insieme.</p>
+<p class="practice-direction" aria-hidden="true">Partenza <span>→</span> Tempo</p>
+<div class="practice-scroll" id="practice-scroll" role="region" aria-label="Pentagramma scorrevole" tabindex="0">
+<div class="staff-scroll" id="music-staff" role="img" aria-label="Pentagramma vuoto">
+<span class="staff-clef" aria-hidden="true">𝄞</span>
+<div class="staff-track" aria-hidden="true"><div class="staff-slots"></div><div class="staff-lines"></div><div class="staff-events"></div></div>
+</div>
+</div>
+</section>
+<div class="chord-picker">
+<label for="chord-select"><strong>Scegli l’accordo</strong></label>
+<select id="chord-select"></select>
+<output for="chord-select" id="chord-notes"></output>
+</div>
+<div class="music-compare">
+<div class="music-card">
+<strong>Insieme</strong>
+<p>Le tre note dell’accordo scelto suonano nello stesso momento e occupano una sola casella.</p>
+<div class="actions"><button type="button" class="primary piano-example" id="play-chord"><span id="chord-icon" aria-hidden="true"></span>Suona l’accordo</button></div>
+</div>
+<div class="music-card">
+<strong>Uno alla volta</strong>
+<p>Le stesse tre note suonano una dopo l’altra. Sul pentagramma formano un <b>arpeggio</b>.</p>
+<div class="actions"><button type="button" class="piano-example" id="play-notes"><span class="piano-arpeggio" id="arpeggio-icon" aria-hidden="true"></span>Suona le note una alla volta</button></div>
+</div>
+</div>
+<p id="music-status" class="message" role="status">Scegli un pupazzo per scrivere la prima nota, oppure prova i due esempi.</p>
+<div class="music-quiz">
+<h3>Indovina con l’orecchio</h3>
+<p>Ascolta e riconosci come suonano le tre note.</p>
+<div class="actions">
+<button type="button" id="music-listen">▶ Ascolta la prova</button>
+<button type="button" id="music-hint" hidden>Mostra un indizio</button>
+</div>
+<div class="actions">
+<button type="button" id="guess-chord" disabled>Insieme · Accordo</button>
+<button type="button" id="guess-notes" disabled>Una alla volta · Arpeggio</button>
+</div>
+<p id="music-feedback" class="message" role="status" hidden></p>
+</div>
+<details><summary>Che cosa hanno in comune?</summary><p>In entrambi i casi ritrovi gli stessi elementi, prima insieme e poi distinti. In musica chi suona sceglie quando far partire le note. Nella cromatografia sulla carta i pigmenti si separano perché si spostano in modo diverso tra la carta e il liquido.</p></details>
+</section>
+<details><summary>Come funziona</summary><p>I pupazzi rappresentano componenti mescolati. Nel gioco l’eluente li trasporta, mentre la carta o il materiale della colonna li trattengono in modo diverso. Il lettore mostra quando arrivano. I colori e le note aiutano a riconoscerli. Tutte le corse sono simulazioni.</p></details>
+</main>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const characters = [
+    {name:"Rosso", shape:"●", note:"Do", hz:261.63, ink:"#ac3343", fill:"#ffb3af"},
+    {name:"Blu", shape:"■", note:"Mi", hz:329.63, ink:"#245ca8", fill:"#99d9ff"},
+    {name:"Giallo", shape:"▲", note:"Sol", hz:392, ink:"#8d641a", fill:"#ffd876"},
+    {name:"Viola", shape:"◆", note:"Do alto", hz:523.25, ink:"#7b439c", fill:"#d9b7f4"}
+];
+const levels = [
+    {tab:"1 · Carta", title:"Chi sale più in alto?", kind:"paper", chord:0, prompt:"Avvia la corsa. Ascolta l’accordo alla partenza e guarda che cosa succede quando il liquido risale sulla carta.",
+        controls:[], distances:()=>[.78,.48,.20],
+        question:["Chi è arrivato più in alto?",["Rosso ●","Blu ■","Giallo ▲"],0],
+        explain:"Il liquido risale sulla carta. I tre pigmenti percorrono distanze diverse e formano tre macchie. Il rosso è arrivato più in alto."},
+    {tab:"2 · Miscela", title:"Tre colori in una macchia", kind:"paper", chord:1, prompt:"Scegli un liquido e prova a far comparire tre macchie distinte.",
+        controls:[["Liquido che risale",["💧 Acqua","🧪 Miscela A","🧪 Miscela B"]]],
+        distances:([liquid])=>[[.61,.56,.52],[.82,.54,.27],[.85,.81,.29]][liquid],
+        explain:"La miscela A trascina i tre coloranti in modo diverso. Ora puoi distinguere le tre macchie."},
+    {tab:"3 · Colonna", title:"Il tubo dei colori", kind:"column", chord:2, prompt:"Il liquido scende nel tubo. Scegli la velocità per raccogliere un colore per volta.",
+        controls:[["Velocità del liquido",["🐢 Lenta","🚶 Media","⚡ Veloce"]]],
+        distances:([flow])=>[[.34,.40,.48],[.35,.61,.88],[.33,.38,.45]][flow],
+        hints:["Con la portata lenta, in questa corsa simulata le bande si allargano e si sovrappongono.", "", "Con la portata veloce, in questa corsa simulata le bande escono troppo vicine."],
+        explain:"Alla velocità media, i colori escono dal tubo in momenti distinti. Ogni suono indica un arrivo."},
+    {tab:"4 · Lettore", title:"Ascolta il cromatogramma", kind:"instrument", chord:3, prompt:"Scegli un liquido. Quando i pupazzi passano davanti al lettore, guarda i picchi e ascolta le note.",
+        controls:[["Liquido nella colonna",["💧 Liquido A","🧪 Liquido B","🌊 Liquido C"]]],
+        distances:([liquid])=>[[.33,.37,.82],[.28,.53,.78],[.2,.23,.27]][liquid],
+        question:["Che cosa indica un picco separato?",["Un componente è arrivato al lettore.","Il lettore ha cambiato il colore dei pupazzi."],0],
+        explain:"Tre picchi distinti corrispondono a tre arrivi separati. La posizione di ogni picco indica quando è arrivato quel componente."},
+    {tab:"5 · Due fasi", title:"Prima separa, poi accelera", kind:"instrument", chord:4, extraNote:3, prompt:"Separa i primi due pupazzi. Poi cambia la forza del liquido per far arrivare anche l’ultimo prima dello stop.",
+        controls:[["Prima fase",["💧 Liquido più debole","🌊 Liquido più forte"]],["Seconda fase",["💧 Mantieni debole","🌊 Passa a più forte"]]],
+        distances:([start,end])=> start ? [.20,.24,.55,end ? .74 : 1.16] : [.31,.49,.73,end ? .91 : 1.22],
+        hints:["Uno o più pupazzi sono ancora nel tubo allo stop. Prova a cambiare la forza nella seconda fase."],
+        explain:"Il liquido più debole all’inizio separa i primi arrivi. Quello più forte nella seconda fase aiuta l’ultimo componente a uscire in tempo."}
+];
+let index = 0, unlocked = 0, sound = true, audio, master, frame = 0;
+let picks = [], raceNotes = [], practiceNotes = [], scene = null, lastResult = null;
+const musicNotes = [0, 1, 2];
+const pitches = [
+    ...characters.map((c,i)=>({...c,y:[106,90,74,50][i]})),
+    {name:"Turchese", shape:"⬟", note:"Re", hz:293.66, y:98, ink:"#086c76", fill:"#a8eddf"},
+    {name:"Arancione", shape:"✚", note:"Fa", hz:349.23, y:82, ink:"#ad4c10", fill:"#ffca9b"},
+    {name:"Verde", shape:"⬢", note:"La", hz:440, y:66, ink:"#376621", fill:"#cdeca8"},
+    {name:"Rosa", shape:"♥", note:"Si", hz:493.88, y:58, ink:"#a52f68", fill:"#ffc4df"},
+    {name:"Indaco", shape:"✦", note:"Re alto", hz:587.33, y:42, ink:"#5041a0", fill:"#c3c0ff"}
+];
+const pianoKeys = [0,4,1,5,2,6,7,3,8];
+const chordChoices = [
+    {name:"Do maggiore", notes:[0,1,2]},
+    {name:"Fa maggiore", notes:[5,6,3]},
+    {name:"Sol maggiore", notes:[2,7,8]},
+    {name:"Re minore", notes:[4,5,6]},
+    {name:"Mi minore", notes:[1,2,7]}
+];
+const chordSelect=byId("chord-select");
+let trialPreset=chordChoices[0];
+function selectedChord() {
+    return chordChoices[Number(chordSelect.value)];
+}
+function pianoColor({fill,ink}) {
+    return "--piano-fill:"+fill+";--piano-ink:"+ink;
+}
+function pianoKeyClass(i) {
+    return [0,4,5,2,6,3].includes(i)?"piano-white black-after":"piano-white";
+}
+function pianoIcon(notes) {
+    return '<span class="piano mini" aria-hidden="true">'+pianoKeys.map(i=>{
+        const classes=pianoKeyClass(i);
+        return notes.includes(i) ? '<span class="'+classes+' marked" style="'+pianoColor(pitches[i])+'"></span>'
+            : '<span class="'+classes+'"></span>';
+    }).join("")+'</span>';
+}
+function noteNames(notes, separator) {
+    return notes.map(i=>pitches[i].note).join(separator);
+}
+function showChordChoice() {
+    const {name,notes}=selectedChord();
+    byId("chord-notes").textContent=name+" ("+noteNames(notes," · ")+")";
+    byId("chord-icon").innerHTML=pianoIcon(notes);
+    byId("arpeggio-icon").innerHTML=notes.map(i=>pianoIcon([i])).join("<b>→</b>");
+}
+const musicTimers = [];
+let musicPlaying = false, replayingSequence = false, trialChord = Math.random() < .5, solvedTrial = false;
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const playButton = byId("start"), replayButton = byId("replay"), nextButton = byId("next");
+const status = byId("message"), chart = byId("chart"), sceneNode = byId("scene");
+const canvas = chart.getContext("2d");
+function mark(i, puppet=false) {
+    const {fill,ink,shape}=pitches[i];
+    return '<span aria-hidden="true" class="sprite s'+(i%4)+'" style="--tone:'+fill+';--edge:'+ink+'">'+
+        (puppet?'<i class="hands"></i><i class="feet"></i><em></em>':'')+'<b>'+shape+'</b></span>';
+}
+const current = () => levels[index];
+const paperReadingStart=.45;
+const paperReadingPosition=progress=>Math.max(0,(progress-paperReadingStart)/(1-paperReadingStart));
+function drawStaff(id, events, alignWithChart=false, sounding=[], activeIndex=events.length-1) {
+    const staff = byId(id);
+    staff.setAttribute("aria-label",events.length
+        ? "Pentagramma. " + events.map(({notes})=>noteNames(notes," insieme a ")).join(", poi ")
+        : "Pentagramma vuoto");
+    staff.querySelector(".staff-events").innerHTML=events.map(({at,notes},eventIndex)=>{
+        const x="--x:"+(at*100).toFixed(4)+"%;";
+        const guide=alignWithChart
+            ? '<span class="staff-guide" style="'+x+'--color:'+pitches[notes[0]].ink+'"></span>' : "";
+        return guide+notes.map(i=>{
+            const {y,ink}=pitches[i];
+            const classes="staff-note"+(i===0?" ledger":"")+(y<=58?" high":"")+
+                (eventIndex===activeIndex && sounding.includes(i)?" current":"");
+            return '<span class="'+classes+'" style="'+x+'--y:'+y+'px;--color:'+ink+'"><i></i></span>';
+        }).join("");
+    }).join("");
+}
+function resetRaceStaff() {
+    raceNotes=[];
+    drawStaff("race-staff",raceNotes);
+}
+function drawPracticeStaff(sounding=[], activeIndex=-1) {
+    const staff=byId("music-staff");
+    const slotCount=Math.max(6,practiceNotes.length);
+    staff.style.setProperty("--slots",slotCount);
+    staff.querySelector(".staff-slots").innerHTML=Array.from({length:slotCount},(_,i)=>{
+        const notes=practiceNotes[i];
+        const active=notes && i===activeIndex;
+        const names=notes ? notes.map(note=>{
+            const pitch=pitches[note];
+            return '<span style="color:'+pitch.ink+'">'+pitch.note+'</span>';
+        }).join("") : "";
+        return '<div class="staff-slot'+(active?' active':'')+'"><span class="slot-number">'+(i+1)+'</span>'+
+            '<span class="slot-name">'+names+'</span></div>';
+    }).join("");
+    drawStaff("music-staff",practiceNotes.map((notes,i)=>({notes,at:(i+.5)/slotCount})),false,sounding,activeIndex);
+    byId("clear-staff").disabled=!practiceNotes.length;
+    const playSequence=byId("play-sequence");
+    playSequence.disabled=!practiceNotes.length;
+    playSequence.textContent=replayingSequence?"■ Ferma":"▶ Riascolta la sequenza";
+}
+function resetPracticeStaff() {
+    practiceNotes=[];
+    drawPracticeStaff();
+    byId("practice-scroll").scrollLeft=0;
+}
+function highlightPracticeSlot(notes, index) {
+    drawPracticeStaff(notes,index);
+    lightNotes(notes);
+    const scroller=byId("practice-scroll");
+    const slot=scroller.querySelector(".staff-slot.active").getBoundingClientRect();
+    const viewport=scroller.getBoundingClientRect();
+    if(slot.left<viewport.left) scroller.scrollLeft+=slot.left-viewport.left-12;
+    else if(slot.right>viewport.right) scroller.scrollLeft+=slot.right-viewport.right+12;
+}
+function appendPracticeNote(notes) {
+    practiceNotes.push(notes);
+    highlightPracticeSlot(notes,practiceNotes.length-1);
+}
+function playKey(note) {
+    playGroups([[note]],appendPracticeNote);
+}
+function audioAnchor() {
+    if (!sound) return null;
+    try {
+        const Audio = window.AudioContext || window.webkitAudioContext;
+        if (!Audio) return null;
+        if (!audio) {
+            audio = new Audio();
+            master = audio.createGain();
+            master.connect(audio.destination);
+        }
+        if (audio.state !== "running") audio.resume().catch(() => {});
+        return audio.currentTime + .025;
+    } catch { return null; }
+}
+function tone(i, start=audioAnchor(), duration=.58, volume=.14, voices=null) {
+    if (start === null || !sound) return;
+    try {
+        const oscillator = audio.createOscillator(), gain = audio.createGain();
+        oscillator.type = "triangle";
+        oscillator.frequency.value = pitches[i].hz;
+        gain.gain.setValueAtTime(.001,start);
+        gain.gain.exponentialRampToValueAtTime(volume,start+.025);
+        gain.gain.exponentialRampToValueAtTime(volume*.52,start+duration*.54);
+        gain.gain.exponentialRampToValueAtTime(.001,start+duration);
+        oscillator.connect(gain);gain.connect(master);
+        oscillator.onended=()=>{
+            oscillator.disconnect();gain.disconnect();
+            voices?.delete(oscillator);
+        };
+        oscillator.start(start);oscillator.stop(start+duration+.01);
+        voices?.add(oscillator);
+    } catch { /* Il gioco continua con gli indizi visivi. */ }
+}
+const musicVoices = new Set();
+function lightNotes(notes) {
+    for (const key of document.querySelectorAll(".music-key, #piano button, #legend button")) {
+        key.classList.toggle("sounding",notes.includes(Number(key.dataset.note)));
+    }
+}
+function stopMusic() {
+    for (const timer of musicTimers) clearTimeout(timer);
+    musicTimers.length=0;
+    for (const voice of musicVoices) voice.stop();
+    musicVoices.clear();
+    musicPlaying=false;
+    if(replayingSequence) byId("music-status").textContent="La sequenza è pronta da riascoltare.";
+    replayingSequence=false;
+    lightNotes([]);
+    drawPracticeStaff();
+}
+function playGroups(groups, onStep=()=>{}, replay=false) {
+    stopMusic();
+    musicPlaying=true;
+    replayingSequence=replay;
+    const start=audioAnchor();
+    let elapsed=0;
+    groups.forEach((notes,index)=>{
+        const chord=notes.length>1;
+        const duration=chord ? 1.24 : .62;
+        const offset=elapsed;
+        notes.forEach(note=>tone(note,start===null?null:start+offset,duration,chord?.085:.16,musicVoices));
+        if(index===0) onStep(notes,index);
+        else musicTimers.push(setTimeout(()=>onStep(notes,index),offset*1000));
+        musicTimers.push(setTimeout(()=>{
+            lightNotes([]);
+            drawPracticeStaff();
+        },(offset+duration)*1000));
+        elapsed+=duration+.14;
+    });
+    musicTimers.push(setTimeout(stopMusic,elapsed*1000));
+    return start!==null;
+}
+function exampleGroups(preset,chord) {
+    return chord ? [preset.notes] : preset.notes.map(note=>[note]);
+}
+function hearExample(chord) {
+    const preset=selectedChord();
+    playGroups(exampleGroups(preset,chord),appendPracticeNote);
+    byId("music-status").textContent=(chord ? "Accordo di " : "Arpeggio di ")+preset.name+
+        " ("+noteNames(preset.notes," · ")+").";
+}
+function replaySequence() {
+    if(replayingSequence){
+        stopMusic();
+        return;
+    }
+    if(!practiceNotes.length) return;
+    playGroups(practiceNotes,highlightPracticeSlot,true);
+    byId("music-status").textContent="Segui le caselle evidenziate da sinistra a destra.";
+}
+function trialFeedback(text,style="") {
+    const feedback=byId("music-feedback");
+    feedback.hidden=false;
+    feedback.textContent=text;
+    feedback.dataset.tone=style;
+}
+function startTrial() {
+    if(solvedTrial) trialChord=!trialChord;
+    solvedTrial=false;
+    byId("music-listen").textContent="↻ Riascolta la prova";
+    byId("guess-chord").disabled=byId("guess-notes").disabled=false;
+    byId("music-hint").hidden=false;
+    trialPreset=selectedChord();
+    const listening=playGroups(exampleGroups(trialPreset,trialChord));
+    trialFeedback(listening?"Come hanno suonato le tre note?":"Usa «Mostra un indizio» per seguire le note con gli occhi.");
+}
+function answerTrial(chord) {
+    if(chord!==trialChord){
+        trialFeedback("Riascolta. Le note partono nello stesso momento o una dopo l’altra?","retry");
+        return;
+    }
+    solvedTrial=true;
+    byId("guess-chord").disabled=byId("guess-notes").disabled=true;
+    byId("music-hint").hidden=true;
+    byId("music-listen").textContent="▶ Prossima prova";
+    playGroups(exampleGroups(trialPreset,chord),lightNotes);
+    trialFeedback(chord?"Esatto! Le tre note suonano insieme e senti un accordo.":
+        "Esatto! Le tre note suonano una dopo l’altra e senti un arpeggio.","ok");
+}
+function message(text, style = "") {
+    status.dataset.tone = style;
+    status.textContent = text;
+}
+function buttons() {
+    byId("levels").innerHTML = "";
+    levels.forEach((level,i) => {
+        const b = document.createElement("button");
+        b.type="button";b.textContent=level.tab;b.disabled=i>unlocked || !!frame;
+        if (i===index) b.setAttribute("aria-current","step");
+        b.onclick=()=>{load(i);playButton.focus();};
+        byId("levels").append(b);
+    });
+}
+function showChoices() {
+    byId("choices").innerHTML = current().controls.map(([label,choices],i) =>
+        '<fieldset><legend>'+label+'</legend><div class="choices">'+choices.map((name,j) =>
+            '<button type="button" data-group="'+i+'" data-item="'+j+'" aria-pressed="'+(picks[i]===j)+'">'+name+'</button>'
+        ).join("")+'</div></fieldset>').join("");
+    for (const b of byId("choices").querySelectorAll("button")) {
+        b.onclick=()=>{
+            picks[Number(b.dataset.group)]=Number(b.dataset.item);
+            for (const choice of b.parentNode.querySelectorAll("button")) {
+                choice.setAttribute("aria-pressed",String(choice===b));
+            }
+            lastResult=null;
+            resetRaceStaff();
+            scene.actors.forEach(actor=>delete actor.dataset.arrived);
+            render(0,[]);
+            replayButton.hidden=nextButton.hidden=true;
+            byId("quiz").hidden=true;
+            message("Impostazioni pronte. Avvia la corsa per provarle.");
+        };
+    }
+}
+function buildScene() {
+    const {chord,extraNote}=current();
+    const preset=chordChoices[chord];
+    const notes=extraNote===undefined ? preset.notes : [...preset.notes,extraNote];
+    sceneNode.className="scene "+current().kind;
+    const apparatus = current().kind === "paper" ? '<div class="device"><div class="pool"></div></div><div class="origin" style="top:80%"></div><div class="mixed-spot" aria-hidden="true"></div><div class="front" hidden></div><div class="paper-scan" aria-hidden="true" hidden></div><div class="label" style="left:3%;top:76%"><span>Partenza</span></div><div class="label front-label" style="left:69%;top:77%" hidden><span>Fronte</span></div>' :
+        current().kind === "column" ? '<div class="device"></div><div class="label" style="left:5%;top:11%"><span>Ingresso ↓</span></div><div class="label" style="left:60%;top:85%"><span>Uscita ↓</span></div>' :
+        '<div class="device"></div><div class="detector"><span class="detector-icon" aria-hidden="true">♫</span></div><div class="label" style="left:8%;top:19%"><span>Ingresso →</span></div><div class="label" style="right:3%;top:19%"><span>Lettore</span></div><div class="label phase" style="left:15%;bottom:12%"></div>';
+    sceneNode.innerHTML=apparatus+(current().kind==="instrument" ? "" :
+        '<span class="drop" aria-hidden="true">💧</span>')+notes.map(note=>{
+        const pitch=pitches[note];
+        return '<span class="band" style="background:'+pitch.fill+';color:'+pitch.ink+'" aria-hidden="true"></span>'+
+            '<span class="actor" aria-hidden="true">'+mark(note,true)+'<span class="note">'+pitch.note+'</span></span>';
+    }).join("");
+    scene={notes,
+        actors:[...sceneNode.querySelectorAll(".actor")], bands:[...sceneNode.querySelectorAll(".band")],
+        front:sceneNode.querySelector(".front"), frontLabel:sceneNode.querySelector(".front-label"),
+        scan:sceneNode.querySelector(".paper-scan"),
+        mixedSpot:sceneNode.querySelector(".mixed-spot"),
+        detector:sceneNode.querySelector(".detector"),phase:sceneNode.querySelector(".phase"),drop:sceneNode.querySelector(".drop")
+    };
+    sceneNode.setAttribute("aria-label",current().kind === "paper" ? "Tre pigmenti partono dalla stessa macchia. Il liquido sale lungo la carta." :
+        current().kind === "column" ? "Colonna. Il liquido scende." : "Colonna con lettore. I componenti si muovono da sinistra a destra.");
+    const paper=current().kind==="paper";
+    byId("chart-title").textContent=paper?"Cromatogramma della carta":"Cromatogramma";
+    byId("race-staff-help").textContent=paper
+        ? "La linea di lettura parte dal basso. Ogni nota compare sotto la posizione della sua macchia nel grafico."
+        : "Ogni nota compare sotto il segnale del suo colore, nel momento in cui il pupazzo esce dalla colonna.";
+    const extra=extraNote===undefined ? "" : " + "+pitches[extraNote].note;
+    byId("race-mix").textContent="Alla partenza: "+preset.name+extra+" ("+noteNames(notes," · ")+")";
+    byId("legend").innerHTML=notes.map(note=>{
+        const pitch=pitches[note];
+        return '<button type="button" data-note="'+note+'" aria-label="'+pitch.name+', ascolta '+pitch.note+'">'+
+            mark(note)+'<span>'+pitch.name+'<br><small>'+pitch.note+'</small></span></button>';
+    }).join("");
+    for (const b of byId("legend").querySelectorAll("button")) b.onclick=()=>tone(Number(b.dataset.note));
+}
+function place(el,x,y,opacity=1) {
+    el.style.left=x+"%";el.style.top=y+"%";el.style.opacity=opacity;
+}
+function plot(position,centers,paper) {
+    if (!canvas) return;
+    const dpr=window.devicePixelRatio || 1, w=Math.max(chart.clientWidth,1), h=135;
+    if (chart.width!==Math.round(w*dpr) || chart.height!==Math.round(h*dpr)) {
+        chart.width=Math.round(w*dpr);chart.height=Math.round(h*dpr);
+    }
+    canvas.setTransform(dpr,0,0,dpr,0,0);
+    canvas.clearRect(0,0,w,h);
+    canvas.font="12px system-ui";canvas.fillStyle="#415575";
+    const left=34,right=w-17,bottom=108,top=16;
+    canvas.fillText(paper?"Intensità del colore":"Segnale",left,top);
+    const axis=paper?"Distanza dalla partenza →":"Tempo →";
+    canvas.fillText(axis,Math.max(left,right-canvas.measureText(axis).width),128);
+    canvas.strokeStyle="#afc3cf";canvas.lineWidth=1;
+    canvas.beginPath();canvas.moveTo(left,22);canvas.lineTo(left,bottom);canvas.lineTo(right,bottom);canvas.stroke();
+    if (!centers.length || !position) return;
+    const x=t=>left+(right-left)*t;
+    const reached=centers.filter(t=>t<=1);
+    const signal=t=>reached.reduce((sum,c)=>sum+Math.exp(-.5*((t-c)/.034)**2),0);
+    const ceiling=Math.max(1,...Array.from({length:201},(_,i)=>signal(i/200)))*1.13;
+    canvas.beginPath();
+    for(let i=0;i<=200;i++){
+        const t=position*i/200,y=bottom-75*signal(t)/ceiling;
+        if(i===0) canvas.moveTo(x(t),y);else canvas.lineTo(x(t),y);
+    }
+    canvas.strokeStyle="#225c95";canvas.lineWidth=2.5;canvas.stroke();
+    centers.forEach((t,i)=>{
+        if(t>position || t>1)return;
+        const pitch=pitches[scene.notes[i]];
+        canvas.strokeStyle=pitch.ink;
+        canvas.lineWidth=1.5;
+        canvas.beginPath();
+        canvas.moveTo(x(t),bottom-8);
+        canvas.lineTo(x(t),h);
+        canvas.stroke();
+        canvas.fillStyle=pitch.ink;
+        canvas.fillText(pitch.shape,x(t)+4,bottom+15);
+    });
+}
+function render(progress,times) {
+    const {kind}=current(), paper=kind==="paper", column=kind==="column";
+    const reading=paper ? paperReadingPosition(progress) : progress;
+    const development=paper ? Math.min(1,progress/paperReadingStart) : progress;
+    const motion=reduceMotion && development<1 ? 0 : development;
+    byId("progress").style.width=(100*progress)+"%";
+    if(scene.mixedSpot) scene.mixedSpot.hidden=motion>0;
+    if(scene.drop) place(scene.drop,paper?70:63,paper?81-64*motion:19+61*motion,.82);
+    const count=scene.notes.length;
+    for(let i=0;i<count;i++){
+        const destination=times[i] || 1, value=motion ? Math.min(1,motion/destination) : 0;
+        const stagger=(i-(count-1)/2)*5;
+        if(paper){
+            const y=80-64*destination*motion;
+            place(scene.bands[i],50,y,motion ? .36+.22*motion : 0);
+            place(scene.actors[i],50+stagger*1.35,y,Math.min(1,motion*8));
+        } else if(column){
+            const y=16+68*value;
+            place(scene.bands[i],50,y,value<1?.56:.13);
+            place(scene.actors[i],50+stagger,y+(value===1 ? (i%2)*5 : 0),value===1?.58:1);
+        } else {
+            const x=12+76*value;
+            place(scene.bands[i],x,50,value===1?.05:.54);
+            place(scene.actors[i],x,50+stagger*.9,value===1?.38:1);
+        }
+    }
+    if(scene.front){
+        const y=80-65*motion;
+        scene.front.hidden=scene.frontLabel.hidden=motion===0;
+        scene.front.style.top=y+"%";scene.frontLabel.style.top=Math.max(12,y-3)+"%";
+        scene.scan.hidden=reading===0 || reading>=1;
+        scene.scan.style.top=(80-64*reading)+"%";
+    }
+    if(scene.detector) scene.detector.classList.toggle("active",times.some(t=>t<=1 && progress>=t && progress-t<.065));
+    if(scene.phase) scene.phase.innerHTML=index===4 ? (progress<.52 ? "<span>① Prima fase</span>" : "<span>② Seconda fase</span>") : "";
+    plot(reading,times,paper);
+}
+function distinct(values,gap) {
+    const sorted=[...values].sort((a,b)=>a-b);
+    return sorted.every((value,i)=>!i || value-sorted[i-1]>=gap);
+}
+function load(i) {
+    if (frame) cancelAnimationFrame(frame);
+    frame=0;index=i;picks=current().controls.map(()=>0);lastResult=null;
+    resetRaceStaff();
+    byId("title").textContent=current().title;
+    byId("prompt").textContent=current().prompt;
+    nextButton.hidden=replayButton.hidden=byId("quiz").hidden=true;
+    playButton.disabled=false;
+    playButton.textContent="▶ Avvia";
+    buttons();showChoices();buildScene();render(0,[]);
+    message(current().controls.length ? "Scegli le impostazioni e avvia la corsa." : "I tre pupazzi sono mescolati nella stessa macchia.");
+}
+function succeed() {
+    message(current().explain,"ok");
+    if(index<levels.length-1){
+        unlocked=Math.max(unlocked,index+1);nextButton.hidden=false;buttons();
+    } else {
+        message(current().explain+" Hai completato tutte le missioni!","ok");
+    }
+}
+function ask() {
+    const [question,answers,right]=current().question;
+    const host=byId("quiz");
+    host.innerHTML="<h3>"+question+"</h3>"+answers.map((answer,i)=>'<button type="button" data-answer="'+i+'">'+answer+'</button>').join("");
+    host.hidden=false;
+    for(const button of host.querySelectorAll("button")) button.onclick=()=>{
+        if(Number(button.dataset.answer)===right){
+            for(const answer of host.querySelectorAll("button")) answer.disabled=true;
+            succeed();
+        } else message("Riguarda il movimento dei pupazzi e prova un’altra risposta.","retry");
+    };
+}
+function finish(times) {
+    drawStaff("race-staff",raceNotes,true);
+    frame=0;sceneNode.classList.remove("flowing");buttons();playButton.disabled=false;replayButton.hidden=false;
+    for(const b of byId("choices").querySelectorAll("button")) b.disabled=false;
+    const {kind,question,hints}=current();
+    const separated=times.every(t=>t<=1) && distinct(times,kind==="paper"?.14:kind==="column"?.16:.13);
+    if(!separated){
+        const hint=times.some(t=>t>1) ? hints?.[0] :
+            kind==="column" ? hints?.[picks[0]] : kind==="paper" ? "Alcune macchie si toccano. Prova un altro liquido." : "Alcuni arrivi sono troppo vicini. Prova una combinazione diversa.";
+        message(hint||"Alcune bande si sovrappongono. Cambia una scelta e riprova.","retry");return;
+    }
+    if(question){
+        message("Ora rispondi alla domanda.");ask();
+    } else succeed();
+}
+function run(replay) {
+    if(frame || (replay && !lastResult))return;
+    stopMusic();
+    const level=current(), duration=reduceMotion?1100:level.kind==="paper"?4300:5500;
+    const times=replay ? lastResult.times : level.distances(picks);
+    lastResult={times};
+    resetRaceStaff();
+    const paper=level.kind==="paper";
+    const pending=times.map((t,i)=>({i,t})).filter(({t})=>t<=1).sort((a,b)=>a.t-b.t);
+    sceneNode.classList.add("flowing");
+    scene.actors.forEach(actor=>delete actor.dataset.arrived);
+    nextButton.hidden=replayButton.hidden=byId("quiz").hidden=true;
+    playButton.disabled=true;
+    for(const b of byId("choices").querySelectorAll("button")) b.disabled=true;
+    message(level.kind==="paper"?"Guarda il liquido che sale.":"Segui i pupazzi fino all’uscita.");
+    const anchor=audioAnchor();
+    scene.notes.forEach(note=>tone(note,anchor,.82,.23/scene.notes.length,musicVoices));
+    let start;
+    const step=stamp=>{
+        start??=stamp;
+        const p=Math.min(1,(stamp-start)/duration);
+        const reading=paper ? paperReadingPosition(p) : p;
+        if(paper && reading>0 && sceneNode.classList.contains("flowing")){
+            sceneNode.classList.remove("flowing");
+            message("Segui la linea di lettura dal basso: ogni macchia fa comparire una nota.");
+        }
+        render(p,times);
+        while(pending.length && reading>=pending[0].t){
+            const {i,t}=pending.shift();
+            const note=scene.notes[i];
+            raceNotes.push({at:t,notes:[note]});
+            drawStaff("race-staff",raceNotes,true,[note]);
+            scene.actors[i].dataset.arrived="true";
+            if(!musicPlaying) tone(note,audioAnchor(),.29);
+        }
+        if(p<1) frame=requestAnimationFrame(step);
+        else finish(times);
+    };
+    frame=requestAnimationFrame(step);buttons();
+}
+playButton.onclick=()=>run(false);
+replayButton.onclick=()=>run(true);
+nextButton.onclick=()=>{load(index+1);playButton.focus();};
+byId("sound").onclick=()=>{
+    sound=!sound;
+    if(master) master.gain.value=sound?1:0;
+    if(!sound) stopMusic();
+    byId("sound").setAttribute("aria-pressed",String(sound));
+    byId("sound").textContent=sound?"♫ Audio":"♪ Audio spento";
+};
+byId("music-keys").innerHTML=musicNotes.map(i=>{
+    const c=characters[i];
+    return '<button type="button" class="music-key" data-note="'+i+'" aria-label="Suona '+c.note+', pupazzo '+c.name+'">'+
+        mark(i)+'<span>'+c.note+'<small>'+c.name+'</small></span>'+pianoIcon([i])+'</button>';
+}).join("");
+byId("piano").innerHTML=pianoKeys.map(i=>{
+    const pitch=pitches[i];
+    return '<button type="button" class="'+pianoKeyClass(i)+'" data-note="'+i+'" style="'+pianoColor(pitch)+
+        '" aria-label="Suona '+pitch.note+'">'+pitch.note+'</button>';
+}).join("");
+chordSelect.innerHTML=chordChoices.map(({name},i)=>'<option value="'+i+'">'+name+'</option>').join("");
+chordSelect.onchange=showChordChoice;
+showChordChoice();
+for(const key of document.querySelectorAll("#music-keys button, #piano button")){
+    key.onclick=()=>{
+        const i=Number(key.dataset.note);
+        playKey(i);
+        byId("music-status").textContent=pitches[i].note+" nella casella "+practiceNotes.length+".";
+    };
+}
+byId("play-sequence").onclick=replaySequence;
+byId("clear-staff").onclick=()=>{
+    stopMusic();
+    resetPracticeStaff();
+    byId("music-keys").querySelector("button").focus();
+    byId("music-status").textContent="Pentagramma vuoto. Scegli un pupazzo per ricominciare.";
+};
+drawPracticeStaff();
+byId("play-chord").onclick=()=>hearExample(true);
+byId("play-notes").onclick=()=>hearExample(false);
+byId("music-listen").onclick=startTrial;
+byId("music-hint").onclick=()=>{
+    playGroups(exampleGroups(trialPreset,trialChord),lightNotes);
+    trialFeedback("Guarda i tasti del piano. Si illuminano insieme o uno alla volta?");
+};
+byId("guess-chord").onclick=()=>answerTrial(true);
+byId("guess-notes").onclick=()=>answerTrial(false);
+window.addEventListener("resize",()=>{if(!frame)render(lastResult?1:0,lastResult?.times||[]);});
+load(0);
+</script>
+</body>
+</html>
