@@ -97,8 +97,17 @@ header h1{color:#272459;text-shadow:0 2px #fff}
 .paper .device{border:3px solid #91adbc}
 .column .device{background:repeating-linear-gradient(130deg,#fff9da 0 7px,#fdf2c9 7px 14px)}
 .instrument .device{background:repeating-linear-gradient(130deg,#f9f1fb 0 9px,#e6def5 9px 18px);border-color:#776cad}
-.instrument.flowing .device,.column.flowing .device{animation:flow 1.8s linear infinite}
-@keyframes flow{to{background-position:76px 0}}
+.column .device,.instrument .device{background:radial-gradient(circle,#a28a62 1.25px,transparent 1.6px) 0 0/8px 8px,#fff0ca}
+.chem-tag{max-width:31%;line-height:1.16;font-size:clamp(.65rem,2.1vw,.85rem);z-index:2}
+.chem-tag.mobile-tag span{background:#dff4ff;color:#07577d}
+.chem-tag.fixed-tag span{background:#fff0ca;color:#694710}
+.chem-key{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:.5rem;margin:0;padding:.65rem .8rem .75rem;background:#fff;border-bottom:1px solid var(--line)}
+.chem-key div{padding:.35rem .5rem;border-left:3px solid #197296;background:#edf8ff}
+.chem-key div:nth-child(2){border-color:#9a6d20;background:#fff8e6}
+.chem-key div:nth-child(3){border-color:#6e53aa;background:#f6f0ff}
+.chem-key dt{font-weight:780}
+.chem-key dd{margin:0;color:#354767;font-size:.86rem}
+.instrument .drop{font-size:1.12rem}
 .actor>.sprite{width:50px;height:48px;outline:2px solid #ffffff99;z-index:1}
 .actor>.sprite:before{left:10px;top:11px;width:7px;height:9px;box-shadow:19px 0 #18233a}
 .actor>.sprite:after{left:19px;top:20px;width:9px;height:7px}
@@ -210,6 +219,7 @@ header h1{color:#272459;text-shadow:0 2px #fff}
 <div class="panel">
 <div class="intro"><h2 id="title"></h2><p id="prompt"></p><p id="race-mix"></p><a class="music-link" href="#musica">♫ Suona con la banda</a></div>
 <div class="scene" id="scene" role="img"></div>
+<dl id="chem-key" class="chem-key"></dl>
 <div class="meter" aria-hidden="true"><div id="progress"></div></div>
 <section class="race-chart" aria-labelledby="chart-title">
 <h3 id="chart-title">Cromatogramma</h3>
@@ -289,7 +299,12 @@ header h1{color:#272459;text-shadow:0 2px #fff}
 </div>
 <details><summary>Che cosa hanno in comune?</summary><p>In entrambi i casi ritrovi gli stessi elementi, prima insieme e poi distinti. In musica chi suona sceglie quando far partire le note. Nella cromatografia sulla carta i pigmenti si separano perché si spostano in modo diverso tra la carta e il liquido.</p></details>
 </section>
-<details><summary>Come funziona</summary><p>I pupazzi rappresentano componenti mescolati. Nel gioco l’eluente li trasporta, mentre la carta o il materiale della colonna li trattengono in modo diverso. Il lettore mostra quando arrivano. I colori e le note aiutano a riconoscerli. Tutte le corse sono simulazioni.</p></details>
+<details><summary>Come funziona la separazione</summary>
+<p>Il <strong>campione</strong> è il miscuglio da separare. Nel gioco ogni pupazzo rappresenta un componente. Quando avvii la corsa, il loro accordo fa sentire che partono insieme.</p>
+<p>L’<strong>eluente</strong> è il liquido che scorre nel modello. È la <strong>fase mobile</strong>. Nel tubo, la <strong>fase stazionaria</strong> è il materiale del riempimento, rappresentato dai granelli fermi. Nei livelli su carta, il foglio fa da supporto alla fase stazionaria.</p>
+<p>I componenti trascorrono tempi diversi nella fase mobile e a contatto con quella stazionaria. Chi è trattenuto meno viaggia più lontano sulla carta e, in colonna, di solito esce prima. Il <strong>tempo di ritenzione</strong> è il tempo tra l’introduzione del campione e il massimo del suo picco al rivelatore.</p>
+<p>Picchi separati permettono di distinguere gli arrivi. Se i segnali si sovrappongono, riconoscere i singoli componenti diventa più difficile. Le corse sono simulazioni.</p>
+</details>
 </main>
 <script>
 "use strict";
@@ -309,21 +324,21 @@ const levels = [
         controls:[["Liquido che risale",["💧 Acqua","🧪 Miscela A","🧪 Miscela B"]]],
         distances:([liquid])=>[[.61,.56,.52],[.82,.54,.27],[.85,.81,.29]][liquid],
         explain:"La miscela A trascina i tre coloranti in modo diverso. Ora puoi distinguere le tre macchie."},
-    {tab:"3 · Colonna", title:"Il tubo dei colori", kind:"column", chord:2, prompt:"Il liquido scende nel tubo. Scegli la velocità per raccogliere un colore per volta.",
+    {tab:"3 · Colonna", title:"Il tubo dei colori", kind:"column", chord:2, prompt:"L’eluente scende tra i granelli della colonna. Scegli la velocità del liquido per far uscire un componente per volta.",
         controls:[["Velocità del liquido",["🐢 Lenta","🚶 Media","⚡ Veloce"]]],
         distances:([flow])=>[[.34,.40,.48],[.35,.61,.88],[.33,.38,.45]][flow],
         hints:["Con la portata lenta, in questa corsa simulata le bande si allargano e si sovrappongono.", "", "Con la portata veloce, in questa corsa simulata le bande escono troppo vicine."],
-        explain:"Alla velocità media, i colori escono dal tubo in momenti distinti. Ogni suono indica un arrivo."},
+        explain:"In questa prova, alla velocità media i componenti escono in momenti distinti. Il primo è quello che il riempimento trattiene meno. Ogni suono indica un arrivo."},
     {tab:"4 · Lettore", title:"Ascolta il cromatogramma", kind:"instrument", chord:3, prompt:"Scegli un liquido. Quando i pupazzi passano davanti al lettore, guarda i picchi e ascolta le note.",
         controls:[["Liquido nella colonna",["💧 Liquido A","🧪 Liquido B","🌊 Liquido C"]]],
         distances:([liquid])=>[[.33,.37,.82],[.28,.53,.78],[.2,.23,.27]][liquid],
         question:["Che cosa indica un picco separato?",["Un componente è arrivato al lettore.","Il lettore ha cambiato il colore dei pupazzi."],0],
-        explain:"Tre picchi distinti corrispondono a tre arrivi separati. La posizione di ogni picco indica quando è arrivato quel componente."},
+        explain:"Tre picchi distinti mostrano tre arrivi separati. Dal momento in cui carichi il campione al massimo di ciascun picco passa il suo tempo di ritenzione."},
     {tab:"5 · Due fasi", title:"Prima separa, poi accelera", kind:"instrument", chord:4, extraNote:3, prompt:"Separa i primi due pupazzi. Poi cambia la forza del liquido per far arrivare anche l’ultimo prima dello stop.",
         controls:[["Prima fase",["💧 Liquido più debole","🌊 Liquido più forte"]],["Seconda fase",["💧 Mantieni debole","🌊 Passa a più forte"]]],
         distances:([start,end])=> start ? [.20,.24,.55,end ? .74 : 1.16] : [.31,.49,.73,end ? .91 : 1.22],
         hints:["Uno o più pupazzi sono ancora nel tubo allo stop. Prova a cambiare la forza nella seconda fase."],
-        explain:"Il liquido più debole all’inizio separa i primi arrivi. Quello più forte nella seconda fase aiuta l’ultimo componente a uscire in tempo."}
+        explain:"All’inizio l’eluente più debole tiene distanziati i primi arrivi. Poi cambia la composizione della fase mobile: in questo esempio l’eluente più forte aiuta a far uscire l’ultimo componente."}
 ];
 let index = 0, unlocked = 0, sound = true, audio, master, frame = 0;
 let picks = [], raceNotes = [], practiceNotes = [], scene = null, lastResult = null;
@@ -606,11 +621,10 @@ function buildScene() {
     const preset=chordChoices[chord];
     const notes=extraNote===undefined ? preset.notes : [...preset.notes,extraNote];
     sceneNode.className="scene "+current().kind;
-    const apparatus = current().kind === "paper" ? '<div class="device"><div class="pool"></div></div><div class="origin" style="top:80%"></div><div class="mixed-spot" aria-hidden="true"></div><div class="front" hidden></div><div class="paper-scan" aria-hidden="true" hidden></div><div class="label" style="left:3%;top:76%"><span>Partenza</span></div><div class="label front-label" style="left:69%;top:77%" hidden><span>Fronte</span></div>' :
-        current().kind === "column" ? '<div class="device"></div><div class="label" style="left:5%;top:11%"><span>Ingresso ↓</span></div><div class="label" style="left:60%;top:85%"><span>Uscita ↓</span></div>' :
-        '<div class="device"></div><div class="detector"><span class="detector-icon" aria-hidden="true">♫</span></div><div class="label" style="left:8%;top:19%"><span>Ingresso →</span></div><div class="label" style="right:3%;top:19%"><span>Lettore</span></div><div class="label phase" style="left:15%;bottom:12%"></div>';
-    sceneNode.innerHTML=apparatus+(current().kind==="instrument" ? "" :
-        '<span class="drop" aria-hidden="true">💧</span>')+notes.map(note=>{
+    const apparatus = current().kind === "paper" ? '<div class="device"><div class="pool"></div></div><div class="origin" style="top:80%"></div><div class="mixed-spot" aria-hidden="true"></div><div class="front" hidden></div><div class="paper-scan" aria-hidden="true" hidden></div><div class="label chem-tag mobile-tag" style="left:3%;top:72%"><span>Eluente ↑</span></div><div class="label chem-tag fixed-tag" style="left:70%;top:37%"><span>Carta</span></div><div class="label front-label" style="left:69%;top:77%" hidden><span>Fronte</span></div>' :
+        current().kind === "column" ? '<div class="device"></div><div class="label chem-tag mobile-tag" style="left:4%;top:16%"><span>Eluente ↓</span></div><div class="label chem-tag fixed-tag" style="left:65%;top:44%"><span>Fase stazionaria</span></div><div class="label" style="left:65%;top:84%"><span>Uscita ↓</span></div>' :
+        '<div class="device"></div><div class="detector"><span class="detector-icon" aria-hidden="true">♫</span></div><div class="label chem-tag mobile-tag" style="left:7%;top:19%"><span>Eluente →</span></div><div class="label chem-tag fixed-tag" style="left:37%;top:19%"><span>Fase stazionaria</span></div><div class="label" style="right:3%;top:19%"><span>Lettore</span></div><div class="label phase" style="left:15%;bottom:12%"></div>';
+    sceneNode.innerHTML=apparatus+'<span class="drop" aria-hidden="true">💧</span>'+notes.map(note=>{
         const pitch=pitches[note];
         return '<span class="band" style="background:'+pitch.fill+';color:'+pitch.ink+'" aria-hidden="true"></span>'+
             '<span class="actor" aria-hidden="true">'+mark(note,true)+'<span class="note">'+pitch.note+'</span></span>';
@@ -623,8 +637,15 @@ function buildScene() {
         detector:sceneNode.querySelector(".detector"),phase:sceneNode.querySelector(".phase"),drop:sceneNode.querySelector(".drop")
     };
     sceneNode.setAttribute("aria-label",current().kind === "paper" ? "Tre pigmenti partono dalla stessa macchia. Il liquido sale lungo la carta." :
-        current().kind === "column" ? "Colonna. Il liquido scende." : "Colonna con lettore. I componenti si muovono da sinistra a destra.");
+        current().kind === "column" ? "Colonna verticale. L’eluente scende tra i granelli fermi della fase stazionaria." : "Colonna orizzontale. L’eluente scorre tra i granelli fermi e porta i componenti al rivelatore.");
     const paper=current().kind==="paper";
+    byId("chem-key").innerHTML=paper
+        ? '<div><dt>Eluente · fase mobile</dt><dd>Il liquido sale sul foglio e trasporta i coloranti.</dd></div>'+
+          '<div><dt>Fase stazionaria</dt><dd>Resta sul foglio. I coloranti interagiscono con essa in misura diversa.</dd></div>'+
+          '<div><dt>Separazione</dt><dd>I coloranti meno trattenuti percorrono più strada.</dd></div>'
+        : '<div><dt>Eluente · fase mobile</dt><dd>È il liquido che scorre e trascina il campione nella colonna.</dd></div>'+
+          '<div><dt>Fase stazionaria</dt><dd>I granelli restano nella colonna e trattengono i componenti in modo diverso.</dd></div>'+
+          '<div><dt>Separazione</dt><dd>Chi è trattenuto meno esce prima. Il grafico mostra gli arrivi nel tempo.</dd></div>';
     byId("chart-title").textContent=paper?"Cromatogramma della carta":"Cromatogramma";
     byId("race-staff-help").textContent=paper
         ? "La linea di lettura parte dal basso. Ogni nota compare sotto la posizione della sua macchia nel grafico."
@@ -687,7 +708,9 @@ function render(progress,times) {
     const motion=reduceMotion && development<1 ? 0 : development;
     byId("progress").style.width=(100*progress)+"%";
     if(scene.mixedSpot) scene.mixedSpot.hidden=motion>0;
-    if(scene.drop) place(scene.drop,paper?70:63,paper?81-64*motion:19+61*motion,.82);
+    if(paper) place(scene.drop,67,81-64*motion,.82);
+    else if(column) place(scene.drop,60,19+61*motion,.82);
+    else place(scene.drop,12+76*motion,68,.82);
     const count=scene.notes.length;
     for(let i=0;i<count;i++){
         const destination=times[i] || 1, value=motion ? Math.min(1,motion/destination) : 0;
