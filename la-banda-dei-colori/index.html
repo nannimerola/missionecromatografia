@@ -107,7 +107,20 @@ header h1{color:#272459;text-shadow:0 2px #fff}
 .chem-key div:nth-child(3){border-color:#6e53aa;background:#f6f0ff}
 .chem-key dt{font-weight:780}
 .chem-key dd{margin:0;color:#354767;font-size:.86rem}
-.instrument .drop{font-size:1.12rem}
+.paper-wet,.eluate-stream{position:absolute;pointer-events:none}
+.paper-wet{left:32%;right:32%;top:82%;bottom:10%;border-radius:0 0 .25rem .25rem;background:linear-gradient(to bottom,#8fd7f484,#53bde149);border-top:2px solid #228cbb99}
+.eluate-stream{opacity:0;background-color:#50c4eb4a;box-shadow:inset 0 0 0 1px #258db45c;overflow:hidden;border-radius:.5rem}
+.column .eluate-stream{top:0;bottom:0;left:45%;right:45%;
+    background-image:repeating-linear-gradient(to bottom,transparent 0 27px,#dbf8ffbd 28px 33px,transparent 35px 52px)}
+.instrument .eluate-stream{top:45%;height:10%;left:0;right:0;
+    background-image:repeating-linear-gradient(to right,transparent 0 27px,#dbf8ffbd 28px 33px,transparent 35px 52px)}
+.scene.flowing .eluate-stream{opacity:1;animation:eluate-vertical var(--flow-period,130ms) linear infinite}
+.instrument.flowing .eluate-stream{animation-name:eluate-horizontal}
+@keyframes eluate-vertical{to{background-position:0 52px}}
+@keyframes eluate-horizontal{to{background-position:52px 0}}
+@media(prefers-reduced-motion:reduce){
+    .scene.flowing .eluate-stream{background-image:none}
+}
 .actor>.sprite{width:50px;height:48px;outline:2px solid #ffffff99;z-index:1}
 .actor>.sprite:before{left:10px;top:11px;width:7px;height:9px;box-shadow:19px 0 #18233a}
 .actor>.sprite:after{left:19px;top:20px;width:9px;height:7px}
@@ -124,7 +137,6 @@ header h1{color:#272459;text-shadow:0 2px #fff}
 .actor[data-arrived=true] .note{animation:note .88s ease-out both}
 .note{position:absolute;z-index:4;left:62%;top:-24px;padding:.13rem .38rem;background:#fff2b3;border:1px solid #95631a;border-radius:1rem;font:800 .95rem system-ui;color:#482760;opacity:0;white-space:nowrap}
 @keyframes note{15%,45%{opacity:1}to{opacity:0;transform:translate(8px,-25px) rotate(-15deg)}}
-.drop{position:absolute;z-index:1;pointer-events:none;color:#0870ae;font-size:1.55rem;font-weight:800;text-shadow:0 2px white}
 .phase span{background:#ffedab;color:#663d14;padding:.2rem .48rem}
 .detector{background:#3e337e;border-color:#7264ac;box-shadow:0 5px #27275355}
 .detector.active{background:#096f55}
@@ -621,10 +633,10 @@ function buildScene() {
     const preset=chordChoices[chord];
     const notes=extraNote===undefined ? preset.notes : [...preset.notes,extraNote];
     sceneNode.className="scene "+current().kind;
-    const apparatus = current().kind === "paper" ? '<div class="device"><div class="pool"></div></div><div class="origin" style="top:80%"></div><div class="mixed-spot" aria-hidden="true"></div><div class="front" hidden></div><div class="paper-scan" aria-hidden="true" hidden></div><div class="label chem-tag mobile-tag" style="left:3%;top:72%"><span>Eluente ↑</span></div><div class="label chem-tag fixed-tag" style="left:70%;top:37%"><span>Carta</span></div><div class="label front-label" style="left:69%;top:77%" hidden><span>Fronte</span></div>' :
-        current().kind === "column" ? '<div class="device"></div><div class="label chem-tag mobile-tag" style="left:4%;top:16%"><span>Eluente ↓</span></div><div class="label chem-tag fixed-tag" style="left:65%;top:44%"><span>Fase stazionaria</span></div><div class="label" style="left:65%;top:84%"><span>Uscita ↓</span></div>' :
-        '<div class="device"></div><div class="detector"><span class="detector-icon" aria-hidden="true">♫</span></div><div class="label chem-tag mobile-tag" style="left:7%;top:19%"><span>Eluente →</span></div><div class="label chem-tag fixed-tag" style="left:37%;top:19%"><span>Fase stazionaria</span></div><div class="label" style="right:3%;top:19%"><span>Lettore</span></div><div class="label phase" style="left:15%;bottom:12%"></div>';
-    sceneNode.innerHTML=apparatus+'<span class="drop" aria-hidden="true">💧</span>'+notes.map(note=>{
+    const apparatus = current().kind === "paper" ? '<div class="device"><div class="pool"></div></div><div class="paper-wet" aria-hidden="true"></div><div class="origin" style="top:80%"></div><div class="mixed-spot" aria-hidden="true"></div><div class="front" hidden></div><div class="paper-scan" aria-hidden="true" hidden></div><div class="label chem-tag mobile-tag" style="left:3%;top:72%"><span>Eluente ↑</span></div><div class="label chem-tag fixed-tag" style="left:70%;top:37%"><span>Carta</span></div><div class="label front-label" style="left:69%;top:77%" hidden><span>Fronte</span></div>' :
+        current().kind === "column" ? '<div class="device"></div><div class="eluate-stream" aria-hidden="true"></div><div class="label chem-tag mobile-tag" style="left:4%;top:9%"><span>Entra eluente ↓</span></div><div class="label chem-tag fixed-tag" style="left:65%;top:44%"><span>Fase stazionaria</span></div><div class="label chem-tag mobile-tag" style="left:64%;top:87%"><span>Esce eluente ↓</span></div>' :
+        '<div class="device"></div><div class="eluate-stream" aria-hidden="true"></div><div class="detector"><span class="detector-icon" aria-hidden="true">♫</span></div><div class="label chem-tag mobile-tag" style="left:7%;top:19%"><span>Entra eluente →</span></div><div class="label chem-tag fixed-tag" style="left:37%;top:19%"><span>Fase stazionaria</span></div><div class="label" style="right:3%;top:19%"><span>Lettore</span></div><div class="label chem-tag mobile-tag" style="right:3%;top:71%"><span>Esce eluente →</span></div><div class="label phase" style="left:15%;bottom:12%"></div>';
+    sceneNode.innerHTML=apparatus+notes.map(note=>{
         const pitch=pitches[note];
         return '<span class="band" style="background:'+pitch.fill+';color:'+pitch.ink+'" aria-hidden="true"></span>'+
             '<span class="actor" aria-hidden="true">'+mark(note,true)+'<span class="note">'+pitch.note+'</span></span>';
@@ -634,16 +646,17 @@ function buildScene() {
         front:sceneNode.querySelector(".front"), frontLabel:sceneNode.querySelector(".front-label"),
         scan:sceneNode.querySelector(".paper-scan"),
         mixedSpot:sceneNode.querySelector(".mixed-spot"),
-        detector:sceneNode.querySelector(".detector"),phase:sceneNode.querySelector(".phase"),drop:sceneNode.querySelector(".drop")
+        wetPaper:sceneNode.querySelector(".paper-wet"),
+        detector:sceneNode.querySelector(".detector"),phase:sceneNode.querySelector(".phase")
     };
-    sceneNode.setAttribute("aria-label",current().kind === "paper" ? "Tre pigmenti partono dalla stessa macchia. Il liquido sale lungo la carta." :
-        current().kind === "column" ? "Colonna verticale. L’eluente scende tra i granelli fermi della fase stazionaria." : "Colonna orizzontale. L’eluente scorre tra i granelli fermi e porta i componenti al rivelatore.");
+    sceneNode.setAttribute("aria-label",current().kind === "paper" ? "Il fronte azzurro dell’eluente sale lungo la carta e precede le macchie dei pigmenti." :
+        current().kind === "column" ? "Colonna verticale. L’eluente entra in alto, scende tra i granelli fermi e continua a uscire in basso durante la corsa." : "Colonna orizzontale. L’eluente entra a sinistra e continua a uscire a destra, anche tra un arrivo e l’altro al rivelatore.");
     const paper=current().kind==="paper";
     byId("chem-key").innerHTML=paper
-        ? '<div><dt>Eluente · fase mobile</dt><dd>Il liquido sale sul foglio e trasporta i coloranti.</dd></div>'+
+        ? '<div><dt>Eluente · fase mobile</dt><dd>La zona azzurra mostra la carta già bagnata. Il fronte dell’eluente sale davanti alle macchie.</dd></div>'+
           '<div><dt>Fase stazionaria</dt><dd>Resta sul foglio. I coloranti interagiscono con essa in misura diversa.</dd></div>'+
           '<div><dt>Separazione</dt><dd>I coloranti meno trattenuti percorrono più strada.</dd></div>'
-        : '<div><dt>Eluente · fase mobile</dt><dd>È il liquido che scorre e trascina il campione nella colonna.</dd></div>'+
+        : '<div><dt>Eluente · fase mobile</dt><dd>Il liquido entra ed esce per tutta la corsa. I componenti escono più tardi perché interagiscono con il riempimento.</dd></div>'+
           '<div><dt>Fase stazionaria</dt><dd>I granelli restano nella colonna e trattengono i componenti in modo diverso.</dd></div>'+
           '<div><dt>Separazione</dt><dd>Chi è trattenuto meno esce prima. Il grafico mostra gli arrivi nel tempo.</dd></div>';
     byId("chart-title").textContent=paper?"Cromatogramma della carta":"Cromatogramma";
@@ -708,9 +721,6 @@ function render(progress,times) {
     const motion=reduceMotion && development<1 ? 0 : development;
     byId("progress").style.width=(100*progress)+"%";
     if(scene.mixedSpot) scene.mixedSpot.hidden=motion>0;
-    if(paper) place(scene.drop,67,81-64*motion,.82);
-    else if(column) place(scene.drop,60,19+61*motion,.82);
-    else place(scene.drop,12+76*motion,68,.82);
     const count=scene.notes.length;
     for(let i=0;i<count;i++){
         const destination=times[i] || 1, value=motion ? Math.min(1,motion/destination) : 0;
@@ -730,7 +740,8 @@ function render(progress,times) {
         }
     }
     if(scene.front){
-        const y=80-65*motion;
+        const y=82-67*motion;
+        scene.wetPaper.style.top=y+"%";
         scene.front.hidden=scene.frontLabel.hidden=motion===0;
         scene.front.style.top=y+"%";scene.frontLabel.style.top=Math.max(12,y-3)+"%";
         scene.scan.hidden=reading===0 || reading>=1;
@@ -800,12 +811,13 @@ function run(replay) {
     resetRaceStaff();
     const paper=level.kind==="paper";
     const pending=times.map((t,i)=>({i,t})).filter(({t})=>t<=1).sort((a,b)=>a.t-b.t);
+    sceneNode.style.setProperty("--flow-period",level.kind==="column" ? [150,120,95][picks[0]]+"ms" : "105ms");
     sceneNode.classList.add("flowing");
     scene.actors.forEach(actor=>delete actor.dataset.arrived);
     nextButton.hidden=replayButton.hidden=byId("quiz").hidden=true;
     playButton.disabled=true;
     for(const b of byId("choices").querySelectorAll("button")) b.disabled=true;
-    message(level.kind==="paper"?"Guarda il liquido che sale.":"Segui i pupazzi fino all’uscita.");
+    message(paper?"Guarda il fronte azzurro: sale davanti alle macchie.":"Osserva il flusso azzurro: entra ed esce mentre i colori si separano.");
     const anchor=audioAnchor();
     scene.notes.forEach(note=>tone(note,anchor,.82,.23/scene.notes.length,musicVoices));
     let start;
