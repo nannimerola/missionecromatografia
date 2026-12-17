@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saggi per l’oro · Laboratorio virtuale</title>
+<style>
+:root{color-scheme:light;--ink:#142c2b;--muted:#435d59;--line:#c9d8d1;--paper:#f0f5ef;--panel:#fff;--accent:#175748;--warm:#f6ead1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{width:min(1360px,100%);margin:auto;padding:30px clamp(14px,4vw,48px) 36px}
+header{margin-bottom:24px}
+h1,h2,p{margin:0}
+h1{font:500 clamp(2.7rem,6vw,4.7rem)/.98 Georgia,serif;letter-spacing:-.05em}
+header p{margin-top:12px;color:var(--muted)}
+h2{font-size:1.04rem;line-height:1.3}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:18px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px}
+.sidebar{padding:18px;display:grid;gap:14px}
+.saggi{display:grid;gap:7px}
+button,select{font:inherit}
+button,select{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:8px 11px}
+button{cursor:pointer;font-weight:650}
+button:hover:not(:disabled),select:hover{border-color:var(--accent);background:#e8f3ed}
+button:focus-visible,select:focus-visible{outline:3px solid #337cce;outline-offset:3px}
+button:disabled{opacity:.55;cursor:default}
+.saggi button{text-align:left}
+.saggi button[aria-pressed=true]{background:var(--accent);color:white;border-color:var(--accent)}
+label{font-weight:650}
+select{width:100%;margin-top:4px}
+.details{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:.92em}
+.details strong{display:block;color:var(--ink);margin-bottom:3px}
+.bench{overflow:hidden}
+.bench-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 18px;font-size:.92em;background:#fafcf9}
+.bench-head span{color:var(--muted);text-align:right}
+canvas{display:block;width:100%;height:auto;background:#ddeae1}
+.legend{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 22px;padding:6px 12px;color:var(--muted);font-size:.81rem;background:#edf3ee;text-align:center}
+.lesson{padding:14px 18px 17px}
+ol{display:grid;grid-template-columns:repeat(4,1fr);list-style:none;padding:0;margin:0 0 12px;gap:5px}
+li{border-top:3px solid var(--line);padding-top:4px;color:var(--muted);font-size:.82rem}
+li[aria-current=step]{border-color:var(--accent);color:var(--accent);font-weight:750}
+li.done{border-color:#6a9c8b;color:var(--ink)}
+.controls,.choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.primary{background:var(--accent);color:white;border-color:var(--accent)}
+.primary:hover:not(:disabled){background:#103e34}
+.status{min-height:3em}
+.result{margin-top:14px;padding:13px 14px;background:#edf5ee;border-radius:10px}
+.result p+p{margin-top:7px}
+.equation{font-family:Georgia,serif;font-size:1.1em}
+.feedback{margin-top:10px;font-weight:650}
+.note{margin-top:15px;font-size:.87rem;color:var(--muted)}
+[hidden]{display:none!important}
+@media(max-width:750px){main{padding-top:20px}.layout{grid-template-columns:1fr}.sidebar{gap:9px}.saggi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.bench-head,.lesson{padding-inline:10px}.controls button{font-size:.87rem}}
+</style>
+<style>
+:root{--ink:#221c2e;--muted:#534966;--line:#ded5e4;--paper:#f4eff5;--accent:#553365}
+.panel{box-shadow:0 6px 22px #33243a0d}
+header h1{color:#211833}
+.canvas{background:#ded3e4}
+button:hover:not(:disabled),select:hover{background:#eee5f2}
+.primary:hover:not(:disabled){background:#432451}
+.bench-head{background:#fcf9fd}
+.legend,.result{background:#f2eaf5}
+li.done{border-color:#9573a3}
+.sources{margin-top:14px;font-size:.86rem;color:var(--muted)}
+.sources a{margin-right:12px;color:#52256b}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Saggi per l’oro</h1>
+<p>Tre prove di laboratorio per distinguere la presenza di oro dalla misura del suo titolo.</p>
+</header>
+<div class="layout">
+<aside class="panel sidebar">
+<h2>Scegli il saggio</h2>
+<div id="saggi" class="saggi"></div>
+<label for="case">Campione incognito
+<select id="case"><option value="A">Campione A</option><option value="B">Campione B</option><option value="C">Campione C</option></select>
+</label>
+<div class="details"><strong id="instrument"></strong><p id="aim"></p></div>
+</aside>
+<section class="panel bench" aria-labelledby="title">
+<div class="bench-head"><h2 id="title"></h2><span id="kind"></span></div>
+<canvas id="bench" width="1640" height="760" role="img" aria-label="Banco virtuale. L’osservazione dell’esperimento è descritta anche sotto l’animazione."></canvas>
+<div class="legend" id="legend"></div>
+<div class="lesson">
+<ol id="steps"></ol>
+<p id="status" class="status" role="status" aria-atomic="true"></p>
+<div class="controls"><button id="next" class="primary"></button><button id="auto">Riproduci tutto</button><button id="reset">Ricomincia</button></div>
+<section class="result" id="result" hidden>
+<p id="observation"></p>
+<p id="question"></p>
+<div id="choices" class="choices"></div>
+<p id="feedback" class="feedback" role="status"></p>
+</section>
+</div>
+</section>
+</div>
+<p class="note">Dal problema della corona di Ierone al laboratorio moderno. La densità offre un indizio sulla composizione, mentre questi saggi rispondono a domande diverse sul campione. Reagenti e forno sono simulati.</p>
+<div class="sources"><a href="https://www.gia.edu/bench-tip-use-the-touchstone-method-for-testing-purity-karat-gold">GIA · Pietra di paragone</a><a href="https://pubs.usgs.gov/bul/0825/report.pdf#page=172">USGS · Saggio con stagno(II)</a><a href="https://www.iso.org/standard/75771.html">ISO 11426 · Coppellazione</a></div>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const ctx = $("bench").getContext("2d");
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const samples = {A:750,B:585,C:0};
+const methods = [
+  { title:"Pietra di paragone", kind:"Stima comparativa", tool:"Pietra, punte di riferimento e pipetta",
+    aim:"Confronta la traccia del campione con le tracce di leghe a titolo noto.",
+    legend:"Pietra scura · Campione · Riferimenti 585‰ e 750‰",
+    steps:["Banco pronto","Tracce","Reagente","Confronto"],
+    actions:["Traccia sulla pietra","Applica il reagente","Confronta le tracce"],
+    notes:["La pietra scura rende visibili le tracce metalliche.","Sono visibili la traccia dell’incognito e le due tracce di riferimento.","Il reagente di confronto attraversa le tre tracce.","Osserva quanto resta visibile la traccia del campione."],
+    question:"Quale interpretazione è coerente con le tracce?", choices:["Compatibile con 585‰","Compatibile con 750‰","Nessuna corrispondenza"],
+    observe:t=> t ? "Il comportamento della traccia del campione è simile al riferimento " + t + "‰." : "La traccia del campione si scolora più di entrambe le tracce di riferimento.",
+    correct:t=>t===585?0:t===750?1:2,
+    explain:t=>t ? "La pietra fornisce una stima del titolo per confronto. Il risultato dipende dalla superficie campionata." : "La prova mostra che la traccia è incompatibile con i due riferimenti. Da sola, questa osservazione non basta a escludere oro." },
+  { title:"Saggio con SnCl₂", kind:"Ricerca qualitativa", tool:"Provette, portaprovette e pipetta",
+    aim:"Cerca oro disciolto in una soluzione del campione già preparata.",
+    legend:"Tre recipienti di partenza e tre provette di prova · SnCl₂ nel flacone del reagente",
+    steps:["Banco pronto","Soluzioni","Gocce di SnCl₂","Osservazione"],
+    actions:["Prepara le provette","Aggiungi SnCl₂","Osserva il colore"],
+    notes:["Nel banco ci sono il recipiente dell’incognito, il bianco (acqua) e lo standard positivo (soluzione con oro a contenuto noto).","Tre pipette distinte trasferiscono incognito, acqua e standard nelle rispettive provette.","La pipetta del reagente preleva il cloruro di stagno(II) dal suo flacone e lo aggiunge alle tre provette.","Confronta il campione con i due controlli."],
+    question:"Che cosa puoi concludere per il campione?", choices:["Oro rilevato","Oro non rilevato","Titolo pari a 750‰"],
+    observe:t=> (t ? "Il campione e il controllo positivo assumono una colorazione porpora." : "Il campione resta chiaro come il bianco. Il controllo positivo assume una colorazione porpora."),
+    correct:t=>t?0:1,
+    explain:t=> (t ? "Lo stagno(II) riduce l’oro disciolto a particelle finissime di oro metallico. La loro dispersione può apparire porpora. La semireazione di riduzione è [AuCl₄]⁻ + 3 e⁻ → Au + 4 Cl⁻. " : "Il controllo positivo conferma che il reagente funziona nel modello. ") + "La prova è qualitativa e il colore non determina il titolo." },
+  { title:"Coppellazione", kind:"Determinazione quantitativa", tool:"Bilancia, forno e coppella porosa",
+    aim:"Segui la separazione e calcola i millesimi dalla massa d’oro recuperata.",
+    legend:"Bilancia · Coppella nel forno · Becher di separazione · Bilancia",
+    steps:["Banco pronto","Pesata iniziale","Coppellazione","Separazione e pesata"],
+    actions:["Pesa il campione","Avvia il forno virtuale","Separa l’argento e pesa l’oro"],
+    notes:["La prova parte da un frammento di lega omogenea.","La bilancia misura 1,000 g di campione.","Nella coppellazione si eliminano i metalli di base. Il bottone nobile contiene oro e argento.","Dopo la separazione dell’argento, la bilancia mostra la massa d’oro recuperata."],
+    question:"Qual è il titolo in millesimi?", choices:["585‰","750‰","1.000‰"],
+    observe:t=>"Massa iniziale 1,000 g. Massa d’oro " + mass(t) + " g.",
+    correct:t=>t===585?0:1,
+    explain:t=>mass(t)+" g ÷ 1,000 g × 1.000 = "+t+"‰. Il bottone nobile dopo il forno contiene anche argento. La pesata utile è quella del residuo d’oro dopo la separazione." }
+];
+const mass = title => (title/1000).toFixed(3).replace(".",",");
+const current = () => methods[method];
+const title = () => samples[$("case").value];
+let method=0, step=0, p=1, animation=0, timeout=0, running=false, auto=false;
+const unavailable = () => method===2 && title()===0;
+function reset(){
+  cancelAnimationFrame(animation);
+  clearTimeout(timeout);
+  step=0;p=1;running=auto=false;
+  const m=current();
+  $("title").textContent=m.title;
+  $("kind").textContent=m.kind;
+  $("instrument").textContent=m.tool;
+  $("aim").textContent=m.aim;
+  $("legend").textContent=m.legend;
+  $("steps").replaceChildren(...m.steps.map(name=>Object.assign(document.createElement("li"),{textContent:name})));
+  $("choices").replaceChildren(...m.choices.map((value,index)=>{
+    const button=Object.assign(document.createElement("button"),{textContent:value});
+    button.addEventListener("click",()=>answer(index));
+    return button;
+  }));
+  [...$("saggi").children].forEach((button,index)=>button.setAttribute("aria-pressed",index===method));
+  $("feedback").textContent="";
+  update();
+  draw();
+}
+function update(){
+  const m=current(), blocked=unavailable();
+  [...$("steps").children].forEach((li,index)=>{
+    li.classList.toggle("done", index<step);
+    if(index===step)li.setAttribute("aria-current","step");
+    else li.removeAttribute("aria-current");
+  });
+  $("status").textContent=blocked?"In questa simulazione la coppellazione è disponibile sui campioni A e B. Per il campione C usa la pietra o il saggio in provetta.":running?m.steps[step]+" in corso…":m.notes[step];
+  $("next").textContent=m.actions[step]||"Saggio completato";
+  $("next").disabled=blocked||running||auto||step===3;
+  $("auto").disabled=blocked||(!auto&&(running||step===3));
+  $("auto").textContent=auto?"Ferma dopo questo passaggio":"Riproduci tutto";
+  $("result").hidden=step!==3||running;
+  if(!$("result").hidden){
+    $("observation").textContent=m.observe(title());
+    $("question").textContent=m.question;
+  }
+}
+function answer(index){
+  const m=current();
+  $("feedback").textContent=(index===m.correct(title())?"Esatto. ":"Rivedi l’osservazione. ") + m.explain(title());
+  [...$("choices").children].forEach(button=>button.disabled=true);
+}
+function advance(){
+  if(running||step===3||unavailable())return;
+  step++;p=0;running=true;update();
+  const start=performance.now();
+  const duration=reduced.matches ? 40
+    : method===1 && step===1 ? 6900
+    : method===1 && step===2 ? 6000
+    : step===2 ? 4300 : 1900;
+  function tick(now){
+    p=Math.min(1,(now-start)/duration);
+    draw();
+    if(p<1){animation=requestAnimationFrame(tick);return;}
+    running=false;
+    if(step===3)auto=false;
+    update();
+    if(auto)timeout=setTimeout(advance,420);
+  }
+  animation=requestAnimationFrame(tick);
+}
+methods.forEach(({title},i)=>{
+  const button=Object.assign(document.createElement("button"),{textContent:title});
+  button.addEventListener("click",()=>{method=i;reset();});
+  $("saggi").append(button);
+});
+$("case").addEventListener("change",reset);
+$("reset").addEventListener("click",reset);
+$("next").addEventListener("click",advance);
+$("auto").addEventListener("click",()=>{
+  if(auto){auto=false;clearTimeout(timeout);update();return;}
+  auto=true;advance();
+});
+function rounded(x,y,w,h,r,fill,stroke) {
+  ctx.beginPath();
+  ctx.roundRect(x,y,w,h,r);
+  if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+  if (stroke) { ctx.strokeStyle = stroke; ctx.stroke(); }
+}
+function ellipse(x,y,rx,ry,fill,stroke) {
+  ctx.beginPath();
+  ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);
+  if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+  if (stroke) { ctx.strokeStyle = stroke; ctx.stroke(); }
+}
+function gradient(x,y,x2,y2,stops) {
+  const g = ctx.createLinearGradient(x,y,x2,y2);
+  stops.forEach(([p,color]) => g.addColorStop(p,color));
+  return g;
+}
+function caption(value,x,y,color="#1b3c35",size=15) {
+  ctx.font = "700 " + size + "px system-ui";
+  ctx.textAlign = "center";
+  ctx.fillStyle = color;
+  ctx.fillText(value,x,y);
+}
+function pipette(x,y,angle,color,charged) {
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.rotate(angle);
+  const glass = gradient(-7,0,7,0,[[0,"#93b7b6"],[.28,"#f4fcfe"],[.59,"#d1e6e5"],[1,"#749a9b"]]);
+  ctx.beginPath();
+  ctx.moveTo(-7,-94); ctx.lineTo(7,-94); ctx.lineTo(7,-28); ctx.lineTo(2,-9);
+  ctx.lineTo(2,0); ctx.lineTo(-2,0); ctx.lineTo(-2,-9); ctx.lineTo(-7,-28); ctx.closePath();
+  ctx.fillStyle = glass; ctx.fill(); ctx.strokeStyle = "#628987"; ctx.stroke();
+  if (charged) {
+    rounded(-3,-74,6,47,3,color);
+    rounded(-1,-30,2,27,1,color);
+  }
+  for (let i=0;i<5;i++) rounded(1,-34-i*9,4,1,0,"#567f7c");
+  rounded(-9,-94,18,9,3,"#2c6660");
+  rounded(-11,-120,22,29,9,gradient(-11,0,11,0,[[0,"#144842"],[.35,"#42837a"],[1,"#194a45"]]));
+  ctx.restore();
+}
+
+const clamp = x => Math.max(0,Math.min(1,x));
+const gold = (x,y,w) => gradient(x,y,x+w,y,[[0,"#926728"],[.28,"#f1cb65"],[.57,"#ffdf89"],[1,"#a36d31"]]);
+const steel = (x,y,w) => gradient(x,y,x+w,y,[[0,"#475e6d"],[.3,"#d1e5e9"],[.52,"#f5f8f6"],[1,"#667e8b"]]);
+function text(value,x,y,color="#30253b",size=17){caption(value,x,y,color,size);}
+function vial(name){
+  ellipse(104,306,52,10,"#55415c38");
+  rounded(76,155,56,30,7,"#655443");
+  rounded(72,150,64,23,4,"#4c345a");
+  for(let i=0;i<11;i++)rounded(77+5*i,156,1,11,0,"#937a9a");
+  rounded(62,177,84,124,16,gradient(62,0,146,0,[[0,"#52352b"],[.27,"#a06a4b"],[.57,"#895333"],[1,"#4f2e24"]]),"#51352e");
+  rounded(68,218,72,45,5,"#f9e9c9");
+  text(name,104,245,"#50382d",15);
+}
+function drop(x,y,phase,color){
+  ellipse(x,y+phase*66,4,6,color,"#ffffffb0");
+}
+function stone(){
+  vial("Reagente");
+  rounded(232,133,493,177,24,gradient(232,133,600,308,[[0,"#3d3b49"],[.44,"#242632"],[1,"#171b26"]]),"#11141d");
+  for(let i=0;i<98;i++)ellipse(247+(i*83)%460,150+(i*53)%140,1+i%3,.9,"#d1c9ea24");
+  const amount=step===0?0:step===1?p:1;
+  const reaction=step>2?1:step===2?clamp((p-.28)*1.5):0;
+  const strengths=[title(),585,750];
+  [335,478,621].forEach((x,i)=>{
+    const shown=clamp(amount*3-i);
+    if(shown>0){
+      rounded(x-4,164,9,112*shown,4,gold(x-4,0,10));
+      const remaining=strengths[i]===750?.88:strengths[i]===585?.40:.06;
+      rounded(x-4,199,9,Math.max(0,Math.min(43,112*shown-35)),3,"rgba(35,34,45,"+(1-remaining)*reaction+")");
+      if(step===1&&shown<1)rounded(x-11,143+112*shown,23,26,6,i===0?gold(x-11,0,23):steel(x-11,0,23));
+    }
+    text(i===0?"Campione":strengths[i]+"‰",x,346);
+  });
+  if(step>=2){
+    rounded(315,209,329*(step===2?clamp((p-.23)/.56):1),22,10,"#c0d0e738");
+  }
+  if(step===2&&p<1){
+    const shift=clamp((p-.05)/.78);
+    const x=104+526*shift;
+    pipette(x,145,shift<.2?.4:0,"#c7e9ef",true);
+    if(shift>.39)drop(x,150,(shift*12)%1,"#c9e8ef");
+  } else pipette(204,109,1,"#c7e9ef",false);
+}
+function tube(x,level,purple){
+  const outline=()=>{ctx.beginPath();ctx.moveTo(x-25,153);ctx.lineTo(x-25,278);ctx.bezierCurveTo(x-25,310,x+25,310,x+25,278);ctx.lineTo(x+25,153);ctx.closePath();};
+  outline();
+  ctx.fillStyle=gradient(x-25,0,x+25,0,[[0,"#a5a8bf"],[.25,"#fff9ff"],[.7,"#d6d3e2"],[1,"#aeaac1"]]);ctx.fill();
+  if(level>0){
+    ctx.save();ctx.clip();
+    const surface=302-level*75;
+    const c=gradient(0,surface,0,301,[[0,"#e7d8bd"],[1,"#b7b4c9"]]);
+    ctx.fillStyle=c;ctx.fillRect(x-25,surface,50,80);
+    ctx.globalAlpha=purple;
+    ctx.fillStyle=gradient(x-25,0,x+25,0,[[0,"#462351"],[.43,"#934e9a"],[.71,"#6d367d"],[1,"#4d285c"]]);
+    ctx.fillRect(x-25,surface,50,80);
+    ctx.globalAlpha=1;
+    ellipse(x,surface,25,5,null,"#fff5ffb0");ctx.restore();
+  }
+  outline();ctx.strokeStyle="#6a6b80";ctx.stroke();
+  rounded(x-18,166,4,111,2,"#ffffffa0");
+  ellipse(x,153,29,7,"#e7dded","#7e718b");
+  ellipse(x,153,23,4,"#a799b1","#f7edf7");
+}
+const transferSources = [
+  {x:57, label:"Incognito", detail:"Campione", color:"#e9d4a9"},
+  {x:147, label:"Bianco", detail:"Acqua", color:"#c2e0eb"},
+  {x:237, label:"Standard +", detail:"Soluzione di Au", color:"#e9d4a9"}
+];
+const reagentSource = {x:332, color:"#c9e9ef"};
+function sampleVessel(source, level, slot) {
+  const x = source.x;
+  ellipse(x,305,36,7,"#55415c38");
+  rounded(x-35,217,70,83,10,"#fbf8ff78","#756982");
+  const surface=265+(1-level)*24;
+  rounded(x-32,surface,64,296-surface,5,source.color);
+  ellipse(x,surface,32,5,source.color,"#fff9");
+  rounded(x-27,234,3,44,2,"#fff9");
+  ellipse(x,218,36,7,"#e8e0ef","#756982");
+  ellipse(x,218,30,4,"#b7a9c5","#fcf7ff");
+  rounded(x-25,244,50,21,4,"#fcf7ed");
+  text(["?","H₂O","Au"][slot],x,260,"#453650",15);
+  text(source.label,x,327,"#30253b",13);
+  text(slot===0?source.detail+" "+$("case").value:source.detail,x,348,"#51465c",11);
+}
+function movingPipette(source, destination, local, reagent) {
+  const lift=clamp((local-.22)/.17);
+  const slide=clamp((local-.39)/.22);
+  const smooth=slide*slide*(3-2*slide);
+  const lower=clamp((local-.61)/.12);
+  const pickup=reagent?232:271;
+  const tip=local<.22?180+(pickup-180)*clamp(local/.15)
+    : pickup+(125-pickup)*lift+7*lower;
+  const x=source.x+(destination-source.x)*smooth;
+  const charged=local>=.15&&local<.95;
+  pipette(x,tip,0,source.color,charged);
+  if(local>=.73&&local<.98){
+    const drops=reagent?3:2;
+    const phase=((local-.73)/.25*drops)%1;
+    drop(x,tip+6,phase*(reagent?1.52:2.28),source.color);
+  }
+}
+function solution(){
+  const slots=[457,586,715];
+  [0,1,2].forEach(i=>{
+    const local=clamp(p*3-i);
+    const removed=step>1?1:step===1?clamp((local-.15)/.13):0;
+    sampleVessel(transferSources[i],1-.48*removed,i);
+  });
+  const dispensing=step===2&&p<1;
+  if(dispensing){
+    ellipse(reagentSource.x,306,35,7,"#55415c38");
+    rounded(304,222,56,79,10,"#83543d","#50352b");
+    rounded(316,211,32,16,5,"#916248","#573d2d");
+    ellipse(332,212,16,4,"#4f2e24","#b07956");
+    rounded(310,252,44,22,4,"#f9e9c9");
+    text("SnCl₂",332,267,"#50382d",13);
+  }else{
+    ctx.save();ctx.translate(332-.70*104,301-.70*301);ctx.scale(.70,.70);
+    vial("SnCl₂");ctx.restore();
+  }
+  text("Reagente",332,327,"#30253b",13);
+  text("Cloruro di stagno(II)",332,348,"#51465c",10);
+  rounded(399,189,376,26,7,"#9785a5","#695373");
+  rounded(409,214,16,99,4,"#715a7b");rounded(747,214,16,99,4,"#715a7b");
+  slots.forEach((x,i)=>{
+    const local=clamp(p*3-i);
+    const level=step===0?0:step===1?clamp((local-.75)/.22):1;
+    const color=(i===2||(i===0&&title()>0))?(step===3?1:step===2?clamp((local-.78)/.20):0):0;
+    tube(x,level,color);
+    text(["Incognito","Bianco","Controllo +"][i],x,347,"#30253b",14);
+  });
+  rounded(399,301,376,23,7,gradient(0,301,0,324,[[0,"#9d84aa"],[1,"#685079"]]),"#5c436e");
+  if((step===1||step===2)&&p<1){
+    const i=Math.min(2,Math.floor(p*3));
+    movingPipette(step===1?transferSources[i]:reagentSource,slots[i],p*3-i,step===2);
+  }else{
+    transferSources.forEach(({x,color})=>pipette(x+27,155,1.39,color,false));
+    pipette(359,111,1.39,reagentSource.color,false);
+  }
+}
+function scale(x,value,material){
+  ellipse(x+104,313,107,13,"#57455c33");
+  rounded(x,253,208,55,12,steel(x,0,208),"#6b6177");
+  rounded(x+59,267,90,29,5,"#282335");
+  text(value,x+104,287,"#f3e8fa",18);
+  rounded(x+48,234,112,20,7,"#8a8499","#5d566d");
+  ellipse(x+104,232,64,9,"#d8d5df","#6d637a");
+  if(material)ellipse(x+104,227,material===2?12:22,6,gold(x+85,0,38),"#94783d");
+}
+function fire(){
+  scale(37,step>=1&&p>0?"1,000 g":"0,000 g",step>=1?1:0);
+  rounded(286,62,264,244,20,steel(286,0,264),"#665c71");
+  rounded(314,105,208,156,12,"#473c4c","#34303b");
+  const hot=step===2?p:step===3?1-p:0;
+  rounded(325,116,186,133,10,gradient(325,116,510,249,[[0,"#412d3d"],[.6,"#6a4350"],[1,"#382f3e"]]));
+  if(hot>0){
+    const glow=ctx.createRadialGradient(415,206,8,415,206,89);
+    glow.addColorStop(0,"rgba(255,182,89,"+hot+")");
+    glow.addColorStop(1,"rgba(255,110,55,0)");
+    rounded(325,116,186,133,10,glow);
+  }
+  rounded(365,213,101,20,9,"#cabbad","#9a8b7b");
+  ellipse(415,213,50,10,"#e8d8c6","#a49a87");
+  if(step===2||step===3&&p<=.17)ellipse(415,211,12,5,step===2&&p<.55?"#a88e72":"#e6d6aa");
+  rounded(319,79,49,15,4,hot>0?"#c36037":"#4d3e53");
+  text("Forno e coppella",420,346);
+  const complete=step===3&&p>=.91;
+  scale(570,complete?mass(title())+" g":"—",complete?2:0);
+  if(step===3&&p>.18&&p<.96){
+    const y=132,x=574;
+    rounded(x-32,y,64,76,8,"#edf7fb8f","#79738b");
+    rounded(x-29,y+32,58,40,5,"#b5d5dfb0");
+    ellipse(x,y,33,5,"#e7edf0","#79738b");
+    for(let i=0;i<4;i++)rounded(x+12,y+15+11*i,12,1,0,"#79738b");
+    text("Separazione Ag",x,y-15);
+    if(p>=.42&&p<=.66)ellipse(x,y+64,8,4,"#cd9c46");
+  }
+  if(step===3&&((p>.17&&p<.42)||(p>.66&&p<.91))){
+    const first=p<.42;
+    const j=first?clamp((p-.17)/.25):clamp((p-.66)/.25);
+    const x=(first?415:574)+(first?159:100)*j;
+    const y=(first?207:191)+(first?-13:32)*j-101*Math.sin(Math.PI*j);
+    ctx.beginPath();ctx.moveTo(x-10,y);ctx.lineTo(x-41,y-42);
+    ctx.lineTo(x-19,y-46);ctx.lineTo(x+10,y);ctx.strokeStyle="#596573";ctx.lineWidth=5;ctx.stroke();
+    ellipse(x,y+3,10,5,first?"#e6d6aa":"#edbc57");
+  }
+  text("Massa iniziale",141,346);text("Massa d’oro",674,346);
+}
+function draw(){
+  ctx.setTransform(2,0,0,2,0,0);
+  ctx.lineWidth=1.2;
+  ctx.fillStyle=gradient(0,0,0,380,[[0,"#eee8f1"],[.59,"#dad2e4"],[.592,"#c2b5cb"],[1,"#b4a2bf"]]);
+  ctx.fillRect(0,0,820,380);
+  rounded(24,21,772,180,16,"#ffffff29","#ffffff95");
+  rounded(0,224,820,3,0,"#ad9db9");
+  if(method===0)stone();
+  else if(method===1)solution();
+  else fire();
+}
+reset();
+</script>
+</body>
+</html>
