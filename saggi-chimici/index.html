@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saggi chimici · Laboratorio virtuale</title>
+<style>
+:root{color-scheme:light;--ink:#142c2b;--muted:#435d59;--line:#c9d8d1;--paper:#f0f5ef;--panel:#fff;--accent:#175748;--warm:#f6ead1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{width:min(1360px,100%);margin:auto;padding:30px clamp(14px,4vw,48px) 36px}
+header{margin-bottom:24px}
+h1,h2,p{margin:0}
+h1{font:500 clamp(2.7rem,6vw,4.7rem)/.98 Georgia,serif;letter-spacing:-.05em}
+header p{margin-top:12px;color:var(--muted)}
+h2{font-size:1.04rem;line-height:1.3}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:18px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px}
+.sidebar{padding:18px;display:grid;gap:14px}
+.saggi{display:grid;gap:7px}
+button,select{font:inherit}
+button,select{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:8px 11px}
+button{cursor:pointer;font-weight:650}
+button:hover:not(:disabled),select:hover{border-color:var(--accent);background:#e8f3ed}
+button:focus-visible,select:focus-visible{outline:3px solid #337cce;outline-offset:3px}
+button:disabled{opacity:.55;cursor:default}
+.saggi button{text-align:left}
+.saggi button[aria-pressed=true]{background:var(--accent);color:white;border-color:var(--accent)}
+label{font-weight:650}
+select{width:100%;margin-top:4px}
+.details{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:.92em}
+.details strong{display:block;color:var(--ink);margin-bottom:3px}
+.bench{overflow:hidden}
+.bench-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 18px;font-size:.92em;background:#fafcf9}
+.bench-head span{color:var(--muted);text-align:right}
+canvas{display:block;width:100%;height:auto;background:#ddeae1}
+.legend{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 22px;padding:6px 12px;color:var(--muted);font-size:.81rem;background:#edf3ee;text-align:center}
+.lesson{padding:14px 18px 17px}
+ol{display:grid;grid-template-columns:repeat(4,1fr);list-style:none;padding:0;margin:0 0 12px;gap:5px}
+li{border-top:3px solid var(--line);padding-top:4px;color:var(--muted);font-size:.82rem}
+li[aria-current=step]{border-color:var(--accent);color:var(--accent);font-weight:750}
+li.done{border-color:#6a9c8b;color:var(--ink)}
+.controls,.choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.primary{background:var(--accent);color:white;border-color:var(--accent)}
+.primary:hover:not(:disabled){background:#103e34}
+.status{min-height:3em}
+.result{margin-top:14px;padding:13px 14px;background:#edf5ee;border-radius:10px}
+.result p+p{margin-top:7px}
+.equation{font-family:Georgia,serif;font-size:1.1em}
+.feedback{margin-top:10px;font-weight:650}
+.note{margin-top:15px;font-size:.87rem;color:var(--muted)}
+[hidden]{display:none!important}
+@media(max-width:750px){main{padding-top:20px}.layout{grid-template-columns:1fr}.sidebar{gap:9px}.saggi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.bench-head,.lesson{padding-inline:10px}.controls button{font-size:.87rem}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Saggi chimici</h1>
+<p>Usa la pipetta, osserva le provette e confronta il campione con il controllo.</p>
+</header>
+<div class="layout">
+<aside class="panel sidebar" aria-label="Configurazione del saggio">
+<h2>Scegli il saggio</h2>
+<div class="saggi" id="saggi"></div>
+<label for="mode">Tipo di campione
+<select id="mode">
+<option value="positive">Campione positivo noto</option>
+<option value="negative">Campione negativo noto</option>
+<option value="unknown" selected>Campione incognito</option>
+</select>
+</label>
+<div class="details"><strong id="reagent"></strong><p id="target"></p></div>
+</aside>
+<section class="panel bench" aria-labelledby="test-title">
+<div class="bench-head"><h2 id="test-title"></h2><span id="bench-reagent"></span></div>
+<canvas id="bench" width="1640" height="760" role="img" aria-label="Banco virtuale con i recipienti del campione, del bianco e dello standard positivo, il flacone del reagente, le pipette e tre provette. Le osservazioni sono riportate sotto il banco."></canvas>
+<div class="legend"><span>1 · Campione</span><span>2 · Bianco (acqua)</span><span id="standard-legend"></span></div>
+<div class="lesson">
+<ol id="steps"><li>Banco pronto</li><li>Preparazione</li><li>Reagente</li><li>Osservazione</li></ol>
+<p id="status" class="status" role="status" aria-atomic="true"></p>
+<div class="controls">
+<button class="primary" id="next"></button><button id="auto"></button><button id="reset">Ricomincia</button>
+</div>
+<div id="result" class="result" hidden>
+<p id="observation"></p>
+<div id="quiz" hidden>
+<p>Come interpreti il risultato del campione?</p>
+<div class="choices"><button id="positive">Positivo</button><button id="negative">Negativo</button></div>
+<p class="feedback" id="feedback" role="status"></p>
+</div>
+<div id="reason" hidden>
+<p id="explanation"></p>
+<p id="equation" class="equation"></p>
+<p id="caveat"></p>
+</div>
+</div>
+</div>
+</section>
+</div>
+<p class="note">Simulazione qualitativa. I volumi e i tempi dell’animazione sono illustrativi.</p>
+</main>
+<script>
+"use strict";
+const tests = [
+  { title:"Amido", reagent:"Lugol", bottle:"LUGOL", standard:"Amido in dispersione", short:"Amido", target:"Segui il cambiamento di colore dopo l’aggiunta della soluzione di iodio e ioduro.",
+    drop:"#b97c22", blank:"#c49747", result:"#252c65", effect:"color",
+    yes:"La soluzione diventa blu scuro, quasi nera.", no:"La soluzione resta giallo-bruna.",
+    explanation:"La colorazione blu scuro è dovuta all’interazione delle specie dello iodio con l’amilosio dell’amido.",
+    caveat:"Il controllo mostra il colore del Lugol diluito." },
+  { title:"Ioni cloruro", reagent:"Nitrato d’argento", bottle:"AgNO₃", standard:"Soluzione di cloruro di sodio", short:"NaCl", target:"Cerca un precipitato bianco nel campione virtuale.",
+    drop:"#c9e6ef", blank:"#a8ccd7", result:"#edf6f5", effect:"solid",
+    yes:"Compare un intorbidimento bianco. Parte del solido si deposita sul fondo.", no:"La soluzione resta limpida.",
+    explanation:"Gli ioni argento reagiscono con gli ioni cloruro formando cloruro d’argento, poco solubile.",
+    equation:"Ag⁺(aq) + Cl⁻(aq) → AgCl(s)",
+    caveat:"In un campione reale altri ioni possono interferire. Qui il campione contiene solo le specie previste dal saggio." },
+  { title:"Carbonati", reagent:"Acido cloridrico diluito", bottle:"HCl", standard:"Soluzione di carbonato di sodio", short:"Na₂CO₃", target:"Osserva se si sviluppa un gas quando il campione viene acidificato.",
+    drop:"#c9e6ef", blank:"#a8ccd7", result:"#a8ccd7", effect:"gas",
+    yes:"Si sviluppano bolle di gas nel campione.", no:"La soluzione resta limpida e non si sviluppano bolle.",
+    explanation:"In questo campione gli ioni carbonato reagiscono con l’acido e liberano anidride carbonica.",
+    equation:"CO₃²⁻(aq) + 2 H⁺(aq) → CO₂(g) + H₂O(l)",
+    caveat:"Anche gli idrogenocarbonati liberano CO₂ in ambiente acido." },
+  { title:"Proteine", reagent:"Reattivo del biureto", bottle:"BIURETO", standard:"Soluzione di albumina", short:"Albumina", target:"Confronta il colore del campione con il blu del reattivo.",
+    drop:"#579fc5", blank:"#397da7", result:"#7945a1", effect:"color",
+    yes:"La soluzione vira al violetto.", no:"La soluzione resta blu.",
+    explanation:"In ambiente alcalino gli ioni rame(II) formano un complesso violetto con i legami peptidici del campione.",
+    caveat:"Il saggio può evidenziare anche peptidi con un numero sufficiente di legami peptidici." }
+];
+const $ = id => document.getElementById(id);
+const canvas = $("bench");
+const ctx = canvas.getContext("2d");
+const labels = [...$("steps").children];
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+let selected = 0, stage = 0, progress = 1, frame = 0, timer = 0, running = false, auto = false, unknown = false;
+const test = () => tests[selected];
+const hasAnalyte = () => $("mode").value === "unknown" ? unknown : $("mode").value === "positive";
+const descriptions = [
+  "Sul banco trovi i recipienti del campione, del bianco e dello standard positivo, oltre al flacone del reagente.",
+  "Tre pipette distinte trasferiscono il campione, l’acqua del bianco e lo standard positivo nelle rispettive provette.",
+  "La pipetta preleva il reagente dal suo flacone e deposita tre gocce in ciascuna provetta.",
+  "Confronta le provette. Cerca una variazione di colore, un precipitato o uno sviluppo di gas."
+];
+const actions = ["Prepara le provette", "Aggiungi il reagente", "Osserva le provette", "Saggio completato"];
+const messages = ["","Trasferimento dei liquidi nelle due provette…","Aggiunta del reagente goccia a goccia…","Confronto tra campione e controllo…"];
+function reset() {
+  cancelAnimationFrame(frame);
+  clearTimeout(timer);
+  stage = 0;
+  progress = 1;
+  running = auto = false;
+  unknown = Math.random() < .5;
+  $("feedback").textContent = "";
+  $("positive").disabled = $("negative").disabled = false;
+  $("test-title").textContent = "Saggio · " + test().title;
+  $("reagent").textContent = test().reagent;
+  $("bench-reagent").textContent = test().reagent;
+  $("target").textContent = test().target;
+  $("standard-legend").textContent = "3 · Standard positivo (" + test().standard.toLocaleLowerCase("it") + ")";
+  [...$("saggi").children].forEach((button, index) => button.setAttribute("aria-pressed", index === selected));
+  update();
+  draw(0);
+}
+function update() {
+  labels.forEach((label, index) => {
+    label.classList.toggle("done", index < stage);
+    if (index === stage) label.setAttribute("aria-current", "step");
+    else label.removeAttribute("aria-current");
+  });
+  $("status").textContent = running ? messages[stage] : descriptions[stage];
+  $("next").textContent = actions[stage];
+  $("next").disabled = running || auto || stage === 3;
+  $("auto").textContent = auto ? "Ferma dopo questo passaggio" : "Esegui tutti i passaggi";
+  $("auto").disabled = !auto && (running || stage === 3);
+  const completed = stage === 3 && !running;
+  $("result").hidden = !completed;
+  if (completed) {
+    const quiz = $("mode").value === "unknown";
+    $("quiz").hidden = !quiz;
+    $("reason").hidden = quiz;
+    const t = test();
+    $("observation").textContent = "Campione · " + (hasAnalyte() ? t.yes : t.no) + " Bianco · " + t.no + " Standard positivo · " + t.yes;
+    $("explanation").textContent = (hasAnalyte() ? "Esito positivo. " : "Esito negativo nelle condizioni simulate. ") + t.explanation;
+    $("equation").hidden = !t.equation;
+    $("equation").textContent = t.equation || "";
+    $("caveat").textContent = t.caveat;
+  }
+}
+function advance() {
+  if (running || stage === 3) return;
+  stage++;
+  progress = 0;
+  running = true;
+  update();
+  const duration = reduced.matches ? 35 : [0,6900,6300,1700][stage];
+  const start = performance.now();
+  function tick(now) {
+    progress = Math.min(1, (now - start) / duration);
+    draw(now);
+    if (progress < 1) {
+      frame = requestAnimationFrame(tick);
+      return;
+    }
+    running = false;
+    if (stage === 3) auto = false;
+    update();
+    if (auto) timer = setTimeout(advance, 550);
+    if (stage === 3 && test().effect === "gas" && !reduced.matches) {
+      const end = now + 2800;
+      function settle(time) {
+        draw(time, Math.max(0, (end - time) / 2800));
+        if (time < end) frame = requestAnimationFrame(settle);
+      }
+      frame = requestAnimationFrame(settle);
+    }
+  }
+  frame = requestAnimationFrame(tick);
+}
+function answer(guess) {
+  const correct = guess === hasAnalyte();
+  $("feedback").textContent = correct ? "Interpretazione corretta." : "Rivedi il confronto con il bianco e lo standard positivo. L’esito atteso è " + (hasAnalyte() ? "positivo." : "negativo.");
+  $("reason").hidden = false;
+  $("positive").disabled = $("negative").disabled = true;
+}
+tests.forEach(({title}, index) => {
+  const button = document.createElement("button");
+  button.textContent = title;
+  button.addEventListener("click", () => { selected = index; reset(); });
+  $("saggi").append(button);
+});
+$("next").addEventListener("click", advance);
+$("auto").addEventListener("click", () => {
+  if (auto) { auto = false; clearTimeout(timer); update(); return; }
+  auto = true;
+  advance();
+});
+$("reset").addEventListener("click", reset);
+$("mode").addEventListener("change", reset);
+$("positive").addEventListener("click", () => answer(true));
+$("negative").addEventListener("click", () => answer(false));
+
+function rounded(x,y,w,h,r,fill,stroke) {
+  ctx.beginPath();
+  ctx.roundRect(x,y,w,h,r);
+  if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+  if (stroke) { ctx.strokeStyle = stroke; ctx.stroke(); }
+}
+function ellipse(x,y,rx,ry,fill,stroke) {
+  ctx.beginPath();
+  ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);
+  if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+  if (stroke) { ctx.strokeStyle = stroke; ctx.stroke(); }
+}
+function gradient(x,y,x2,y2,stops) {
+  const g = ctx.createLinearGradient(x,y,x2,y2);
+  stops.forEach(([p,color]) => g.addColorStop(p,color));
+  return g;
+}
+function caption(value,x,y,color="#1b3c35",size=15) {
+  ctx.font = "700 " + size + "px system-ui";
+  ctx.textAlign = "center";
+  ctx.fillStyle = color;
+  ctx.fillText(value,x,y);
+}
+function pipette(x,y,angle,color,charged) {
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.rotate(angle);
+  const glass = gradient(-7,0,7,0,[[0,"#93b7b6"],[.28,"#f4fcfe"],[.59,"#d1e6e5"],[1,"#749a9b"]]);
+  ctx.beginPath();
+  ctx.moveTo(-7,-94); ctx.lineTo(7,-94); ctx.lineTo(7,-28); ctx.lineTo(2,-9);
+  ctx.lineTo(2,0); ctx.lineTo(-2,0); ctx.lineTo(-2,-9); ctx.lineTo(-7,-28); ctx.closePath();
+  ctx.fillStyle = glass; ctx.fill(); ctx.strokeStyle = "#628987"; ctx.stroke();
+  if (charged) {
+    rounded(-3,-74,6,47,3,color);
+    rounded(-1,-30,2,27,1,color);
+  }
+  for (let i=0;i<5;i++) rounded(1,-34-i*9,4,1,0,"#567f7c");
+  rounded(-9,-94,18,9,3,"#2c6660");
+  rounded(-11,-120,22,29,9,gradient(-11,0,11,0,[[0,"#144842"],[.35,"#42837a"],[1,"#194a45"]]));
+  ctx.restore();
+}
+function bottle(t) {
+  ellipse(133,307,59,11,"#305a4830");
+  rounded(106,167,54,33,5,"#5c7768","#243e35");
+  rounded(104,158,58,18,4,gradient(104,0,162,0,[[0,"#173e36"],[.5,"#477369"],[1,"#1d4139"]]));
+  for(let i=0;i<11;i++) rounded(109+i*4.8,161,1,11,0,"#82a99b64");
+  rounded(90,187,86,116,17,gradient(90,0,176,0,[[0,"#4c3525"],[.22,"#916238"],[.48,"#ae7646"],[1,"#4f3626"]]),"#66462f");
+  rounded(94,199,5,85,2,"#f8cb8a50");
+  rounded(94,222,78,43,4,"#fff4d8");
+  caption(t.bottle,133,249,"#443324",14);
+}
+function tube(x,level,added,positive,time,gas) {
+  const t = test(), top = 153, bottom = 309;
+  const reacts = added > 0 && positive;
+  const color = reacts ? t.result : added > 0 ? t.blank : "#a8ccd7";
+  function outline() {
+    ctx.beginPath();
+    ctx.moveTo(x-25,top);ctx.lineTo(x-25,bottom-24);
+    ctx.bezierCurveTo(x-25,bottom+9,x+25,bottom+9,x+25,bottom-24);
+    ctx.lineTo(x+25,top);ctx.closePath();
+  }
+  outline();
+  ctx.fillStyle = gradient(x-25,0,x+25,0,[[0,"#a4c4bf"],[.19,"#edf7f4"],[.59,"#d2e8e080"],[1,"#91b6b180"]]);
+  ctx.fill();
+  if (level > 0) {
+    ctx.save();ctx.clip();
+    const surface = bottom - level;
+    ctx.fillStyle = gradient(x-25,0,x+25,0,[[0,"#3d7371"],[.23,color],[.8,color],[1,"#739397"]]);
+    ctx.fillRect(x-25,surface,50,level+6);
+    ellipse(x,surface,25,5,color,"#f4feff96");
+    if (reacts && t.effect === "solid") {
+      for (let i=0;i<33;i++){
+        const px = x-22 + ((i*23)%45), py = surface+5+((i*37)%57);
+        ellipse(px,py,1.3+i%3*.55,1.1+i%3*.47,"#fff");
+      }
+      ellipse(x,302,18,6,"#fff");
+    }
+    if (reacts && t.effect === "gas" && gas > 0) {
+      for (let i=0;i<Math.ceil(13*gas);i++){
+        const offset = ((time*(.041+i%3*.017)+i*13)%Math.max(1,level-8));
+        ellipse(x-16+(i*29)%33,299-offset,2+i%4,2+i%4,"#f3ffff5f","#fbffff");
+      }
+    }
+    ctx.restore();
+  }
+  outline();ctx.strokeStyle="#65918c";ctx.stroke();
+  rounded(x-18,top+9,4,123,2,"#ffffff95");
+  rounded(x+16,top+10,2,110,1,"#eefbfad0");
+  ellipse(x,top,29,7,"#d9ece7","#608e86");
+  ellipse(x,top,23,4,"#93b6ad","#e8f6f1");
+}
+const clamp = value => Math.max(0,Math.min(1,value));
+const vessels = [57,147,237];
+const tubeSlots = [457,586,715];
+const reagentX = 332;
+function transfer(slot) {
+  return clamp(progress*3-slot);
+}
+function sampleVessel(x,label,detail,mark,level) {
+  ellipse(x,307,37,8,"#26493829");
+  rounded(x-35,217,70,83,10,"#f8fffc92","#61837b");
+  const surface=260+(1-level)*24;
+  rounded(x-32,surface,64,296-surface,5,"#b2d8e0");
+  ellipse(x,surface,32,5,"#cfe8ed","#ffffffe0");
+  rounded(x-27,234,3,44,2,"#ffffffbc");
+  ellipse(x,218,36,7,"#daeee8","#61837b");
+  ellipse(x,218,30,4,"#9cbcb6","#eefaf8");
+  rounded(x-29,245,58,21,4,"#fcf9e9");
+  caption(mark,x,260,"#304f48",13);
+  caption(label,x,327,"#1b3c35",13);
+  caption(detail,x,347,"#435d59",11);
+}
+function reagentBottle(open) {
+  if(open){
+    ellipse(reagentX,307,35,7,"#305a4830");
+    rounded(reagentX-28,222,56,79,10,"#855735","#533823");
+    rounded(reagentX-16,211,32,16,5,"#916238","#593923");
+    ellipse(reagentX,212,16,4,"#4f3626","#b48054");
+    rounded(reagentX-24,252,48,22,4,"#fff4d8");
+    caption(test().bottle,reagentX,267,"#443324",11);
+  }else{
+    ctx.save();ctx.translate(reagentX-.70*133,301-.70*301);ctx.scale(.70,.70);
+    bottle(test());ctx.restore();
+  }
+  caption("Reagente",reagentX,327,"#1b3c35",13);
+  caption(test().reagent,reagentX,347,"#435d59",10);
+}
+function transferPipette(slot,local){
+  const dispensing=stage===2;
+  const source=dispensing?reagentX:vessels[slot];
+  const destination=tubeSlots[slot];
+  const lift=clamp((local-.22)/.17);
+  const slide=clamp((local-.39)/.22);
+  const smooth=slide*slide*(3-2*slide);
+  const lower=clamp((local-.61)/.12);
+  const pickup=dispensing?233:269;
+  const tip=local<.22?180+(pickup-180)*clamp(local/.15)
+    : pickup+(125-pickup)*lift+7*lower;
+  const x=source+(destination-source)*smooth;
+  const color=dispensing?test().drop:"#83b7c8";
+  pipette(x,tip,0,color,local>=.15&&local<.95);
+  if(local>=.73&&local<.98){
+    const drops=dispensing?3:2;
+    const phase=((local-.73)/.25*drops)%1;
+    const range=dispensing?98:162-72*clamp((local-.75)/.22);
+    ellipse(x,tip+6+phase*range,3.8,5,color,"#ffffff80");
+  }
+}
+function draw(time,gas=1) {
+  ctx.setTransform(2,0,0,2,0,0);
+  ctx.clearRect(0,0,820,380);
+  ctx.lineWidth = 1.2;
+  ctx.fillStyle = gradient(0,0,0,380,[[0,"#e4efe5"],[.6,"#c9ded1"],[.601,"#bdcfc2"],[1,"#a4bcae"]]);
+  ctx.fillRect(0,0,820,380);
+  rounded(0,225,820,4,0,"#839d8b63");
+  rounded(25,27,770,165,18,"#f5fff32f","#fff8");
+  const unknownMode=$("mode").value==="unknown";
+  const labels=[unknownMode?"Incognito":"Campione","Bianco","Standard +"];
+  const details=[unknownMode?"Da analizzare":"Campione noto","Acqua",test().short];
+  const marks=["1","H₂O",test().short];
+  vessels.forEach((x,index)=>{
+    const removed=stage>1?1:stage===1?clamp((transfer(index)-.15)/.13):0;
+    sampleVessel(x,labels[index],details[index],marks[index],1-.48*removed);
+  });
+  reagentBottle(stage===2&&progress<1);
+  ellipse(588,328,202,15,"#244c4031");
+  rounded(395,198,385,20,7,"#7da394","#45695b");
+  rounded(408,216,15,97,5,"#486c60");
+  rounded(751,216,15,97,5,"#486c60");
+  tubeSlots.forEach((x,index)=>{
+    const local=transfer(index);
+    const filled=stage>1?1:stage===1?clamp((local-.75)/.22):0;
+    const added=stage>2?1:stage===2?clamp((local-.78)/.21):0;
+    tube(x,filled*72+added*7,added,index===2||(index===0&&hasAnalyte()),time,gas);
+  });
+  rounded(395,309,385,18,7,gradient(0,309,0,327,[[0,"#6e9a87"],[1,"#3d6859"]]),"#3d6859");
+  tubeSlots.forEach((x,index)=>caption((index+1)+" · "+labels[index],x,351,"#1b3c35",14));
+  if((stage===1||stage===2)&&progress<1){
+    const slot=Math.floor(progress*3);
+    transferPipette(slot,transfer(slot));
+  } else {
+    vessels.forEach(x=>pipette(x+27,155,1.39,"#83b7c8",false));
+    pipette(reagentX+27,111,1.39,test().drop,false);
+  }
+}
+reset();
+</script>
+</body>
+</html>
