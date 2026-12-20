@@ -6,7 +6,7 @@
 <title>Missione Cromatografia</title>
 <link rel="stylesheet" href="stile.css?v=colonne-ioni-1">
 <script defer src="lib/modello.js"></script>
-<script defer src="lib/visivi.js"></script>
+<script defer src="lib/visivi.js?v=diagnostica-1"></script>
 <script defer src="livelli/carta.js"></script>
 <script defer src="livelli/planare-visivi.js"></script>
 <script defer src="livelli/colonna.js"></script>
@@ -22,7 +22,8 @@
 <script defer src="lib/animazione-dettagli.js"></script>
 <script defer src="lib/schede-componenti.js?v=colonne-ioni-1"></script>
 <script defer src="lib/vista-fisica.js?v=colonne-ioni-1"></script>
-<script defer src="lib/banco.js?v=colonne-ioni-1"></script>
+<script defer src="lib/imprevisti.js?v=diagnostica-1"></script>
+<script defer src="lib/banco.js?v=diagnostica-1"></script>
 </head>
 <body>
 <header class="banner">
@@ -123,6 +124,12 @@
         <label id="asse-colonna-wrap" hidden>Asse del cromatogramma
           <select id="asse-colonna"><option value="volume">Volume di eluizione (mL)</option><option value="time">Tempo di corsa (min)</option></select>
         </label>
+        <details id="imprevisti" class="scheda-metodo" hidden>
+          <summary>Imprevisti e diagnosi</summary>
+          <label>Imprevisto didattico <select id="scenario-corsa"></select></label>
+          <p>Avvia il campione dal comando principale. Per verificare l’origine del segnale, esegui anche un bianco con lo stesso metodo. Usa Salva A e Salva B per sovrapporre le tracce.</p>
+          <button id="avvia-bianco" type="button">Avvia bianco</button>
+        </details>
         <div id="grafico-wrap"><canvas id="grafico" role="img"></canvas></div>
         <div id="dati"></div>
         <details id="efficienza"><summary>Efficienza e formule</summary><div id="eff-corpo"><canvas id="curva" role="img"></canvas><div id="formule"></div></div></details>
@@ -158,6 +165,6 @@
     <button type="button" id="vai-controllo-dettaglio">Vai ai comandi</button>
   </div>
 </dialog>
-<footer><strong>Versione 17</strong> · Modello didattico · Le corse simulano tendenze e risultati riproducibili. I valori appartengono agli strumenti virtuali.</footer>
+<footer><strong>Versione 18</strong> · Modello didattico · Le corse simulano tendenze e risultati riproducibili. I valori appartengono agli strumenti virtuali.</footer>
 </body>
 </html>
