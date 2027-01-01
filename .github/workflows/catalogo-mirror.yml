@@ -1,0 +1,34 @@
+name: Sincronizza catalogo didattico pubblico
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/catalogo-mirror.yml'
+      - 'catalogo-sync/**'
+  schedule:
+    - cron: '25 6,18 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: catalogo-mirror
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Sincronizza le risorse pubbliche
+        run: python3 catalogo-sync/sync.py --output catalogo
+      - name: Aggiorna la replica senza modificare gli altri simulatori
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- catalogo
+          if ! git diff --cached --quiet; then
+            git commit -m 'Sincronizza il catalogo didattico pubblico'
+            git push origin HEAD:main
+          fi
