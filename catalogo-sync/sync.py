@@ -53,6 +53,9 @@ def adapt(text,path):
     text=text.replace(ORIGIN+'/attivita/',PREFIX+'attivita/').replace(ORIGIN+'/assets/',PREFIX+'assets/').replace(ORIGIN+'/PFI/',PREFIX+'PFI/').replace(ORIGIN+'/legami-e-parole/',PREFIX+'legami-e-parole/')
     text=re.sub(r'''(href\s*=\s*["'])/(?:index\.html)?(["'])''',lambda m:m.group(1)+PREFIX+m.group(2),text)
     text=re.sub(r'''(href\s*=\s*["'])/(#[^"']+)(["'])''',lambda m:m.group(1)+PREFIX+m.group(2)+m.group(3),text)
+    # Il contenitore dei laboratori usa una navigazione JavaScript per i ritorni dal banco iframe.
+    if path=='attivita/chimica/simulazioni-r41/index.html':
+        text=text.replace("location.href=h==='../../../'?'/#analitica-strumentale':h;", "location.href=h==='../../../'?'"+PREFIX+"#analitica-strumentale':'"+PREFIX+"'+h.slice(1);")
     if path=='attivita/chimica/laboratorio-qualitativa/download/Laboratorio_Analisi_Qualitativa.html':
         text=text.replace('href="../../../" id="catalog"','href="../../../../" id="catalog"')
     if path=='index.html':
