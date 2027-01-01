@@ -119,32 +119,6 @@
     "legami-e-parole/percorso_didattico.html"
   ],
   "failed": {
-    "PFI/_csv.zip": "HTTP Error 404: Not Found",
-    "PFI/beta/_csv.zip": "HTTP Error 404: Not Found",
-    "attivita/chimica/guida/index.html": "HTTP Error 404: Not Found",
-    "attivita/chimica/index.html": "HTTP Error 404: Not Found",
-    "attivita/chimica/laboratorio-qualitativa/Relazione_Analisi_Qualitativa.json": "HTTP Error 404: Not Found",
-    "attivita/chimica/laboratorio-qualitativa/download/Relazione_Analisi_Qualitativa.json": "HTTP Error 404: Not Found",
-    "attivita/chimica/libreria/index.html": "HTTP Error 404: Not Found",
-    "attivita/chimica/simulazioni-r41/Laboratorio_Identificazione_Organica.html": "HTTP Error 404: Not Found",
-    "attivita/chimica/simulazioni-r41/Relazione_Analisi_Qualitativa.json": "HTTP Error 404: Not Found",
-    "attivita/chimica/simulazioni-r41/_Organica.html": "HTTP Error 404: Not Found",
-    "attivita/chimica/simulazioni-r41/bibliografia.html": "HTTP Error 404: Not Found",
-    "attivita/chimica/simulazioni-r41/download/Laboratorio_Analisi_Qualitativa.html": "HTTP Error 404: Not Found",
-    "attivita/chimica/simulazioni-r41/guida.html": "HTTP Error 404: Not Found",
-    "attivita/chimica/simulazioni-r41/rotazionale.html": "HTTP Error 404: Not Found",
-    "attivita/chimica/simulazioni-r41/vibro-rotazionale.html": "HTTP Error 404: Not Found",
-    "attivita/docenti/Documento_dimostrativo.pdf": "HTTP Error 404: Not Found",
-    "attivita/docenti/Report_analisi.html": "HTTP Error 404: Not Found",
-    "attivita/docenti/Scheda_interperiodale_offline.html": "HTTP Error 404: Not Found",
-    "attivita/docenti/examples/PDF.js/web/viewer.html": "HTTP Error 404: Not Found",
-    "attivita/docenti/file.pdf": "HTTP Error 404: Not Found",
-    "attivita/docenti/generated.pdf": "HTTP Error 404: Not Found",
-    "attivita/docenti/progetto.json": "HTTP Error 404: Not Found",
-    "attivita/docenti/progetto_scheda.json": "HTTP Error 404: Not Found",
-    "attivita/docenti/scheda_compilata.html": "HTTP Error 404: Not Found",
-    "attivita/index.html": "HTTP Error 404: Not Found",
-    "legami-e-parole/Legami_e_Parole_Gioco_Merola_e_Di_Marco.html": "HTTP Error 404: Not Found",
-    "legami-e-parole/Revisione_soluzioni_valenza.json": "HTTP Error 404: Not Found"
+    "attivita/index.html": "HTTP Error 404: Not Found"
   }
 }
