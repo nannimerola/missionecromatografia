@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="it">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>O₂ · Banco a ganci</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf1fc;color:#182343;font:16px/1.5 system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:clamp(14px,4vw,36px)}h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.05;letter-spacing:-.04em;margin:.15em 0}
+h2{font-size:1.2rem;margin:0}.card{background:white;border:1px solid #b8c6e7;border-radius:18px;padding:clamp(12px,3vw,24px);margin:14px 0}
+button,select{font:inherit;color:inherit;background:#fff;border:1px solid #6376a6;border-radius:9px;padding:8px 10px}button{cursor:pointer}button:disabled{cursor:default;opacity:.55}button:focus-visible,select:focus-visible{outline:3px solid #375ad6;outline-offset:3px}
+.primary{background:#263e9c;color:white}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.board{display:grid;grid-template-columns:minmax(46px,.75fr) minmax(90px,2fr) minmax(46px,.75fr);grid-template-rows:64px 64px;align-items:stretch;gap:6px;background:#e4eafa;border-radius:14px;padding:12px;margin:14px 0}
+.atom{position:relative;display:grid;place-items:center;grid-row:span 2;border-radius:22px;background:#253568;color:white;font-size:2rem;font-weight:bold}
+.atom::before,.atom::after{content:"";position:absolute;width:16px;height:18px;border:4px solid #253568;top:25px;background:#e4eafa}
+.atom::after{top:95px}.left::before,.left::after{right:-12px;border-radius:0 9px 9px 0}.right::before,.right::after{left:-12px;border-radius:9px 0 0 9px}
+.slot{z-index:1;margin:7px 2px;border:2px dashed #6376a6;background:#f7f9ff;min-width:0;padding:4px}.slot[data-filled=true]{border:0;background:transparent}.slot[data-hover=true]{outline:3px solid #375ad6}
+.bar{position:relative;display:block;height:15px;background:#465ed3;border:2px solid #243b9a;border-radius:8px;margin:0 8px}
+.bar::before,.bar::after{content:"";position:absolute;top:-9px;width:14px;height:19px;border:4px solid #465ed3;border-bottom:0;border-radius:9px 9px 0 0}.bar::before{left:-9px}.bar::after{right:-9px}
+.stock{border:2px solid #465ed3;color:#263e9c;font-weight:700}.stock[aria-pressed=true]{background:#263e9c;color:white}
+#status,#result{min-height:1.5em}label{display:block;margin:8px 0}.lewis{font:700 1.6rem/1.05 system-ui;display:flex;align-items:center;gap:12px;width:max-content;margin:12px 0}.oxygen{display:grid;justify-items:center}.oxygen small{font-size:1rem}
+[hidden]{display:none!important}
+</style>
+<main>
+<header><h1>O₂ · Banco a ganci</h1><p>Collega i due atomi di ossigeno. Ogni ponte rappresenta <strong>una coppia di elettroni condivisa</strong>.</p></header>
+<section class="card" aria-labelledby="bench">
+<h2 id="bench">Costruisci il legame</h2>
+<p>Trascina un ponte in una sede libera oppure seleziona il ponte e poi tocca la sede. Tocca un ponte inserito per sganciarlo.</p>
+<div class="row"><button id="stock" class="stock" draggable="true" aria-pressed="false">Seleziona un ponte</button><span id="remaining"></span></div>
+<div class="board" aria-label="Due atomi di ossigeno con due sedi per i ponti">
+<div class="atom left" aria-label="Ossigeno a sinistra" style="grid-column:1;grid-row:1 / 3">O</div>
+<button class="slot" data-slot="0" style="grid-column:2;grid-row:1"></button>
+<button class="slot" data-slot="1" style="grid-column:2;grid-row:2"></button>
+<div class="atom right" aria-label="Ossigeno a destra" style="grid-column:3;grid-row:1 / 3">O</div>
+</div>
+<p id="status" role="status"></p>
+<div class="row"><button type="button" id="check" class="primary">Verifica il modello</button><button type="button" id="reset">Sgancia tutto</button></div>
+</section>
+<section class="card" id="followup" hidden aria-labelledby="followTitle">
+<h2 id="followTitle" tabindex="-1">Dal banco alla struttura di Lewis</h2>
+<div class="lewis" role="img" aria-label="O doppio legame O, con due doppietti solitari su ciascun ossigeno">
+<span class="oxygen"><small>••</small>O<small>••</small></span><span>=</span><span class="oxygen"><small>••</small>O<small>••</small></span>
+</div>
+<p>I due ponti corrispondono alle due linee. Su ciascun O rimangono due doppietti solitari.</p>
+<form id="quiz">
+<label>Per ciascun O, quanti atomi sono legati direttamente?
+<select id="neighbors" required><option value="">Scegli</option><option>1</option><option>2</option><option>4</option></select></label>
+<label>Quante coppie condivide con quel vicino?
+<select id="pairs" required><option value="">Scegli</option><option>1</option><option>2</option><option>4</option></select></label>
+<button id="quizCheck" class="primary">Controlla la risposta</button>
+</form><p id="result" role="status"></p>
+</section>
+</main>
+<script>
+'use strict';
+const get = id => document.getElementById(id);
+const slots = [...document.querySelectorAll('.slot')];
+const filled = new Set();
+let selected = false;
+const dragType = 'application/x-ponte-o2';
+
+function render(message) {
+  const free = slots.length - filled.size;
+  get('stock').disabled = free === 0;
+  get('stock').draggable = free > 0;
+  get('stock').setAttribute('aria-pressed',selected);
+  get('remaining').textContent = free === 1 ? '1 ponte disponibile' : free + ' ponti disponibili';
+  slots.forEach((slot,i) => {
+    const occupied = filled.has(i);
+    slot.dataset.filled = occupied;
+    const name = i === 0 ? 'Sede superiore' : 'Sede inferiore';
+    slot.setAttribute('aria-label',name + (occupied ? ', sgancia il ponte' : ', inserisci un ponte'));
+    slot.innerHTML = occupied ? '<span class="bar" aria-hidden="true"></span>' : 'Sede libera';
+  });
+  get('status').textContent = message;
+}
+
+function hideResult() {
+  get('followup').hidden = true;
+  get('quiz').reset();
+  get('result').textContent = '';
+}
+
+function attach(i) {
+  if (filled.has(i)) return;
+  filled.add(i);
+  selected = false;
+  hideResult();
+  render(filled.size === 1 ? 'Una coppia condivisa. Rimane una sede libera.' : 'Due coppie condivise tra gli stessi due atomi.');
+  slots[i].focus();
+}
+
+get('stock').onclick = () => {
+  selected = !selected;
+  render(selected ? 'Ponte selezionato. Tocca una sede libera.' : 'Selezione annullata.');
+};
+get('stock').ondragstart = event => {
+  event.dataTransfer.setData(dragType,'ponte');
+  event.dataTransfer.effectAllowed = 'copy';
+};
+slots.forEach((slot,i) => {
+  slot.onclick = () => {
+    if (filled.delete(i)) {
+      hideResult();
+      render('Ponte sganciato.');
+    } else if (selected) {
+      attach(i);
+    } else {
+      render('Prima seleziona un ponte, oppure trascinalo qui.');
+    }
+  };
+  slot.ondragover = event => {
+    if (filled.has(i) || !event.dataTransfer.types.includes(dragType)) return;
+    event.preventDefault();
+    event.dataTransfer.dropEffect = 'copy';
+    slot.dataset.hover = true;
+  };
+  slot.ondragleave = () => {delete slot.dataset.hover;};
+  slot.ondrop = event => {
+    event.preventDefault();
+    delete slot.dataset.hover;
+    if (event.dataTransfer.getData(dragType) === 'ponte') attach(i);
+  };
+});
+get('check').onclick = () => {
+  if (filled.size < 2) {
+    render('Quante coppie servono per completare il doppio legame di O₂?');
+    return;
+  }
+  render('Modello corretto. Hai costruito O₂.');
+  get('followup').hidden = false;
+  get('followTitle').focus();
+};
+get('quiz').onsubmit = event => {
+  event.preventDefault();
+  const neighbor = get('neighbors').value;
+  const pairs = get('pairs').value;
+  let message = 'Esatto. Ciascun O ha un solo vicino e condivide con lui due coppie di elettroni.';
+  if (neighbor !== '1') message = 'Parti da un O e conta gli altri simboli O a cui è collegato.';
+  else if (pairs !== '2') message = 'Conta i ponti tra i due atomi. Ciascuno indica una coppia.';
+  get('result').textContent = message;
+};
+get('reset').onclick = () => {
+  filled.clear();
+  selected = false;
+  hideResult();
+  render('Banco pronto per un nuovo tentativo.');
+  get('stock').focus();
+};
+render('Le due sedi sono libere.');
+</script>
+</html>

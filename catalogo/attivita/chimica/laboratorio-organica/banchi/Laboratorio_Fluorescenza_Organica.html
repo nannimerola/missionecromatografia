@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spettrofluorimetria · Laboratorio di analisi organica</title>
+<style>
+:root{--ink:#172b30;--muted:#425861;--paper:#eef3f6;--line:#cbd9de;--accent:#185d76}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,sans-serif}a{color:var(--accent);text-underline-offset:.2em}h1,h2,h3,p{margin:0}h1{font:500 clamp(2.8rem,6vw,4.7rem)/1 Georgia,serif;letter-spacing:-.05em}h2{font-size:1.2rem}h3{font-size:1rem}p+p{margin-top:7px}.wrap{width:min(1280px,100% - 32px);margin:auto}header{background:#173449;color:white;padding:23px 0 30px}header a{color:#d8f3ff}header nav,.toolbar,.tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header nav{justify-content:space-between;margin-bottom:25px}header p{color:#cfe3ed;margin-top:12px}.tabs{margin:15px 0}.layout{display:grid;grid-template-columns:minmax(245px,295px) minmax(0,1fr);gap:14px;align-items:start}.stack{display:grid;gap:14px;min-width:0}.card{padding:15px;border:1px solid var(--line);border-radius:11px;background:white;min-width:0}.card h2{margin-bottom:8px}.fields{display:grid;gap:8px;margin:9px 0}.fields label{display:grid;gap:3px;font-size:.88rem;font-weight:650}.fields :is(input,select){width:100%;min-width:0}select,input,button{font:inherit;color:inherit}button,select,input:not([type=checkbox]){background:white;border:1px solid #9bb4c0;border-radius:6px;min-height:36px;padding:4px 8px}button{cursor:pointer}button[aria-pressed=true],.primary{background:var(--accent);color:white;border-color:var(--accent)}button:disabled{opacity:.55;cursor:default}:focus-visible{outline:3px solid #b65b23;outline-offset:2px}.toolbar{margin:9px 0}.toolbar>*{max-width:100%}.note{background:#e2f0f7;padding:8px;border-left:3px solid var(--accent);margin-top:8px}.note[data-error=true]{background:#ffede7;border-color:#a43830;color:#78271f}.muted,small{font-size:.87rem;color:var(--muted)}[hidden]{display:none!important}.plot{display:block;width:100%;height:330px;touch-action:pan-y}.table{overflow:auto}table{border-collapse:collapse;width:100%;font-size:.88rem}th,td{text-align:left;padding:5px;border-bottom:1px solid var(--line)}th{background:#e8f1f5}.flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.flow li{position:relative;min-width:0}.flow li:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:7px;color:var(--accent)}.flow button{width:100%;overflow-wrap:anywhere;font-size:.82rem}.cutaway{display:block;width:100%;background:#edf4f7;border-radius:8px}.guide{margin:15px 0}.guide h3{margin-top:10px}footer{margin:15px 0;font-size:.87rem;color:var(--muted)}@media(max-width:740px){.layout{grid-template-columns:1fr}.plot{height:275px}.card{padding:12px}.flow{grid-template-columns:1fr;gap:8px}.flow li:not(:last-child)::after{content:"↓";top:auto;bottom:-13px;right:9px}.flow button{text-align:left}}
+
+[hidden]{display:none!important}.warning{color:#982d21;background:#fff0ed}.cal{display:block;width:100%;height:195px}.bench-physical,.bench-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.bench-physical{padding:14px;background:#dbe5ed;border:1px solid #aebfce;border-radius:12px}.bench-physical svg{display:block;width:min(60px,100%);height:54px;margin:auto}.bench-physical button{min-width:0;background:#f7fbff}.bench-physical button[aria-pressed=true],.bench-flow button[aria-pressed=true]{background:#d2edfb;color:#12344b}.plot{touch-action:pan-y}@media(max-width:520px){.bench-physical,.bench-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}.bench-physical,.bench-flow{grid-template-columns:repeat(auto-fit,minmax(112px,1fr))}.component-icon{display:block;color:#176480;font:34px/1.2 system-ui;margin-bottom:8px}.table{overflow:auto}#calRows,#answer,#result{margin-block:8px}#chart{cursor:crosshair}.fields input{width:100%;font:inherit;padding:8px;border:1px solid #aebfce;border-radius:8px}header a[aria-current=page]{font-weight:750}header nav span{display:flex;flex-wrap:wrap;gap:4px 11px}#context{margin-bottom:10px}</style></head>
+<body><nav aria-label="Menu del laboratorio" style="display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem 1rem;padding:.65rem 1rem;background:#edf5ee;color:#132d29;border-bottom:1px solid #d3ddd7"><a style="color:inherit" href="../index.html">Laboratorio</a><a style="color:inherit" href="../guida/index.html">Guida all’uso</a><a style="color:inherit" href="../libreria/index.html">Libreria e fonti</a><a style="color:inherit" href="../identificazione/index.html">Identificazione integrata</a></nav><header><div class="wrap"><nav aria-label="Percorso di analisi organica"><strong>Laboratorio di analisi organica</strong><span><a href="Laboratorio_FTIR_Organica.html">IR/FTIR</a><a href="Laboratorio_Raman_Organica.html">Raman</a><a href="Laboratorio_NMR_Organica.html">NMR</a><a href="Laboratorio_MS_Organica.html">MS</a><a href="Laboratorio_UVVis_Organica.html">UV-Vis</a><a href="Laboratorio_Fluorescenza_Organica.html" aria-current="page">Fluorescenza</a><a href="Laboratorio_Polarimetria_Organica.html">Polarimetria</a><a href="#guida">Guida e fonti</a></span></nav><h1>Spettrofluorimetria</h1><p>Confronta eccitazione ed emissione e dosa la chinina in un’acqua tonica simulata.</p></div></header>
+<main class="wrap"><div class="layout"><aside class="card"><h2>Campione e acquisizione</h2><div class="fields"><label>Campione <select id="sample"></select></label><label>Modalità <select id="mode"><option value="em">Emissione</option><option value="ex">Eccitazione</option></select></label><label id="fixedLabel"><span id="fixedName">Eccitazione fissa (nm)</span><input id="fixed" type="number" min="250" max="700" step="1"></label><label>Intervallo della scansione <select id="region"><option value="auto">Adatto al campione</option><option value="all">250–750 nm</option></select></label><label>Fenditure EX ed EM (nm) <select id="slit"><option>1.5</option><option>2.5</option><option selected>5</option><option>10</option><option>20</option></select></label><label>Diluizione <select id="dil"><option>1</option><option>5</option><option>10</option><option selected>50</option><option>100</option></select></label></div><div class="toolbar"><button id="blank">Misura fondo</button><button id="read" class="primary">Acquisisci spettro</button></div><p id="status" class="note" role="status"></p></aside>
+<div class="stack"><section class="card"><h2>Spettro simulato</h2><p id="context" class="muted"></p><canvas id="chart" class="plot" role="img" aria-label="Intensità di fluorescenza in funzione della lunghezza d’onda"></canvas><p id="result" aria-live="polite"></p><p id="legend" class="muted"></p><p id="point" class="muted">Clicca sul grafico per leggere un punto.</p><div class="toolbar"><button id="csv">Esporta CSV</button></div></section>
+<section class="card"><h2>Taratura della chinina</h2><p>Misura a 350 nm in eccitazione e leggi l’intensità a 450 nm. Registra il bianco e almeno tre standard nella stessa configurazione, con diluizione ×1. Acquisisci quindi l’acqua tonica diluita e calcola la concentrazione nella bevanda.</p><div class="toolbar"><button id="register">Registra standard</button><button id="estimate" class="primary">Calcola l’incognita</button><button id="reset">Azzera taratura</button></div><p id="calRows" class="muted"></p><p id="calResult" role="status"></p></section><section class="card"><h2>Banco strumentale</h2><div class="toolbar"><button data-view="physical" aria-pressed="true">Vista fisica schematica</button><button data-view="flow" aria-pressed="false">Schema a blocchi</button></div><div id="bench"></div><div class="note"><strong id="partTitle"></strong><p id="partText"></p></div></section></div></div>
+<section id="guida" class="card guide"><h2>Guida e fonti</h2><h3>Spettro di emissione e di eccitazione</h3><p>In emissione imposti la lunghezza d’onda di eccitazione e scansioni quelle emesse. In eccitazione tieni fissa la lunghezza d’onda di emissione. I massimi sono indicativi e dipendono da solvente, pH e ambiente molecolare. Intensità, larghezze e rumore sono modellati.</p><h3>Effetto filtro interno</h3><p>Confronta la tonica tal quale e diluita. Se la soluzione assorbe troppa radiazione, la risposta può crescere meno che proporzionalmente. Il modello usa A a 350 nm pari a 0,018 per ogni mg/L di chinina in cuvetta e segnala A &gt; 0,10 come soglia didattica per questa taratura.</p><h3>Riferimenti</h3><ul><li><a href="https://digital.library.unt.edu/ark:/67531/metadc674086/m1/2/">Determinazione fluorimetrica della chinina nelle acque toniche</a></li><li><a href="https://chem.libretexts.org/Bookshelves/Analytical_Chemistry/Instrumental_Analysis_%28LibreTexts%29/15%3A_Molecular_Luminescence/15.03%3A_Applications_and_Photoluminescence_methods">Chemistry LibreTexts · Metodi di fotoluminescenza</a></li><li><a href="https://www.agilent.com/en/product/molecular-spectroscopy/fluorescence-spectroscopy/fluorescence-systems/cary-eclipse-fluorescence-spectrophotometer">Foto e specifiche Agilent Cary Eclipse</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7587993/">Fluorescenza di triptofano e tirosina</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3340602/">Autofluorescenza di NADH e FAD</a></li><li><a href="https://www.sciencedirect.com/science/article/pii/S0022030203738454">Applicazione alimentare della fluorescenza della riboflavina</a></li><li><a href="https://waves-vagues.dfo-mpo.gc.ca/Library/40616009.pdf#page=111">Metodo fluorimetrico per la clorofilla a</a></li></ul></section>
+<footer>Laboratorio virtuale · G. Merola</footer></main>
+<script>const parts=[["Sorgente","Lampada flash allo xeno. Il modello di riferimento è Agilent Cary Eclipse.","☼"],["Monocromatore EX","Seleziona la radiazione che raggiunge il campione. Una fenditura più larga aumenta il segnale e allarga le bande.","▥"],["Cuvetta al quarzo","Riceve il fascio di eccitazione. Il segnale della soluzione è raccolto a 90° rispetto al fascio incidente.","▯"],["Monocromatore EM","Seleziona le lunghezze d’onda emesse o mantiene fissa la lunghezza d’onda di emissione durante una scansione di eccitazione.","▥"],["Rivelatore","Il fotomoltiplicatore converte l’emissione in un segnale in unità arbitrarie. Il rivelatore simulato satura a 1000 u.a.","◉"]];
+
+const $=id=>document.getElementById(id);
+const format=(n,d)=>n.toLocaleString('it-IT',{minimumFractionDigits:d,maximumFractionDigits:d});
+function optionList(select,entries){entries.forEach(([v,s])=>select.add(new Option(s,v)));}
+function status(s,bad=false){$('status').textContent=s;$('status').classList.toggle('warning',bad);}
+let currentPlot;
+function plot(points,x,y,xLabel,yLabel,comparison){
+ currentPlot={points,x,y,xLabel,yLabel,comparison}; paint();
+}
+function paint(){
+ if(!currentPlot)return;
+ const {points,x:[xmin,xmax],y:[ymin,ymax],xLabel,yLabel,comparison}=currentPlot;
+ const c=$('chart'),w=c.clientWidth,h=c.clientHeight,d=devicePixelRatio||1;
+ if(!w||!h)return;
+ c.width=w*d;c.height=h*d;
+ const ctx=c.getContext('2d');ctx.scale(d,d);
+ const l=56,r=w-20,t=18,b=h-43;
+ const X=x=>l+(x-xmin)/(xmax-xmin)*(r-l),Y=y=>b-(y-ymin)/(ymax-ymin)*(b-t);
+ ctx.fillStyle='#f8fbff';ctx.fillRect(0,0,w,h);ctx.font='12px system-ui';
+ for(let i=0;i<=4;i++){
+   const x=xmin+(xmax-xmin)*i/4,y=ymin+(ymax-ymin)*i/4;
+   ctx.strokeStyle='#dbe4ed';ctx.beginPath();ctx.moveTo(X(x),t);ctx.lineTo(X(x),b);ctx.moveTo(l,Y(y));ctx.lineTo(r,Y(y));ctx.stroke();
+   ctx.fillStyle='#31475b';ctx.textAlign='center';ctx.fillText(format(x,0),X(x),b+17);
+   ctx.textAlign='right';ctx.fillText(format(y,ymax<=10?1:0),l-6,Y(y)+4);
+ }
+ ctx.textAlign='center';ctx.fillText(xLabel,(l+r)/2,h-7);
+ ctx.save();ctx.translate(14,(b+t)/2);ctx.rotate(-Math.PI/2);ctx.fillText(yLabel,0,0);ctx.restore();
+ function line(data,color,dash){
+   ctx.strokeStyle=color;ctx.lineWidth=2;ctx.setLineDash(dash);ctx.beginPath();
+   data.forEach(([x,y],i)=>{if(i)ctx.lineTo(X(x),Y(y));else ctx.moveTo(X(x),Y(y));});ctx.stroke();
+ }
+ if(comparison)line(comparison,'#8a6c38',[5,4]);
+ if(points.length)line(points,'#156390',[]);
+ else ctx.fillText('In attesa di acquisizione',(l+r)/2,(b+t)/2);
+}
+new ResizeObserver(paint).observe($('chart'));
+$('chart').onclick=e=>{
+ if(!currentPlot?.points.length)return;
+ const rect=$('chart').getBoundingClientRect(),[lo,hi]=currentPlot.x;
+ const x=lo+(e.clientX-rect.left-56)/(rect.width-76)*(hi-lo);
+ if(x<lo||x>hi)return;
+ const [px,y]=currentPlot.points.reduce((best,p)=>Math.abs(p[0]-x)<Math.abs(best[0]-x)?p:best);
+ $('point').textContent=currentPlot.xLabel+': '+format(px,0)+' · '+currentPlot.yLabel+': '+format(y,2);
+};
+function saveCsv(name,header,rows){
+ if(!rows.length)return;
+ const url=URL.createObjectURL(new Blob([[header,...rows.map(row=>row.map(n=>Number(n.toFixed(5))).join(','))].join('\n')],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1200);
+}
+let selectedPart=0,deviceView='physical';
+function renderDevice(){
+ $('bench').className=deviceView==='physical'?'bench-physical':'bench-flow';
+ $('bench').innerHTML=parts.map(([name,desc,icon],i)=>'<button data-part="'+i+'" aria-pressed="'+(i===selectedPart)+'">'
+ +(deviceView==='physical'?'<span class="component-icon" aria-hidden="true">'+icon+'</span>':(i+1)+' · ')+name+'</button>').join('');
+ $('partTitle').textContent=parts[selectedPart][0];$('partText').textContent=parts[selectedPart][1];
+}
+$('bench').onclick=e=>{
+ const b=e.target.closest('[data-part]');
+ if(!b)return;
+ selectedPart=+b.dataset.part;renderDevice();$('bench').querySelector('[data-part="'+selectedPart+'"]').focus();
+};
+document.querySelectorAll('[data-view]').forEach(button=>button.onclick=()=>{
+ deviceView=button.dataset.view;
+ document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+ renderDevice();
+});
+renderDevice();
+
+
+const molecules = {
+  q:['Chinina · soluzione acida',350,450,54,60,2,100,'Riferimento per l’acqua tonica. È visibile anche una banda di eccitazione vicino a 250 nm.'],
+  rib:['Riboflavina · vitamina B₂',450,525,59,68,1,135,'Flavina con emissione giallo-verde.'],
+  flu:['Fluoresceina · soluzione alcalina',490,515,32,39,.2,380,'Fluoroforo per confrontare uno spostamento di Stokes più piccolo.'],
+  trp:['L-triptofano · in acqua',280,350,28,58,8,34,'Amminoacido aromatico fluorescente. In una proteina il massimo dipende dall’ambiente del residuo.'],
+  tyr:['L-tirosina · in acqua',275,303,23,33,12,15,'Confronta l’emissione della tirosina con quella del triptofano.'],
+  nad:['NADH · soluzione acquosa',340,460,48,80,5,50,'La forma ridotta del coenzima mostra la banda qui simulata.'],
+  fad:['FAD · soluzione acquosa',450,530,61,72,5,37,'Confronta le bande del coenzima flavinico e del NADH.'],
+  chl:['Clorofilla a · estratto in acetone',430,670,40,33,.8,180,'La fluorescenza principale cade nel rosso. Il solvente incide sulla posizione della banda.']
+};
+const standards = [0,.5,1,2,3,4,5];
+optionList($('sample'),[
+  ...Object.entries(molecules).map(([id,m])=>[id,m[0]]),
+  ['tonic','Acqua tonica · incognita'],
+  ...standards.map(c=>['s'+c,c===0?'Chinina · bianco 0 mg/L':'Chinina · standard '+format(c,1)+' mg/L'])
+]);
+const getSample=()=>{
+  const id=$('sample').value;
+  return {id,m:molecules[id]||molecules.q,c:id==='tonic'?62:id[0]==='s'?+id.slice(1):molecules[id][5]};
+};
+const key=()=>[$('mode').value,$('fixed').value,$('slit').value].join('/');
+let fondo='', rows=new Map(), calibration='', acquisition=null;
+const g=(x,center,width)=>Math.exp(-4*Math.LN2*((x-center)/width)**2);
+const emission=(m,x,w)=>g(x,m[2],Math.hypot(m[4],w));
+function excitation(m,x,w) {
+  const peak=g(x,m[1],Math.hypot(m[3],w));
+  return m===molecules.q?peak+.64*g(x,250,Math.hypot(31,w)):m===molecules.chl?peak+.62*g(x,662,Math.hypot(25,w)):peak;
+}
+function resetSetting() {
+  const {m}=getSample(), isEm=$('mode').value==='em';
+  $('fixedName').textContent=isEm?'Eccitazione fissa (nm)':'Emissione fissa (nm)';
+  $('fixed').value=isEm?m[1]:m[2];
+}
+function read() {
+  const {id,m,c}=getSample(), cCell=c/+$('dil').value, slit=+$('slit').value, fixed=$('fixed').valueAsNumber;
+  const isEm=$('mode').value==='em', all=$('region').value==='all';
+  const low=all?250:Math.max(250,isEm?Math.floor((m[2]-m[4])/5)*5:m===molecules.q?250:Math.floor((m[1]-m[3])/5)*5);
+  const high=all?750:Math.min(750,isEm?Math.ceil((m[2]+m[4])/5)*5:m===molecules.chl?680:Math.ceil((m[1]+m[3])/5)*5);
+  if(!$('fixed').checkValidity()||!Number.isFinite(fixed)) return status('Imposta una lunghezza d’onda tra 250 e 700 nm.',true);
+  if(fondo!==key()) return status('Misura il fondo con queste impostazioni.',true);
+  const absorbance=.018*cCell;
+  const attenuation=10**(-absorbance/2);
+  const scale=m[6]*Math.pow(slit/5,1.08)*cCell*attenuation;
+  const data=[];
+  for(let x=low;x<=high;x++){
+    const ex=isEm?fixed:x, em=isEm?x:fixed;
+    if(em<=ex+slit/2) continue;
+    const scatter=scale*.06*g(em-ex,slit,slit);
+    const ideal=scale*excitation(m,ex,slit)*emission(m,em,slit)+scatter;
+    const value=Math.min(1000,Math.max(0,ideal+(Math.sin(x*1.1)+.38*Math.sin(x*2.7+.13*cCell))*Math.sqrt(1+ideal/100)*.36));
+    data.push([x,value]);
+  }
+  acquisition={data,absorbance,key:key(),id,dil:+$('dil').value,high,low};
+  if(!data.length) status('Intervallo incompatibile: l’emissione deve cadere a lunghezze d’onda maggiori dell’eccitazione.',true);
+  else if(data.some(([,y])=>y>=1000)) status('Rivelatore saturo. Restringi le fenditure o diluisci il campione.',true);
+  else if(absorbance>.10 && m===molecules.q) status('Effetto filtro interno: A di eccitazione oltre 0,10 nel modello. Diluisci il campione.',true);
+  else if(Math.max(...data.map(p=>p[1]))<3 && cCell>0) status('Segnale debole: controlla la lunghezza d’onda fissa e la diluizione.',true);
+  else status('Spettro acquisito. I tratti troppo vicini alla radiazione incidente sono esclusi.');
+  redraw();
+}
+function redraw() {
+  const {m,id}=getSample();
+  $('context').textContent=id==='tonic'?'Acqua tonica virtuale · chinina da determinare in matrice acidificata.':id[0]==='s'?'Serie degli standard di chinina in matrice acidificata.':m[7];
+  const points=acquisition?.data||[];
+  const xLabel=($('mode').value==='em'?'Emissione':'Eccitazione')+' (nm)';
+  plot(points,acquisition?[acquisition.low,acquisition.high]:[250,750],[0,Math.max(10,Math.ceil(Math.max(0,...points.map(p=>p[1]))*1.12/10)*10)],xLabel,'Intensità (u.a.)');
+  $('csv').disabled=!points.length;
+  const peak=points.reduce((best,p)=>p[1]>best[1]?p:best,[0,0]);
+  $('result').textContent=peak[1]>3?'Massimo acquisito a '+peak[0]+' nm · '+format(peak[1],1)+' u.a.':'';
+}
+function fit(){
+  const data=[...rows];
+  const avg=i=>data.reduce((s,p)=>s+p[i],0)/data.length;
+  const x=avg(0), y=avg(1);
+  const m=data.reduce((s,p)=>s+(p[0]-x)*(p[1]-y),0)/data.reduce((s,p)=>s+(p[0]-x)**2,0);
+  const q=y-m*x;
+  const ss=data.reduce((s,p)=>s+(p[1]-y)**2,0);
+  const r2=ss?1-data.reduce((s,p)=>s+(p[1]-m*p[0]-q)**2,0)/ss:0;
+  return {m,q,r2};
+}
+function quantify(estimate){
+  const id=$('sample').value;
+  const msg=(message,bad=true)=>{ $('calResult').textContent=message; $('calResult').classList.toggle('warning',bad); };
+  if(!acquisition||acquisition.id!==id||$('mode').value!=='em'||+$('fixed').value!==350) return msg('Acquisisci uno spettro di emissione con eccitazione a 350 nm.');
+  const point=acquisition.data.find(p=>p[0]===450);
+  if(!point||acquisition.absorbance>.10||acquisition.data.some(p=>p[1]>=1000)) return msg('Segnale a 450 nm non valido per la taratura. Controlla diluizione, intervallo e saturazione.');
+  if(calibration && calibration!==key()) return msg('Ripristina le fenditure della serie registrata oppure azzera la taratura.');
+  if(!estimate){
+    if(id[0]!=='s'||acquisition.dil!==1) return msg('Seleziona un bianco o uno standard di chinina e imposta diluizione ×1.');
+    rows.set(+id.slice(1),point[1]); calibration=key();
+    const known=[...rows].sort((a,b)=>a[0]-b[0]).map(([c,y])=>format(c,1)+' mg/L → '+format(y,1)+' u.a.');
+    $('calRows').textContent=known.join(' · ');
+    if(rows.size>=4&&rows.has(0)){
+      const f=fit();
+      $('calRows').textContent+=' | I = '+format(f.m,2)+' × c '+(f.q<0?'−':'+')+' '+format(Math.abs(f.q),2)+' · R² = '+format(f.r2,4);
+    }
+    return msg('Punto a 450 nm registrato.',false);
+  }
+  if(id!=='tonic'||!rows.has(0)||rows.size<4) return msg('Servono il bianco, almeno tre standard e uno spettro della tonica.');
+  const f=fit();
+  const c=(point[1]-f.q)/f.m, lower=Math.min(...[...rows.keys()].filter(x=>x>0));
+  if(f.m<=0||f.r2<.99||c<lower||c>Math.max(...rows.keys())) return msg('Il segnale è fuori dalla fascia calibrata o la regressione è insufficiente. Rivedi la diluizione e gli standard.');
+  msg('Chinina nella bevanda: '+format(c*acquisition.dil,1)+' mg/L ('+format(c,3)+' mg/L nella cuvetta × '+acquisition.dil+').',false);
+}
+$('sample').onchange=()=>{
+  const previous=key();
+  resetSetting();
+  $('dil').value='1';
+  acquisition=null;
+  status(fondo===key()&&previous===key()?'Fondo disponibile per la configurazione corrente.':'Misura il fondo nella nuova configurazione.');
+  redraw();
+};
+$('mode').onchange=()=>{resetSetting(); acquisition=null; status('Misura il fondo nella nuova modalità.'); redraw();};
+['fixed','slit','region','dil'].forEach(id=>$(id).onchange=()=>{acquisition=null; status(fondo===key()?'Pronto per la misura.':'Misura il fondo con queste impostazioni.'); redraw();});
+$('blank').onclick=()=>{
+  if(!$('fixed').checkValidity()||!Number.isFinite($('fixed').valueAsNumber)) return status('Correggi la lunghezza d’onda fissa.',true);
+  fondo=key(); acquisition=null; status('Fondo acquisito con il solvente di riferimento.'); redraw();
+};
+$('read').onclick=read;
+$('register').onclick=()=>quantify(false);
+$('estimate').onclick=()=>quantify(true);
+$('reset').onclick=()=>{rows.clear();calibration='';$('calRows').textContent='';$('calResult').textContent='Taratura azzerata.';$('calResult').classList.remove('warning');};
+$('csv').onclick=()=>saveCsv('fluorescenza.csv','nm,intensita_ua',acquisition?.data||[]);
+resetSetting(); redraw(); status('Misura il fondo per iniziare.');
+
+</script></body></html>

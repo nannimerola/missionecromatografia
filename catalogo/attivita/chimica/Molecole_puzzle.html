@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="it">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puzzle delle molecole</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4eee5;color:#233951;font:16px/1.45 system-ui,sans-serif}
+main{max-width:840px;margin:auto;padding:clamp(12px,5vw,40px)}
+h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.04;letter-spacing:-.05em;margin:0}h2{margin:.1rem 0;font-size:1.3rem}
+section{background:#fffdf7;border:1px solid #cabda8;border-radius:18px;padding:clamp(12px,3vw,24px);margin:16px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+button{font:inherit;color:inherit;background:white;border:1px solid #786e5d;border-radius:10px;padding:8px 12px;cursor:pointer}
+button[aria-pressed=true],button[aria-current=true]{background:#ffdfa0;border-color:#875009}
+button:focus-visible{outline:3px solid #3052bf;outline-offset:2px}
+.primary{background:#233951;color:white}
+.tile{display:grid;justify-items:center;min-width:110px;font-weight:650}
+.tile svg{width:70px;height:40px}
+.board{position:relative;aspect-ratio: 460 / 265;background:#eee7da;border-radius:14px;margin:14px 0;overflow:hidden}
+.board svg{width:100%;height:100%;display:block}
+.target{position:absolute;transform:translate(-50%,-50%);min-width:44px;min-height:44px;padding:3px 6px;border:2px dashed #776746;background:#fffdf7;color:#233951;font-size:clamp(.7rem,2.7vw,.95rem)}
+.target[data-full=true]{background:transparent;border-color:transparent;color:transparent}
+.target.over{outline:3px solid #3052bf}
+.target[data-full=true]:hover{border-color:#776746}
+#status{min-height:1.5em;font-weight:650}
+#structure{font-size:clamp(1rem,4vw,1.45rem);font-weight:750;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+</style>
+<main>
+<header><h1>Puzzle delle molecole</h1><p>Unisci gli atomi con i pezzi del puzzle. Il pezzo singolo vale una coppia condivisa, il pezzo doppio ne vale due e si inserisce con una sola mossa.</p></header>
+<nav class="row" id="levels" aria-label="Scegli la molecola"></nav>
+<section aria-labelledby="title">
+<h2 id="title"></h2><p id="task"></p>
+<div class="row">
+<button class="tile" type="button" draggable="true" data-order="1" aria-pressed="false">Singolo</button>
+<button class="tile" type="button" draggable="true" data-order="2" aria-pressed="false">Doppio</button>
+</div>
+<p>Trascina un pezzo sul collegamento oppure selezionalo e tocca il collegamento. Tocca un pezzo inserito per rimuoverlo.</p>
+<div class="board" id="board">
+<svg id="diagram" viewBox="0 0 460 265" role="img" aria-label="Schema degli atomi e dei legami"></svg>
+</div>
+<p id="status" role="status"></p>
+<div class="row"><button class="primary" type="button" id="check">Verifica</button><button type="button" id="reset">Svuota il puzzle</button></div>
+</section>
+<section id="solution" hidden aria-labelledby="solutionTitle">
+<h2 id="solutionTitle" tabindex="-1">I legami nella formula di struttura</h2>
+<p id="structure"></p><p id="explanation"></p>
+<button type="button" id="resonance" hidden>Mostra l’altra forma di risonanza</button>
+</section>
+</main>
+<script>
+'use strict';
+const molecules = [
+  {formula:'H₂',name:'Idrogeno',task:'Collega i due atomi di idrogeno.',
+   atoms:[['H',120,132],['H',340,132]],links:[[0,1]],orders:[1],
+   structure:'H–H',explanation:'Ciascun H condivide una coppia di elettroni con l’altro H.'},
+  {formula:'O₂',name:'Ossigeno',task:'Quale pezzo unisce i due atomi di ossigeno?',
+   atoms:[['O',120,132],['O',340,132]],links:[[0,1]],orders:[2],
+   structure:'O=O',explanation:'Ogni O ha un solo atomo vicino e condivide con lui due coppie. Nella struttura di Lewis, su ciascun O restano due doppietti solitari.'},
+  {formula:'H₂O',name:'Acqua',task:'Costruisci i collegamenti intorno all’ossigeno.',
+   atoms:[['O',230,178],['H',100,78],['H',360,78]],links:[[0,1],[0,2],[1,2]],orders:[1,1,0],
+   structure:'H–O–H',explanation:'L’ossigeno forma due legami singoli con due atomi diversi. Conserva due doppietti solitari. La molecola è angolare.'},
+  {formula:'CO₂',name:'Diossido di carbonio',task:'Scegli un pezzo per ciascun collegamento fra carbonio e ossigeno.',
+   atoms:[['O',55,132],['C',230,132],['O',405,132]],links:[[0,1],[1,2]],orders:[2,2],
+   structure:'O=C=O',explanation:'Il carbonio ha due atomi vicini. Condivide due coppie con ciascuno dei due ossigeni.'},
+  {formula:'HNO₃',name:'Acido nitrico',task:'Trova dove si lega H e completa i legami attorno a N.',
+   atoms:[['N',233,126],['O',100,126,'O del gruppo OH'],['H',39,222],['O',389,47,'O superiore'],['O',389,210,'O inferiore']],
+   links:[[0,1],[1,2],[0,3],[0,4],[0,2]],targetOffsets:{4:[28,40]},orders:[1,1,2,1,0],alternate:[1,1,1,2,0],
+   structure:['H–O–N⁺(=O)–O⁻','H–O–N⁺(–O⁻)=O'],
+   explanation:'Le due forme di Lewis descrivono la stessa molecola. H resta legato allo stesso O. Il doppio legame e la carica formale negativa cambiano posizione nella rappresentazione, fra i due ossigeni privi di H.'}
+];
+const el = id => document.getElementById(id);
+const tiles = [...document.querySelectorAll('[data-order]')];
+const dragType = 'application/x-molecule-puzzle';
+const puzzlePart = '<path d="M10 0H94V7H101a5 5 0 0 1 0 10H94v7H10v-7H5a5 5 0 0 1 0-10h5Z" stroke="#8a530a" stroke-width="1.5"/>';
+let molecule, fitted, selected, revealed;
+
+function piece(order) {
+  if (order === 1) return '<g fill="#ffba47" transform="translate(0 11)">' + puzzlePart + '</g>';
+  return '<g fill="#ffba47">' + puzzlePart + '</g><g fill="#efa134" transform="translate(0 21)">' + puzzlePart + '</g>';
+}
+
+function matches(orders) {
+  return orders.every((order,i) => order === fitted[i]);
+}
+
+function redraw() {
+  el('diagram').innerHTML = molecule.atoms.map(([symbol,x,y],i) => {
+    const oxygenAnion = molecule.alternate && i >= 3 && fitted[i-1] === 1;
+    const charge = revealed && molecule.alternate ? (i === 0 ? '⁺' : oxygenAnion ? '⁻' : '') : '';
+    return '<circle cx="'+x+'" cy="'+y+'" r="26" fill="#233951"/><text x="'+x+'" y="'+(y+8)+'" fill="white" text-anchor="middle" font-size="25" font-weight="750">'+symbol+charge+'</text>';
+  }).join('') + molecule.links.map(([a,b],i) => {
+    if (!fitted[i]) return '';
+    const [,x,y] = molecule.atoms[a];
+    const [,endX,endY] = molecule.atoms[b];
+    const width = Math.hypot(endX-x,endY-y)-42;
+    const angle = Math.atan2(endY-y,endX-x)*180/Math.PI;
+    return '<g transform="translate('+((x+endX)/2)+' '+((y+endY)/2)+') rotate('+angle+') scale('+(width/106)+' .8) translate(-53 -22)">'+piece(fitted[i])+'</g>';
+  }).join('');
+  el('board').querySelectorAll('.target').forEach((target,i) => {
+    target.dataset.full = Boolean(fitted[i]);
+    target.textContent = fitted[i] ? 'Togli' : '+';
+    target.hidden = revealed && !fitted[i];
+    const [a,b] = molecule.links[i];
+    const name = index => molecule.atoms[index][3] ?? molecule.atoms[index][0];
+    target.setAttribute('aria-label',(fitted[i] ? 'Togli il pezzo da ' : 'Inserisci un pezzo tra ')+name(a)+' e '+name(b));
+  });
+  tiles.forEach(tile => tile.setAttribute('aria-pressed', Number(tile.dataset.order) === selected));
+}
+
+function showResult() {
+  el('structure').textContent = molecule.alternate ? molecule.structure[matches(molecule.orders) ? 0 : 1] : molecule.structure;
+  el('explanation').textContent = molecule.explanation;
+  el('resonance').hidden = !molecule.alternate;
+  el('solution').hidden = false;
+}
+
+function changeLink(i,order) {
+  fitted[i] = order;
+  selected = 0;
+  revealed = false;
+  el('solution').hidden = true;
+  el('status').textContent = order ? 'Pezzo inserito.' : 'Pezzo rimosso.';
+  redraw();
+}
+
+function loadLevel(index) {
+  molecule = molecules[index];
+  fitted = molecule.links.map(() => 0);
+  selected = 0;
+  revealed = false;
+  el('title').textContent = molecule.formula + ' · ' + molecule.name;
+  el('task').textContent = molecule.task;
+  el('status').textContent = 'Scegli il primo pezzo.';
+  el('solution').hidden = true;
+  [...el('levels').children].forEach((button,i) => button.setAttribute('aria-current',i === index));
+  el('board').querySelectorAll('.target').forEach(node => node.remove());
+  molecule.links.forEach(([a,b],i) => {
+    const [,x,y] = molecule.atoms[a];
+    const [,endX,endY] = molecule.atoms[b];
+    const target = document.createElement('button');
+    target.type = 'button';
+    target.className = 'target';
+    const [offsetX,offsetY] = molecule.targetOffsets?.[i] ?? [0,0];
+    target.style.left = ((x+endX)/2+offsetX)/460*100+'%';
+    target.style.top = ((y+endY)/2+offsetY)/265*100+'%';
+    target.onclick = () => {
+      if (fitted[i] || selected) changeLink(i,fitted[i] ? 0 : selected);
+      else el('status').textContent = 'Seleziona prima Singolo o Doppio.';
+    };
+    target.ondragover = event => {
+      if (!event.dataTransfer.types.includes(dragType)) return;
+      event.preventDefault();
+      target.classList.add('over');
+    };
+    target.ondragleave = () => target.classList.remove('over');
+    target.ondrop = event => {
+      event.preventDefault();
+      target.classList.remove('over');
+      const order = Number(event.dataTransfer.getData(dragType));
+      if (order === 1 || order === 2) changeLink(i,order);
+    };
+    el('board').append(target);
+  });
+  redraw();
+}
+
+tiles.forEach(tile => {
+  const order = Number(tile.dataset.order);
+  tile.insertAdjacentHTML('afterbegin','<svg viewBox="-2 -2 110 49" aria-hidden="true">'+piece(order)+'</svg>');
+  tile.onclick = () => {
+    selected = order;
+    el('status').textContent = 'Ora tocca un collegamento sullo schema.';
+    redraw();
+  };
+  tile.ondragstart = event => event.dataTransfer.setData(dragType,String(order));
+  tile.ondragend = () => el('board').querySelectorAll('.over').forEach(target => target.classList.remove('over'));
+});
+molecules.forEach(({formula,name},i) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = formula;
+  button.setAttribute('aria-label',formula+' · '+name);
+  button.onclick = () => loadLevel(i);
+  el('levels').append(button);
+});
+el('check').onclick = () => {
+  if (!(matches(molecule.orders) || (molecule.alternate && matches(molecule.alternate)))) {
+    el('status').textContent = molecule.alternate && fitted[4] ?
+      'Nell’acido nitrico H va legato a un ossigeno. Rimuovi il pezzo H–N.' :
+      'Ricontrolla quali atomi sono collegati e quante coppie condividono.';
+    return;
+  }
+  revealed = true;
+  el('status').textContent = 'Incastro corretto.';
+  redraw();
+  showResult();
+  el('solutionTitle').focus();
+};
+el('resonance').onclick = () => {
+  fitted = [...(matches(molecule.orders) ? molecule.alternate : molecule.orders)];
+  redraw();
+  showResult();
+};
+el('reset').onclick = () => loadLevel(molecules.indexOf(molecule));
+loadLevel(0);
+</script>
+</html>

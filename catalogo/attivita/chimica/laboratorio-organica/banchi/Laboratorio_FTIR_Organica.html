@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IR/FTIR · Laboratorio di analisi organica</title>
+<style>
+:root{color-scheme:light;--ink:#172a2c;--muted:#4b6061;--teal:#086654;--surface:#fff;--line:#d3ded7;--pale:#e8f4ec;--orange:#945521}
+*{box-sizing:border-box}body{margin:0;background:#f3f5ef;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+h1,h2,h3,p,figure{margin:0}h1{font:500 clamp(2.5rem,6vw,4.7rem)/.99 Georgia,serif;letter-spacing:-.05em}h2{font-size:1.28rem}h3{font-size:1.03rem}p+p{margin-top:.65rem}
+a{color:var(--teal);text-underline-offset:.2em}button,input,select{font:inherit;color:inherit}button,select,input:not([type=checkbox]){background:white;border:1px solid #aebfb7;border-radius:7px;min-height:38px;padding:5px 10px}button{cursor:pointer}button:disabled{opacity:.52;cursor:default}button[aria-pressed=true],.primary{background:var(--teal);border-color:var(--teal);color:white}button:hover:not(:disabled){box-shadow:0 0 0 2px #8bc6ae55}:focus-visible{outline:3px solid #ba752a;outline-offset:3px}
+.wrap{width:min(1320px,100% - 32px);margin:auto}.mast{background:#142e2b;color:#eff8ec;padding:25px 0 30px}.mast a{color:inherit}.mast nav,.heading,.row,.tabs{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.mast nav{font-size:.87rem;font-weight:650;margin-bottom:32px}.mast p{margin-top:12px;color:#c4ddd0}.tabs{justify-content:flex-start;margin:16px 0}.tabs button{padding-inline:13px;font-weight:650}
+.layout{display:grid;grid-template-columns:minmax(255px,310px) minmax(0,1fr);gap:14px;align-items:start}.stack{display:grid;gap:14px;min-width:0}.card{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:16px;min-width:0}.card h2{margin-bottom:8px}.heading h2{margin-bottom:0}.muted,small,figcaption{color:var(--muted);font-size:.87rem}.fields{display:grid;gap:8px;margin:10px 0}.fields label,.grid2 label{display:grid;gap:3px;font-size:.86rem;font-weight:650;min-width:0}.fields select,.fields input,.grid2 input{width:100%;min-width:0}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.checks{display:grid;gap:7px;margin:10px 0;font-size:.9rem}.note{margin-top:9px;padding:7px 10px;border-left:3px solid var(--teal);background:var(--pale)}.note[data-level=error]{color:#8e231a;border-color:#a92b1f;background:#feeeea}.note[data-level=warning]{color:#735112;border-color:#b6781b;background:#fff2db}[aria-invalid=true]{border-color:#b52f23!important;color:#90231a}
+.controls{display:flex;gap:7px;flex-wrap:wrap;margin:9px 0}.controls label{display:flex;align-items:center;gap:5px}.controls button{font-size:.86rem}.spectrum{display:block;width:100%;height:330px;touch-action:pan-y}.calplot{display:block;width:100%;height:190px}.plot-key{border-left:11px solid #087c67;padding-left:6px}.reference-key{border-left-color:#9c4c0e}
+.instrument{position:relative;margin:10px 0}.instrument button{font-size:.81rem;line-height:1.2}.instrument.physical{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:8px 8px 12px;border:1px solid #8da49a;border-radius:12px;background:#dce7e1}.instrument .cutaway{display:block;width:100%;grid-column:1/-1}.instrument.physical button{min-width:0;padding:5px 3px;overflow-wrap:anywhere}
+.flow{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}.flow li{position:relative;min-width:0}.flow button{width:100%;height:100%;text-align:left;padding:9px 6px;overflow-wrap:anywhere}.flow button small{display:block;font-size:.73rem;margin-top:3px}.flow button[aria-pressed=true] small{color:#e4faeb}.flow li:not(:last-child)::after{content:"→";position:absolute;top:50%;right:-15px;transform:translateY(-50%);color:var(--teal);font-weight:750}
+.component-detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px);gap:10px;align-items:start}.component-detail p{margin-top:5px}.component-media{padding:8px;background:#fff;border-radius:8px}.component-media :is(img,svg){display:block;width:100%;height:120px;object-fit:contain}.component-media svg{color:var(--teal)}.component-media figcaption{margin-top:4px;font-size:.78rem}
+@media(max-width:620px){.flow{grid-template-columns:1fr;gap:11px}.flow button{display:flex;justify-content:space-between;align-items:center;gap:7px}.flow button small{margin:0}.flow li:not(:last-child)::after{content:"↓";z-index:1;right:9px;top:auto;bottom:-16px;transform:none}.component-detail{grid-template-columns:1fr}.component-media{max-width:260px}}
+details{margin-top:9px}summary{cursor:pointer;font-weight:650}summary:focus-visible{border-radius:3px}.photo img{display:block;max-width:100%;max-height:210px;margin-top:8px}.tabs [aria-pressed=true]{font-weight:750}.tablebox{overflow:auto}table{border-collapse:collapse;width:100%;font-size:.88rem}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#eff4ee}code{overflow-wrap:anywhere}.guide{max-width:960px;margin:18px auto}.guide li{margin:.35em 0}.guide h3{margin:.9em 0 .25em}footer{margin-top:20px;padding:18px 0;color:var(--muted);font-size:.85rem}button,select{max-width:100%}.result{margin-top:9px}[hidden]{display:none!important}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.mast nav{margin-bottom:22px}.card{padding:12px}.spectrum{height:290px}}
+.controls label{max-width:100%;min-width:0;flex-wrap:wrap}.controls input[type=file]{width:min(220px,100%);min-width:0}
+.band-guide{margin-top:10px}.band-guide ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:6px 0 0}.band-guide button{display:inline-flex;align-items:center;gap:6px;text-align:left;font-size:.81rem}.band-number{display:inline-grid;place-items:center;min-width:1.55em;border-radius:4px;background:var(--band-color);color:white;font-weight:750}.band-guide small{display:block}
+</style>
+</head>
+<body><nav aria-label="Menu del laboratorio" style="display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem 1rem;padding:.65rem 1rem;background:#edf5ee;color:#132d29;border-bottom:1px solid #d3ddd7"><a style="color:inherit" href="../index.html">Laboratorio</a><a style="color:inherit" href="../guida/index.html">Guida all’uso</a><a style="color:inherit" href="../libreria/index.html">Libreria e fonti</a><a style="color:inherit" href="../identificazione/index.html">Identificazione integrata</a></nav>
+<header class="mast"><div class="wrap"><nav><span>Laboratorio di analisi organica</span><span><a href="Laboratorio_Raman_Organica.html">Banco Raman →</a> · <a href="Laboratorio_NMR_Organica.html">Banco NMR</a> · <a href="Laboratorio_MS_Organica.html">Banco MS →</a> · <a href="Laboratorio_UVVis_Organica.html">Banco UV&#8209;Vis →</a> · <a href="#guida">Guida e fonti</a></span></nav><h1>Spettroscopia IR<br>e FTIR</h1><p>Riconosci gruppi funzionali, identifica incognite e determina una concentrazione da una taratura.</p></div></header>
+<main class="wrap">
+<nav class="tabs" aria-label="Attività"><button type="button" data-task="known" aria-pressed="true">Analisi qualitativa</button><button type="button" data-task="unknown" aria-pressed="false">Identifica un’incognita</button><button type="button" data-task="quant" aria-pressed="false">Analisi quantitativa</button></nav>
+<div class="layout">
+<aside class="card">
+<h2>Campione e acquisizione</h2>
+<div class="fields">
+<label id="sampleLabel">Campione <select id="sample"></select></label>
+<label id="blindLabel" hidden>Incognita <select id="blind"></select></label>
+<label id="methodLabel" hidden>Metodo quantitativo <select id="quantMethod"></select></label>
+<label id="levelLabel" hidden>Bianco, standard o incognita <select id="level"></select></label>
+<label>Profilo commerciale <select id="model"></select></label>
+<label>Accessori di campionamento <select id="sampling"><option value="atr">ATR a diamante</option><option value="cell">Cella liquida · trasmissione</option><option value="gas">Cella gas · trasmissione</option><option value="film">Film sottile · trasmissione</option></select></label>
+<label id="contactLabel">Contatto con il cristallo <select id="contact"><option value="1">Buono</option><option value="0.62">Parziale</option><option value="0.25">Scarso</option></select></label>
+<label id="pathLabel" hidden>Cammino ottico (µm) <select id="path"><option>50</option><option selected>100</option><option>200</option></select></label>
+<label id="filmLabel" hidden>Spessore del film (µm) <select id="thickness"><option>10</option><option selected>25</option><option>50</option><option>100</option></select></label>
+<div class="grid2"><label>Risoluzione (cm⁻¹) <select id="resolution"><option value="0.9">0,9</option><option>2</option><option selected>4</option><option>8</option><option>16</option></select></label><label>Scansioni mediate <select id="scans"><option>1</option><option selected>16</option><option>32</option><option>64</option></select></label></div>
+<label>Apodizzazione <select id="apod"><option value="1.25">Hann</option><option value="0.95">Rettangolare</option><option value="1.6">Blackman–Harris</option></select></label>
+<div class="grid2"><label>Limite inferiore (cm⁻¹) <input id="lower" type="number" step="1" value="650"></label><label>Limite superiore (cm⁻¹) <input id="upper" type="number" step="1" value="4000"></label></div>
+</div>
+<div class="checks"><label><input id="purge" type="checkbox" checked> Cammino ottico spurgato</label></div>
+<div class="controls"><button id="blank">Misura fondo</button><button id="scan" class="primary">Acquisisci spettro</button></div>
+<p id="status" class="note" role="status"></p>
+</aside>
+<div class="stack">
+<section class="card">
+<div class="heading"><h2 id="spectrumTitle">Spettro IR</h2><strong id="formula"></strong></div>
+<div class="controls"><button id="full">Vista intera</button><button id="toggleBands" aria-pressed="false" aria-controls="bandGuide">Mostra gruppi funzionali</button><button data-window="1500,4000">Zoom 4000–1500</button><button data-window="400,1500">Impronta digitale</button><button data-window="1650,1800">Carbonile</button><label>Ordinata <select id="axis"><option value="a">Assorbanza</option><option value="t">Trasmittanza %</option></select></label><button id="csv">Esporta CSV</button></div>
+<canvas id="chart" class="spectrum" role="img" aria-label="Spettro di assorbimento infrarosso. Le bande principali sono riportate sotto il grafico."></canvas>
+<div class="row"><span id="activeTrace" class="muted plot-key">Spettro simulato</span><span id="previousTrace" class="muted plot-key" style="border-color:#65519b" hidden></span><span id="overlayKey" class="muted reference-key plot-key" hidden>Riferimento importato</span><output id="cursor" class="muted">Trascina per ingrandire o fai clic per leggere un punto.</output></div>
+<details><summary>Confronto fra strumenti</summary><p class="muted">Acquisisci lo stesso campione con un modello, cambia banco, misura il suo fondo e acquisisci di nuovo. La traccia precedente appare in viola. Per isolare l’effetto dell’ottica, lascia uguali accessorio, risoluzione e numero di scansioni.</p><button id="clearComparison" hidden>Rimuovi confronto</button></details>
+<section id="bandGuide" class="band-guide" aria-label="Legenda dei gruppi funzionali" hidden><p id="bandGuideHint" class="muted"></p><ul id="bandList"></ul></section>
+<div id="signals" class="result"></div>
+<p id="sampleTip" class="muted" hidden></p>
+<details><summary>Confronto con uno spettro sperimentale</summary>
+<p id="nist" class="muted"></p><div class="controls"><label>Importa CSV <input id="import" type="file" accept=".csv,.txt,text/csv"></label><label>Unità del file <select id="importUnit"><option value="a">Assorbanza</option><option value="t">%T</option></select></label><button id="clearRef" hidden>Rimuovi riferimento</button></div>
+<p id="importMessage" class="muted">CSV a due colonne: numero d’onda in cm⁻¹, ordinata. Virgola, punto e virgola o tabulazione come separatore. Confronta fase e tecnica prima di interpretare le differenze.</p>
+</details>
+</section>
+<section id="idPanel" class="card" hidden>
+<h2>Formula, insaturazioni e identificazione</h2>
+<p id="idPrompt"></p>
+<div class="controls"><label>Insaturazioni <input id="guessDbu" type="number" min="0" max="30" step="1"></label><button id="checkDbu">Verifica</button><button id="showCalc">Mostra passaggi</button></div>
+<p id="dbuResult" role="status"></p>
+<div class="controls"><label>Identità proposta <select id="guess"></select></label><button id="identify" class="primary">Verifica identità</button></div>
+<p id="idResult" role="status"></p>
+</section>
+<section id="quantPanel" class="card" hidden>
+<h2 id="quantTitle">Analisi quantitativa FTIR</h2>
+<p id="methodDescription"></p>
+<p class="muted">Misura il fondo della matrice. Poi acquisisci e registra il bianco a zero e almeno due standard. Acquisisci l’incognita con le stesse impostazioni, quindi premi «Calcola l’incognita».</p>
+<p id="methodSource" class="muted"></p>
+<div class="controls"><button id="addPoint">Registra standard</button><button id="estimate" class="primary">Calcola l’incognita</button><button id="resetCal">Azzera taratura</button></div>
+<canvas id="calChart" class="calplot" role="img" aria-label="Grafico di taratura, area della banda contro concentrazione"></canvas>
+<div id="calTable"></div><p id="quantResult" class="note" role="status">Registra almeno tre livelli distinti, compreso il bianco.</p>
+</section>
+<section class="card">
+<div class="heading"><h2>Banco FTIR</h2><div class="controls"><button data-view="physical" aria-pressed="true">Vista fisica</button><button data-view="block" aria-pressed="false">Schema a blocchi</button></div></div>
+<p id="instrumentHint" class="muted"></p>
+<div id="instrument" class="instrument physical"></div>
+<div class="note component-detail"><div><strong id="partTitle"></strong><p id="partText"></p></div><figure class="component-media"><div id="componentDrawing"></div><img id="componentPhoto" alt="" referrerpolicy="no-referrer" hidden><figcaption id="componentCaption"></figcaption></figure></div>
+<details class="photo"><summary>Fotografia e scheda del costruttore</summary><figure><img id="photo" alt=""><figcaption id="photoCaption"></figcaption></figure></details>
+</section>
+</div>
+</div>
+<section id="guida" class="card guide">
+<h2>Guida e fonti</h2>
+<p>La spettroscopia IR osserva l’assorbimento dovuto a vibrazioni che variano il momento di dipolo. Un FTIR misura un interferogramma e usa la trasformata di Fourier per ottenere lo spettro IR.</p>
+<ol>
+<li><strong>Qualitativa.</strong> Scegli un campione noto. Misura il fondo e acquisisci. Usa <strong>Mostra gruppi funzionali</strong> per evidenziare le bande e leggere l’assegnazione nella legenda. Ogni voce ingrandisce la sua zona. In assorbanza le bande salgono, in trasmittanza scendono.</li>
+<li><strong>Incognite.</strong> Parti dalla sola formula. Calcola le insaturazioni e confronta i segnali con gli intervalli indicativi. Dopo la risposta corretta, il pulsante mostra le assegnazioni della molecola. L’IR riduce le possibilità e la conferma strutturale può richiedere tecniche complementari.</li>
+<li><strong>Quantitativa.</strong> Scegli analita e matrice. Il fondo è il riferimento ottico. Il bianco è il campione a concentrazione zero che si misura e si registra nella taratura. Ripeti con gli standard. La stima si usa entro l’intervallo tarato.</li>
+</ol>
+<h3>Indice di insaturazione</h3><p>Per le formule neutre ordinarie, I = (2C + 2 + N − H − X)/2. X conta gli alogeni. O e S bivalente non entrano nel conteggio. Un anello o un doppio legame vale 1, un triplo legame vale 2.</p>
+<h3>Traccia, campionamento e riferimenti</h3><p>Le bande del simulatore sono profili didattici parametrizzati con posizioni indicative. Per le molecole trovi il collegamento al NIST WebBook, per i polimeri a spettri ATR pubblicati. Fase, solvente, tecnica e risoluzione possono cambiare il profilo e le intensità. La taratura usa dati sintetici e una matrice ideale trasparente nella banda analitica.</p>
+<p>Il modello rappresenta l’ATR con una risposta dipendente dal numero d’onda e dal contatto, e la trasmissione con una risposta dipendente dal cammino. L’apodizzazione è approssimata come variazione della larghezza efficace. Le finestre offerte coprono il medio IR studiato qui.</p>
+<h3>Confronto strumentale</h3><p>Prova il PVC con limite a 400 cm⁻¹ e ripeti sul Cary 630 ZnSe. Le zone sotto il limite del modello sono grigie. Le risoluzioni minime sono tratte dalle schede ufficiali. Il profilo di rumore, la risposta ai bordi e la forma strumentale sono approssimazioni didattiche, senza valore di confronto metrologico tra costruttori.</p>
+<h3>Prove con i polimeri</h3><p>Confronta PE e PP e cerca le bande dei CH₃ del PP. Nei poliesteri PET e PLA individua il C=O estereo e confronta l’impronta digitale. Nel PTFE cerca le bande C–F e nel PVC le bande C–Cl verso il limite inferiore. Per un film, varia lo spessore e verifica se le bande intense perdono la forma per saturazione. L’opzione film è riservata ai polimeri, con campioni sottili e trasmissivi. Per un manufatto spesso o opaco scegli ATR.</p>
+<p>I clorurati sono campioni virtuali. Confronta CCl₄ con CH₃Cl, CH₂Cl₂ e CHCl₃ cercando le bande C–Cl e osserva che CCl₄ è privo di legami C–H. Il modello non include tutte le transizioni fuori dalla finestra del medio IR.</p>
+<p><a href="https://chem.libretexts.org/Ancillary_Materials/Reference/Reference_Tables/Spectroscopic_Reference_Tables/Infrared_Spectroscopy_Absorption_Table" target="_blank" rel="noopener">LibreTexts · Frequenze dei gruppi funzionali</a> · <a href="https://goldbook.iupac.org/terms/view/B00626" target="_blank" rel="noopener">IUPAC · Legge di Beer–Lambert</a> · <a href="https://www.shimadzu.com/an/service-support/faq/ftir/4/index.html" target="_blank" rel="noopener">Shimadzu · Bande atmosferiche</a></p>
+</section>
+</main>
+<footer class="wrap">Laboratorio virtuale · G. Merola</footer>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const fmt = (n,digits=2) => n.toLocaleString("it-IT",{maximumFractionDigits:digits});
+const subscript = text => text.replace(/\d/g,digit=>"₀₁₂₃₄₅₆₇₈₉"[Number(digit)]);
+const peak = (center,width,height,assignment) => ({center,width,height,assignment});
+const alkyl = [peak(2960,35,.18,"C–H alifatico"),peak(2870,33,.11,"C–H alifatico"),peak(1450,29,.22,"Deformazione C–H")];
+const acid = [peak(2990,620,.48,"O–H acido, banda larga"),peak(1710,42,.95,"C=O acido"),peak(1250,61,.38,"C–O acido"),...alkyl];
+const aromatic = [peak(3060,24,.22,"C–H aromatico"),peak(1600,20,.32,"C=C dell’anello aromatico"),peak(1495,24,.39,"C=C dell’anello aromatico")];
+const alkeneTerminal = [peak(3080,22,.20,"C–H vinilico"),peak(1640,22,.34,"C=C alchenico"),peak(990,24,.59,"C–H vinilico fuori piano"),peak(910,22,.70,"C–H vinilico fuori piano")];
+const plasticStudy = "https://pmc.ncbi.nlm.nih.gov/articles/PMC13077791/";
+const plasticNote = "https://www.shimadzu.com/an/sites/shimadzu.com.an/files/pim/pim_document_file/applications/application_note/26969/an_01-01189-en.pdf";
+function polymer(name,formula,bands,reference=plasticStudy,caption="Jung et al. · Spettri ATR-FTIR dei polimeri") {
+  return {name,formula,bands,reference,caption,polymer:true,solid:true};
+}
+const molecules = {
+  acetone:{name:"Acetone (propanone)",formula:"C3H6O",cas:"67641",bands:[peak(1715,38,1,"C=O chetonico"),peak(1365,32,.41,"Deformazione CH₃"),peak(1220,37,.34,"Regione di impronta"),...alkyl]},
+  propanal:{name:"Propanale",formula:"C3H6O",cas:"123386",bands:[peak(1730,36,.99,"C=O aldeidico"),peak(2820,24,.23,"C–H aldeidico"),peak(2720,25,.22,"C–H aldeidico"),peak(1100,33,.19,"Regione di impronta"),...alkyl]},
+  ethanol:{name:"Etanolo",formula:"C2H6O",cas:"64175",bands:[peak(3330,310,.69,"O–H alcolico associato"),peak(1050,43,.77,"C–O di alcol primario"),peak(1090,29,.28,"Regione di impronta"),...alkyl]},
+  ether:{name:"Dimetiletere",formula:"C2H6O",cas:"115106",gas:true,bands:[peak(2990,30,.41,"C–H"),peak(2830,29,.31,"C–H"),peak(1455,32,.36,"Deformazione CH₃"),peak(1115,32,.85,"C–O–C"),peak(935,27,.31,"Regione di impronta")]},
+  ester:{name:"Acetato di etile",formula:"C4H8O2",cas:"141786",bands:[peak(1740,39,.94,"C=O estereo"),peak(1240,47,.70,"C–O estereo"),peak(1050,43,.43,"C–O estereo"),peak(1370,30,.30,"Deformazione C–H"),...alkyl]},
+  acetic:{name:"Acido acetico",formula:"C2H4O2",cas:"64197",bands:acid},
+  butanoic:{name:"Acido butanoico",formula:"C4H8O2",cas:"107926",bands:[...acid,peak(930,84,.24,"Deformazione O–H acido")]},
+  toluene:{name:"Toluene",formula:"C7H8",cas:"108883",bands:[peak(3030,32,.22,"C–H aromatico"),peak(1605,21,.29,"Vibrazioni dell’anello"),peak(1495,23,.32,"Vibrazioni dell’anello"),peak(730,28,.62,"C–H aromatico fuori piano"),peak(695,19,.49,"C–H aromatico fuori piano"),...alkyl]},
+  ccl4:{name:"Tetracloruro di carbonio · CCl₄",formula:"CCl4",cas:"56235",vibrations:true,bands:[peak(789,15,.91,"C–Cl del CCl₄"),peak(768,15,1,"C–Cl del CCl₄")]},
+  ch3cl:{name:"Clorometano · CH₃Cl",formula:"CH3Cl",cas:"74873",gas:true,vibrations:true,bands:[peak(732,13,.97,"C–Cl del clorometano"),peak(3040,25,.45,"C–H del CH₃Cl"),peak(2968,24,.24,"C–H del CH₃Cl"),peak(2879,21,.21,"C–H del CH₃Cl"),peak(1452,19,.30,"Deformazione CH₃"),peak(1355,19,.46,"Deformazione CH₃"),peak(1017,17,.28,"Moto del CH₃")]},
+  ch2cl2:{name:"Diclorometano · CH₂Cl₂",formula:"CH2Cl2",cas:"75092",vibrations:true,bands:[peak(758,20,1,"C–Cl del CH₂Cl₂"),peak(717,19,.54,"C–Cl del CH₂Cl₂"),peak(1266,23,.78,"Deformazione CH₂"),peak(898,21,.31,"Deformazione CH₂"),peak(3000,25,.24,"C–H del CH₂Cl₂")]},
+  chcl3:{name:"Cloroformio · CHCl₃",formula:"CHCl3",cas:"67663",vibrations:true,bands:[peak(774,20,1,"C–Cl del CHCl₃"),peak(680,21,.69,"C–Cl del CHCl₃"),peak(1216,23,.78,"Deformazione C–H"),peak(3020,23,.28,"C–H del CHCl₃")]},
+  hexane:{name:"n-Esano",formula:"C6H14",cas:"110543",bands:[peak(2958,30,.40,"C–H di CH₃"),peak(2925,26,.76,"C–H di CH₂"),peak(2855,25,.56,"C–H di CH₂"),peak(1465,22,.33,"Deformazione CH₂"),peak(1380,21,.19,"Deformazione CH₃"),peak(725,22,.25,"Moto del CH₂")]},
+  hexene:{name:"1-Esene · alchene terminale",formula:"C6H12",cas:"592416",bands:[...alkeneTerminal,...alkyl]},
+  cyclohexene:{name:"Cicloesene",formula:"C6H10",cas:"110838",bands:[peak(3020,19,.25,"C–H vinilico"),peak(1650,22,.29,"C=C alchenico"),peak(720,28,.60,"C–H vinilico fuori piano"),...alkyl]},
+  hexyne:{name:"1-Esino · alchino terminale",formula:"C6H10",cas:"693027",bands:[peak(3300,17,.77,"≡C–H terminale"),peak(2120,19,.24,"C≡C alchinico"),peak(640,28,.31,"Deformazione ≡C–H"),...alkyl]},
+  internalAlkyne:{name:"3-Esino · alchino interno simmetrico",formula:"C6H10",cas:"928494",bands:[...alkyl,peak(1380,22,.32,"Deformazione CH₃"),peak(1110,26,.23,"Regione di impronta")]},
+  benzene:{name:"Benzene",formula:"C6H6",cas:"71432",bands:[peak(3065,24,.57,"C–H aromatico"),peak(1480,20,.42,"C=C dell’anello aromatico"),peak(1038,21,.30,"C–H aromatico nel piano"),peak(674,20,.94,"C–H aromatico fuori piano")]},
+  styrene:{name:"Stirene",formula:"C8H8",cas:"100425",bands:[...aromatic,...alkeneTerminal,peak(760,20,.49,"C–H aromatico fuori piano"),peak(698,19,.52,"C–H aromatico fuori piano")]},
+  phenol:{name:"Fenolo",formula:"C6H6O",cas:"108952",solid:true,bands:[peak(3320,310,.70,"O–H fenolico"),peak(1230,37,.67,"C–O fenolico"),peak(752,22,.54,"C–H aromatico fuori piano"),...aromatic]},
+  isopropanol:{name:"2-Propanolo",formula:"C3H8O",cas:"67630",bands:[peak(3340,290,.76,"O–H alcolico associato"),peak(1120,47,.72,"C–O di alcol secondario"),peak(950,34,.24,"Regione di impronta"),...alkyl]},
+  cyclohexanone:{name:"Cicloesanone",formula:"C6H10O",cas:"108941",bands:[peak(1715,38,1,"C=O chetonico"),peak(1220,42,.32,"Regione di impronta"),...alkyl]},
+  aniline:{name:"Anilina · ammina primaria",formula:"C6H7N",cas:"62533",bands:[peak(3460,36,.40,"N–H di ammina primaria"),peak(3370,37,.43,"N–H di ammina primaria"),peak(1620,28,.48,"N–H · deformazione NH₂"),peak(1280,38,.51,"C–N di ammina aromatica"),...aromatic]},
+  acetamide:{name:"Acetammide · ammide primaria",formula:"C2H5NO",cas:"60355",solid:true,bands:[peak(3350,75,.38,"N–H ammide"),peak(3180,65,.48,"N–H ammide"),peak(1655,42,.94,"C=O · ammide I"),peak(1600,41,.63,"N–H · deformazione dell’ammide"),...alkyl]},
+  acetonitrile:{name:"Acetonitrile",formula:"C2H3N",cas:"75058",bands:[peak(2253,18,.90,"C≡N nitrile"),peak(1375,24,.39,"Deformazione CH₃"),...alkyl]},
+  nitrobenzene:{name:"Nitrobenzene",formula:"C6H5NO2",cas:"98953",bands:[peak(1525,29,.95,"NO₂ · stiramento asimmetrico"),peak(1347,28,.88,"NO₂ · stiramento simmetrico"),peak(690,25,.42,"C–H aromatico fuori piano"),...aromatic]},
+  ethanethiol:{name:"Etantiolo",formula:"C2H6S",cas:"75081",bands:[peak(2575,18,.15,"S–H tiolico, debole"),peak(670,28,.28,"C–S"),...alkyl]},
+  pet:polymer("Polietilentereftalato · PET","(C10H8O4)n",[peak(1715,30,1,"C=O estereo"),peak(1241,30,.78,"C–O estereo"),peak(1094,27,.64,"C–O estereo"),peak(1410,23,.26,"C=C dell’anello aromatico"),peak(871,20,.45,"C–H aromatico fuori piano"),peak(722,18,.64,"C–H aromatico fuori piano")]),
+  pla:polymer("Poli(acido lattico) · PLA","(C3H4O2)n",[peak(1750,34,1,"C=O estereo"),peak(1183,39,.75,"C–O estereo"),peak(1085,30,.72,"C–O estereo"),peak(1452,24,.22,"Deformazione CH₃"),peak(2996,27,.21,"C–H di CH₃"),peak(869,24,.32,"Regione di impronta")],"https://pmc.ncbi.nlm.nih.gov/articles/PMC9320002/","Studio sperimentale · PLA in ATR"),
+  pp:polymer("Polipropilene · PP","(C3H6)n",[peak(2953,26,.88,"C–H di CH₃"),peak(2919,24,.76,"C–H di CH₂"),peak(2839,22,.54,"C–H alifatico"),peak(1455,22,.48,"Deformazione C–H"),peak(1377,21,.64,"Deformazione CH₃"),peak(998,18,.31,"Regione di impronta"),peak(972,18,.34,"Regione di impronta"),peak(841,18,.27,"Regione di impronta")],"https://www.shimadzu.com/an/apl/24068/index.html","Shimadzu · Confronto PE e PP in ATR"),
+  pe:polymer("Polietilene · PE","(C2H4)n",[peak(2916,24,1,"C–H di CH₂"),peak(2848,24,.86,"C–H di CH₂"),peak(1472,15,.51,"Deformazione CH₂"),peak(1463,15,.39,"Deformazione CH₂"),peak(730,12,.53,"Moto del CH₂"),peak(720,12,.63,"Moto del CH₂")],"https://www.shimadzu.com/an/apl/24068/index.html","Shimadzu · Confronto PE e PP in ATR"),
+  ptfe:polymer("Politetrafluoroetilene · PTFE","(C2F4)n",[peak(1201,27,1,"C–F del CF₂"),peak(1147,25,.91,"C–F del CF₂"),peak(638,19,.43,"Vibrazione C–C–F"),peak(554,18,.30,"Deformazione CF₂"),peak(509,16,.21,"Deformazione CF₂")]),
+  pvc:polymer("Policloruro di vinile · PVC","(C2H3Cl)n",[peak(2919,26,.45,"C–H alifatico"),peak(1427,25,.58,"Deformazione CH₂"),peak(1332,22,.31,"Deformazione C–H"),peak(1254,25,.43,"Regione di impronta"),peak(965,22,.32,"Regione di impronta"),peak(694,20,.73,"C–Cl del PVC"),peak(637,20,.96,"C–Cl del PVC")]),
+  ps:polymer("Polistirene · PS","(C8H8)n",[...aromatic,peak(2920,26,.43,"C–H alifatico"),peak(1450,22,.43,"Deformazione C–H"),peak(1027,18,.30,"C–H aromatico nel piano"),peak(756,17,.72,"C–H aromatico fuori piano"),peak(694,17,.87,"C–H aromatico fuori piano")]),
+  pmma:polymer("Poli(metil metacrilato) · PMMA","(C5H8O2)n",[peak(1722,34,1,"C=O estereo"),peak(1240,34,.64,"C–O estereo"),peak(1186,31,.57,"C–O estereo"),peak(1142,31,.70,"C–O estereo"),peak(2952,29,.32,"C–H alifatico"),peak(1437,25,.34,"Deformazione CH₃")]),
+  pa6:polymer("Poliammide 6 · PA6 (nylon 6)","(C6H11NO)n",[peak(3298,68,.49,"N–H ammide"),peak(1634,34,.92,"C=O · ammide I"),peak(1538,27,.78,"Ammide II · N–H e C–N"),peak(2932,29,.43,"C–H di CH₂"),peak(2858,24,.35,"C–H di CH₂"),peak(1271,25,.31,"C–N · regione ammide III")],plasticNote,"Shimadzu · Spettro e tabella delle bande della poliammide")
+};
+const coEnvelope=Array.from({length:16},(_,j)=>{
+  const strength=(j+1)*Math.exp(-j*(j+1)/100)/4.5;
+  return [peak(2143.27-3.86*(j+1),1.1,strength,"CO · ramo P"),peak(2143.27+3.8*(j+1),1.1,strength,"CO · ramo R")];
+}).flat();
+const quantitativeMethods={
+  acetone:{name:"Acetone in soluzione",species:"acetone",matrix:"matrice liquida ideale",sampling:"cell",range:[1600,1850],band:[1650,1785],label:"C=O chetonico",unit:"mmol/L",levels:[0,1,2,4,6],samples:{unknown:[3.2,"Soluzione incognita"]},factor:.13,source:"https://goldbook.iupac.org/terms/view/B00626",sourceName:"IUPAC · Legge di Beer–Lambert"},
+  ethanol:{name:"Etanolo nelle bevande",species:"ethanol",matrix:"acqua ed etanolo · bevande modello",sampling:"cell",range:[950,1200],band:[1010,1100],label:"C–O dell’etanolo, intorno a 1050 cm⁻¹",unit:"% vol",levels:[0,5,10,20,30,45],samples:{beer:[5.2,"Birra modello"],wine:[12.4,"Vino modello"],spirits:[39.5,"Distillato modello"]},factor:.032,source:"https://doi.org/10.1016/0003-2670(93)E0587-W",sourceName:"Gallignani et al. · Etanolo nelle bevande con FTIR derivata",note:"La taratura semplificata usa acqua–etanolo. Nelle bevande reali zuccheri e altri soluti possono sovrapporsi alla banda. La procedura pubblicata usa un segnale derivato."},
+  carbonMonoxide:{name:"CO in miscela gassosa",species:"coQuant",matrix:"miscela gassosa modello",sampling:"gas",range:[2030,2260],band:[2070,2220],label:"Fondamentale del CO, intorno a 2143 cm⁻¹",unit:"ppmv",levels:[0,25,50,100,200],samples:{unknown:[72,"Miscela incognita"]},factor:.018,bands:coEnvelope,source:"https://www.epa.gov/sites/default/files/2019-06/documents/method_320.pdf",sourceName:"EPA · Metodo 320, FTIR estrattivo per gas",note:"Cella gas a cammino fisso nel modello. Negli strumenti reali si usano spettri di riferimento e si verificano le interferenze della miscela."},
+  fame:{name:"Biodiesel nel gasolio (FAME)",species:"ester",matrix:"gasolio modello senza FAME come bianco",sampling:"cell",range:[1640,1850],band:[1705,1790],label:"C=O estereo vicino a 1745 cm⁻¹",unit:"% vol",levels:[0,1,2,4,6,8],samples:{unknown:[3.6,"Miscela incognita"]},factor:.12,bands:[peak(1745,35,1,"C=O degli esteri metilici")],height:true,source:"https://www.jasco-global.com/solutions/quantitative-analysis-of-biodiesel-fame-in-diesel-fuel-by-ft-ir/",sourceName:"JASCO · FAME in trasmissione e metodo EN 14078",note:"FAME significa esteri metilici degli acidi grassi. Il caso didattico riproduce il principio della misura in trasmissione."}
+};
+const unknowns = {
+  A:{answer:"propanal",choices:["acetone","propanal"],clue:"Il carbonile è accompagnato dal doppietto C–H aldeidico intorno a 2820 e 2720 cm⁻¹."},
+  B:{answer:"ester",choices:["butanoic","ester"],clue:"La banda C=O è accompagnata da forti bande C–O. Manca l’ampia fascia O–H tipica di un acido carbossilico."},
+  C:{answer:"ethanol",choices:["ether","ethanol"],clue:"L’ampia banda O–H alcolica e la banda C–O sostengono l’identificazione dell’etanolo."}
+};
+const models = {
+  spirit:{name:"Shimadzu IRSpirit‑TX",low:400,minResolution:0.9,noise:.010,edge:115,profileWidth:1,native:"350–7800 cm⁻¹ nominali · risoluzione fino a 0,9 cm⁻¹",photo:"https://www.ssi.shimadzu.com/sites/ssi.shimadzu.com/files/products/Images/Spectroscopy/ftir/irspirit/irspirit-x-main-2024.png",link:"https://www.ssi.shimadzu.com/products/ftir/ftir-spectroscopy/irspirit-x/index.html"},
+  cary:{name:"Agilent Cary 630 · ottica ZnSe",low:600,minResolution:2,noise:.014,edge:225,profileWidth:1.08,native:"600–5100 cm⁻¹ nominali · risoluzione fino a 2 cm⁻¹",photo:"https://www.agilent.com/cs/publishingimages/Cary-630-FTIR-Spectrometer-module-change-agilent_zoomtb.jpg",link:"https://www.agilent.com/en/product/molecular-spectroscopy/ftir-spectroscopy/ftir-benchtop-systems/cary-630-ftir-spectrometer"}
+};
+let task="known", background, acquisition, previousAcquisition, zoom, overlay=[], currentPart=0, instrumentView="physical";
+let identified=false, calKey, standards=new Map();
+const currentMethod=()=>quantitativeMethods[$("quantMethod").value];
+let showBandRegions=false;
+const bandColors=["#176047","#704a8b","#9a441e","#1d6189","#845b17","#8d3857"];
+const diagnosticRegions=[
+  {label:"O–H alcolico",low:3200,high:3550},
+  {label:"O–H di un acido carbossilico",low:2500,high:3300},
+  {label:"C–H aldeidico",low:2695,high:2830},
+  {label:"C=O · carbonile",low:1650,high:1800},
+  {label:"C–O · alcoli, eteri ed esteri",low:1000,high:1300}
+];
+const sampleFamilies = {
+  "Ossigenati e carbonilici":["acetone","propanal","ethanol","isopropanol","ether","ester","acetic","butanoic","cyclohexanone"],
+  "Clorurati":["ccl4","ch3cl","ch2cl2","chcl3"],
+  "Alcani, alcheni e alchini":["hexane","hexene","cyclohexene","hexyne","internalAlkyne"],
+  "Aromatici e fenoli":["benzene","toluene","styrene","phenol"],
+  "Ammine, ammidi, nitrili, nitrocomposti e tioli":["aniline","acetamide","acetonitrile","nitrobenzene","ethanethiol"],
+  "Polimeri":["pet","pla","pp","pe","ptfe","pvc","ps","pmma","pa6"]
+};
+const sampleTips = {
+  ccl4:"Confronta la zona C–Cl con quella degli altri clorurati. La formula del CCl₄ spiega l’assenza di bande C–H.",
+  internalAlkyne:"Confronta con il 1-esino. Nel 3-esino manca il legame ≡C–H e lo stiramento del triplo legame simmetrico è troppo debole per essere rappresentato nel modello.",
+  pet:"PET e PLA sono entrambi poliesteri. Cerca il carbonile in entrambi, poi confronta i segnali dell’anello aromatico del PET.",
+  pp:"Confronta con il PE. Il PP mostra una banda di deformazione del CH₃ vicino a 1377 cm⁻¹.",
+  ptfe:"Cerca le intense bande del CF₂ intorno a 1201 e 1147 cm⁻¹. Confronta la loro forma a spessori diversi.",
+  pvc:"Cerca entrambe le bande C–Cl nella zona bassa. Con un limite inferiore di 650 cm⁻¹ perdi quella intorno a 637 cm⁻¹."
+};
+function options(element,entries) {
+  element.replaceChildren(...entries.map(([value,title])=>new Option(title,value)));
+}
+for(const [family,keys] of Object.entries(sampleFamilies)){
+  const group=document.createElement("optgroup");
+  group.label=family;
+  options(group,keys.map(key=>[key,molecules[key].name]));
+  $("sample").append(group);
+}
+options($("blind"),Object.keys(unknowns).map(key=>[key,"Incognita "+key]));
+options($("model"),Object.entries(models).map(([key,profile])=>[key,profile.name]));
+options($("quantMethod"),Object.entries(quantitativeMethods).map(([key,method])=>[key,method.name]));
+function config() {
+  const method=task==="quant"?$("quantMethod").value:null;
+  const species=method?quantitativeMethods[method].species:task==="unknown"?unknowns[$("blind").value].answer:$("sample").value;
+  return {task,species,method,level:$("level").value,model:$("model").value,sampling:$("sampling").value,
+    contact:Number($("contact").value),path:Number($("path").value),thickness:Number($("thickness").value),resolution:Number($("resolution").value),
+    scans:Number($("scans").value),apod:Number($("apod").value),low:$("lower").valueAsNumber,
+    high:$("upper").valueAsNumber,purge:$("purge").checked};
+}
+function signature(s) {
+  return [s.method,s.model,s.sampling,s.low,s.high,s.resolution,s.scans,s.apod,s.purge,s.task==="quant"?s.path:""].join("|");
+}
+function say(message,level="") {
+  $("status").textContent=message;
+  $("status").dataset.level=level;
+}
+function validate(s) {
+  const lowOK=Number.isInteger(s.low)&&s.low>=400&&s.low<4000;
+  const highOK=Number.isInteger(s.high)&&s.high>400&&s.high<=4000;
+  const inverted=lowOK&&highOK&&s.low>=s.high;
+  const noBand=highOK&&s.high<=models[s.model].low;
+  const material=molecules[s.species]||{gas:true};
+  const samplings=material.gas?["gas"]:material.polymer?["atr","film"]:material.solid?["atr"]:["atr","cell"];
+  const wrongPhase=!samplings.includes(s.sampling);
+  $("lower").setAttribute("aria-invalid",String(!lowOK||inverted||noBand));
+  $("upper").setAttribute("aria-invalid",String(!highOK||inverted||noBand));
+  $("sampling").setAttribute("aria-invalid",String(wrongPhase));
+  if (!lowOK||!highOK||inverted) return "Imposta due limiti interi tra 400 e 4000 cm⁻¹, in ordine crescente.";
+  if (noBand) return "La finestra è interamente fuori gamma per il profilo scelto.";
+  if (wrongPhase) return "Tecnica di campionamento incompatibile. Per questo campione puoi usare: "+
+    samplings.map(value=>$("sampling").querySelector('option[value="'+value+'"]').textContent).join(" oppure ")+".";
+  return "";
+}
+function calculate(s) {
+  const instrument=models[s.model];
+  const step=Math.min(2,s.resolution/2);
+  const low=Math.max(s.low,models[s.model].low);
+  const steps=Math.ceil((s.high-low)/step);
+  const method=quantitativeMethods[s.method];
+  const amount=method?(method.samples[s.level]?.[0]??Number(s.level)):0;
+  const noise=instrument.noise*Math.max(1,Math.sqrt(4/s.resolution))/Math.sqrt(s.scans);
+  const phase=s.model==="spirit"?0.21:1.92;
+  const bands=(method?.bands||molecules[s.species].bands).map(b=>({...b,broad:Math.hypot(b.width,s.resolution*s.apod*instrument.profileWidth)}));
+  const points=Array.from({length:steps+1},(_,i)=>{
+    const x=low+(s.high-low)*i/steps;
+    const sample=bands.reduce((a,b)=>a+b.height*b.width/b.broad*Math.exp(-4*Math.LN2*((x-b.center)/b.broad)**2),0);
+    const scale=method?method.factor*amount*(s.sampling==="cell"?s.path/100:1):({
+      atr:s.contact*(1500/x)**.45, cell:s.path/100, gas:0.9, film:s.thickness/25
+    })[s.sampling];
+    const atmosphere=s.purge?0:.095*Math.exp(-((x-2349)**2)/72)+.045*Math.exp(-((x-1635)**2)/280);
+    const power=.35+.65*(1-Math.exp(-(x-instrument.low)/instrument.edge));
+    const random=Math.sin(x*92.419+s.resolution+phase)*46307.21;
+    const jitter=2*(random-Math.floor(random))-1;
+    const raw=sample*scale+atmosphere+noise*jitter/power;
+    return {x,a:Math.min(2.5,raw),saturated:raw>=2.5};
+  });
+  return {settings:s,points};
+}
+function measureBand(points,method) {
+  const [lo,hi]=method.band;
+  if(points[0].x>lo||points.at(-1).x<hi) return null;
+  const region=points.filter(p=>p.x>=lo&&p.x<=hi);
+  if(region.length<3||region.some(p=>p.saturated)) return null;
+  const first=region[0],last=region.at(-1);
+  const corrected=p=>p.a-(first.a+(last.a-first.a)*(p.x-first.x)/(last.x-first.x));
+  if(method.height) return Math.max(...region.filter(p=>Math.abs(p.x-1745)<=9).map(corrected));
+  return region.slice(1).reduce((area,p,i)=>area+(p.x-region[i].x)*(corrected(p)+corrected(region[i]))/2,0);
+}
+function sync() {
+  const resolution=$("resolution"),minResolution=models[$("model").value].minResolution;
+  for(const entry of resolution.options) entry.disabled=Number(entry.value)<minResolution;
+  const adjusted=Number(resolution.value)<minResolution;
+  if(adjusted) resolution.value=String(minResolution);
+  const s=config();
+  $("contactLabel").hidden=s.sampling!=="atr";
+  $("pathLabel").hidden=s.sampling!=="cell";
+  $("filmLabel").hidden=s.sampling!=="film";
+  const error=validate(s);
+  $("scan").disabled=$("blank").disabled=Boolean(error);
+  const partial=s.low<models[s.model].low;
+  if(error) say(error,"error");
+  else if(background!==signature(s)) say(partial?"Limite inferiore fuori gamma. Si acquisirà da "+models[s.model].low+" cm⁻¹. Misura il fondo.":"Misura il fondo per questa configurazione.",partial?"warning":"");
+  else say(partial?"Fondo pronto. La scansione parte da "+models[s.model].low+" cm⁻¹.":"Fondo pronto. Puoi acquisire il campione.",partial?"warning":"");
+  if(adjusted) $("status").textContent+=" Risoluzione impostata a "+fmt(minResolution)+" cm⁻¹ per il banco scelto.";
+  renderInstrument();
+}
+function acquire() {
+  const s=config();
+  if(validate(s)) return;
+  if(background!==signature(s)) {say("Misura prima il fondo con queste impostazioni.","warning");return;}
+  if(acquisition&&acquisition.settings.model!==s.model) previousAcquisition=acquisition;
+  acquisition=calculate(s);
+  zoom=null;
+  const saturation=acquisition.points.some(p=>p.saturated);
+  const partial=s.low<models[s.model].low;
+  const method=quantitativeMethods[s.method];
+  const area=method?measureBand(acquisition.points,method):null;
+  const notice=saturation?(s.sampling==="film"?" Saturazione: riduci lo spessore del film o confronta la traccia in ATR.":" Saturazione: riduci il cammino ottico o il carico del campione."):partial?" Misura limitata alla gamma del profilo.":"";
+  say("Spettro acquisito."+notice+(task==="quant"?(area===null?" Finestra analitica assente o saturata.":" "+(method.height?"Altezza":"Area")+" misurata: "+fmt(area,4)+(method.height?".":" cm⁻¹.")):""),saturation||partial||task==="quant"&&area===null?"warning":"");
+  renderSpectrum();
+}
+function measuredSampleChanged() {
+  acquisition=null;
+  previousAcquisition=null;
+  zoom=null;
+  identified=false;
+  $("idResult").textContent=$("dbuResult").textContent="";
+  $("guessDbu").value="";
+  sync();
+  renderSpectrum();
+}
+function setTask(next) {
+  task=next;
+  background=undefined;
+  document.querySelectorAll("[data-task]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.task===next));
+  $("sampleLabel").hidden=task!=="known";
+  $("blindLabel").hidden=$("idPanel").hidden=task!=="unknown";
+  $("methodLabel").hidden=$("levelLabel").hidden=$("quantPanel").hidden=task!=="quant";
+  $("sampling").disabled=task==="quant";
+  if(task==="quant") configureMethod();
+  else {
+    $("sampling").value=task==="known"&&molecules[$("sample").value].gas?"gas":"atr";
+    $("lower").value=650;
+    $("upper").value=4000;
+  }
+  $("axis").value="a";
+  overlay=[];
+  $("import").value="";
+  updateCandidates();
+  measuredSampleChanged();
+  drawCalibration();
+}
+function configureMethod() {
+  const method=currentMethod();
+  standards.clear();calKey=undefined;
+  $("sampling").value=method.sampling;
+  $("path").value="100";
+  $("lower").value=method.range[0];
+  $("upper").value=method.range[1];
+  $("purge").checked=true;
+  options($("level"),[...method.levels.map(value=>[value,(value===0?"Bianco":"Standard")+" · "+fmt(value)+" "+method.unit]),...Object.entries(method.samples).map(([key,[,label]])=>[key,"Incognita · "+label])]);
+  $("quantTitle").textContent=method.name;
+  $("methodDescription").textContent="Matrice: "+method.matrix+". Segnale: "+(method.height?"altezza":"area")+" · "+method.label+" · "+method.band.join("–")+" cm⁻¹. Risultato in "+method.unit+". "+(method.note||"");
+  $("methodSource").replaceChildren();
+  const link=document.createElement("a");
+  link.href=method.source;link.target="_blank";link.rel="noopener";
+  link.textContent=method.sourceName;
+  $("methodSource").append(link);
+  quantMessage("Misura il fondo, poi registra il bianco e gli standard.");
+}
+function updateCandidates() {
+  const u=unknowns[$("blind").value];
+  options($("guess"),[["","Scegli una struttura"],...u.choices.map(key=>[key,molecules[key].name])]);
+}
+function degree() {
+  const formula=molecules[unknowns[$("blind").value].answer].formula;
+  const atoms=Object.fromEntries([...formula.matchAll(/([A-Z][a-z]?)(\d*)/g)].map(([,symbol,n])=>[symbol,Number(n||1)]));
+  const c=atoms.C||0,h=atoms.H||0,n=atoms.N||0,x=["F","Cl","Br","I"].reduce((sum,symbol)=>sum+(atoms[symbol]||0),0);
+  return {c,h,n,x,value:(2*c+2+n-h-x)/2};
+}
+function renderSpectrum() {
+  const s=config(), m=molecules[s.species]||{formula:"CO"},method=quantitativeMethods[s.method];
+  $("spectrumTitle").textContent=task==="quant"?method.name:task==="unknown"?"Spettro dell’incognita "+$("blind").value:"Spettro IR · "+m.name;
+  $("formula").textContent=task==="quant"?"":subscript(m.formula).replace(/\)n$/,")ₙ");
+  $("idPrompt").textContent="Formula "+subscript(m.formula)+". Cerca le bande diagnostiche, poi confronta i candidati.";
+  const open=task==="known"||task==="unknown"&&identified;
+  const tip=open?sampleTips[s.species]:"";
+  $("sampleTip").hidden=!tip;
+  $("sampleTip").textContent=tip||"";
+  $("signals").replaceChildren();
+  if(open&&acquisition) {
+    const bands=m.bands.filter(b=>b.center>=acquisition.points[0].x&&b.center<=acquisition.points.at(-1).x).filter(b=>b.height>=0.18);
+    if(bands.length) {
+      const details=document.createElement("details");
+      details.innerHTML="<summary>Bande guida del modello</summary><div class='tablebox'><table><thead><tr><th>Centro indicativo (cm⁻¹)</th><th>Assegnazione</th></tr></thead><tbody>"+bands.sort((a,b)=>b.center-a.center).map(b=>"<tr><td>"+b.center+"</td><td>"+b.assignment+"</td></tr>").join("")+"</tbody></table></div>";
+      $("signals").append(details);
+    }
+  }
+  $("nist").replaceChildren();
+  if(open) {
+    const link=document.createElement("a");
+    link.href=m.reference||"https://webbook.nist.gov/cgi/cbook.cgi?ID=C"+m.cas+"&Mask=80";
+    link.target="_blank";
+    link.rel="noopener";
+    link.textContent=m.caption||"NIST WebBook · Spettri IR misurati di "+m.name;
+    $("nist").append(link);
+    if(m.polymer) $("nist").append(" · Riferimento in ATR. Confronta le posizioni se lavori in trasmissione.");
+    if(m.vibrations){
+      const frequencies=document.createElement("a");
+      frequencies.href="https://webbook.nist.gov/cgi/cbook.cgi?ID=C"+m.cas+"&Mask=800";
+      frequencies.target="_blank";
+      frequencies.rel="noopener";
+      frequencies.textContent="Frequenze vibrazionali NIST (Shimanouchi)";
+      $("nist").append(" · ",frequencies);
+    }
+  } else $("nist").textContent=method?"Vedi la fonte del metodo nella scheda della taratura.":"Il collegamento specifico sarà disponibile dopo l’identificazione.";
+  $("clearRef").hidden=$("overlayKey").hidden=!overlay.length;
+  $("csv").disabled=!acquisition;
+  $("activeTrace").textContent=acquisition?models[acquisition.settings.model].name+" · "+fmt(acquisition.settings.resolution)+" cm⁻¹":"Spettro simulato";
+  $("previousTrace").hidden=$("clearComparison").hidden=!previousAcquisition;
+  if(previousAcquisition) $("previousTrace").textContent="Precedente · "+models[previousAcquisition.settings.model].name+" · "+fmt(previousAcquisition.settings.resolution)+" cm⁻¹";
+  updateBandGuide();
+  drawSpectrum();
+}
+function functionalRegions() {
+  if(task==="quant") {const method=currentMethod();return [{label:method.label,low:method.band[0],high:method.band[1]}];}
+  if(task==="unknown"&&!identified) return diagnosticRegions;
+  if(!acquisition) return [];
+  const {settings,points}=acquisition;
+  return molecules[settings.species].bands
+    .filter(b=>!/^Regione di impronta/.test(b.assignment))
+    .filter(b=>b.center>=points[0].x&&b.center<=points.at(-1).x)
+    .sort((a,b)=>b.center-a.center)
+    .map(b=>{
+      const halfWidth=Math.ceil(Math.hypot(b.width,settings.resolution*settings.apod*models[settings.model].profileWidth)/2);
+      return {label:b.assignment,low:b.center-halfWidth,high:b.center+halfWidth};
+    });
+}
+function displayedRegions() {
+  const s=acquisition?.settings||config();
+  const minimum=Math.max(s.low,models[s.model].low);
+  return functionalRegions().filter(region=>region.high>minimum&&region.low<s.high)
+    .map((region,i)=>({...region,number:i+1,color:bandColors[i%bandColors.length]}));
+}
+function updateBandGuide() {
+  $("bandGuide").hidden=!showBandRegions;
+  if(!showBandRegions) return;
+  const rows=displayedRegions();
+  $("bandGuideHint").textContent=rows.length===0?"Nessuna banda guida nella finestra. Acquisisci lo spettro o estendi l’intervallo.":task==="unknown"&&!identified?
+    "Intervalli indicativi. La presenza di un gruppo va verificata sulla traccia. Seleziona una voce per ingrandire.":task==="quant"?
+    "Intervallo usato per misurare l’area della banda.": "Assegnazioni del modello. Seleziona una banda per ingrandire.";
+  $("bandList").replaceChildren(...rows.map(region=>{
+    const item=document.createElement("li"),button=document.createElement("button"),badge=document.createElement("span");
+    badge.className="band-number";
+    badge.style.setProperty("--band-color",region.color);
+    badge.textContent=region.number;
+    button.append(badge," "+region.label+" · "+region.low+"–"+region.high+" cm⁻¹");
+    button.addEventListener("click",()=>setZoom(region.low-25,region.high+25));
+    item.append(button);
+    return item;
+  }));
+}
+function plotFrame(canvas) {
+  const w=Math.max(280,canvas.clientWidth),h=canvas.clientHeight||190;
+  const scale=window.devicePixelRatio||1;
+  canvas.width=Math.round(w*scale);
+  canvas.height=Math.round(h*scale);
+  const ctx=canvas.getContext("2d");
+  ctx.scale(scale,scale);
+  ctx.font="11px system-ui";
+  ctx.fillStyle="#526763";
+  ctx.strokeStyle="#d8e1da";
+  return {ctx,left:46,right:w-15,top:15,bottom:h-34,w,h};
+}
+let axisMap;
+function drawSpectrum() {
+  const canvas=$("chart");
+  const {ctx,left,right,top,bottom}=plotFrame(canvas);
+  const s=config();
+  const low=zoom?.[0]??(acquisition?.settings.low??(Number.isFinite(s.low)?s.low:650));
+  const high=Math.max(low+1,zoom?.[1]??(acquisition?.settings.high??(Number.isFinite(s.high)?s.high:4000)));
+  const trans=$("axis").value==="t";
+  const ordinate=p=>trans?100*10**(-p.a):p.a;
+  const traces=[{points:previousAcquisition?.points||[],color:"#65519b"},{points:acquisition?.points||[],color:"#087c67"},{points:overlay,color:"#9c4c0e"}];
+  const shown=traces.flatMap(t=>t.points.filter(p=>p.x>=low&&p.x<=high).map(ordinate));
+  const min=trans?0:Math.min(-.025,...shown);
+  const max=trans?105:Math.max(.15,...shown)*1.12;
+  const xx=x=>left+(high-x)/(high-low)*(right-left);
+  const yy=y=>bottom-(y-min)/(max-min)*(bottom-top);
+  axisMap={x:px=>high-(px-left)/(right-left)*(high-low),left,right,low,high};
+  if(acquisition) {
+    const coverage=Math.max(low,acquisition.points[0].x);
+    if(coverage>low){ctx.fillStyle="#ecede8";ctx.fillRect(xx(coverage),top,right-xx(coverage),bottom-top);}
+  }
+  const badges=[];
+  if(showBandRegions){
+    const coverage=Math.max(low,(acquisition?.points[0].x??models[s.model].low));
+    const laneEnds=[];
+    for(const region of displayedRegions()){
+      const start=Math.max(coverage,region.low),end=Math.min(high,region.high);
+      if(end<=start) continue;
+      const x=xx(end),w=xx(start)-x;
+      ctx.fillStyle=region.color+"23";
+      ctx.fillRect(x,top,w,bottom-top);
+      const badgeX=Math.max(left,Math.min(right-20,x+w/2-10));
+      let lane=laneEnds.findIndex(occupied=>occupied.every(previous=>Math.abs(previous-badgeX)>=22));
+      if(lane===-1) lane=laneEnds.length;
+      (laneEnds[lane]??=[]).push(badgeX);
+      badges.push({x:badgeX,y:top+3+lane*17,region});
+    }
+  }
+  ctx.fillStyle="#526763";
+  for(let i=0;i<=5;i++){
+    const x=left+(right-left)*i/5,y=top+(bottom-top)*i/5;
+    ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,bottom);ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();
+    ctx.textAlign="center";ctx.fillText(fmt(high-(high-low)*i/5,0),x,bottom+15);
+    ctx.textAlign="right";ctx.fillText(fmt(max-(max-min)*i/5,2),left-5,y+4);
+  }
+  ctx.textAlign="center";ctx.fillText("Numero d’onda (cm⁻¹)",(left+right)/2,bottom+30);
+  ctx.save();ctx.translate(12,(top+bottom)/2);ctx.rotate(-Math.PI/2);ctx.fillText(trans?"Trasmittanza (%)":"Assorbanza",0,0);ctx.restore();
+  if(!acquisition&&!overlay.length) ctx.fillText("Misura il fondo e acquisisci il campione.",(left+right)/2,(top+bottom)/2);
+  ctx.save();ctx.beginPath();ctx.rect(left,top,right-left,bottom-top);ctx.clip();
+  for(const trace of traces){
+    if(!trace.points.length) continue;
+    ctx.strokeStyle=trace.color;ctx.lineWidth=1.6;
+    ctx.beginPath();
+    trace.points.forEach((point,i)=>{const x=xx(point.x),y=yy(ordinate(point));if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);});
+    ctx.stroke();
+  }
+  ctx.textAlign="center";
+  for(const {x,y,region} of badges){
+    ctx.fillStyle=region.color;ctx.fillRect(x,y,20,15);
+    ctx.fillStyle="white";ctx.fillText(region.number,x+10,y+11);
+  }
+  ctx.restore();
+}
+function setZoom(a,b) {
+  const s=acquisition?.settings||config();
+  const low=Math.max(Math.min(a,b),s.low),high=Math.min(Math.max(a,b),s.high);
+  if(high-low<12){$("cursor").textContent="La selezione è fuori dalla finestra acquisita.";return;}
+  zoom=[low,high];drawSpectrum();
+}
+const instrumentParts=[
+  ["Sorgente IR","Emette radiazione infrarossa su una banda ampia.","<circle cx='40' cy='26' r='11'/><path d='M40 3v9m0 28v9M17 26h9m28 0h9M23 9l7 7m20 20 7 7m0-34-7 7M30 36l-7 7'/>"],
+  ["Interferometro","Il divisore separa il fascio. Uno specchio fisso e uno mobile generano una differenza di cammino ottico.","<path d='M8 28h55M38 9v35M29 36l19-19M27 8h22M64 17v22'/>"],
+  ["Campione","","<path d='M15 30h50l-25 16zM40 7c-5 8-11 13-11 19 0 6 5 9 11 9s11-3 11-9c0-6-6-11-11-19z'/>"],
+  ["Rivelatore","Converte il segnale infrarosso modulato in un interferogramma elettrico.","<rect x='13' y='12' width='48' height='28' rx='4'/><circle cx='28' cy='26' r='7'/><path d='M41 23h12m-12 6h12m8-3h14'/>"],
+  ["Elaborazione","La trasformata di Fourier restituisce lo spettro. Il rapporto campione/fondo dà T, da cui A = −log₁₀(T).","<rect x='13' y='6' width='55' height='34' rx='3'/><path d='M21 32h6l6-14 6 14h6l6-18 6 18h5M39 40v8m-11 0h22'/>"]
+];
+const partPhotos={
+  source:{title:"Globar al carburo di silicio · Energetiq, fig. 3",link:"https://www.energetiq.com/ldls-enables-improved-ftir",image:"https://www.energetiq.com/hs-fs/hubfs/Globar.png?height=395&name=Globar.png&width=500"},
+  interferometer:{title:"Michelson PASCO OS‑8501 · apparato didattico da banco",link:"https://www.pasco.com/products/lab-apparatus/light-and-optics/advanced-optics/introductory-michelson-interferometer",image:"https://static-data2.manualslib.com/product-images/1fc/1992741/pasco-scientific-os-8501.jpg"},
+  detector:{title:"Rivelatore piroelettrico DLaTGS · InfraTec",link:"https://www.infratec.co.uk/press/press-releases/details/2025-05-pyroneer-detector-dsv-7341/",image:"https://media.infratec.eu/infratec-sensor-division-pyroneer-tec.png?mp_enc=YXV0bz1jb21wcmVzcyZmaXQ9bWF4JmZtPXdlYnAmdz0xMTk1Jm1wX2Rpcj02NTE2NyZtcF9pZD0xNzc2MjM2NzUz"},
+  atr:{title:"Modulo ATR QATR‑S · Shimadzu",link:"https://www.ssi.shimadzu.com/products/ftir/ftir-spectroscopy-consumables/attenuated-total-reflectance/index.html",image:"https://www.ssi.shimadzu.com/sites/ssi.shimadzu.com/files/products/Images/Spectroscopy/ftir/atr/ftir-atr-qatr-s.png"},
+  cell:{title:"Cella smontabile per liquidi · PIKE Technologies",link:"https://www.piketech.com/wp-content/uploads/PDS/transmission/PIKE-Technologies_Demountable-Liquid-Cell.pdf#page=1",image:"https://tsscience.co.kr/uploads/media/pike_technologies_demountable_liquid_cell.jpeg"},
+  gas:{title:"Cella gas a cammino corto · scheda fotografica PIKE",link:"https://www.piketech.com/wp-content/uploads/PDS/transmission/PIKE-Technologies_Short-Path-Gas-Cells.pdf#page=1"},
+  film:{title:"Supporto magnetico per film · catalogo fotografico PIKE",link:"https://www.jasco.pl/wp-content/uploads/2024/01/PIKE-Technologies-Catalog-2023.pdf#page=180"}
+};
+const flowNotes=["Radiazione IR","Modulazione del fascio","Interazione con il campione","Segnale elettrico","Fourier e spettro"];
+const partPositions=[[70,96],[250,132],[440,175],[565,177],[680,151]];
+const filmDiagram="<rect x='30' y='6' width='20' height='40' rx='2'/><path d='M34 10h12v32H34zM6 26h24m20 0h24'/>";
+function partDiagram(index,sampling) {
+  if(index!==2) return instrumentParts[index][2];
+  if(sampling==="film") return filmDiagram;
+  if(sampling==="gas") return "<rect x='12' y='16' width='55' height='22' rx='8'/><path d='M19 18v18m41-18v18M27 16V8m25 8V8M4 27h8m55 0h9'/>";
+  if(sampling==="cell") return "<rect x='22' y='9' width='36' height='35' rx='4'/><circle cx='40' cy='27' r='11'/><path d='M31 9V4m18 5V4M7 27h15m36 0h16'/>";
+  return instrumentParts[index][2];
+}
+function cutaway(sampling) {
+  const parts=partPositions.map(([x,y],i)=>'<g transform="translate('+x+' '+y+')" fill="none" stroke="'+(i===currentPart?"#076953":"#526d66")+'" stroke-width="2.5"><rect x="-5" y="-3" width="90" height="58" rx="8" fill="'+(i===currentPart?"#d6f1e4":"#f4f8f6")+'"/>'+partDiagram(i,sampling)+'</g>').join("");
+  return '<svg class="cutaway" viewBox="0 0 770 260" role="img" aria-label="Spettrometro aperto con sorgente, interferometro, vano portacampioni, rivelatore e computer esterno">'+
+    '<defs><marker id="beamArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="#b85625"/></marker></defs>'+
+    '<path d="M23 207V71l31-31h535l64 28v151H44Z" fill="#9cb1a7" stroke="#698279" stroke-width="2"/>'+
+    '<path d="M36 193V74l22-22h527l53 23v126H52Z" fill="#ecf1ee" stroke="#9bb0a6"/>'+
+    '<rect x="395" y="146" width="136" height="95" rx="14" fill="#b9d1c5" stroke="#789087" stroke-width="2"/><text x="463" y="164" text-anchor="middle" fill="#294239" font-size="12">VANO CAMPIONE</text>'+
+    '<text x="58" y="73" fill="#435b54" font-size="13">VANO OTTICO</text>'+
+    '<path d="M140 123H282V93m0 54v55H596" stroke="#b85625" stroke-width="4" fill="none" marker-end="url(#beamArrow)"/>'+
+    '<path d="M283 93V66m1 57h59" stroke="#b85625" stroke-width="3" fill="none" marker-end="url(#beamArrow)"/>'+
+    '<path d="M257 65h56m36 41v34" stroke="#496a6d" stroke-width="6"/>'+
+    '<path d="M615 222h49v-43h29" stroke="#2b658e" stroke-width="3" stroke-dasharray="5 5" fill="none"/>'+
+    parts+'<text x="58" y="244" fill="#735139" font-size="12">Fascio IR</text><text x="605" y="244" fill="#345673" font-size="12">Segnale elettrico</text></svg>';
+}
+let photoModel;
+let componentPhotoKey;
+function renderInstrument() {
+  const s=config(),p=models[s.model];
+  $("instrument").className="instrument "+instrumentView;
+  const physical=instrumentView==="physical";
+  $("instrumentHint").textContent=physical?"Spaccato didattico del banco. Seleziona un componente per riconoscerlo e vedere la sua funzione.":"Segui la misura dalla sorgente allo spettro. Seleziona un blocco per visualizzare che cosa entra e che cosa esce.";
+  const buttons=instrumentParts.map(([name],i)=>'<button data-part="'+i+'" aria-label="'+name+'" aria-pressed="'+(i===currentPart)+'">'+name+(physical?"":"<small>"+flowNotes[i]+"</small>")+"</button>");
+  $("instrument").innerHTML=physical?cutaway(s.sampling)+buttons.join(""):'<ol class="flow">'+buttons.map(button=>"<li>"+button+"</li>").join("")+"</ol>";
+  const [name,desc]=instrumentParts[currentPart];
+  $("partTitle").textContent=name;
+  const sampleParts={
+    atr:"Il campione tocca il diamante. L’onda evanescente penetra superficialmente nel campione, perciò contatto e numero d’onda incidono sull’intensità.",
+    gas:"Il fascio attraversa il gas contenuto nella cella. Qui il confronto delle forme usa una scala relativa.",
+    cell:"Il fascio attraversa uno strato liquido tra le finestre. Per la taratura si mantiene costante il cammino ottico.",
+    film:"Un portacampioni tiene il film teso nel fascio. La radiazione attraversa lo spessore del polimero. Se il film è troppo spesso, le bande intense possono saturare."
+  };
+  $("partText").textContent=desc||sampleParts[s.sampling];
+  const key=["source","interferometer",s.sampling,"detector","fourier"][currentPart];
+  if(key!==componentPhotoKey){
+    componentPhotoKey=key;
+    const example=partPhotos[key],photo=$("componentPhoto"),drawing=$("componentDrawing"),caption=$("componentCaption");
+    photo.hidden=false;
+    photo.removeAttribute("src");
+    photo.hidden=true;
+    drawing.hidden=false;
+    drawing.innerHTML='<svg viewBox="0 0 80 52" role="img" aria-label="Disegno di '+name+'" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">'+partDiagram(currentPart,s.sampling)+"</svg>";
+    caption.replaceChildren();
+    if(example){
+      const link=document.createElement("a");
+      link.href=example.link;link.target="_blank";link.rel="noopener";
+      link.textContent=example.title;
+      caption.append(link);
+      if(example.image){photo.alt=example.title;photo.src=example.image;}
+    }else caption.textContent="Disegno funzionale · elaborazione dello spettro";
+  }
+  if(photoModel!==s.model){
+    photoModel=s.model;
+    const photo=$("photo");
+    photo.removeAttribute("src");
+    photo.hidden=false;
+    photo.alt="Fotografia del costruttore · "+p.name;
+    $("photoCaption").innerHTML=p.name+" · "+p.native+' · <a target="_blank" rel="noopener" href="'+p.link+'">Fotografie e scheda ufficiale</a>';
+    if(photo.closest("details").open) photo.src=p.photo;
+  }
+}
+function fitCalibration() {
+  if(standards.size<3||!standards.has(0)) return null;
+  const rows=[...standards];
+  const mx=rows.reduce((sum,[x])=>sum+x,0)/rows.length;
+  const my=rows.reduce((sum,[,y])=>sum+y,0)/rows.length;
+  const slope=rows.reduce((sum,[x,y])=>sum+(x-mx)*(y-my),0)/rows.reduce((sum,[x])=>sum+(x-mx)**2,0);
+  if(!(slope>0)) return null;
+  const intercept=my-slope*mx;
+  const ss=rows.reduce((sum,[,y])=>sum+(y-my)**2,0);
+  const r2=1-rows.reduce((sum,[x,y])=>sum+(y-(slope*x+intercept))**2,0)/ss;
+  return {slope,intercept,r2};
+}
+function drawCalibration() {
+  if(task!=="quant") return;
+  const method=currentMethod();
+  const measure=method.height?"Altezza (assorbanza)":"Area (cm⁻¹)";
+  const rows=[...standards].sort(([a],[b])=>a-b);
+  $("calTable").innerHTML=rows.length?"<div class='tablebox'><table><thead><tr><th>Concentrazione ("+method.unit+")</th><th>"+measure+"</th></tr></thead><tbody>"+rows.map(([x,y])=>"<tr><td>"+fmt(x,2)+"</td><td>"+fmt(y,4)+"</td></tr>").join("")+"</tbody></table></div>":"";
+  const line=fitCalibration();
+  const {ctx,left,right,top,bottom}=plotFrame($("calChart"));
+  const min=Math.min(0,...rows.map(([,y])=>y));
+  const max=Math.max(1,...rows.map(([,y])=>y))*1.12;
+  const maxLevel=method.levels.at(-1);
+  const xx=x=>left+x/maxLevel*(right-left);
+  const yy=y=>bottom-(y-min)/(max-min)*(bottom-top);
+  ctx.textAlign="center";
+  for(let i=0;i<=5;i++){
+    const x=maxLevel*i/5,px=xx(x);ctx.beginPath();ctx.moveTo(px,top);ctx.lineTo(px,bottom);ctx.stroke();
+    ctx.fillText(fmt(x),px,bottom+13);
+  }
+  ctx.fillText("Concentrazione ("+method.unit+")",(left+right)/2,bottom+28);
+  ctx.textAlign="right";
+  for(let i=0;i<=4;i++){
+    const y=min+(max-min)*i/4,py=yy(y);
+    ctx.beginPath();ctx.moveTo(left,py);ctx.lineTo(right,py);ctx.stroke();ctx.fillText(fmt(y,1),left-5,py+4);
+  }
+  ctx.textAlign="left";ctx.fillText(measure,left,11);
+  if(line){ctx.strokeStyle="#945521";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(xx(0),yy(line.intercept));const end=Math.max(...standards.keys());ctx.lineTo(xx(end),yy(line.slope*end+line.intercept));ctx.stroke();}
+  ctx.fillStyle="#087c67";
+  for(const [x,y] of rows){ctx.beginPath();ctx.arc(xx(x),yy(y),4,0,2*Math.PI);ctx.fill();}
+}
+function quantMessage(message,level="") {
+  $("quantResult").textContent=message;
+  $("quantResult").dataset.level=level;
+}
+function useMeasurement(unknown) {
+  const s=acquisition?.settings;
+  if(!s||s.task!=="quant"||s.level!==$("level").value||signature(s)!==signature(config())||background!==signature(s)){
+    quantMessage("Acquisisci la soluzione selezionata con la configurazione corrente.","warning");return;
+  }
+  const method=quantitativeMethods[s.method];
+  if(Boolean(method.samples[s.level])!==unknown){quantMessage(unknown?"Seleziona e acquisisci l’incognita quantitativa.":"Per la retta usa il bianco o uno standard.","warning");return;}
+  const area=measureBand(acquisition.points,method);
+  if(area===null){quantMessage("La banda analitica deve essere interamente acquisita e senza saturazione.","warning");return;}
+  const key=signature(s);
+  if(calKey&&calKey!==key){quantMessage("La configurazione è cambiata. Ripristina le condizioni della taratura o azzerala e registra nuovi standard.","warning");return;}
+  if(!unknown){
+    calKey=key;standards.set(Number(s.level),area);drawCalibration();
+    const fit=fitCalibration();
+    quantMessage(fit?"A = "+fmt(fit.slope,5)+" × c "+(fit.intercept<0?"− ":"+ ")+fmt(Math.abs(fit.intercept),5)+" · R² = "+fmt(fit.r2,5)+".":"Standard registrato. Usa almeno tre livelli, includendo il bianco.");
+    return;
+  }
+  const fit=fitCalibration();
+  if(!fit){quantMessage("Costruisci prima una retta con almeno tre livelli distinti incluso il bianco.","warning");return;}
+  const estimate=(area-fit.intercept)/fit.slope;
+  if(estimate<0||estimate>Math.max(...standards.keys())){quantMessage("L’incognita cade fuori dall’intervallo tarato. Estendi la taratura con standard adeguati.","warning");return;}
+  quantMessage("Concentrazione stimata: "+fmt(estimate,3)+" "+method.unit+" · "+(method.height?"altezza ":"area ")+fmt(area,4)+(method.height?"":" cm⁻¹")+" · R² = "+fmt(fit.r2,5)+".");
+}
+function parseReference(text) {
+  const rows=text.trim().split(/\r?\n/).map(line=>{
+    const delimiter=line.includes(";")?";":line.includes("\t")?"\t":",";
+    return line.split(delimiter).slice(0,2).map(value=>Number(value.trim().replace(",",".")));
+  });
+  if(rows.length&&rows[0].some(value=>!Number.isFinite(value))) rows.shift();
+  const trans=$("importUnit").value==="t";
+  if(rows.length<2||rows.some(([x,y])=>!Number.isFinite(x)||x<=0||!Number.isFinite(y)||trans&&(y<=0||y>110))) throw Error("CSV non valido. Controlla intestazione, unità e punti numerici.");
+  return rows.map(([x,y])=>({x,a:trans?-Math.log10(y/100):y})).sort((a,b)=>a.x-b.x);
+}
+document.querySelector(".tabs").addEventListener("click",event=>{
+  const key=event.target.dataset.task;
+  if(key&&key!==task) setTask(key);
+});
+$("sample").addEventListener("change",()=>{
+  const material=molecules[$("sample").value];
+  if(material.gas) $("sampling").value="gas";
+  else if($("sampling").value==="gas"||$("sampling").value==="film"&&!material.polymer||$("sampling").value==="cell"&&material.solid) $("sampling").value="atr";
+  if((material.vibrations||material.polymer)&&$("lower").valueAsNumber===650) $("lower").value=models[$("model").value].low;
+  measuredSampleChanged();
+});
+$("blind").addEventListener("change",()=>{
+  updateCandidates();measuredSampleChanged();
+});
+$("level").addEventListener("change",measuredSampleChanged);
+$("quantMethod").addEventListener("change",()=>{configureMethod();measuredSampleChanged();drawCalibration();});
+for(const id of ["model","sampling","contact","path","thickness","resolution","scans","apod","purge"]) $(id).addEventListener("change",sync);
+for(const id of ["lower","upper"]) $(id).addEventListener("input",sync);
+$("blank").addEventListener("click",()=>{
+  const s=config();
+  if(!validate(s)){background=signature(s);sync();}
+});
+$("scan").addEventListener("click",acquire);
+$("full").addEventListener("click",()=>{zoom=null;drawSpectrum();});
+$("clearComparison").addEventListener("click",()=>{previousAcquisition=null;renderSpectrum();});
+$("toggleBands").addEventListener("click",()=>{
+  showBandRegions=!showBandRegions;
+  $("toggleBands").setAttribute("aria-pressed",showBandRegions);
+  $("toggleBands").textContent=showBandRegions?"Nascondi gruppi funzionali":"Mostra gruppi funzionali";
+  updateBandGuide();
+  drawSpectrum();
+});
+$("axis").addEventListener("change",drawSpectrum);
+document.querySelectorAll("[data-window]").forEach(b=>b.addEventListener("click",()=>setZoom(...b.dataset.window.split(",").map(Number))));
+$("csv").addEventListener("click",()=>{
+  if(!acquisition) return;
+  const rows=acquisition.points.map(p=>[p.x.toFixed(3),p.a.toFixed(6),p.saturated?"saturato":""]);
+  const url=URL.createObjectURL(new Blob([["numero_onda_cm-1,assorbanza,stato",...rows.map(row=>row.join(","))].join("\n")],{type:"text/csv;charset=utf-8"}));
+  const link=document.createElement("a");link.href=url;link.download="spettro_FTIR.csv";link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+});
+let dragStart,referenceText="";
+$("chart").addEventListener("pointerdown",event=>{dragStart=event.offsetX;});
+$("chart").addEventListener("pointercancel",()=>{dragStart=undefined;});
+$("chart").addEventListener("pointerup",event=>{
+  if(!axisMap||dragStart===undefined) return;
+  const {x,left,right}=axisMap;
+  const begin=dragStart,end=event.offsetX;
+  dragStart=undefined;
+  if(Math.abs(begin-end)>10){
+    setZoom(x(Math.max(left,Math.min(right,begin))),x(Math.max(left,Math.min(right,end))));
+  } else if(acquisition&&end>=left&&end<=right){
+    const target=x(end);
+    if(target<acquisition.points[0].x){$("cursor").textContent="Fuori gamma strumentale.";return;}
+    const point=acquisition.points.reduce((best,p)=>Math.abs(p.x-target)<Math.abs(best.x-target)?p:best);
+    $("cursor").textContent=fmt(point.x,1)+" cm⁻¹ · "+($("axis").value==="t"?fmt(100*10**(-point.a),2)+" %T":"A = "+fmt(point.a,4));
+  }
+});
+function applyReference(){
+  if(!referenceText)return;
+  try {overlay=parseReference(referenceText);$("importMessage").textContent=overlay.length+" punti sperimentali importati.";}
+  catch(error){overlay=[];$("importMessage").textContent=error.message;}
+  renderSpectrum();
+}
+$("import").addEventListener("change",async()=>{
+  const file=$("import").files[0];
+  if(!file)return;
+  referenceText=await file.text();applyReference();
+});
+$("importUnit").addEventListener("change",applyReference);
+$("clearRef").addEventListener("click",()=>{
+  overlay=[];referenceText="";$("import").value="";$("importMessage").textContent="Riferimento rimosso.";renderSpectrum();
+});
+$("checkDbu").addEventListener("click",()=>{
+  const guess=$("guessDbu").valueAsNumber;
+  $("dbuResult").textContent=Number.isFinite(guess)?guess===degree().value?"Numero di insaturazioni corretto.":"Rivedi il conteggio oppure apri i passaggi.":"Inserisci il numero di insaturazioni.";
+});
+$("showCalc").addEventListener("click",()=>{
+  const {c,h,n,x,value}=degree();
+  $("dbuResult").textContent="I = (2 × "+c+" + 2 + "+n+" − "+h+" − "+x+") / 2 = "+value+".";
+});
+$("identify").addEventListener("click",()=>{
+  const u=unknowns[$("blind").value];
+  if(!acquisition){$("idResult").textContent="Acquisisci lo spettro dell’incognita prima di rispondere.";return;}
+  if(!$("guess").value){$("idResult").textContent="Seleziona un candidato.";return;}
+  identified=$("guess").value===u.answer;
+  $("idResult").textContent=identified?"Identificazione corretta. "+u.clue:"Riesamina le bande dei gruppi funzionali e l’impronta digitale.";
+  renderSpectrum();
+});
+$("addPoint").addEventListener("click",()=>useMeasurement(false));
+$("estimate").addEventListener("click",()=>useMeasurement(true));
+$("resetCal").addEventListener("click",()=>{
+  standards.clear();calKey=undefined;drawCalibration();quantMessage("Taratura azzerata. Registra il bianco e gli standard.");
+});
+for(const button of document.querySelectorAll("[data-view]")) button.addEventListener("click",()=>{
+  instrumentView=button.dataset.view;
+  for(const other of document.querySelectorAll("[data-view]")) other.setAttribute("aria-pressed",other===button);
+  renderInstrument();
+});
+$("instrument").addEventListener("click",event=>{
+  const part=event.target.closest("[data-part]");
+  if(!part)return;
+  currentPart=Number(part.dataset.part);renderInstrument();$("instrument").querySelector('[aria-pressed="true"]').focus();
+});
+$("photo").closest("details").addEventListener("toggle",()=>{
+  if($("photo").closest("details").open&&!$("photo").hasAttribute("src")) $("photo").src=models[config().model].photo;
+});
+$("photo").addEventListener("error",()=>{$("photo").hidden=true;});
+$("componentPhoto").addEventListener("load",()=>{$("componentPhoto").hidden=false;$("componentDrawing").hidden=true;});
+const resize=new ResizeObserver(()=>{drawSpectrum();drawCalibration();});
+resize.observe($("chart"));resize.observe($("calChart"));
+setTask("known");
+acquisition=calculate(config());
+say("Spettro iniziale di riferimento simulato. Misura il fondo per una nuova acquisizione.");
+renderSpectrum();
+</script>
+</body>
+</html>

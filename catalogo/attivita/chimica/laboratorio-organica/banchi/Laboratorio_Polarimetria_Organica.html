@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Polarimetria · Laboratorio di analisi organica</title>
+<style>
+:root{--ink:#172b30;--muted:#425861;--paper:#eef3f6;--line:#cbd9de;--accent:#185d76}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,sans-serif}a{color:var(--accent);text-underline-offset:.2em}h1,h2,h3,p{margin:0}h1{font:500 clamp(2.8rem,6vw,4.7rem)/1 Georgia,serif;letter-spacing:-.05em}h2{font-size:1.2rem}h3{font-size:1rem}p+p{margin-top:7px}.wrap{width:min(1280px,100% - 32px);margin:auto}header{background:#173449;color:white;padding:23px 0 30px}header a{color:#d8f3ff}header nav,.toolbar,.tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header nav{justify-content:space-between;margin-bottom:25px}header p{color:#cfe3ed;margin-top:12px}.tabs{margin:15px 0}.layout{display:grid;grid-template-columns:minmax(245px,295px) minmax(0,1fr);gap:14px;align-items:start}.stack{display:grid;gap:14px;min-width:0}.card{padding:15px;border:1px solid var(--line);border-radius:11px;background:white;min-width:0}.card h2{margin-bottom:8px}.fields{display:grid;gap:8px;margin:9px 0}.fields label{display:grid;gap:3px;font-size:.88rem;font-weight:650}.fields :is(input,select){width:100%;min-width:0}select,input,button{font:inherit;color:inherit}button,select,input:not([type=checkbox]){background:white;border:1px solid #9bb4c0;border-radius:6px;min-height:36px;padding:4px 8px}button{cursor:pointer}button[aria-pressed=true],.primary{background:var(--accent);color:white;border-color:var(--accent)}button:disabled{opacity:.55;cursor:default}:focus-visible{outline:3px solid #b65b23;outline-offset:2px}.toolbar{margin:9px 0}.toolbar>*{max-width:100%}.note{background:#e2f0f7;padding:8px;border-left:3px solid var(--accent);margin-top:8px}.note[data-error=true]{background:#ffede7;border-color:#a43830;color:#78271f}.muted,small{font-size:.87rem;color:var(--muted)}[hidden]{display:none!important}.plot{display:block;width:100%;height:330px;touch-action:pan-y}.table{overflow:auto}table{border-collapse:collapse;width:100%;font-size:.88rem}th,td{text-align:left;padding:5px;border-bottom:1px solid var(--line)}th{background:#e8f1f5}.flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.flow li{position:relative;min-width:0}.flow li:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:7px;color:var(--accent)}.flow button{width:100%;overflow-wrap:anywhere;font-size:.82rem}.cutaway{display:block;width:100%;background:#edf4f7;border-radius:8px}.guide{margin:15px 0}.guide h3{margin-top:10px}footer{margin:15px 0;font-size:.87rem;color:var(--muted)}@media(max-width:740px){.layout{grid-template-columns:1fr}.plot{height:275px}.card{padding:12px}.flow{grid-template-columns:1fr;gap:8px}.flow li:not(:last-child)::after{content:"↓";top:auto;bottom:-13px;right:9px}.flow button{text-align:left}}
+
+[hidden]{display:none!important}.warning{color:#982d21;background:#fff0ed}.cal{display:block;width:100%;height:195px}.bench-physical,.bench-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.bench-physical{padding:14px;background:#dbe5ed;border:1px solid #aebfce;border-radius:12px}.bench-physical svg{display:block;width:min(60px,100%);height:54px;margin:auto}.bench-physical button{min-width:0;background:#f7fbff}.bench-physical button[aria-pressed=true],.bench-flow button[aria-pressed=true]{background:#d2edfb;color:#12344b}.plot{touch-action:pan-y}@media(max-width:520px){.bench-physical,.bench-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}.bench-physical,.bench-flow{grid-template-columns:repeat(auto-fit,minmax(112px,1fr))}.component-icon{display:block;color:#176480;font:34px/1.2 system-ui;margin-bottom:8px}.table{overflow:auto}#calRows,#answer,#result{margin-block:8px}#chart{cursor:crosshair}.fields input{width:100%;font:inherit;padding:8px;border:1px solid #aebfce;border-radius:8px}header a[aria-current=page]{font-weight:750}header nav span{display:flex;flex-wrap:wrap;gap:4px 11px}#context{margin-bottom:10px}</style></head>
+<body><nav aria-label="Menu del laboratorio" style="display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem 1rem;padding:.65rem 1rem;background:#edf5ee;color:#132d29;border-bottom:1px solid #d3ddd7"><a style="color:inherit" href="../index.html">Laboratorio</a><a style="color:inherit" href="../guida/index.html">Guida all’uso</a><a style="color:inherit" href="../libreria/index.html">Libreria e fonti</a><a style="color:inherit" href="../identificazione/index.html">Identificazione integrata</a></nav><header><div class="wrap"><nav aria-label="Percorso di analisi organica"><strong>Laboratorio di analisi organica</strong><span><a href="Laboratorio_FTIR_Organica.html">IR/FTIR</a><a href="Laboratorio_Raman_Organica.html">Raman</a><a href="Laboratorio_NMR_Organica.html">NMR</a><a href="Laboratorio_MS_Organica.html">MS</a><a href="Laboratorio_UVVis_Organica.html">UV-Vis</a><a href="Laboratorio_Fluorescenza_Organica.html">Fluorescenza</a><a href="Laboratorio_Polarimetria_Organica.html" aria-current="page">Polarimetria</a><a href="#guida">Guida e fonti</a></span></nav><h1>Polarimetria</h1><p>Misura il segno e l’ampiezza della rotazione ottica, riconosci gli zuccheri e calcola la concentrazione del saccarosio.</p></div></header>
+<main class="wrap"><div class="layout"><aside class="card"><h2>Campione e acquisizione</h2><div class="fields"><label>Campione <select id="sample"></select></label><label id="concentrationLabel">Concentrazione (g/L) <input id="concentration" type="number" value="10" min="1" max="150" step="1"></label><label>Lunghezza del tubo <select id="path"><option value=".5">50 mm (0,5 dm)</option><option value="1" selected>100 mm (1 dm)</option></select></label><label>Preparazione <select id="prep"><option value="good">Limpida e senza bolle</option><option value="bubbles">Bolle nel tubo</option><option value="cloudy">Campione torbido</option></select></label><p class="muted">589 nm · 20 °C · Profilo Anton Paar MCP 150</p></div><div class="toolbar"><button id="blank">Azzera con il solvente</button><button id="read" class="primary">Misura rotazione</button></div><p id="status" class="note" role="status"></p></aside>
+<div class="stack"><section class="card"><h2>Curva dell’analizzatore</h2><p id="context" class="muted"></p><canvas id="chart" class="plot" role="img" aria-label="Intensità trasmessa in funzione dell’angolo dell’analizzatore"></canvas><p id="result" aria-live="polite"></p><p id="legend" class="muted"></p><p id="point" class="muted">Clicca sul grafico per leggere un punto.</p><div class="toolbar"><button id="csv">Esporta CSV</button></div></section>
+<section class="card"><h2>Elabora la misura</h2><div class="toolbar"><button id="calc">Calcola [α] o concentrazione</button><label id="guessLabel" hidden>Identità dell’incognita <select id="guess"><option value="">Scegli uno zucchero</option></select></label><button id="check" hidden>Verifica</button></div><p id="answer" role="status"></p></section><section class="card"><h2>Rotazioni specifiche di riferimento</h2><p>I valori sono riferiti alla riga D del sodio e a circa 20 °C. Per gli zuccheri riducenti il modello usa il valore di equilibrio.</p><div class="table" id="referenceTable"></div></section><section class="card"><h2>Banco strumentale</h2><div class="toolbar"><button data-view="physical" aria-pressed="true">Vista fisica schematica</button><button data-view="flow" aria-pressed="false">Schema a blocchi</button></div><div id="bench"></div><div class="note"><strong id="partTitle"></strong><p id="partText"></p></div></section></div></div>
+<section id="guida" class="card guide"><h2>Guida e fonti</h2><h3>Legge di Biot</h3><p>α = [α] × ℓ × c. Usa il cammino ottico in dm e la concentrazione in g/mL. Con c espressa in g/L occorre dividere per 1000. Ripeti la misura col tubo da 50 e da 100 mm mantenendo la concentrazione costante.</p><h3>Enantiomeri e selettività</h3><p>Confronta D-glucosio, L-glucosio e il loro racemato a concentrazioni totali uguali. La rotazione di una miscela è la somma dei contributi. Per identificare un campione dal segno e dal valore servono concentrazione, solvente e candidati noti.</p><h3>Curva dell’analizzatore</h3><p>La curva mostra la legge di Malus per un analizzatore ideale. Il massimo si sposta dell’angolo misurato quando inserisci la soluzione. Il profilo commerciale e la curva illustrano due aspetti della misura.</p><h3>Riferimenti</h3><ul><li><a href="https://pubs.acs.org/doi/10.1021/acs.jchemed.9b00763">Journal of Chemical Education · Applicazioni didattiche della polarimetria</a></li><li><a href="https://www.basu.org.in/wp-content/uploads/2020/08/Properties_of_charbohydrate.pdf#page=7">Bihar Animal Sciences University · Tabella degli zuccheri</a></li><li><a href="https://pubchem.ncbi.nlm.nih.gov/compound/L-proline">PubChem · L-prolina</a></li><li><a href="https://www.oiv.int/index.php/it/standards/international-oenological-codex/part-i-monographs/monographs">OIV · Monografie sull’acido ascorbico</a></li><li><a href="https://www.anton-paar.com/it-it/prodotti/dettagli/modular-compact-polarimeter-mcp/">Foto e scheda Anton Paar MCP</a></li><li><a href="https://ajiaminoscience.eu/aminoacid/wp-content/uploads/application/pdf/SPEC_L-Serine-1.pdf">L-serina</a></li><li><a href="https://ajiaminoscience.eu/aminoacid/wp-content/uploads/application/pdf/SPEC_L-Glutamic-Acid.pdf">Acido L-glutammico</a></li><li><a href="https://www.biosynth.com/Files/Specification/MR/05/MR05196.pdf">Ribosio</a></li><li><a href="https://labchem-wako.fujifilm.com/us/product/spec_03-0740.pdf?jeAttribute=E">Cellobiosio</a></li><li><a href="https://labchem-wako.fujifilm.com/asia/product/spec_20-1845.pdf?jeAttribute=E">Trealosio diidrato</a></li><li><a href="https://www.genaxxon.com/docs/pdf/zertifikate/cert_s5091_raffinose.pdf">Raffinosio pentaidrato</a></li></ul></section>
+<footer>Laboratorio virtuale · G. Merola</footer></main>
+<script>const parts=[["LED","Sorgente a 589 nm, nella regione della riga D del sodio.","☼"],["Polarizzatore","Prepara una radiazione polarizzata linearmente con un piano di riferimento.","▥"],["Tubo portacampione","La soluzione otticamente attiva ruota il piano di polarizzazione. Concentrazione e lunghezza del cammino determinano l’angolo.","▭"],["Analizzatore","La risposta ideale di un analizzatore ruotabile è descritta dalla legge di Malus. Nel grafico l’angolo del massimo cambia con la rotazione del campione.","▧"],["Rivelatore","Registra la radiazione trasmessa. Per misurare la rotazione è necessario un segnale stabile e una soluzione limpida.","◉"]];
+
+const $=id=>document.getElementById(id);
+const format=(n,d)=>n.toLocaleString('it-IT',{minimumFractionDigits:d,maximumFractionDigits:d});
+function optionList(select,entries){entries.forEach(([v,s])=>select.add(new Option(s,v)));}
+function status(s,bad=false){$('status').textContent=s;$('status').classList.toggle('warning',bad);}
+let currentPlot;
+function plot(points,x,y,xLabel,yLabel,comparison){
+ currentPlot={points,x,y,xLabel,yLabel,comparison}; paint();
+}
+function paint(){
+ if(!currentPlot)return;
+ const {points,x:[xmin,xmax],y:[ymin,ymax],xLabel,yLabel,comparison}=currentPlot;
+ const c=$('chart'),w=c.clientWidth,h=c.clientHeight,d=devicePixelRatio||1;
+ if(!w||!h)return;
+ c.width=w*d;c.height=h*d;
+ const ctx=c.getContext('2d');ctx.scale(d,d);
+ const l=56,r=w-20,t=18,b=h-43;
+ const X=x=>l+(x-xmin)/(xmax-xmin)*(r-l),Y=y=>b-(y-ymin)/(ymax-ymin)*(b-t);
+ ctx.fillStyle='#f8fbff';ctx.fillRect(0,0,w,h);ctx.font='12px system-ui';
+ for(let i=0;i<=4;i++){
+   const x=xmin+(xmax-xmin)*i/4,y=ymin+(ymax-ymin)*i/4;
+   ctx.strokeStyle='#dbe4ed';ctx.beginPath();ctx.moveTo(X(x),t);ctx.lineTo(X(x),b);ctx.moveTo(l,Y(y));ctx.lineTo(r,Y(y));ctx.stroke();
+   ctx.fillStyle='#31475b';ctx.textAlign='center';ctx.fillText(format(x,0),X(x),b+17);
+   ctx.textAlign='right';ctx.fillText(format(y,ymax<=10?1:0),l-6,Y(y)+4);
+ }
+ ctx.textAlign='center';ctx.fillText(xLabel,(l+r)/2,h-7);
+ ctx.save();ctx.translate(14,(b+t)/2);ctx.rotate(-Math.PI/2);ctx.fillText(yLabel,0,0);ctx.restore();
+ function line(data,color,dash){
+   ctx.strokeStyle=color;ctx.lineWidth=2;ctx.setLineDash(dash);ctx.beginPath();
+   data.forEach(([x,y],i)=>{if(i)ctx.lineTo(X(x),Y(y));else ctx.moveTo(X(x),Y(y));});ctx.stroke();
+ }
+ if(comparison)line(comparison,'#8a6c38',[5,4]);
+ if(points.length)line(points,'#156390',[]);
+ else ctx.fillText('In attesa di acquisizione',(l+r)/2,(b+t)/2);
+}
+new ResizeObserver(paint).observe($('chart'));
+$('chart').onclick=e=>{
+ if(!currentPlot?.points.length)return;
+ const rect=$('chart').getBoundingClientRect(),[lo,hi]=currentPlot.x;
+ const x=lo+(e.clientX-rect.left-56)/(rect.width-76)*(hi-lo);
+ if(x<lo||x>hi)return;
+ const [px,y]=currentPlot.points.reduce((best,p)=>Math.abs(p[0]-x)<Math.abs(best[0]-x)?p:best);
+ $('point').textContent=currentPlot.xLabel+': '+format(px,0)+' · '+currentPlot.yLabel+': '+format(y,2);
+};
+function saveCsv(name,header,rows){
+ if(!rows.length)return;
+ const url=URL.createObjectURL(new Blob([[header,...rows.map(row=>row.map(n=>Number(n.toFixed(5))).join(','))].join('\n')],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1200);
+}
+let selectedPart=0,deviceView='physical';
+function renderDevice(){
+ $('bench').className=deviceView==='physical'?'bench-physical':'bench-flow';
+ $('bench').innerHTML=parts.map(([name,desc,icon],i)=>'<button data-part="'+i+'" aria-pressed="'+(i===selectedPart)+'">'
+ +(deviceView==='physical'?'<span class="component-icon" aria-hidden="true">'+icon+'</span>':(i+1)+' · ')+name+'</button>').join('');
+ $('partTitle').textContent=parts[selectedPart][0];$('partText').textContent=parts[selectedPart][1];
+}
+$('bench').onclick=e=>{
+ const b=e.target.closest('[data-part]');
+ if(!b)return;
+ selectedPart=+b.dataset.part;renderDevice();$('bench').querySelector('[data-part="'+selectedPart+'"]').focus();
+};
+document.querySelectorAll('[data-view]').forEach(button=>button.onclick=()=>{
+ deviceView=button.dataset.view;
+ document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+ renderDevice();
+});
+renderDevice();
+
+
+const compounds={
+  sugar:['Saccarosio',66.5,'Acqua','Disaccaride non riducente. Riferimento per il dosaggio.'],
+  glucose:['D-glucosio',52.7,'Acqua','A equilibrio di mutarotazione.'],
+  fructose:['D-fruttosio',-92.4,'Acqua','Monosaccaride della frutta. Rotazione negativa.'],
+  gal:['D-galattosio',80.2,'Acqua','Monosaccaride presente nel lattosio.'],
+  mann:['D-mannosio',14.2,'Acqua','Monosaccaride presente in vari glicoconiugati.'],
+  rib:['D-ribosio',-20.0,'Acqua','Pentoso dell’RNA. Riferimento dopo equilibrio.'],
+  xyl:['D-xilosio',18.8,'Acqua','Pentoso presente nelle emicellulose.'],
+  ara:['L-arabinosio',104.5,'Acqua','Pentoso di origine vegetale.'],
+  lac:['Lattosio',55.4,'Acqua','Zucchero del latte. Valore a equilibrio.'],
+  malt:['Maltosio',130.4,'Acqua','Disaccaride derivato dall’amido.'],
+  cell:['Cellobiosio',34.5,'Acqua','Disaccaride legato alla struttura della cellulosa.'],
+  tre:['Trealosio diidrato',180.5,'Acqua','Valore per massa della forma diidrata.'],
+  raf:['Raffinosio pentaidrato',104.8,'Acqua','Trisaccaride. Valore per massa della forma pentaidrata.'],
+  invert:['Zucchero invertito',-19.85,'Acqua','Modello di miscela equimassica di D-glucosio e D-fruttosio. La concentrazione si riferisce ai due prodotti insieme.'],
+  lg:['L-glucosio',-52.7,'Acqua','Enantiomero del D-glucosio. Valore opposto nello stesso solvente.'],
+  mix:['Glucosio racemico',0,'Acqua','Miscela 1:1 di D-glucosio e L-glucosio. La concentrazione è la somma dei due.'],
+  pro:['L-prolina',-80.9,'Acqua','Amminoacido proteinogenico. Valore di riferimento a 10 g/L.'],
+  ser:['L-serina',14.95,'HCl 2 mol/L','Amminoacido con gruppo ossidrilico. Valore riferito alla matrice acida.'],
+  glu:['Acido L-glutammico',31.95,'HCl 2 mol/L','Amminoacido. Valore riferito alla matrice acida.'],
+  asc:['Acido L-ascorbico',21.0,'Acqua','Vitamina C. Il riferimento nominale è approssimato per una soluzione acquosa fresca.'],
+  gly:['Glicina',0,'Acqua','Controllo: il carbonio α porta due idrogeni e la glicina è achirale.']
+};
+const groups={
+  'Principali zuccheri':['sugar','glucose','fructose','gal','mann','rib','xyl','ara','lac','malt','cell','tre','raf','invert'],
+  'Chiralità':['lg','mix'],
+  'Molecole di interesse biologico':['pro','ser','glu','asc','gly']
+};
+for(const [label,keys] of Object.entries(groups)){
+  const group=document.createElement('optgroup'); group.label=label;
+  keys.forEach(id=>group.append(new Option(compounds[id][0],id)));
+  $('sample').append(group);
+}
+optionList($('sample'),[['unknownC','Incognita · saccarosio da dosare'],['unknownId','Incognita · identifica uno zucchero']]);
+optionList($('guess'),['gal','glucose','fructose','malt','sugar'].map(id=>[id,compounds[id][0]]));
+$('referenceTable').innerHTML='<table><thead><tr><th>Sostanza</th><th>[α]²⁰ᴅ</th><th>Solvente</th></tr></thead><tbody>'
+  +Object.values(compounds).map(([name,value,solvent])=>'<tr><td>'+name+'</td><td>'+signed(value,2)+'</td><td>'+solvent+'</td></tr>').join('')+'</tbody></table>';
+function signed(value,n) {return (value>0?'+':'')+format(value,n);}
+const info=()=>{
+  const id=$('sample').value;
+  const compound=compounds[id==='unknownId'?'gal':id==='unknownC'?'sugar':id];
+  const c=id==='unknownC'?80:id==='unknownId'?50:$('concentration').valueAsNumber;
+  const path=+$('path').value;
+  return {id,compound,c,path,solvent:compound[2],key:compound[2]+'/'+path};
+};
+let blank='', measurement=null;
+function refresh() {
+  const {id,compound,solvent}=info();
+  $('context').textContent=id==='unknownC'?'Saccarosio in acqua · concentrazione da calcolare.':id==='unknownId'?'Zucchero in acqua · 50 g/L · confronta [α] con i candidati.':compound[0]+' · '+solvent+' · '+compound[3];
+  $('concentrationLabel').hidden=id.startsWith('unknown');
+  $('guessLabel').hidden=$('check').hidden=id!=='unknownId';
+  $('result').textContent=measurement?'Rotazione misurata α = '+signed(measurement.alpha,3)+'°':'';
+  const base=[], measured=[];
+  for(let x=-90;x<=90;x++){
+    base.push([x,100*Math.cos(x*Math.PI/180)**2]);
+    if(measurement) measured.push([x,100*Math.cos((x-measurement.alpha)*Math.PI/180)**2]);
+  }
+  plot(measurement?measured:base,[-90,90],[0,105],'Angolo analizzatore (°)','Intensità relativa (%)',measurement?base:null);
+  $('legend').textContent=measurement?'Linea continua: campione · tratteggio: riferimento a 0°.':'Curva del riferimento teorico a 0°.';
+  $('csv').disabled=!measurement;
+}
+function setPrep(){
+  measurement=null;
+  $('answer').textContent='';
+  $('guess').value='';
+  status(blank===info().key?'Zero disponibile per questo solvente e tubo.':'Azzera prima con '+info().solvent.toLowerCase()+' nel tubo selezionato.');
+  refresh();
+}
+$('blank').onclick=()=>{
+  if($('prep').value!=='good') return status('Controlla il tubo: usa un riferimento limpido e senza bolle.',true);
+  blank=info().key; measurement=null; $('answer').textContent=''; status('Zero acquisito con '+info().solvent.toLowerCase()+'.'); refresh();
+};
+$('read').onclick=()=>{
+  const s=info();
+  if(blank!==s.key) return status('Azzera con lo stesso solvente e lo stesso tubo della misura.',true);
+  if(!Number.isFinite(s.c)||s.c<1||s.c>150) return status('Concentrazione fuori dall’intervallo didattico 1–150 g/L.',true);
+  if($('prep').value!=='good') return status($('prep').value==='bubbles'?'Bolle nel tubo: la lettura è instabile. Elimina le bolle e ripeti.':'Campione torbido: luce trasmessa insufficiente per una misura affidabile.',true);
+  const ideal=s.compound[1]*s.path*s.c/1000;
+  measurement={...s,alpha:Math.round((ideal+.0025*Math.sin(s.c*.63+s.path))*1000)/1000};
+  $('answer').textContent='';
+  status(Math.abs(measurement.alpha)<.02?'Rotazione prossima a zero: confrontala con il controllo e con la risoluzione della lettura.':'Misura eseguita a 589 nm e 20 °C.');
+  refresh();
+};
+$('calc').onclick=()=>{
+  if(!measurement) return $('answer').textContent='Acquisisci prima una misura valida.';
+  const {id,alpha,path,c,compound}=measurement;
+  $('answer').textContent=id==='unknownC'?'Concentrazione = α × 1000 / ([α] × ℓ) = '+format(alpha*1000/(compound[1]*path),2)+' g/L.'
+    :'[α] = α × 1000 / (ℓ × c) = '+signed(alpha*1000/(path*c),2)+' °·mL·g⁻¹·dm⁻¹.';
+};
+$('check').onclick=()=>{
+  if(!measurement) return $('answer').textContent='Misura la rotazione e calcola [α].';
+  $('answer').textContent=$('guess').value==='gal'?'Identificazione corretta. La rotazione specifica corrisponde al D-galattosio.':'Confronta il segno e la rotazione specifica con la tabella.';
+};
+$('csv').onclick=()=>{
+  if(measurement) saveCsv('polarimetria.csv','lunghezza_onda_nm,temperatura_C,cammino_dm,rotazione_gradi',[[589,20,measurement.path,measurement.alpha]]);
+};
+['sample','concentration','path','prep'].forEach(id=>$(id).onchange=setPrep);
+setPrep();
+
+</script></body></html>

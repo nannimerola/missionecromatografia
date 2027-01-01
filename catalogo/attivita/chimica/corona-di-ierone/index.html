@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La corona di Ierone · Laboratorio virtuale</title>
+<style>
+:root{color-scheme:light;--bg:#f4f1e7;--ink:#172e29;--green:#205749;--line:#cbd2c8;--gold:#edc76c;--paper:#fffefa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 system-ui,sans-serif}
+main{width:min(1060px,100% - 2rem);margin:2rem auto 3rem}header{background:#193a32;color:#fffefa;padding:clamp(1rem,4vw,2.4rem);border-radius:1.2rem}h1,h2,p{margin:0}h1{font-size:clamp(2rem,6vw,4rem);letter-spacing:-.05em;line-height:1.08}header p{margin-top:.6rem}h2{font-size:1.3rem}h3{margin:.5rem 0}.row{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem}.toolbar{margin:1rem 0}.toolbar span{margin-left:auto;font-weight:700}
+button,select,input{font:inherit}button{background:var(--green);color:white;border:1px solid var(--green);border-radius:.5rem;padding:.55rem .8rem;cursor:pointer;font-weight:650}button.light{background:var(--paper);color:var(--green)}button[disabled]{opacity:.64;cursor:default}button[aria-pressed=true]{background:var(--green);color:white}
+:focus-visible{outline:3px solid #9a5c15;outline-offset:3px}.bench{display:grid;grid-template-columns: minmax(0,1.3fr) minmax(0,1fr);gap:1rem;align-items:start}.panel{padding:1rem;border:1px solid var(--line);border-radius:.9rem;background:var(--paper)}.panel p{margin:.4rem 0}.panel+.panel.stack{margin-top:1rem}
+select,input{padding:.37rem;border:1px solid #697e72;border-radius:.35rem;background:#fff;color:var(--ink);max-width:100%}input[type=text]{width:8rem}.controls{margin:.75rem 0}
+.scene{position:relative;height:220px;overflow:hidden;border-radius:.65rem;background:linear-gradient(#edf4ed 0 84%,#c4cbb8 84%);border:1px solid var(--line);margin:.65rem 0}
+.vessel{position:absolute;left:calc(50% - 64px);bottom:33px;width:128px;height:104px;border:3px solid #567775;border-top:0;border-radius:0 0 15px 15px;background:repeating-linear-gradient(to top,transparent 0 16px,#54777460 16px 18px) no-repeat left 8px bottom/14px 100%,linear-gradient(transparent 0 30%,#7dcad4b0 30%);transition:opacity .25s}.scene.overflow .vessel{background:linear-gradient(#7dcad4a0,#7dcad4dd)}
+.sample{position:absolute;z-index:2;left:50%;top:48px;transform:translateX(-50%);width:53px;height:32px;background:linear-gradient(135deg,#fff1ad,#d1a342 75%);border:1px solid #897132;border-radius:8px;transition:top .55s}.sample.crown{clip-path:polygon(0 10%,23% 38%,50% 0,77% 38%,100% 10%,85% 100%,15% 100%);height:38px}.sample.silver{background:linear-gradient(135deg,#fff,#a4adb3);border-color:#63737a}.immersed .sample{top:128px}
+.catch{position:absolute;left:calc(50% + 83px);bottom:33px;width:26px;height:48px;border:2px solid #567775;border-top:none;border-radius:0 0 6px 6px}.immersed .catch{background:linear-gradient(transparent 55%,#7dcad4 55%)}.overflow.immersed .catch::before{content:"";position:absolute;left:7px;bottom:46px;width:6px;height:46px;background:#7dcad4;animation:pour .8s both}@keyframes pour{0%,100%{opacity:0}30%,75%{opacity:1}}
+.scale{position:absolute;top:11px;left:50%;transform:translateX(-50%);border-radius:5px;padding:2px 9px;background:#223c36;color:white;font:700 1rem/1.5 ui-monospace,monospace;white-space:nowrap}.wire{position:absolute;left:50%;top:34px;height:16px;border-left:2px solid #435c53;transition:height .55s}.immersed .wire{height:97px}.air .vessel{opacity:.13}
+.stone{background:#28332f;color:#fff;border-radius:.6rem;padding:.6rem .9rem;margin:.75rem 0}.trace{display:grid;grid-template-columns:minmax(5.5rem,1fr) minmax(1.5rem,.75fr) minmax(6rem,1.4fr);gap:.5rem;align-items:center;margin:.55rem 0}.trace i{display:block;height:.5rem;background:#edc76c;border-radius:10px}.trace .weak{opacity:.34}.trace .gone{opacity:0}.trace .gray{background:#b9c9c4}.trace strong{font-size:.92rem} table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:.45rem .3rem;border-bottom:1px solid var(--line)}th{font-size:.9rem}caption{text-align:left;font-weight:700;padding:.2rem 0}.reading{font-size:1.12rem;font-weight:700;min-height:2em}#calcResult,#verdict{font-weight:650}.hint{color:#405c51}.result{border-left:4px solid #86641c;padding-left:.7rem}.pass{color:#155641}.try{color:#952e20}details{margin-top:1rem}summary{cursor:pointer;font-weight:700}a{color:#16574b}
+[hidden]{display:none!important}@media(max-width:770px){.bench{grid-template-columns:1fr}.toolbar span{margin-left:0}.scene{height:207px}}@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>La corona di Ierone</h1><p>Tre campioni dorati, tre prove. Raccogli le misure e stabilisci che cosa puoi concludere.</p></header>
+<nav class="toolbar row" aria-label="Banchi di laboratorio">
+<button class="light" type="button" data-tab="overflow" aria-pressed="true">1 · Prova di Vitruvio</button>
+<button class="light" type="button" data-tab="balance" aria-pressed="false">2 · Bilancia idrostatica</button>
+<button class="light" type="button" data-tab="assay" aria-pressed="false">3 · Saggi chimici</button>
+<span id="mission"></span>
+</nav>
+<div class="bench">
+<div>
+<section class="panel" id="overflow">
+<h2>Prova di Vitruvio</h2>
+<p>Nel racconto di Vitruvio, Archimede confronta la corona con oro e argento della stessa massa. Il recipiente è riempito fino all’orlo prima di ogni misura.</p>
+<div class="row controls">
+<label for="specimen">Campione da immergere</label>
+<select id="specimen"><option value="crown">Corona</option><option value="gold">Oro di riferimento</option><option value="silver">Argento di riferimento</option></select>
+<button id="overflowGo">Immergi e misura</button>
+</div>
+<div class="scene overflow" id="overflowScene" aria-hidden="true"><div class="vessel"></div><div class="catch"></div><div class="sample crown" id="overflowSample"></div></div>
+<p class="reading" id="overflowReading" aria-live="polite">Cilindro graduato · risoluzione 0,5 mL</p>
+<p class="hint">A pari massa, quale campione occupa più volume? L’acqua traboccata ha lo stesso volume del campione immerso.</p>
+</section>
+<section class="panel" id="balance" hidden>
+<h2>Bilancia idrostatica</h2>
+<p>La corona è sospesa a un filo. In acqua resta interamente immersa e libera di muoversi, senza toccare il recipiente.</p>
+<div class="row controls"><button id="weighAir">Pesa in aria</button><button id="weighWater">Pesa in acqua</button></div>
+<div class="scene air" id="balanceScene" aria-hidden="true"><div class="vessel"></div><div class="wire"></div><div class="sample crown"></div><div class="scale" id="scale">— g</div></div>
+<p class="reading" id="balanceReading" aria-live="polite">Risoluzione della bilancia · 0,01 g</p>
+<p>Spinta di Archimede, in grammi equivalenti: <b>m<sub>aria</sub> − m<sub>app</sub></b>. Con acqua a <b>1,00 g/mL</b>, la stessa differenza numerica dà il volume in mL.</p>
+<form id="calculate" class="controls">
+<label for="density">Calcola ρ = m<sub>aria</sub> / V in g/mL</label>
+<div class="row controls"><input id="density" type="text" inputmode="decimal" placeholder="es. 19,3"><button>Controlla</button></div>
+</form>
+<p id="calcResult" aria-live="polite"></p>
+</section>
+<section class="panel" id="assay" hidden>
+<h2>Saggi chimici alla pietra di paragone</h2>
+<p>Confronta la traccia della corona con i riferimenti in argento, oro a <b>18 carati</b> e oro a <b>24 carati</b>.</p>
+<div class="row controls"><label for="traceSource">Origine della traccia</label><select id="traceSource"><option value="surface">Superficie della corona</option><option value="core">Interno · microprelievo virtuale</option></select></div>
+<div class="row controls"><button id="reagentA">Prova con acido nitrico (HNO₃)</button><button id="reagentB">Confronta 18 e 24 carati</button></div>
+<div id="stone" class="stone" aria-live="polite"></div>
+<p id="assayNote" aria-live="polite"></p>
+<details>
+<summary>Chimica dei saggi e calcolo della caratura</summary>
+<p><b>Acido nitrico.</b> L’oro resiste all’acido nitrico da solo. L’argento può ossidarsi ad Ag⁺ e passare in soluzione. La semireazione di ossidazione è Ag → Ag⁺ + e⁻. Il nitrato si riduce e il prodotto della riduzione dipende dalle condizioni. Nel modello, anche la lega a 18 carati conserva una traccia visibile nella prima prova.</p>
+<p><b>Pietra di paragone.</b> Nel secondo saggio si usa un reagente di confronto per leghe ad alto titolo. Si confronta la variazione della traccia con quella dei due riferimenti, ottenendo una stima per il materiale esaminato.</p>
+<p><b>Caratura.</b> I carati esprimono la frazione di oro in massa su 24 parti. Carati = 24 × massa dell’oro ÷ massa della lega. <b>18 carati = 75% = 750‰</b>. <b>24 carati = 100% = 1000‰</b> nel modello ideale.</p>
+</details>
+<p class="hint">La traccia superficiale può provenire da una doratura. Il confronto con l’interno verifica se le due zone si comportano allo stesso modo. Il saggio, da solo, non identifica il metallo dell’interno né certifica il titolo.</p>
+</section>
+</div>
+<aside aria-label="Quaderno di laboratorio">
+<section class="panel">
+<h2>Quaderno di laboratorio</h2>
+<table><caption>Misure di volume</caption><thead><tr><th>Campione</th><th>mL</th></tr></thead><tbody>
+<tr><td>Oro, 193,00 g</td><td id="vol-gold">—</td></tr><tr><td>Argento, 193,00 g</td><td id="vol-silver">—</td></tr><tr><td>Corona</td><td id="vol-crown">—</td></tr>
+</tbody></table>
+<table><caption>Pesate della corona</caption><tbody>
+<tr><th scope="row">In aria</th><td id="airLog">—</td></tr><tr><th scope="row">In acqua, apparente</th><td id="waterLog">—</td></tr><tr><th scope="row">Densità calcolata</th><td id="densityLog">—</td></tr>
+</tbody></table>
+<table><caption>Esiti dei saggi</caption><thead><tr><th>Origine</th><th>HNO₃</th><th>18/24 carati</th></tr></thead><tbody>
+<tr><th scope="row">Superficie</th><td id="surface-A">—</td><td id="surface-B">—</td></tr><tr><th scope="row">Interno</th><td id="core-A">—</td><td id="core-B">—</td></tr>
+</tbody></table>
+</section>
+<section class="panel stack">
+<h2>Consegna il referto</h2>
+<form id="report">
+<p><label for="decision">Quale ipotesi è compatibile con le prove?</label></p>
+<select id="decision"><option value="">Scegli un’ipotesi</option><option value="pure">Oro puro nelle condizioni del modello</option><option value="alloy">Lega d’oro omogenea</option><option value="coated">Rivestimento aureo, interno diverso</option></select>
+<p><label for="karats">Quale caratura attribuisci alla corona nel suo insieme?</label></p>
+<select id="karats"><option value="">Scegli una risposta</option><option value="18">Compatibile con 18 carati · 750‰</option><option value="24">Compatibile con 24 carati · riferimento puro</option><option value="unknown">Non determinabile dai saggi eseguiti</option></select>
+<div class="actions row controls"><button id="submitReport">Verifica il referto</button><button type="button" id="advance" hidden>Prossimo caso</button></div>
+</form>
+<p id="verdict" aria-live="polite"></p>
+</section>
+</aside>
+</div>
+<details><summary>Modello, storia e fonti</summary>
+<p>La prova di traboccamento segue il racconto di Vitruvio. La pesata in immersione riprende il principio della bilancetta di Galileo con un display moderno. La simulazione trascura la spinta dell’aria e gli effetti di filo, bolle e temperatura.</p>
+<p>Le densità di riferimento sono 19,3 g/mL per l’oro e 10,5 g/mL per l’argento. La lega del gioco contiene il 75% di oro in massa, con argento per il resto e volumi assunti additivi. Per il caso dorato il modello usa un nucleo di densità prossima a quella dell’oro, come il tungsteno, e un rivestimento sottile.</p>
+<p>Gli esiti dei saggi sono qualitativi e schematizzati per i tre campioni del gioco. Nelle prove reali, la risposta dipende dalla composizione della lega e dalle condizioni di saggio. Il microprelievo e i reagenti esistono solo nella simulazione.</p>
+<ul>
+<li><a href="https://exhibits.museogalileo.it/archimedes/section/VitruviusArchimedes.html">Museo Galileo · Vitruvio e Archimede</a></li>
+<li><a href="https://exhibits.museogalileo.it/archimedes/object/GalileoGalileiBilancettaOpereGalileoGalileiFacsimile.html">Museo Galileo · La bilancetta</a></li>
+<li><a href="https://www.gia.edu/bench-tip-use-the-touchstone-method-for-testing-purity-karat-gold">GIA · Metodo della pietra di paragone</a></li>
+<li>Royal Society of Chemistry · <a href="https://periodic-table.rsc.org/element/79/Gold">oro</a>, <a href="https://periodic-table.rsc.org/element/47/Silver">argento</a>, <a href="https://periodic-table.rsc.org/element/74/Tungsten">tungsteno</a></li>
+</ul>
+</details>
+<noscript>Apri il file in un browser con JavaScript attivo.</noscript>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const mass=193;
+const goldDensity=19.3;
+const silverDensity=10.5;
+const goldVolume=mass/goldDensity;
+const cases=[
+ {id:'alloy',karats:'18',volume:mass*(0.75/goldDensity+0.25/silverDensity),surface:'alloy',core:'alloy',explanation:'La corona ha densità minore dell’oro puro. Superficie e interno si comportano come il riferimento Au–Ag a 18 carati, equivalente a 750‰ o al 75% in massa.'},
+ {id:'pure',karats:'24',volume:goldVolume,surface:'gold',core:'gold',explanation:'Il volume e la densità coincidono con quelli dell’oro di riferimento. Anche le tracce di superficie e interno sono compatibili con il riferimento a 24 carati.'},
+ {id:'coated',karats:'unknown',volume:goldVolume,surface:'gold',core:'core',explanation:'La densità coincide con quella dell’oro alle risoluzioni del modello. Solo la superficie è compatibile con il riferimento a 24 carati. La caratura complessiva richiederebbe la frazione in massa dell’oro nell’intera corona.'}
+];
+const responses={
+ gold:{A:['Invariata',''],B:['Invariata','']},
+ alloy:{A:['Traccia visibile',''],B:['Attenuata','weak']},
+ silver:{A:['Si dissolve','gone']},
+ core:{A:['Residuo grigio','gray'],B:['Residuo grigio','gray']}
+};
+const tabs=[...document.querySelectorAll('[data-tab]')];
+const names={crown:'Corona',gold:'Oro di riferimento',silver:'Argento di riferimento'};
+const format=(value,digits=2)=>value.toLocaleString('it-IT',{minimumFractionDigits:digits,maximumFractionDigits:digits});
+let index=0, measured, air, water, density, tested, completed, activeReagent;
+const current=()=>cases[index];
+function setTab(tab){
+ tabs.forEach(button=>{
+   const selected=button.dataset.tab===tab;
+   button.setAttribute('aria-pressed',String(selected));
+   $(button.dataset.tab).hidden=!selected;
+ });
+}
+function message(id,text,correct){
+ const output=$(id);
+ output.className='result '+(correct?'pass':'try');
+ output.textContent=text;
+}
+function reset(){
+ measured=new Set();
+ air=false;
+ water=null;
+ density=null;
+ activeReagent=null;
+ tested=new Set();
+ completed=false;
+ $('mission').textContent='Caso '+(index+1)+' di '+cases.length;
+ $('specimen').value='crown';
+ $('traceSource').value='surface';
+ $('decision').value='';
+ $('karats').value='';
+ $('density').value='';
+ $('overflowScene').classList.remove('immersed');
+ $('overflowSample').className='sample crown';
+ $('balanceScene').className='scene air';
+ $('scale').textContent='— g';
+ $('overflowReading').textContent='Cilindro graduato · risoluzione 0,5 mL';
+ $('balanceReading').textContent='Risoluzione della bilancia · 0,01 g';
+ $('calcResult').textContent='';
+ $('verdict').textContent='';
+ ['vol-gold','vol-silver','vol-crown','airLog','waterLog','densityLog','surface-A','surface-B','core-A','core-B'].forEach(id=>$(id).textContent='—');
+ $('submitReport').disabled=false;
+ $('advance').hidden=true;
+ renderStone();
+ setTab('overflow');
+}
+function volumeFor(specimen){
+ if(specimen==='crown')return current().volume;
+ return specimen==='gold'?goldVolume:mass/silverDensity;
+}
+function immerse(){
+ const specimen=$('specimen').value;
+ const volume=Math.round(volumeFor(specimen)*2)/2;
+ measured.add(specimen);
+ $('overflowSample').className='sample '+specimen;
+ const scene=$('overflowScene');
+ scene.classList.remove('immersed');
+ void scene.offsetWidth;
+ scene.classList.add('immersed');
+ $('vol-'+specimen).textContent=format(volume,1);
+ $('overflowReading').textContent=names[specimen]+' · '+format(volume,1)+' mL d’acqua traboccata';
+}
+function weigh(inWater){
+ let reading=mass;
+ if(inWater){
+   water=Math.round((mass-current().volume)*100)/100;
+   reading=water;
+   $('waterLog').textContent=format(reading)+' g';
+ }else{
+   air=true;
+   $('airLog').textContent=format(reading)+' g';
+ }
+ $('balanceScene').className='scene '+(inWater?'immersed':'air');
+ $('scale').textContent=format(reading)+' g';
+ $('balanceReading').textContent=(inWater?'Lettura apparente in acqua':'Lettura in aria')+' · '+format(reading)+' g';
+}
+function checkDensity(event){
+ event.preventDefault();
+ if(!air || water===null){message('calcResult','Esegui entrambe le pesate.',false);return;}
+ const raw=$('density').value.trim().replace(',','.');
+ if(!/^\d+(?:\.\d+)?$/.test(raw)){message('calcResult','Inserisci la densità in g/mL, per esempio 19,3.',false);return;}
+ const volume=Math.round((mass-water)*100)/100;
+ const expected=mass/volume;
+ if(Math.abs(Number(raw)-expected)>0.08){
+   message('calcResult','Riprova. Usa V = '+format(mass)+' − '+format(water)+' = '+format(volume)+' mL.',false);
+   return;
+ }
+ density=expected;
+ $('densityLog').textContent=format(density)+' g/mL';
+ message('calcResult',format(mass)+' g ÷ '+format(volume)+' mL = '+format(density)+' g/mL. Valore registrato.',true);
+}
+function renderStone(){
+ const zone=$('traceSource').value;
+ const panel=$('stone');
+ panel.replaceChildren();
+ const title=document.createElement('p');
+ title.textContent=activeReagent==='A'?'Esiti della prova con HNO₃':activeReagent==='B'?'Esiti del confronto fra 18 e 24 carati':'Tracce prima del saggio';
+ panel.append(title);
+ const samples=[['Oro · 24 carati','gold'],['Lega Au–Ag · 18 carati','alloy'],[zone==='surface'?'Superficie':'Interno',current()[zone]]];
+ if(activeReagent!=='B')samples.splice(2,0,['Argento · controllo','silver']);
+ samples.forEach(([label,material])=>{
+   const line=document.createElement('div');
+   line.className='trace';
+   const name=document.createElement('strong');
+   name.textContent=label;
+   const stroke=document.createElement('i');
+   stroke.setAttribute('aria-hidden','true');
+   const result=document.createElement('span');
+   const [labelText,style]=activeReagent?responses[material][activeReagent]:['Da saggiare',material==='core'||material==='silver'?'gray':''];
+   stroke.className=style;
+   result.textContent=labelText;
+   line.append(name,stroke,result);
+   panel.append(line);
+ });
+ const notes={
+   A:'Nelle condizioni simulate l’argento si dissolve. Entrambi i riferimenti aurei lasciano una traccia visibile, quindi questa prova non assegna la caratura.',
+   B:'Confronta la variazione della traccia della corona con quella dei due riferimenti. La stima riguarda solo la zona da cui proviene la traccia.'
+ };
+ $('assayNote').textContent=notes[activeReagent]||'';
+}
+function assay(reagent){
+ const zone=$('traceSource').value;
+ const key=zone+'-'+reagent;
+ activeReagent=reagent;
+ tested.add(key);
+ $(key).textContent=responses[current()[zone]][reagent][0];
+ renderStone();
+}
+function submitReport(event){
+ event.preventDefault();
+ if(completed)return;
+ if(measured.size!==3 || density===null || tested.size!==4){
+   message('verdict','Completa i tre confronti di volume, il calcolo della densità e i due saggi su superficie e interno.',false);
+   return;
+ }
+ const answer=$('decision').value;
+ if(!answer){message('verdict','Scegli un’ipotesi da verificare.',false);return;}
+ if(answer!==current().id){
+   message('verdict','Riprova. Confronta la densità con quella dell’oro e cerca una differenza tra le tracce di superficie e interno.',false);
+   return;
+ }
+ if($('karats').value!==current().karats){
+   message('verdict','Rivedi la caratura. Confronta entrambe le zone con i riferimenti a 18 e 24 carati e valuta se puoi estendere il risultato all’intera corona.',false);
+   return;
+ }
+ completed=true;
+ $('advance').hidden=false;
+ const last=index===cases.length-1;
+ $('advance').textContent=last?'Ricomincia':'Prossimo caso';
+ $('submitReport').disabled=true;
+ message('verdict',current().explanation+(last?' Hai risolto tutti e tre i casi.':''),true);
+}
+tabs.forEach(button=>button.addEventListener('click',()=>setTab(button.dataset.tab)));
+$('overflowGo').addEventListener('click',immerse);
+$('specimen').addEventListener('change',()=>{
+ $('overflowScene').classList.remove('immersed');
+ $('overflowSample').className='sample '+$('specimen').value;
+ $('overflowReading').textContent='Cilindro graduato · risoluzione 0,5 mL';
+});
+$('weighAir').addEventListener('click',()=>weigh(false));
+$('weighWater').addEventListener('click',()=>weigh(true));
+$('calculate').addEventListener('submit',checkDensity);
+$('traceSource').addEventListener('change',()=>{activeReagent=null;renderStone();});
+$('reagentA').addEventListener('click',()=>assay('A'));
+$('reagentB').addEventListener('click',()=>assay('B'));
+$('report').addEventListener('submit',submitReport);
+$('advance').addEventListener('click',()=>{index=(index+1)%cases.length;reset();tabs[0].focus();});
+reset();
+</script>
+</body>
+</html>

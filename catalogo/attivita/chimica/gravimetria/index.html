@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analisi gravimetrica classica · G. Merola</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff4f4;color:#163849;font:16px/1.5 system-ui}main{max-width:1080px;margin:auto;padding:20px}a{color:#006763}nav{display:flex;gap:20px;flex-wrap:wrap}h1{font-size:clamp(28px,5vw,44px);line-height:1.12;margin:26px 0 10px}h2{font-size:21px;margin:0 0 10px}header,.panel,details{background:white;border:1px solid #d5e0df;border-radius:16px;padding:20px;margin-top:16px}header,.layout{display:grid;grid-template-columns:1fr 1.4fr;gap:16px}label{font-weight:600}select,button{font:inherit;border:1px solid #a7bcbc;padding:11px;border-radius:9px;color:inherit;background:white;max-width:100%}select{width:100%;margin-top:5px}button,summary{cursor:pointer;font-weight:600}button:hover{background:#d7efea}button.primary{background:#006c64;color:white}button:disabled{opacity:.5;cursor:default}.controls{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.bench{background:#12354c;color:white;text-align:center}.bench svg{max-width:100%;height:255px}.readout{font:700 29px monospace;color:#a6f4d9}small{color:#476570}#notice{border-left:4px solid #00887d;padding:10px;background:#ecf7f5}#notice.bad{border-color:#b73b2d;color:#992c21;background:#fff2ee}#log{padding-left:22px}#log li{margin:6px 0}#calc{overflow-wrap:anywhere}footer{margin:18px 0} @media(max-width:720px){header,.layout{grid-template-columns:1fr;gap:8px}main{padding:12px}.panel,header{padding:15px}.bench svg{height:185px}.layout>*{min-width:0}}
+</style>
+<main><nav><a href="/#analitica-strumentale">← Chimica analitica</a><a href="../volumetria/">Volumetria</a><a href="../gravimetria/">Gravimetria</a></nav>
+<h1>Analisi gravimetrica classica</h1><small>Laboratorio virtuale · G. Merola · Dati simulati</small>
+<header><label>Metodo<select id="group"></select></label><label>Determinazione<select id="test"></select></label></header>
+<div class="layout"><div class="panel bench"><h2 id="apparatus"></h2><div id="art"></div><div class="readout" id="reading"></div><div id="color"></div></div>
+<section class="panel"><h2 id="title"></h2><div id="brief"></div><div id="notice" role="status"></div><div id="controls" class="controls"></div><button id="restart">Ricomincia</button></section></div>
+<section class="panel"><h2>Quaderno di laboratorio</h2><ol id="log"></ol><div id="calc"></div><button onclick="window.print()">Stampa o salva PDF</button></section>
+<details><summary>Guida e riferimenti</summary><p id="guide"></p><p>Modelli didattici con dati simulati. I colori sono indicativi e le fasi di trattamento sono abbreviate. Le prove sono esercizi virtuali.</p>
+<p>Riferimenti bibliografici e approfondimenti</p>
+<ul><li>A. Crea e L. Falchet, <i>Chimica analitica. Analisi quantitativa e qualitativa</i>, Zanichelli.</li><li><a href="https://online.scuola.zanichelli.it/cozzianalitica/analisi-non-strumentali/">Cozzi, Protti e Ruaro · COD, durezza e acidità degli oli</a></li><li><a href="https://chem.libretexts.org/Bookshelves/Analytical_Chemistry/Analytical_Chemistry_2.1_by_David_Harvey">David Harvey · Analytical Chemistry 2.1</a></li></ul></details>
+<footer>G. Merola · Chimica analitica</footer></main>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(x,n=2)=>x.toFixed(n).replace('.',',');
+function actions(...items){
+ $('controls').replaceChildren();
+ for(const [name,fn] of items){
+  const button=document.createElement('button');
+  button.textContent=name;
+  button.onclick=fn;
+  $('controls').append(button);
+ }
+ $('controls').lastElementChild?.classList.add('primary');
+}
+function note(message,error=false){
+ $('notice').textContent=message;
+ $('notice').className=error?'bad':'';
+}
+function record(message){
+ const item=document.createElement('li');
+ item.textContent=message;
+ $('log').append(item);
+}
+function options(id,values){
+ $(id).replaceChildren(...values.map(name=>new Option(name,name)));
+}
+function initialize(groups){
+ options('group',Object.keys(groups));
+ $('group').onchange=()=>{
+  options('test',groups[$('group').value].map(row=>row[0]));
+  $('test').onchange();
+ };
+ $('restart').onclick=$('test').onchange=()=>{
+  $('log').replaceChildren();
+  $('calc').textContent='';
+  start(groups[$('group').value][$('test').selectedIndex]);
+ };
+ $('group').onchange();
+}
+const groups={
+ 'Essiccamento':[
+ ['Residuo fisso dell’acqua',.0386,1,'100,00 mL di acqua filtrata','Evapora e asciuga la capsula','residuo'],
+ ['Umidità degli alimenti',.73,1,'5,0000 g di alimento omogeneizzato','Essicca il campione','umidita']],
+ 'Precipitazione':[
+ ['Solfati come BaSO₄',.3124,96.06/233.39,'Ba²⁺ + SO₄²⁻ → BaSO₄ ↓','Aggiungi BaCl₂ in ambiente leggermente acido','bianco'],
+ ['Cloruri come AgCl',.2866,35.45/143.32,'Ag⁺ + Cl⁻ → AgCl ↓','Aggiungi AgNO₃ in ambiente nitrico e proteggi dalla luce','bianco'],
+ ['Nichel come dimetilgliossimato',.1978,58.693/288.91,'Ni²⁺ + 2 HDMG⁻ → Ni(HDMG)₂ ↓','Aggiungi dimetilgliossima in ambiente ammoniacale','rosso'],
+ ['Ferro come Fe₂O₃',.1259,111.69/159.69,'2 Fe(OH)₃ → Fe₂O₃ + 3 H₂O','Precipita Fe(III) come idrossido idrato','bruno'],
+ ['Calcio come CaO',.1536,40.078/56.077,'CaC₂O₄ → CaO + CO + CO₂','Precipita il calcio come ossalato','bianco'],
+ ['Magnesio come Mg₂P₂O₇',.2312,48.61/222.55,'2 MgNH₄PO₄ → Mg₂P₂O₇ + 2 NH₃ + H₂O','Precipita il fosfato ammonico di magnesio','bianco']]
+};
+function start([label,mass,factor,reaction,operation,kind]){
+ const moisture=kind==='umidita';
+ const precipitate=!moisture&&kind!=='residuo';
+ const ignite=/Fe₂O₃|CaO|Mg₂P₂O₇/.test(label);
+ const tare=+(28+Math.random()).toFixed(4);
+ const final=+(tare+(moisture?5-mass:mass)).toFixed(4);
+ const steps=['Pesa il recipiente asciutto',moisture?'Pesa l’alimento':'Preleva 100,00 mL',operation];
+ if(precipitate)steps.push('Lascia maturare e verifica la precipitazione completa','Filtra e lava il precipitato',ignite?'Calcina fino alla forma pesabile':'Essicca il precipitato');
+ steps.push('Raffredda in essiccatore e pesa','Ripeti il ciclo termico, raffredda e pesa','Controlla la costanza della massa');
+ $('apparatus').textContent='Bilancia analitica · 0,1 mg';
+ $('title').textContent=label;
+ $('brief').textContent=(precipitate?'100,00 mL di incognita · ':'')+reaction;
+ let i=0;
+ function display(weight){
+  $('reading').textContent=fmt(weight,4)+' g';
+  const fill=kind==='rosso'?'#d94d61':kind==='bruno'?'#bf703f':'#fcfbeb';
+  $('art').innerHTML='<svg viewBox="0 0 300 255"><rect x="38" y="12" width="224" height="170" rx="8" fill="#ffffff0d" stroke="#acd4de" stroke-width="3"/><path d="M56 15v165M244 15v165" stroke="#acd4de"/><rect x="24" y="178" width="252" height="62" rx="11" fill="#b5cdd7"/><rect x="89" y="191" width="122" height="35" rx="4" fill="#102c34"/><text x="150" y="214" font-family="monospace" text-anchor="middle" fill="#8df9d8">'+fmt(weight,4)+' g</text><ellipse cx="150" cy="155" rx="85" ry="15" fill="#93a9b5"/><path d="M88 96h124l-16 51q-46 14-92 0Z" fill="#cedce8" stroke="white"/><ellipse cx="150" cy="96" rx="62" ry="12" fill="'+(i>=3?fill:'#8599ab')+'"/></svg>';
+  $('color').textContent=precipitate&&i>=3&&i<=5?'Precipitato '+kind:i>=3&&i<steps.length-2?'Ultima pesata registrata':'';
+ }
+ function next(){
+  const index=i++;
+  let weight=index===0?tare:moisture?tare+5:tare;
+  if(index===steps.length-3)weight=final+.0006;
+  if(index>=steps.length-2)weight=final;
+  const reading=index===0||index===1&&moisture||index>=steps.length-3;
+  record(steps[index]+(reading?' · '+fmt(weight,4)+' g':''));
+  if(reading)display(weight);
+  else{
+   display(moisture?tare+5:tare);
+   $('color').textContent=precipitate&&i>=3&&i<=5?'Precipitato '+kind:'Operazione simulata';
+   $('reading').textContent='—';
+  }
+  if(i<steps.length){promptStep();return;}
+  const measured=moisture?tare+5-final:final-tare;
+  const result=moisture?fmt(measured/5*100)+' % m/m':fmt(measured*factor*10000)+' mg/L';
+  note('Massa costante · '+result);
+  $('calc').textContent=(moisture?'Perdita / massa iniziale × 100 = '+fmt(measured,4)+' / 5,0000 × 100':'Massa netta × fattore gravimetrico / volume = '+fmt(measured,4)+' g × '+fmt(factor,5)+' × 1000 / 0,10000 L')+' = '+result;
+  actions();
+ }
+ function promptStep(){
+  note('Passaggio '+(i+1)+' di '+steps.length+' · '+steps[i]+(i===steps.length-1?' · Le prime pesate differiscono di 0,6 mg. Ripeti fino a Δm ≤ 0,3 mg.':''));
+  actions([i===steps.length-1?'Ripeti il ciclo e verifica':steps[i],next]);
+ }
+ display(0);promptStep();
+}
+$('guide').innerHTML='Segui le operazioni in ordine e confronta le pesate dopo raffreddamento. Il limite di 0,3 mg è un criterio didattico. Il fattore gravimetrico converte la massa della forma pesata in massa di analita. La perdita per essiccamento può includere altre sostanze volatili. <a href="../laboratorio-analitica-strumentale/#banco=grav">Apri anche il banco strumentale per residuo fisso e umidità</a>.';
+initialize(groups);
+</script></html>

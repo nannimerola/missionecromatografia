@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="it">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Raman · Laboratorio di analisi organica</title>
+<style>
+:root{--ink:#172b30;--muted:#445b62;--paper:#edf3f1;--card:#fff;--line:#cbd9d7;--primary:#0a6659;--tint:#e2f1e9}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,sans-serif}a{color:var(--primary);text-underline-offset:.2em}h1,h2,h3,p,figure{margin:0}h1{font:500 clamp(2.8rem,6vw,4.7rem)/1 Georgia,serif;letter-spacing:-.05em}h2{font-size:1.16rem}h3{font-size:1rem}p+p{margin-top:7px}.wrap{width:min(1280px,100% - 32px);margin:auto}header{background:#173739;color:white;padding:23px 0 30px}header a{color:#dff8ef}header nav,.row,.toolbar,.tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header nav{justify-content:space-between;margin-bottom:25px}header p{color:#d5eadf;margin-top:12px}.tabs{margin:15px 0}.layout{display:grid;grid-template-columns:minmax(245px,295px) minmax(0,1fr);gap:14px;align-items:start}.stack{display:grid;gap:14px;min-width:0}.card{padding:15px;border:1px solid var(--line);border-radius:11px;background:var(--card);min-width:0}.card h2{margin-bottom:8px}.fields{display:grid;gap:8px;margin:9px 0}.fields label{display:grid;gap:3px;font-size:.88rem;font-weight:650}.fields :is(input,select){width:100%;min-width:0}select,input,button{font:inherit;color:inherit}button,select,input:not([type=checkbox]){background:white;border:1px solid #9db4b1;border-radius:6px;min-height:36px;padding:4px 8px}button{cursor:pointer}button[aria-pressed=true],.primary{background:var(--primary);color:white;border-color:var(--primary)}button:disabled{opacity:.55;cursor:default}:focus-visible{outline:3px solid #b65b23;outline-offset:2px}.toolbar{margin:9px 0}.toolbar>*{max-width:100%}.note{background:var(--tint);padding:8px;border-left:3px solid var(--primary);margin-top:8px}.note[data-error=true]{background:#ffede7;border-color:#a43830;color:#78271f}.muted,small{font-size:.87rem;color:var(--muted)}[hidden]{display:none!important}.plot{display:block;width:100%;height:330px;touch-action:pan-y}.cal{display:block;width:100%;height:195px}.regions{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}.regions button{font-size:.82rem}table{border-collapse:collapse;width:100%;font-size:.88rem}th,td{text-align:left;padding:5px;border-bottom:1px solid var(--line)}th{background:#e8f2ed}.flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}.flow li{position:relative;min-width:0}.flow li:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:7px;color:var(--primary)}.flow button{width:100%;overflow-wrap:anywhere;font-size:.82rem}.cutaway{display:block;width:100%;background:#edf5f2;border-radius:8px}.part-grid{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}.part-grid button{font-size:.83rem}details{margin-top:8px}summary{cursor:pointer;font-weight:650}.spec-link img{display:block;max-width:100%;max-height:200px;margin-top:8px}.guide{margin:15px 0}.guide h3{margin-top:10px}footer{margin:15px 0;font-size:.87rem;color:var(--muted)}
+@media(max-width:740px){.layout{grid-template-columns:1fr}.plot{height:275px}.card{padding:12px}.flow{grid-template-columns:1fr;gap:8px}.flow li:not(:last-child)::after{content:"↓";top:auto;bottom:-13px;right:9px}.flow button{text-align:left}}
+</style></head>
+<body><nav aria-label="Menu del laboratorio" style="display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem 1rem;padding:.65rem 1rem;background:#edf5ee;color:#132d29;border-bottom:1px solid #d3ddd7"><a style="color:inherit" href="../index.html">Laboratorio</a><a style="color:inherit" href="../guida/index.html">Guida all’uso</a><a style="color:inherit" href="../libreria/index.html">Libreria e fonti</a><a style="color:inherit" href="../identificazione/index.html">Identificazione integrata</a></nav>
+<header><div class="wrap"><nav aria-label="Percorso di spettroscopia"><strong>Laboratorio di analisi organica</strong><span><a href="Laboratorio_FTIR_Organica.html">← Banco IR/FTIR</a> · <a href="Laboratorio_NMR_Organica.html">Banco NMR →</a> · <a href="Laboratorio_MS_Organica.html">Banco MS →</a> · <a href="Laboratorio_UVVis_Organica.html">Banco UV&#8209;Vis →</a> · <a href="#guida">Guida e fonti</a></span></nav><h1>Spettroscopia Raman</h1><p>Riconosci campioni, studia la fluorescenza e misura la concentrazione di etanolo.</p></div></header>
+<main class="wrap">
+<nav class="tabs" aria-label="Attività"><button data-mode="known" aria-pressed="true">Analisi qualitativa</button><button data-mode="blind" aria-pressed="false">Identifica un’incognita</button><button data-mode="quant" aria-pressed="false">Analisi quantitativa</button></nav>
+<div class="layout"><aside class="card">
+<h2>Campione e acquisizione</h2>
+<div class="fields">
+<label id="sampleLabel">Campione <select id="sample"></select></label>
+<label id="blindLabel" hidden>Incognita <select id="blind"><option value="A">Incognita A · C₆H₁₀</option><option value="B">Incognita B · polimero</option></select></label>
+<label id="levelLabel" hidden>Bianco, standard o incognita <select id="level"></select></label>
+<label>Profilo commerciale <select id="instrument"></select></label>
+<label>Laser (nm) <select id="laser"></select></label>
+<label>Potenza relativa (%) <select id="power"><option>5</option><option selected>15</option><option>30</option><option>60</option></select></label>
+<label>Integrazione per scansione (s) <select id="seconds"><option>1</option><option selected>3</option><option>10</option><option>30</option></select></label>
+<label>Scansioni mediate <select id="averages"><option>1</option><option selected>4</option><option>16</option><option>32</option></select></label>
+<label>Risoluzione simulata (cm⁻¹) <select id="resolution"><option>2</option><option selected>5</option><option>10</option><option>20</option></select></label>
+</div>
+<button id="acquire" class="primary">Acquisisci spettro</button><p id="status" class="note" role="status"></p>
+</aside><div class="stack">
+<section class="card"><h2 id="spectrumTitle">Spettro Raman</h2><p id="sampleInfo" class="muted"></p><div class="toolbar"><button id="full">Vista intera</button><button data-range="200,1800">Impronta digitale</button><button data-range="1850,2350">Tripli legami</button><button id="bands" aria-pressed="false">Mostra bande guida</button><label><input id="correct" type="checkbox"> Sottrai fondo</label><button id="csv">Esporta CSV</button></div>
+<canvas id="chart" class="plot" role="img" aria-label="Spettro Raman Stokes simulato"></canvas><p id="cursor" class="muted">Fai clic su un punto oppure trascina per ingrandire.</p><div id="bandList" class="regions" hidden></div><p id="reference" class="muted"></p></section>
+<section id="blindPanel" class="card" hidden><h2>Identificazione</h2><p id="blindHelp"></p><div class="toolbar"><label>Candidato <select id="guess"></select></label><button id="verify" class="primary">Verifica</button></div><p id="blindResult" role="status"></p></section>
+<section id="quantPanel" class="card" hidden><h2>Etanolo nelle bevande · % vol</h2><p>Acquisisci e registra il bianco acqua e almeno due standard acqua–etanolo. Poi misura una bevanda modello con la stessa configurazione e calcola la concentrazione. Il segnale è l’area della banda Raman intorno a <strong>883 cm⁻¹</strong>, corretta con una linea di base locale.</p><p class="muted">I risultati sono simulati. Colore e soluti di una bevanda reale possono interferire.</p><div class="toolbar"><button id="register">Registra bianco o standard</button><button id="estimate" class="primary">Calcola l’incognita</button><button id="reset">Azzera taratura</button></div><canvas id="calChart" class="cal" role="img" aria-label="Retta di taratura dell’etanolo"></canvas><div id="calTable"></div><p id="quantResult" class="note" role="status"></p></section>
+<section class="card"><h2>Banco Raman</h2><div class="toolbar"><button data-view="physical" aria-pressed="true">Vista fisica</button><button data-view="flow" aria-pressed="false">Schema a blocchi</button></div><div id="bench"></div><div class="note"><strong id="partTitle"></strong><p id="partText"></p></div><details><summary>Fotografia e scheda del costruttore</summary><p class="spec-link" id="photos"></p></details></section>
+</div></div>
+<section id="guida" class="card guide"><h2>Guida e fonti</h2><h3>Raman e FTIR</h3><p>Nel Raman si misura la luce diffusa. Lo spostamento Stokes indica quanta energia viene trasferita a una vibrazione che cambia la polarizzabilità. Nel banco FTIR si misura l’assorbimento delle vibrazioni che cambiano il momento di dipolo. Prova lo stesso materiale, per esempio polistirene o PET, in <a href="Laboratorio_FTIR_Organica.html">IR/FTIR</a> e confronta le posizioni e le intensità relative.</p>
+<h3>Una prova con due laser</h3><p>Acquisisci il PET con 532 e 785 nm a pari impostazioni. Confronta il fondo di fluorescenza, le intensità e le posizioni Raman. La sottrazione di fondo nel simulatore usa il fondo noto del modello. Nel laboratorio reale si usa una procedura di correzione stimata dai dati.</p>
+<h3>Profili e dati</h3><p>Le bande e gli spettri sono simulati. Le schede rimandano a standard, studi o librerie sperimentali. Le opzioni di filtro, rumore, fluorescenza e risoluzione riproducono effetti qualitativi e dipendono in pratica dall’allestimento del microscopio.</p><p><a href="https://www.astm.org/e1840-96r22.html">ASTM E1840 · Riferimenti di spostamento Raman</a> · <a href="https://www.openspecy.org/pkgdown/index.html">Open Specy · Libreria Raman e FTIR</a> · <a href="https://www.nature.com/articles/s41598-020-78159-8">Scientific Reports · Bande Raman dell’etanolo</a></p></section>
+<footer>Laboratorio virtuale · G. Merola</footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const num=(n,d=2)=>n.toLocaleString("it-IT",{maximumFractionDigits:d});
+const standard="https://www.astm.org/e1840-96r22.html";
+const library="https://www.openspecy.org/pkgdown/index.html";
+const sdbs="https://sdbs.db.aist.go.jp/";
+const ethanolSource="https://www.nature.com/articles/s41598-020-78159-8";
+const samples={
+  ps:{name:"Polistirene (PS)",formula:"(C₈H₈)ₙ",bands:[[621,.3,"Anello aromatico"],[796,.20,"Anello aromatico"],[1001,1,"Respirazione dell’anello"],[1032,.43,"C–H aromatico"],[1602,.60,"C=C aromatico"],[3054,.55,"C–H aromatico"]],ref:standard,source:"ASTM E1840 · Polistirene"},
+  cyclohexane:{name:"Cicloesano",formula:"C₆H₁₂",bands:[[384,.19,"Vibrazione dello scheletro"],[801,1,"Respirazione dell’anello"],[1028,.30,"Scheletro C–C"],[1158,.25,"Scheletro C–C"],[1266,.24,"Deformazione CH₂"],[1444,.49,"Deformazione CH₂"],[2853,.87,"C–H alifatico"],[2924,.79,"C–H alifatico"]],ref:standard,source:"ASTM E1840 · Cicloesano"},
+  ethanol:{name:"Etanolo",formula:"C₂H₆O",bands:[[883,1,"Vibrazione dello scheletro C–C–O"],[1050,.28,"Vibrazione C–O"],[1090,.23,"Vibrazione C–O"],[1456,.39,"Deformazione C–H"],[2880,.55,"C–H alifatico"],[2930,.83,"C–H alifatico"],[2980,.56,"C–H alifatico"]],ref:ethanolSource,source:"Scientific Reports · Etanolo"},
+  cyclohexene:{name:"Cicloesene",formula:"C₆H₁₀",bands:[[920,.25,"Scheletro dell’anello"],[1260,.30,"Deformazione C–H"],[1442,.43,"Deformazione CH₂"],[1651,1,"C=C alchenico"],[2920,.80,"C–H alifatico"],[3021,.47,"C–H vinilico"]],ref:sdbs,source:"AIST SDBS · Cerca CAS 110-83-8"},
+  hexyne:{name:"1-Esino",formula:"C₆H₁₀",bands:[[720,.18,"Moto del CH₂"],[1448,.42,"Deformazione C–H"],[2110,1,"C≡C alchinico"],[2929,.62,"C–H alifatico"],[3310,.28,"≡C–H terminale"]],ref:sdbs,source:"AIST SDBS · Cerca CAS 693-02-7"},
+  pet:{name:"Polietilentereftalato (PET)",formula:"(C₁₀H₈O₄)ₙ",fluorescence:.60,bands:[[632,.23,"Anello aromatico"],[860,.37,"Anello aromatico"],[1095,.51,"C–O estereo"],[1288,.39,"Anello e C–O"],[1616,1,"C=C dell’anello"],[1727,.43,"C=O estereo"],[3080,.38,"C–H aromatico"]],ref:library,source:"Open Specy · Cerca PET, tecnica Raman"},
+  pe:{name:"Polietilene (PE)",formula:"(C₂H₄)ₙ",bands:[[1063,.74,"Scheletro C–C"],[1129,.67,"Scheletro C–C"],[1295,.81,"Moto del CH₂"],[1440,.62,"Deformazione CH₂"],[2848,1,"C–H di CH₂"],[2883,.95,"C–H di CH₂"]],ref:library,source:"Open Specy · Cerca polyethylene, tecnica Raman"},
+  pp:{name:"Polipropilene (PP)",formula:"(C₃H₆)ₙ",bands:[[809,.71,"Scheletro del PP"],[841,.58,"Scheletro del PP"],[973,.44,"Scheletro e CH₃"],[1153,.40,"Scheletro C–C"],[1330,.37,"Deformazione C–H"],[1454,.66,"Deformazione CH₃"],[2885,.73,"C–H alifatico"],[2954,1,"C–H di CH₃"]],ref:library,source:"Open Specy · Cerca polypropylene, tecnica Raman"},
+  ptfe:{name:"Politetrafluoroetilene (PTFE)",formula:"(C₂F₄)ₙ",bands:[[385,.21,"Deformazione CF₂"],[734,1,"Vibrazione CF₂"],[1215,.36,"C–F del CF₂"],[1300,.31,"C–F del CF₂"],[1383,.30,"Vibrazione del reticolo"]],ref:library,source:"Open Specy · Cerca PTFE, tecnica Raman"}
+};
+const unknowns={
+  A:{answer:"hexyne",choices:["cyclohexene","hexyne"],help:"Per C₆H₁₀ l’indice di insaturazione è (2×6 + 2 − 10)/2 = 2. Cerca un triplo legame oppure un doppio legame in una molecola ciclica.",clue:"Il picco intorno a 2110 cm⁻¹ indica C≡C e quello intorno a 3310 cm⁻¹ sostiene l’assegnazione a un alchino terminale."},
+  B:{answer:"pet",choices:["pet","ps","pe"],help:"Confronta l’impronta Raman con le famiglie di polimeri nel menu dei campioni noti.",clue:"L’anello aromatico a circa 1616 cm⁻¹ e il carbonile vicino a 1727 cm⁻¹ insieme indicano il PET."}
+};
+const profiles={
+  labram:{name:"HORIBA LabRAM Soleil",lasers:[532,638,785],cutoff:100,noise:1.55,width:1,photo:"https://static.horiba.com/fileadmin/Horiba/Products/Scientific/Molecular_and_Microanalysis/LabRAM_Soleil/LabRAM_Soleil_Brochure_HORIBA.pdf#page=2"},
+  invia:{name:"Renishaw inVia",lasers:[532,785],cutoff:150,noise:1.95,width:1.12,photo:"https://www.renishaw.com/resourcecentre/download?data=24698&lang=en&userLanguage=en#page=1"}
+};
+const standards=[0,5,10,20,30,40,45];
+const beverages={beer:[5.2,"Birra modello"],wine:[12.4,"Vino modello"],spirits:[39.5,"Distillato modello"]};
+const analogBands=[[800,1050,"C–C–O e vibrazioni dello scheletro"],[1580,1680,"C=C alchenico o aromatico"],[1700,1760,"C=O"],[2050,2250,"C≡C o C≡N"],[2800,3100,"C–H"],[3250,3350,"≡C–H terminale"]];
+let mode="known",measured,view,identified=false,highlight=false,selectedPart=0,benchView="physical",map,drag,calibrationKey;
+const calibration=new Map();
+const setOptions=(element,entries)=>element.replaceChildren(...entries.map(([key,label])=>new Option(label,key)));
+setOptions($("sample"),Object.entries(samples).map(([key,sample])=>[key,sample.name]));
+setOptions($("instrument"),Object.entries(profiles).map(([key,instrument])=>[key,instrument.name]));
+setOptions($("level"),[...standards.map(value=>[value,(value?"Standard · ":"Bianco acqua · ")+value+" % vol"]),...Object.entries(beverages).map(([key,[,label]])=>[key,"Incognita · "+label])]);
+function updateLaser(){
+  const previous=Number($("laser").value);
+  const list=profiles[$("instrument").value].lasers;
+  setOptions($("laser"),list.map(x=>[x,x]));
+  if(list.includes(previous)) $("laser").value=String(previous);
+  renderBench();
+}
+function config(){
+  const key=mode==="quant"?"ethanol":mode==="blind"?unknowns[$("blind").value].answer:$("sample").value;
+  return {key,mode,level:$("level").value,profile:$("instrument").value,laser:+$("laser").value,power:+$("power").value,seconds:+$("seconds").value,averages:+$("averages").value,resolution:+$("resolution").value};
+}
+function geometry(s){return [s.profile,s.laser,s.power,s.seconds,s.averages,s.resolution].join("|");}
+function experiment(s){
+  const material=samples[s.key],profile=profiles[s.profile];
+  const concentration=beverages[s.level]?.[0]??Number(s.level);
+  const dose=s.power/15*s.seconds/3;
+  const efficiency=(532/s.laser)**4;
+  const factor=s.mode==="quant"?concentration/28:1;
+  const cutoff=profile.cutoff+(s.laser===785?20:0);
+  const amplitude=950*dose*efficiency*factor;
+  const fluorescence=(material.fluorescence??.045)*dose*(532/s.laser)**5*1250;
+  const resolution=s.resolution*profile.width;
+  const step=Math.min(2,s.resolution/2);
+  const bands=material.bands.map(([x,strength])=>{const width=Math.hypot(s.mode==="quant"?10:7,resolution);return {x,width,strength:strength*(s.mode==="quant"?10:7)/width};});
+  const points=[];
+  const offset=s.profile==="labram"?0.3:2.1;
+  for(let x=cutoff;x<=3400;x+=step){
+    const response=.40+.60*(1-Math.exp(-(x-cutoff)/125));
+    const signal=amplitude*response*bands.reduce((sum,b)=>sum+b.strength*Math.exp(-4*Math.LN2*((x-b.x)/b.width)**2),0);
+    const floor=12+fluorescence*(1.15-.00015*x+.25*Math.exp(-((x-1150)**2)/1100000));
+    const seed=Math.sin(x*3.721+offset+s.laser)*43758.5453;
+    const variability=(profile.noise+Math.sqrt(Math.max(0,signal+floor))*.56)/Math.sqrt(s.averages);
+    const raw=signal+floor+variability*(2*(seed-Math.floor(seed))-1);
+    points.push({x,y:Math.min(4095,Math.max(0,raw)),floor,saturated:raw>=4095});
+  }
+  return {s,points,cutoff};
+}
+function say(text,error=false){$("status").textContent=text;$("status").dataset.error=error;}
+function acquire(){
+  measured=experiment(config());
+  view=mode==="quant"?[775,1150]:null;
+  const s=measured.s;
+  const clipped=measured.points.some(p=>p.saturated);
+  say("Acquisito con "+s.laser+" nm · "+s.averages+" × "+s.seconds+" s · copertura simulata da "+measured.cutoff+" cm⁻¹."+(clipped?" Saturazione: riduci potenza o tempo per scansione.":""),clipped);
+  render();
+}
+function setMode(next){
+  mode=next;identified=false;measured=undefined;view=null;
+  document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===mode));
+  $("sampleLabel").hidden=mode!=="known";
+  $("blindLabel").hidden=$("blindPanel").hidden=mode!=="blind";
+  $("levelLabel").hidden=$("quantPanel").hidden=mode!=="quant";
+  const exercise=unknowns[$("blind").value];
+  setOptions($("guess"),[["","Scegli un candidato"],...exercise.choices.map(key=>[key,samples[key].name])]);
+  $("blindHelp").textContent=exercise.help;
+  $("blindResult").textContent="";
+  say("Seleziona le condizioni e acquisisci il campione.");
+  render();drawCal();
+}
+function regions(){
+  if(mode==="blind"&&!identified)return analogBands;
+  if(mode==="quant")return [[865,901,"Banda di taratura dell’etanolo"]];
+  return samples[config().key].bands.map(([x,,label])=>[x-12,x+12,label]);
+}
+function render(){
+  const sample=samples[config().key],open=mode==="known"||mode==="blind"&&identified;
+  $("spectrumTitle").textContent=mode==="quant"?"Spettro per la taratura":open?sample.name:"Spettro dell’incognita "+$("blind").value;
+  $("sampleInfo").textContent=mode==="quant"?$("level").selectedOptions[0].textContent:open?sample.formula:$("blind").selectedOptions[0].textContent;
+  $("reference").replaceChildren();
+  if(open||mode==="quant"){
+    const ref=document.createElement("a");ref.href=sample.ref;ref.target="_blank";ref.rel="noopener";ref.textContent=sample.source;$("reference").append(ref);
+  }
+  $("bandList").hidden=!highlight;
+  $("bandList").replaceChildren(...(highlight?regions().map(([lo,hi,label],i)=>{
+    const b=document.createElement("button");b.textContent=(i+1)+" · "+label+" · "+lo+"–"+hi+" cm⁻¹";
+    b.addEventListener("click",()=>zoom(lo-18,hi+18));return b;
+  }):[]));
+  $("csv").disabled=!measured;
+  draw();
+}
+function zoom(lo,hi){view=[Math.max(75,lo),Math.min(3400,hi)];draw();}
+function canvasFrame(canvas){
+  const w=Math.max(210,canvas.clientWidth),h=canvas.clientHeight||195,d=window.devicePixelRatio||1;
+  canvas.width=w*d;canvas.height=h*d;
+  const ctx=canvas.getContext("2d");ctx.scale(d,d);ctx.font="11px system-ui";ctx.fillStyle="#425c5e";ctx.strokeStyle="#d6e1de";
+  return {ctx,left:47,right:w-14,top:15,bottom:h-34};
+}
+const shownValue=p=>$("correct").checked?p.y-p.floor:p.y;
+function draw(){
+  const {ctx,left,right,top,bottom}=canvasFrame($("chart"));
+  const [lo,hi]=view||[75,3400];
+  const points=measured?.points.filter(p=>p.x>=lo&&p.x<=hi)||[];
+  const values=points.map(shownValue),max=Math.max(30,...values)*1.12,min=Math.min(0,...values);
+  const x=v=>left+(v-lo)/(hi-lo)*(right-left),y=v=>bottom-(v-min)/(max-min)*(bottom-top);
+  map={value:px=>lo+(px-left)/(right-left)*(hi-lo),left,right};
+  if(measured&&measured.cutoff>lo){ctx.fillStyle="#e1e4e6";ctx.fillRect(left,top,x(Math.min(hi,measured.cutoff))-left,bottom-top);}
+  if(highlight){regions().forEach(([a,b],i)=>{
+    const start=Math.max(lo,a,measured?.cutoff??lo),end=Math.min(hi,b);
+    if(end<=start)return;
+    ctx.fillStyle="#329a8240";ctx.fillRect(x(start),top,x(end)-x(start),bottom-top);
+    ctx.fillStyle="#1d5e51";ctx.textAlign="center";ctx.fillText(i+1,(x(start)+x(end))/2,top+11+(i%3)*12);
+  });}
+  ctx.fillStyle="#425c5e";
+  for(let i=0;i<=5;i++){
+    const px=left+i*(right-left)/5,py=top+i*(bottom-top)/5;
+    ctx.beginPath();ctx.moveTo(px,top);ctx.lineTo(px,bottom);ctx.moveTo(left,py);ctx.lineTo(right,py);ctx.stroke();
+    ctx.textAlign="center";ctx.fillText(num(lo+(hi-lo)*i/5,0),px,bottom+15);
+    ctx.textAlign="right";ctx.fillText(num(max-(max-min)*i/5,0),left-4,py+4);
+  }
+  ctx.textAlign="center";ctx.fillText("Spostamento Raman (cm⁻¹)",(left+right)/2,bottom+30);
+  ctx.save();ctx.translate(12,(top+bottom)/2);ctx.rotate(-Math.PI/2);ctx.fillText("Intensità (unità arbitrarie)",0,0);ctx.restore();
+  if(!points.length){ctx.fillText(measured?"Nessun punto in questa finestra.":"Acquisisci lo spettro.",(left+right)/2,(top+bottom)/2);return;}
+  ctx.strokeStyle="#087562";ctx.lineWidth=1.6;ctx.beginPath();
+  points.forEach((p,i)=>{if(i)ctx.lineTo(x(p.x),y(shownValue(p)));else ctx.moveTo(x(p.x),y(shownValue(p)));});ctx.stroke();
+}
+function signal(){
+  const points=measured.points.filter(p=>p.x>=865&&p.x<=901);
+  if(points.length<3||points.some(p=>p.saturated))return null;
+  const a=points[0],b=points.at(-1);
+  const corrected=p=>p.y-a.y-(b.y-a.y)*(p.x-a.x)/(b.x-a.x);
+  return points.slice(1).reduce((sum,p,i)=>sum+(p.x-points[i].x)*(corrected(p)+corrected(points[i]))/2,0);
+}
+function fit(){
+  if(calibration.size<3||!calibration.has(0))return null;
+  const points=[...calibration],meanX=points.reduce((s,[x])=>s+x,0)/points.length,meanY=points.reduce((s,[,y])=>s+y,0)/points.length;
+  const slope=points.reduce((s,[x,y])=>s+(x-meanX)*(y-meanY),0)/points.reduce((s,[x])=>s+(x-meanX)**2,0);
+  if(slope<=0)return null;
+  const intercept=meanY-slope*meanX;
+  const total=points.reduce((s,[,y])=>s+(y-meanY)**2,0);
+  const r2=1-points.reduce((s,[x,y])=>s+(y-slope*x-intercept)**2,0)/total;
+  return {slope,intercept,r2};
+}
+function drawCal(){
+  if(mode!=="quant")return;
+  const points=[...calibration].sort(([a],[b])=>a-b),line=fit();
+  $("calTable").innerHTML=points.length?"<table><thead><tr><th>Concentrazione (% vol)</th><th>Area della banda</th></tr></thead><tbody>"+points.map(([x,y])=>"<tr><td>"+num(x)+"</td><td>"+num(y,1)+"</td></tr>").join("")+"</tbody></table>":"";
+  const {ctx,left,right,top,bottom}=canvasFrame($("calChart"));
+  const max=Math.max(1,...points.map(([,y])=>y))*1.12,min=Math.min(0,...points.map(([,y])=>y));
+  const xx=x=>left+x/45*(right-left),yy=y=>bottom-(y-min)/(max-min)*(bottom-top);
+  for(let i=0;i<=5;i++){
+    const x=i*9,y=min+(max-min)*i/5,px=xx(x),py=yy(y);
+    ctx.beginPath();ctx.moveTo(px,top);ctx.lineTo(px,bottom);ctx.moveTo(left,py);ctx.lineTo(right,py);ctx.stroke();
+    ctx.textAlign="center";ctx.fillText(x,px,bottom+13);
+    ctx.textAlign="right";ctx.fillText(num(y,0),left-4,py+4);
+  }
+  ctx.textAlign="center";ctx.fillText("Etanolo (% vol)",(left+right)/2,bottom+28);
+  if(line){
+    const end=points.at(-1)[0];ctx.strokeStyle="#945128";ctx.lineWidth=2;ctx.beginPath();
+    ctx.moveTo(xx(0),yy(line.intercept));ctx.lineTo(xx(end),yy(line.slope*end+line.intercept));ctx.stroke();
+  }
+  ctx.fillStyle="#087562";
+  for(const [x,y] of points){ctx.beginPath();ctx.arc(xx(x),yy(y),4,0,Math.PI*2);ctx.fill();}
+}
+function quantitative(estimating){
+  const note=text=>$("quantResult").textContent=text;
+  const s=config();
+  if(!measured||measured.s.mode!=="quant"||measured.s.level!==s.level||geometry(measured.s)!==geometry(s)){
+    note("Acquisisci il campione selezionato con le condizioni correnti.");return;
+  }
+  const key=geometry(s);
+  if(calibrationKey&&calibrationKey!==key){note("Configurazione diversa dalla taratura. Ripristina le condizioni oppure azzera la retta.");return;}
+  const area=signal();
+  if(area===null){note("La banda è saturata. Riduci la dose e ripeti anche la taratura.");return;}
+  if(Boolean(beverages[s.level])!==estimating){note(estimating?"Seleziona e acquisisci una bevanda incognita.":"Registra soltanto il bianco e gli standard.");return;}
+  if(!estimating){
+    calibrationKey=key;calibration.set(Number(s.level),area);drawCal();
+    const line=fit();
+    note(line?"Area = "+num(line.slope,3)+" × concentrazione "+(line.intercept<0?"− ":"+ ")+num(Math.abs(line.intercept),2)+" · R² = "+num(line.r2,5):"Misura il bianco e almeno due standard a concentrazioni distinte.");
+    return;
+  }
+  const line=fit();if(!line){note("Costruisci prima una retta con il bianco e almeno due standard.");return;}
+  const estimate=(area-line.intercept)/line.slope;
+  if(estimate<0||estimate>Math.max(...calibration.keys())){note("Risultato fuori dall’intervallo tarato. Acquisisci standard adeguati.");return;}
+  note(beverages[s.level][1]+" · Etanolo stimato: "+num(estimate,2)+" % vol · R² = "+num(line.r2,5)+".");
+}
+const parts=[
+  ["Laser","Illumina il campione con luce quasi monocromatica. Una lunghezza d’onda maggiore spesso riduce la fluorescenza e produce un segnale Raman più debole."],
+  ["Obiettivo e campione","L’obiettivo focalizza il fascio e raccoglie la luce diffusa. Il campione può essere un liquido in una cella o un solido su un supporto."],
+  ["Filtro Rayleigh","Attenua la diffusione elastica alla lunghezza d’onda del laser, così si può misurare la diffusione Raman vicina."],
+  ["Reticolo","Disperde la luce raccolta per lunghezza d’onda. Fenditura e reticolo contribuiscono a determinare la risoluzione."],
+  ["Rivelatore CCD","Registra la luce dispersa. Se la dose o la fluorescenza sono eccessive, il segnale può saturare."]
+];
+function renderBench(){
+  const physical=benchView==="physical";
+  const buttons=parts.map(([name],i)=>'<button data-part="'+i+'" aria-pressed="'+(i===selectedPart)+'">'+name+'</button>');
+  const svg='<svg class="cutaway" viewBox="0 0 760 235" role="img" aria-label="Microscopio Raman con campione sotto l’obiettivo e spettrometro a fianco"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#b34735"/></marker></defs>'+
+  '<rect x="34" y="46" width="160" height="62" rx="9" fill="#bfd6cc" stroke="#719487"/><circle cx="182" cy="77" r="13" fill="#45675f"/><text x="55" y="82" fill="#214642">Laser</text>'+
+  '<path d="M213 205h220m-174 0V56h99v57" stroke="#6b8c83" stroke-width="16" stroke-linecap="round" fill="none"/><rect x="290" y="145" width="124" height="13" rx="2" fill="#405e58"/><rect x="325" y="128" width="55" height="15" rx="5" fill="#fff4cc"/><path d="M337 91h28v29h-28z" fill="#a5bdb4" stroke="#405e58"/>'+
+  '<rect x="443" y="55" width="280" height="134" rx="13" fill="#d2e3dd" stroke="#799589"/><rect x="470" y="98" width="24" height="69" fill="#70a7a9"/><path d="M534 147l41-44m-35 48 41-44m-35 48 41-44" stroke="#65877d" stroke-width="3"/><rect x="642" y="100" width="51" height="49" rx="5" fill="#8bada3"/>'+
+  '<path d="M194 77h157v48" stroke="#b34735" stroke-width="4" fill="none" marker-end="url(#arrow)"/><path d="M358 125v-40h123v42h68l114-10" stroke="#177768" stroke-width="3" stroke-dasharray="5 4" fill="none"/>'+
+  '<g fill="#234641" font-size="13"><text x="306" y="181">Campione</text><text x="462" y="83">Filtro</text><text x="534" y="175">Reticolo</text><text x="650" y="173">CCD</text></g></svg>';
+  $("bench").innerHTML=physical?svg+'<div class="part-grid">'+buttons.join("")+"</div>":'<ol class="flow">'+buttons.map(b=>"<li>"+b+"</li>").join("")+"</ol>";
+  $("partTitle").textContent=parts[selectedPart][0];$("partText").textContent=parts[selectedPart][1];
+  const profile=profiles[$("instrument").value];
+  const link=document.createElement("a");link.href=profile.photo;link.target="_blank";link.rel="noopener";link.textContent=profile.name+" · Brochure ufficiale con fotografie";
+  $("photos").replaceChildren(link);
+}
+document.querySelector(".tabs").addEventListener("click",event=>{const next=event.target.dataset.mode;if(next&&next!==mode)setMode(next);});
+for(const id of ["sample","blind","level"])$(id).addEventListener("change",()=>setMode(mode));
+for(const id of ["laser","power","seconds","averages","resolution"])$(id).addEventListener("change",()=>say("Configurazione modificata. Acquisisci di nuovo."));
+$("instrument").addEventListener("change",()=>{updateLaser();say("Profilo modificato. Acquisisci di nuovo.");});
+$("acquire").addEventListener("click",acquire);
+$("full").addEventListener("click",()=>{view=null;draw();});
+$("correct").addEventListener("change",draw);
+$("bands").addEventListener("click",()=>{highlight=!highlight;$("bands").setAttribute("aria-pressed",highlight);render();});
+for(const b of document.querySelectorAll("[data-range]"))b.addEventListener("click",()=>zoom(...b.dataset.range.split(",").map(Number)));
+$("chart").addEventListener("pointerdown",e=>{drag=e.offsetX;});
+$("chart").addEventListener("pointercancel",()=>{drag=undefined;});
+$("chart").addEventListener("pointerup",e=>{
+  if(drag===undefined||!map)return;
+  const limit=x=>Math.max(map.left,Math.min(map.right,x)),a=map.value(limit(drag)),b=map.value(limit(e.offsetX));
+  if(Math.abs(e.offsetX-drag)>9){const low=Math.min(a,b),high=Math.max(a,b);if(high-low>8)zoom(low,high);}
+  else if(measured){
+    if(b<measured.cutoff)$("cursor").textContent="Zona fuori copertura del filtro.";
+    else {const point=measured.points.reduce((best,p)=>Math.abs(p.x-b)<Math.abs(best.x-b)?p:best);$("cursor").textContent=num(point.x,1)+" cm⁻¹ · "+num(shownValue(point),1)+" unità arbitrarie";}
+  }
+  drag=undefined;
+});
+$("verify").addEventListener("click",()=>{
+  if(!measured){$("blindResult").textContent="Acquisisci prima lo spettro.";return;}
+  const exercise=unknowns[$("blind").value];identified=$("guess").value===exercise.answer;
+  $("blindResult").textContent=identified?"Identificazione corretta. "+exercise.clue:"Riesamina le bande diagnostiche.";render();
+});
+$("register").addEventListener("click",()=>quantitative(false));
+$("estimate").addEventListener("click",()=>quantitative(true));
+$("reset").addEventListener("click",()=>{calibration.clear();calibrationKey=undefined;drawCal();$("quantResult").textContent="Taratura azzerata.";});
+$("bench").addEventListener("click",e=>{const button=e.target.closest("[data-part]");if(button){selectedPart=Number(button.dataset.part);renderBench();$("bench").querySelector('[aria-pressed="true"]').focus();}});
+for(const button of document.querySelectorAll("[data-view]"))button.addEventListener("click",()=>{
+  benchView=button.dataset.view;document.querySelectorAll("[data-view]").forEach(b=>b.setAttribute("aria-pressed",b===button));renderBench();
+});
+$("csv").addEventListener("click",()=>{
+  if(!measured)return;
+  const csv=["spostamento_cm-1,intensita,corretta,saturazione",...measured.points.map(p=>[p.x,p.y.toFixed(5),(p.y-p.floor).toFixed(5),p.saturated?1:0].join(","))].join("\n");
+  const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+  const link=document.createElement("a");link.href=url;link.download="spettro_Raman.csv";link.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+});
+updateLaser();
+setMode("known");
+acquire();
+new ResizeObserver(()=>{draw();drawCal();}).observe($("chart"));
+</script></body></html>

@@ -1,0 +1,144 @@
+<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Potenziali standard di riduzione · G. Merola</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6f7;color:#132f43;font:16px/1.48 system-ui,sans-serif}main,nav{width:min(1200px,94%);margin:auto}header{background:#102f43;color:white}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav{padding:14px 0}nav a{color:white;text-decoration:none;font-weight:650}nav button{background:#25485c;border:1px solid #547485;color:white;padding:8px 14px}a{color:#006763}h1{font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.13;letter-spacing:-.04em;margin:26px 0 10px}h2{font-size:1.25rem;margin:0}p{margin:8px 0 16px}.sub,small{color:#486274}small,label{font-size:.91rem}section,aside,dialog{background:white;border:1px solid #d5e0e5;border-radius:18px;overflow:hidden}article{display:grid;grid-template-columns: minmax(0,1fr) 336px;gap:18px}aside,#book,dialog{padding:22px}section .row:first-child{padding:14px 20px}.tag{color:#006760;background:#ddf4ef;border-radius:20px;padding:5px 12px;font-size:.88rem;font-weight:650}svg{display:block;width:100%;background:#eef6fa}button,select,textarea{font:inherit;border:1px solid #bacbd4;background:white;color:inherit;padding:11px 14px;border-radius:10px;font-weight:600;cursor:pointer}button:hover{filter:brightness(.94)}button:focus-visible,select:focus-visible{outline:3px solid #ea983c}aside button,select,textarea{width:100%}select{appearance:none;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Cpath d='M1 1l7 7 7-7' fill='none' stroke='%23132f43' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;padding-right:36px;margin:6px 0 10px}label{display:block;font-weight:650}aside h2{margin-bottom:14px}.primary{background:#006c64;color:white;border-color:#006c64}.read{border-block:1px solid #dbe5e8;margin:16px 0;padding:14px 0}.read strong{font-size:1.4rem;color:#00665f;display:block;margin:4px 0}.read p{margin:5px 0;font-size:.96rem}#status{display:block;margin-top:8px;text-align:center}.conditions{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px 20px}.conditions b{display:block}.conditions .full{grid-column:1/-1;border-top:1px solid #d5e0e5;padding-top:10px}.conditions .full p{margin:5px 0 0}.formula{display:block;margin:10px 0;padding:12px 14px;background:#edf5f5;border-left:3px solid #008276;border-radius:4px;font-size:1rem;overflow-wrap:anywhere;line-height:1.75}.guide-prose h3{margin:20px 0 6px;font-size:1.05rem}.guide-prose p{margin:8px 0 12px}.guide-sources{font-size:.92rem}.guide-sources a{display:inline-block;margin:3px 8px 3px 0}#book{margin:18px 0}#book .row:first-child{padding:0}progress{width:110px;accent-color:#00776a}table{width:100%;border-collapse:collapse;text-align:left;margin:16px 0}th,td{border-bottom:1px solid #dae5e9;padding:12px 8px;font-variant-numeric:tabular-nums}th{background:#edf4f6;font-size:.9rem}tr.ref{color:#00665f;background:#effaf7}textarea{font-weight:400;cursor:text;margin:6px 0 14px}dialog{width:min(620px,96%);color:inherit;overflow:auto}dialog>.row:first-child{position:sticky;top:-22px;background:#fff;z-index:2;padding:10px 0;border-bottom:1px solid #d5e0e5}#rigore{scroll-margin-top:65px}dialog::backdrop{background:#08233599}footer{margin:20px 0 40px}li{margin-bottom:10px}ol{padding-left:22px}
+@media(max-width:900px){article{display:block}aside{margin-top:14px}aside,#book{padding:16px}}
+@media(max-width:650px){nav{gap:6px}nav button{padding:9px;font-size:.9rem}.conditions{grid-template-columns:1fr;padding:12px;gap:5px}.conditions b{display:block}.conditions,small{font-size:.89rem}section .row:first-child{padding:10px}h2{font-size:1.1rem}thead{display:none}table,tbody,tr,td{display:block}tr{padding:9px;border-bottom:1px solid #cadbe1}td{padding:2px;border:0;display:flex;justify-content:space-between;gap:5px}td:before{content:attr(data-k);font-size:.88rem;color:#466172}td:first-child{font-weight:650;display:block}td:first-child:before{display:none}}
+@media print{header,article,button,.sub,dialog{display:none}#book{border:none;overflow:visible;padding:0}tr{break-inside:avoid}textarea{border:none}}
+</style>
+<header><nav><a href="/#chimica-fisica">Chimica fisica</a><div><a href="../elettrodi/" style="margin-right:9px;font-size:.9rem">Tipi di elettrodi</a><button id="help">Guida</button> <button id="go">Quaderno <span id="n"></span></button></div></nav></header>
+<main><h1>Potenziali standard di riduzione</h1><p class="sub">Confronta ogni semicella con l’elettrodo standard a idrogeno (SHE) e costruisci la scala degli E°.</p>
+<article><section><div class="row"><h2>Cella elettrochimica</h2><span class="tag">298,15 K · Circuito aperto</span></div>
+<svg viewBox="0 0 760 432" role="img" aria-labelledby="desc" xmlns="http://www.w3.org/2000/svg">
+<title id="desc">SHE a sinistra e semicella in esame a destra, unite dal ponte salino e collegate al voltmetro.</title>
+<defs>
+<linearGradient id="glass"><stop stop-color="#8ab6ca" stop-opacity=".55"/><stop offset=".09" stop-color="white" stop-opacity=".85"/><stop offset=".22" stop-color="#fff" stop-opacity=".14"/><stop offset=".8" stop-color="#b2d8e6" stop-opacity=".18"/><stop offset=".94" stop-color="white" stop-opacity=".7"/><stop offset="1" stop-color="#819eb0" stop-opacity=".5"/></linearGradient>
+<linearGradient id="metal"><stop stop-color="#40566b"/><stop offset=".23" stop-color="#dfe7ed"/><stop offset=".7" stop-color="#94a7b3"/><stop offset="1" stop-color="#34495a"/></linearGradient>
+<linearGradient id="copper"><stop stop-color="#8b4022"/><stop offset=".2" stop-color="#ffbf86"/><stop offset=".7" stop-color="#cf6d39"/><stop offset="1" stop-color="#8a3c20"/></linearGradient>
+<pattern id="saltfilm" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#e1dfd1"/><circle cx="2" cy="3" r="1.3" fill="#969f9e"/><circle cx="6" cy="6" r="1.1" fill="#fff"/></pattern><pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#243542"/><circle cx="2" cy="2" r="1" fill="#74828b"/></pattern>
+<g id="jar"><ellipse cx="0" cy="364" rx="137" ry="15" fill="#93b3c5" opacity=".32"/><path d="M-119 182V340Q-119 370 0 370T119 340V182" fill="url(#glass)" stroke="#759caf" stroke-width="3"/><ellipse cy="182" rx="119" ry="13" fill="#fff" opacity=".54" stroke="#7199aa" stroke-width="3"/><path d="M-115 242V339Q-115 364 0 364T115 339V242" fill="currentColor" opacity=".65"/><ellipse cy="242" rx="115" ry="13" fill="currentColor" opacity=".87"/></g>
+<g id="front"><path d="M-118 182V339Q-118 367 0 367T118 339V182" fill="url(#glass)" opacity=".55"/><path d="M-102 207v124" stroke="white" stroke-width="6" opacity=".8"/><path d="M91 211h18m-12 19h12m-18 19h18m-12 19h12m-18 19h18m-12 19h12m-18 19h18" stroke="#52758b" stroke-width="2"/></g>
+<path id="bridge" d="M269 287V190Q269 156 303 156H457Q491 156 491 190V287" fill="none"/>
+</defs>
+<path d="M0 322H760V432H0Z" fill="#dbe8ed"/>
+<use href="#jar" x="195" color="#8ed9e4"/><use href="#jar" x="565" id="liq" color="#36a4e9"/>
+<rect x="260" y="13" width="240" height="110" rx="17" fill="#102c41"/><rect x="266" y="17" width="228" height="99" rx="13" fill="#25475c"/>
+<rect x="291" y="28" width="178" height="53" rx="7" fill="#c6f7de" stroke="#0a2133" stroke-width="4"/>
+<g text-anchor="middle" fill="#143348" font-family="system-ui" font-weight="650" font-size="21">
+<text id="display" x="380" y="66" font-family="monospace" font-size="32"></text>
+<g fill="none" stroke-width="7"><path id="left" d="M314 66H221Q171 66 171 116V144"/><path id="right" d="M446 66H539Q589 66 589 116V144"/></g>
+<circle cx="290" cy="98" r="10" stroke="white" fill="#14202c"/><circle cx="470" cy="98" r="10" stroke="white" fill="#df3436"/>
+<text x="380" y="104" fill="white" font-size="16">COM　 DC　 V</text>
+<path d="M43 134H99Q120 134 120 155V314" stroke="#719cad" stroke-width="15" fill="none"/><path d="M43 134H99Q120 134 120 155V314" stroke="#fff" stroke-width="10" fill="none"/>
+<text x="84" y="91">H₂(g)</text><text x="84" y="114" font-size="17">f = 1 bar</text>
+<g fill="#faffff" stroke="#69adbb" stroke-width="1.5"><circle cx="129" cy="316" r="5"/><circle cx="141" cy="303" r="7"/><circle cx="134" cy="287" r="4"/><circle cx="144" cy="275" r="5"/><circle cx="134" cy="261" r="7"/></g>
+<rect x="154" y="147" width="34" height="183" fill="url(#metal)"/><rect x="154" y="222" width="34" height="108" fill="url(#dots)"/>
+<rect id="plate" x="569" y="147" width="40" height="183"/>
+<g id="agCoating" style="display:none"><rect x="565" y="249" width="48" height="81" rx="4" fill="url(#saltfilm)" stroke="#859a9e" stroke-width="2"/></g>
+<g id="hgCell" style="display:none"><rect x="549" y="165" width="82" height="176" rx="12" fill="url(#glass)" stroke="#6b96a8" stroke-width="2"/><rect x="558" y="223" width="64" height="109" fill="#d9e8e8" stroke="#90b3bd" rx="7"/><rect x="585" y="145" width="8" height="176" fill="url(#metal)" stroke="#7d999f"/><rect x="557" y="310" width="66" height="20" rx="6" fill="url(#metal)" stroke="#6e8894"/><rect x="557" y="284" width="66" height="26" fill="url(#saltfilm)" stroke="#97a4a1"/><rect x="624" y="263" width="8" height="20" rx="2" fill="#d9c086" stroke="#947749"/><text x="590" y="299" font-size="12">Hg₂Cl₂</text><text x="590" y="325" font-size="12">Hg(l)</text></g>
+<g id="iodineSolid" style="display:none" fill="#4a3d60" stroke="#31253f" stroke-width="1.5"><path d="M491 324l8-8 9 10-8 8z"/><path d="M510 337l6-7 11 7-5 8z"/><path d="M638 328l7-6 10 10-9 7z"/></g>
+<rect id="clipL" x="158" y="127" width="26" height="35" rx="5"/><rect id="clipR" x="576" y="127" width="26" height="35" rx="5"/>
+<text id="polL" x="213" y="148" font-size="34"/><text id="polR" x="547" y="148" font-size="34"/>
+<use href="#bridge" stroke="#7096a5" stroke-width="29"/><use href="#bridge" stroke="white" stroke-width="24"/><use href="#bridge" stroke="#f4cf77" stroke-width="17"/><path d="M269 276v13m222-13v13" stroke="#987a4d" stroke-width="22"/>
+<use href="#front" x="195"/><use href="#front" x="565"/>
+<text x="380" y="202">Ponte salino</text><text x="380" y="229">KNO₃</text>
+<text x="195" y="350" font-size="18">a(H⁺) = 1</text><text id="ion" x="565" y="350" font-size="18"/>
+<text x="195" y="403">SHE · Pt platinato</text><text id="name" x="565" y="403"/>
+</g></svg>
+<div class="conditions">
+<div><b>SHE · E° = 0,000 V</b> a(H⁺) = 1 · a(H₂) = f(H₂)/p° = 1<br>f(H₂) = p° = 1 bar (riferimento IUPAC)</div>
+<div><b>Semicella in esame</b> <span id="standardIon"></span><br><span id="standardSolid"></span><br><small id="typeInfo"></small></div>
+<div class="full"><b>Condizione standard termodinamica</b><p>Le attività relative delle specie della semireazione sono unitarie (a = 1, senza unità). Per i soluti a = γ<sub>c</sub> c/c°: nell’approssimazione ideale (γ<sub>c</sub> = 1) si ottiene a = 1 ponendo c = c° = 1 mol/L. Nel limite di gas ideale, una fugacità di 1 bar equivale a una pressione parziale di 1 bar.</p><p><small>La temperatura di 25 °C (298,15 K) è quella dei dati tabulati. Pressione standard IUPAC: 1 bar = 100 kPa (1 atm = 101,325 kPa, convenzione storica). <a href="#rigore" id="theory">Approfondisci nella guida</a>.</small></p></div>
+</div></section>
+<aside><h2>Misura simulata</h2><label for="pair">Semicella in esame</label><select id="pair"></select><button id="flip">Inverti puntali</button><div class="read" aria-live="polite"><small id="pins"></small><strong id="value"></strong><p id="why"></p><b id="result"></b><p id="role"></p></div><button class="primary" id="save">Registra nel quaderno</button><small id="status" role="status"></small></aside></article>
+<section id="book"><div class="row"><h2>Quaderno di laboratorio</h2><div><progress id="progress" max="13" value="0"></progress> <span id="count"></span></div></div>
+<p class="sub">Semireazioni di riduzione ordinate per E° decrescente. Tutti i valori sono in volt.</p><p>Condizioni simulate: T = 298,15 K, attività relative unitarie, f(H₂) = p° = 100 kPa. Lettura a circuito aperto con potenziale di giunzione trascurato.</p>
+<table><thead><tr><th>Semireazione</th><th>Puntale rosso</th><th>Lettura</th><th>E° ricavato</th><th>E° tabulato</th><th>Scarto di arrotondamento</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="hint"></p><label for="notes">Osservazioni</label><textarea rows="3" id="notes" placeholder="Confronta rame e zinco. Quale coppia si ridurrebbe rispetto allo SHE? Che cosa cambia invertendo i puntali?"></textarea>
+<div class="row"><button id="print">Stampa quaderno / PDF</button><button id="clear">Azzera quaderno</button></div><p><small id="local">Misure e appunti restano in questo browser. Una nuova misura della stessa coppia aggiorna la riga.</small></p></section>
+<footer class="row"><b>G. Merola · Chimica fisica</b><small>Fonti · <a href="https://openstax.org/books/chemistry-2e/pages/17-3-electrode-and-cell-potentials" target="_blank" rel="noopener">OpenStax, Chemistry 2e, tab. 17.1</a> · <a href="https://goldbook.iupac.org/terms/view/S05917.html" target="_blank" rel="noopener">IUPAC, SHE</a></small></footer></main>
+<dialog id="guide"><div class="row"><h2>Guida al banco</h2><button id="close">Chiudi</button></div>
+<ol><li><b>Parti dal rame.</b> A sinistra il platino platinato offre una superficie per l’equilibrio 2 H⁺(aq) + 2 e⁻ ⇌ H₂(g). Lo SHE fissa lo zero della scala. A destra è possibile usare un metallo in soluzione dei suoi ioni (I specie), un metallo in equilibrio con un sale poco solubile (II specie), oppure Pt in una soluzione redox (III specie nel Cozzi, specie zero secondo IUPAC). Per le membrane selettive si usa una risposta calibrata e non un E° di riduzione.</li>
+<li><b>Leggi il voltmetro.</b> Il voltmetro ideale ha resistenza di ingresso infinita. Misura V(rosso) − V(nero) a circuito aperto (corrente nulla). Con il rosso sull’elettrodo in esame, nelle condizioni standard del modello e trascurando il potenziale di giunzione, la lettura coincide con E° della coppia. I simboli + e − indicano le polarità relative dei terminali.</li>
+<li><b>Inverti i puntali.</b> Con il rosso sullo SHE calcola E° = −lettura. I poli della cella restano gli stessi. Il ponte salino chiude il percorso ionico e limita il potenziale di giunzione liquida. Durante la scarica gli anioni migrano verso l’anodo e i cationi verso il catodo, mantenendo l’elettroneutralità. In questa misura ideale la corrente esterna è nulla.</li>
+<li><b>Registra e confronta.</b> Ripeti con lo zinco. Se la cella erogasse spontaneamente corrente a partire dalle condizioni standard, la coppia con E° maggiore si ridurrebbe al catodo (+), l’altra si ossiderebbe all’anodo (−). In tabella si scrivono sempre le riduzioni. Durante la misura a circuito aperto non avviene una reazione globale netta della pila nel modello ideale.</li></ol>
+<div class="guide-prose" id="rigore">
+<h2>Fondamenti termodinamici della misura</h2>
+<h3>Attività dei soluti</h3>
+<p>Lo stato standard è uno stato convenzionale di riferimento. Per ciascuna specie, l’attività relativa a è adimensionale e vale 1 nello stato standard.</p>
+<div class="formula">μ<sub>i</sub> = μ<sub>i</sub>° + RT ln a<sub>i</sub><br>a<sub>i</sub> = γ<sub>c,i</sub> · c<sub>i</sub>/c°</div>
+<p>Sulla scala delle concentrazioni, c° = 1 mol/L è la concentrazione di riferimento. Si può usare anche la scala molale, a<sub>i</sub> = γ<sub>m,i</sub> · m<sub>i</sub>/m°, con m° = 1 mol/kg. Lo stato standard del soluto è ipotetico e ottenuto per estrapolazione del comportamento a diluizione infinita. In una soluzione reale γ può differire sensibilmente da 1. Quindi una soluzione 1 mol/L non garantisce a = 1. Le attività dei singoli ioni sono definite su una scala convenzionale, poiché non sono misurabili termodinamicamente in modo indipendente. Per i metalli puri alla pressione standard si ha a(M) = 1 (si trascurano gli effetti di scostamento dalla pressione standard).</p>
+<h3>Idrogeno e fugacità</h3>
+<p>La semireazione dello SHE è 2 H⁺(aq) + 2 e⁻ ⇌ H₂(g). Il Pt platinato è il conduttore elettronico e la superficie catalitica. Non si consuma nella semireazione.</p>
+<div class="formula">a(H₂) = f(H₂)/p° = 1<br>f(H₂) = φ(H₂) · p(H₂)<br>p° = 1 bar = 100 000 Pa</div>
+<p>φ è il coefficiente di fugacità. Nel limite ideale φ = 1 e f(H₂) coincide con la pressione parziale p(H₂). In una miscela (ad esempio per la presenza di vapore acqueo) la pressione parziale dell’idrogeno non è necessariamente la pressione totale. Lo stato standard gassoso è il riferimento ipotetico di gas ideale a p°. Prima del 1982 era comune adottare 1 atm = 101 325 Pa; IUPAC raccomanda oggi 1 bar. Non confondere le due pressioni.</p>
+<h3>Equazione di Nernst</h3>
+<p>Per una semireazione scritta come riduzione, a temperatura T, il potenziale d’equilibrio rispetto allo SHE è:</p>
+<div class="formula">E = E° − (RT/zF) ln Q<br>Q = prodotto delle attività delle specie prodotte diviso prodotto delle attività dei reagenti, ciascuna elevata al proprio coefficiente stechiometrico. Gli elettroni non entrano in Q.</div>
+<p>R è la costante dei gas, F la costante di Faraday, z il numero di elettroni scambiati. Quando le attività sono unitarie, Q = 1 e ln Q = 0.</p>
+<div class="formula">M<sup>z+</sup>(aq) + z e⁻ ⇌ M(s)<br>E<sub>M</sub> = E°<sub>M</sub> + (RT/zF) ln a(M<sup>z+</sup>)<br><br>E<sub>H</sub> = (RT/F) ln a(H⁺) − (RT/2F) ln[f(H₂)/p°]</div>
+<p>Con i puntali rosso a destra e nero a sinistra la lettura ideale è E<sub>M</sub> − E<sub>H</sub>. Invertendo i puntali si ottiene il valore opposto. Per un metallo M, con a(H⁺) = a(H₂) = a(M<sup>z+</sup>) = a(M) = 1 si ha E<sub>H</sub> = E°<sub>H</sub> = 0 V per convenzione e la lettura è E°<sub>M</sub>. Per le ulteriori coppie si usa il rispettivo quoziente di reazione e le attività delle specie della semireazione, sempre unitarie nel banco SHE.</p>
+<h3>Perché 1 mol/L e 1 atm non bastano?</h3>
+<ul><li>A 25 °C, un ipotetico ione M²⁺ con c = 1 mol/L e γ<sub>c</sub> = 0,50 ha a = 0,50. Per il metallo puro E<sub>M</sub> − E°<sub>M</sub> = (RT/2F) ln(0,50) ≈ −8,90 mV.</li><li>Con a(H⁺) = 1 e H₂ ideale a pressione parziale di 1 atm, usando il riferimento moderno p° = 1 bar, E<sub>H</sub> = −(RT/2F) ln(1,01325) ≈ −0,169 mV. Non è esattamente lo SHE standard nella convenzione moderna.</li></ul>
+<h3>Equilibrio elettrodico e f.e.m. reversibile</h3><p>E è il potenziale di equilibrio di una semicella riferito allo SHE alla stessa temperatura. E° è il caso standard con attività unitarie. In entrambi i casi devono essere stabiliti gli equilibri locali chimici e di trasferimento di carica. Il voltmetro misura la differenza di potenziale tra due elettrodi nel limite I → 0; la f.e.m. reversibile non richiede che la reazione complessiva della pila abbia raggiunto l’equilibrio globale.</p><div class="formula">E<sub>cella</sub> = −Δ<sub>r</sub>G/(nF) = E°<sub>cella</sub> − (RT/nF) ln Q<br>All’equilibrio globale: Q = K, Δ<sub>r</sub>G = 0, E<sub>cella</sub> = 0.</div><p>Le semireazioni sono all’equilibrio dinamico locale anche quando le composizioni separate mantengono una f.e.m. diversa da zero. Durante la scarica reale la tensione ai morsetti può differire dalla f.e.m. reversibile per polarizzazione, cadute ohmiche e trasporto di massa.</p><p><a href="/missionecromatografia/catalogo/attivita/chimica/chimica-fisica/elettrodi/">Esplora gli altri elettrodi e le interfacce</a>.</p><h3>Temperatura e limiti sperimentali</h3>
+<p>I 25 °C (298,15 K) sono la temperatura della tabulazione scelta. E° dipende da T; la convenzione E°(H⁺/H₂) = 0 vale a ogni temperatura. Il banco rappresenta una misura ideale di f.e.m. a circuito aperto, con elettrodi reversibili, equilibrio locale e potenziali di giunzione trascurati. Il ponte salino reale li riduce senza annullarli necessariamente. Nelle misure reali occorre inoltre considerare coefficienti di attività, purezza, pressioni parziali, passivazione, complessazione e altre reazioni parassite. Lo SHE è un riferimento ideale, non un sistema preparabile esattamente aggiungendo semplicemente acido a concentrazione 1 M.</p>
+<p>Le letture simulate derivano dai valori didattici della tabella OpenStax a 298,15 K, arrotondati alla risoluzione di 1 mV. Lo scarto del quaderno è unicamente un effetto di arrotondamento numerico, non un’incertezza sperimentale né una misura indipendente. Le cifre del display non aumentano la precisione della fonte.</p>
+<h3>Fonti per l’approfondimento</h3>
+<div class="guide-sources"><a href="https://goldbook.iupac.org/terms/view/S05925" target="_blank" rel="noopener">IUPAC · Stato standard</a><a href="https://goldbook.iupac.org/terms/view/A00115" target="_blank" rel="noopener">Attività termodinamica</a><a href="https://goldbook.iupac.org/terms/view/P04524" target="_blank" rel="noopener">pH e attività del singolo ione</a><a href="https://goldbook.iupac.org/terms/view/F02543" target="_blank" rel="noopener">Fugacità</a><a href="https://goldbook.iupac.org/terms/view/F02544" target="_blank" rel="noopener">Coefficiente di fugacità</a><a href="https://goldbook.iupac.org/terms/view/S05921" target="_blank" rel="noopener">Pressione standard</a><a href="https://goldbook.iupac.org/terms/view/09068" target="_blank" rel="noopener">Equazione di Nernst</a><a href="https://goldbook.iupac.org/terms/view/S05917" target="_blank" rel="noopener">Elettrodo standard a idrogeno</a><a href="https://goldbook.iupac.org/terms/view/09064" target="_blank" rel="noopener">Potenziale di equilibrio</a><a href="https://goldbook.iupac.org/terms/view/S05913" target="_blank" rel="noopener">F.e.m. standard</a><a href="https://openstax.org/books/chemistry-2e/pages/17-3-electrode-and-cell-potentials" target="_blank" rel="noopener">OpenStax · Tabella 17.1</a></div>
+</div></dialog>
+<script>
+const $=id=>document.getElementById(id), data=[
+['Rame','Cu','²⁺','0.34','#39a9ef'],['Zinco','Zn','²⁺','-0.7618'],['Argento','Ag','⁺','0.7996'],['Ferro','Fe','²⁺','-0.447','#a7dcb6'],['Nichel','Ni','²⁺','-0.257','#66cf99'],['Stagno','Sn','²⁺','-0.1375'],['Piombo','Pb','²⁺','-0.1262'],['Cadmio','Cd','²⁺','-0.4030']
+].map(([name,m,z,v,color])=>({id:m,name,m,ion:m+z,pair:m+z+'/'+m,raw:v,color:color||'#b7dfea',rx:m+z+'(aq) + '+(z==='⁺'?'':'2 ')+'e⁻ → '+m+'(s)',activity:'a('+m+z+') = 1',solid:'Il metallo è puro, a('+m+') = 1.',type:'I specie',device:m}))
+data.push(
+{id:'agcl',name:'Ag / AgCl',m:'Ag',ion:'Cl⁻',pair:'AgCl/Ag',raw:'0.22233',color:'#b7dfea',rx:'AgCl(s) + e⁻ → Ag(s) + Cl⁻(aq)',activity:'a(Cl⁻) = 1',solid:'a(AgCl) = a(Ag) = 1 (solidi puri).',type:'II specie',device:'Ag/AgCl',extra:'coat'},
+{id:'calomel',name:'Calomelano',m:'Hg',ion:'Cl⁻',pair:'Hg₂Cl₂/Hg',raw:'0.26808',color:'#c6e0e9',rx:'Hg₂Cl₂(s) + 2 e⁻ → 2 Hg(l) + 2 Cl⁻(aq)',activity:'a(Cl⁻) = 1',solid:'a(Hg₂Cl₂) = a(Hg) = 1 (fasi pure).',type:'II specie · solo virtuale (Hg tossico)',device:'Hg/Hg₂Cl₂',extra:'hg'},
+{id:'ferric',name:'Pt · Ferro redox',m:'Pt',ion:'Fe³⁺, Fe²⁺',pair:'Fe³⁺/Fe²⁺',raw:'0.771',color:'#e6d49a',rx:'Fe³⁺(aq) + e⁻ → Fe²⁺(aq)',activity:'a(Fe³⁺) = a(Fe²⁺) = 1',solid:'Pt inerte: superficie di scambio elettronico.',type:'III specie (Cozzi) · zero (IUPAC)',device:'Pt',extra:'redox'},
+{id:'stannic',name:'Pt · Stagno redox',m:'Pt',ion:'Sn⁴⁺, Sn²⁺',pair:'Sn⁴⁺/Sn²⁺',raw:'0.151',color:'#cfe5eb',rx:'Sn⁴⁺(aq) + 2 e⁻ → Sn²⁺(aq)',activity:'a(Sn⁴⁺) = a(Sn²⁺) = 1',solid:'Pt inerte; si trascurano idrolisi e complessi.',type:'III specie (Cozzi) · zero (IUPAC)',device:'Pt',extra:'redox'},
+{id:'iodine',name:'Pt · Iodio redox',m:'Pt',ion:'I⁻',pair:'I₂/I⁻',raw:'0.5355',color:'#c2a57a',rx:'I₂(s) + 2 e⁻ → 2 I⁻(aq)',activity:'a(I⁻) = 1',solid:'a(I₂ solido puro) = 1; Pt inerte, equilibrio con I₂(s).',type:'III specie (Cozzi) · zero (IUPAC)',device:'Pt',extra:'iodine'}
+);
+data.forEach(a=>a.e=Math.sign(a.raw)*Math.round(Math.abs(a.raw)*1000)/1000);
+const key='merola.she.1', fmt=(v,d=3)=>(v<0?'−':v>0?'+':'')+Math.abs(v).toFixed(d).replace('.',','), put=(id,t)=>$(id).textContent=t
+let rev=false,log={},x
+try{let state=JSON.parse(localStorage.getItem(key));if(state){log=state.log;$('notes').value=state.notes}}catch{}
+function persist(){try{localStorage.setItem(key,JSON.stringify({log,notes:$('notes').value}))}catch{put('local','Salvataggio locale non disponibile. Stampa il quaderno prima di uscire.')}}
+data.forEach((a,i)=>$('pair').add(new Option(a.name+' · '+a.pair+' · '+a.type,i)));$('progress').max=data.length;
+function draw(){
+x=data[$('pair').selectedIndex]
+let pos=x.e>0,v=rev?-x.e:x.e
+for(let [side,clip,red] of [['left','clipL',rev],['right','clipR',!rev]]){
+let c=red?'#ca3037':'#142433'
+$(side).setAttribute('stroke',c);$(clip).setAttribute('fill',c)}
+$('left').setAttribute('d','M171 144V116Q171 65 219 65C259 65 244 98 290 98'+(rev?' Q374 159 470 98':''))
+$('right').setAttribute('d','M589 144V116Q589 65 541 65C501 65 516 98 470 98'+(rev?' Q380 116 290 98':''))
+if(rev){
+$('left').setAttribute('d','M171 144V113 Q171 86 208 103 C286 157 437 140 470 98')
+$('right').setAttribute('d','M589 144V113 Q589 86 552 103 C489 147 332 131 290 98')}
+$('liq').style.color=x.color;$('plate').setAttribute('fill',x.m==='Cu'?'url(#copper)':'url(#metal)')
+$('plate').style.display=x.extra==='hg'?'none':'';$('agCoating').style.display=x.extra==='coat'?'':'none';$('hgCell').style.display=x.extra==='hg'?'':'none';$('iodineSolid').style.display=x.extra==='iodine'?'':'none';
+put('display',fmt(v)+' V');put('ion',x.extra==='hg'?'Cl⁻ (a = 1)':x.extra==='redox'?x.ion+' (a = 1)':x.extra==='iodine'?'I⁻ · I₂(s)':'a('+x.ion+') = 1');put('standardIon',x.activity);put('standardSolid',x.solid);put('typeInfo',x.type);put('name',x.extra?x.pair+' · '+x.m:x.name+' · '+x.pair)
+put('polL',pos?'−':'+');put('polR',pos?'+':'−')
+put('pins',rev?'Rosso su SHE · Nero su '+x.device:'Rosso su '+x.device+' · Nero su SHE')
+put('value','Lettura '+fmt(v)+' V')
+put('why',rev?'Il rosso è sul riferimento. Cambia il segno della lettura.':'Il nero è sul riferimento. Conserva il segno della lettura.')
+put('result','E°('+x.pair+') = '+fmt(x.e)+' V')
+put('role',pos?'Polo positivo. In scarica spontanea avverrebbe a destra la riduzione: '+x.rx:'Polo negativo. In scarica spontanea avverrebbe a destra la reazione inversa (ossidazione) della riduzione: '+x.rx)
+put('status',x.id in log?'Coppia già registrata':'')
+}
+function table(){
+let list=data.filter(a=>a.id in log),n=list.length
+put('n',n+'/'+data.length);put('count',n+' di '+data.length+' coppie');$('progress').value=n
+put('hint',n===0?'Registra la prima misura per confrontarla con il dato tabulato.':n===data.length?'Scala completa. Quale coppia ha la maggiore tendenza a ridursi?':'Prova un’altra coppia. Lo scarto dipende dall’arrotondamento al millivolt.')
+$('rows').replaceChildren()
+for(let a of [...list,{e:0}].sort((a,b)=>b.e-a.e)){
+let tr=$('rows').insertRow(),r=log[a.id]
+if(!a.m)tr.className='ref'
+let cells=a.m?[a.rx,r?'SHE':a.device,fmt(r?-a.e:a.e),fmt(a.e),fmt(Number(a.raw),a.raw.split('.')[1].length),Math.abs(a.raw-a.e).toFixed(4).replace('.',',')]:['2 H⁺(aq) + 2 e⁻ → H₂(g)','Riferimento','—','0,000','0,000','—']
+cells.forEach((t,i)=>{let td=tr.insertCell();td.dataset.k=document.querySelectorAll('th')[i].textContent;td.textContent=t})
+}}
+$('pair').onchange=draw;$('flip').onclick=()=>{rev=!rev;draw()}
+$('save').onclick=()=>{log[x.id]=rev;persist();table();put('status',x.name+' · Misura registrata')}
+$('go').onclick=()=>$('book').scrollIntoView();$('help').onclick=()=>{$('guide').showModal();$('guide').scrollTop=0};$('theory').onclick=e=>{e.preventDefault();$('guide').showModal();$('rigore').scrollIntoView({block:'start'})};$('close').onclick=()=>$('guide').close()
+$('notes').oninput=persist;$('print').onclick=()=>{let t=$('notes');t.style.height=t.scrollHeight+10+'px';window.print();t.style.height=''}
+$('clear').onclick=()=>{if(confirm('Eliminare misure e appunti di questo banco?')){log={};$('notes').value='';persist();table();draw()}}
+draw();table()
+</script></html>

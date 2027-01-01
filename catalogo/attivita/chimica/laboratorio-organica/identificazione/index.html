@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Identificazione molecolare | Laboratorio di analisi organica</title>
+<style>
+:root{--ink:#172b30;--muted:#425861;--paper:#eef3f6;--line:#cbd9de;--accent:#185d76}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,sans-serif}a{color:var(--accent);text-underline-offset:.2em}h1,h2,h3,p{margin:0}h1{font:500 clamp(2.8rem,6vw,4.7rem)/1 Georgia,serif;letter-spacing:-.05em}h2{font-size:1.2rem}h3{font-size:1rem}p+p{margin-top:7px}.wrap{width:min(1280px,100% - 32px);margin:auto}header{background:#173449;color:white;padding:23px 0 30px}header a{color:#d8f3ff}header nav,.toolbar,.tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header nav{justify-content:space-between;margin-bottom:25px}header p{color:#cfe3ed;margin-top:12px}.tabs{margin:15px 0}.layout{display:grid;grid-template-columns:minmax(245px,295px) minmax(0,1fr);gap:14px;align-items:start}.stack{display:grid;gap:14px;min-width:0}.card{padding:15px;border:1px solid var(--line);border-radius:11px;background:white;min-width:0}.card h2{margin-bottom:8px}.fields{display:grid;gap:8px;margin:9px 0}.fields label{display:grid;gap:3px;font-size:.88rem;font-weight:650}.fields :is(input,select){width:100%;min-width:0}select,input,button{font:inherit;color:inherit}button,select,input:not([type=checkbox]){background:white;border:1px solid #9bb4c0;border-radius:6px;min-height:36px;padding:4px 8px}button{cursor:pointer}button[aria-pressed=true],.primary{background:var(--accent);color:white;border-color:var(--accent)}button:disabled{opacity:.55;cursor:default}:focus-visible{outline:3px solid #b65b23;outline-offset:2px}.toolbar{margin:9px 0}.toolbar>*{max-width:100%}.note{background:#e2f0f7;padding:8px;border-left:3px solid var(--accent);margin-top:8px}.note[data-error=true]{background:#ffede7;border-color:#a43830;color:#78271f}.muted,small{font-size:.87rem;color:var(--muted)}[hidden]{display:none!important}.plot{display:block;width:100%;height:330px;touch-action:pan-y}.table{overflow:auto}table{border-collapse:collapse;width:100%;font-size:.88rem}th,td{text-align:left;padding:5px;border-bottom:1px solid var(--line)}th{background:#e8f1f5}.flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.flow li{position:relative;min-width:0}.flow li:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:7px;color:var(--accent)}.flow button{width:100%;overflow-wrap:anywhere;font-size:.82rem}.cutaway{display:block;width:100%;background:#edf4f7;border-radius:8px}.guide{margin:15px 0}.guide h3{margin-top:10px}footer{margin:15px 0;font-size:.87rem;color:var(--muted)}@media(max-width:740px){.layout{grid-template-columns:1fr}.plot{height:275px}.card{padding:12px}.flow{grid-template-columns:1fr;gap:8px}.flow li:not(:last-child)::after{content:"↓";top:auto;bottom:-13px;right:9px}.flow button{text-align:left}}
+
+[hidden]{display:none!important}.warning{color:#982d21;background:#fff0ed}.cal{display:block;width:100%;height:195px}.bench-physical,.bench-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.bench-physical{padding:14px;background:#dbe5ed;border:1px solid #aebfce;border-radius:12px}.bench-physical svg{display:block;width:min(60px,100%);height:54px;margin:auto}.bench-physical button{min-width:0;background:#f7fbff}.bench-physical button[aria-pressed=true],.bench-flow button[aria-pressed=true]{background:#d2edfb;color:#12344b}.plot{touch-action:pan-y}@media(max-width:520px){.bench-physical,.bench-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+[hidden]{display:none!important}.card{margin-bottom:16px}.choose{display:flex;align-items:end;justify-content:space-between;gap:14px;flex-wrap:wrap}.choose label{display:grid;gap:5px}.intro-grid,.spectrum-grid,.candidate-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.intro-grid .card{min-width:0}header nav span{display:flex;flex-wrap:wrap;gap:6px 12px}.spectrum-grid{margin-top:14px}.spectrum-grid.focus{grid-template-columns:minmax(0,1fr)}.spectrum{border:1px solid #cbd9de;border-radius:12px;padding:13px;min-width:0}.spectrum canvas{display:block;width:100%;height:220px;border-radius:8px;margin:9px 0}.spectrum-grid.focus canvas{height:310px}.spectrum h3{margin:0}.spectrum summary,#solution summary,.intro-grid summary{cursor:pointer;font-weight:650}.spectrum details,.intro-grid details,#solution{padding:7px 0}.spectrum details p,.intro-grid details p{margin:6px 0}.points{max-height:230px;overflow:auto}.points table{width:100%;border-collapse:collapse}.points td,.points th{text-align:left;padding:4px 6px;border-bottom:1px solid #dfe7ea}.candidate-grid{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin:12px 0}.candidate{border:1px solid #cbd9de;border-radius:12px;background:#f8fbfc;text-align:center;padding:8px;color:#172b30}.candidate[aria-pressed=true]{outline:3px solid #185d76;outline-offset:-3px;background:#e6f4fb}.candidate canvas,.structure{display:block;width:100%;height:140px;object-fit:contain}.structure{max-width:330px}.feedback{min-height:1.55em;margin:4px 0}.warning{color:#982d21}.success{color:#186848}.aux-row{border-top:1px solid #e0e6ea;padding:12px 0}.aux-row strong,.aux-row span{display:block}.note-tag{font-size:.87rem;color:#425861}.choose select{max-width:100%}#facts{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:6px 12px;margin:12px 0}#facts dd{margin:0;text-align:right;font-weight:650}#dbe{width:5.2em;border:1px solid #b1c2cb;border-radius:7px;font:inherit;padding:5px;margin-left:4px}#guida{scroll-margin-top:10px}#sources ul{padding-left:22px}#filters button[aria-pressed=true]{background:#185d76;color:#fff}#solutionContent p{margin:8px 0}.chart-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.chart-tools select{font-size:.84rem}@media(max-width:670px){.intro-grid,.spectrum-grid{grid-template-columns:minmax(0,1fr)}.candidate-grid{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}.spectrum-grid.focus canvas{height:260px}}
+</style></head>
+<body><nav aria-label="Menu del laboratorio" style="display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem 1rem;padding:.65rem 1rem;background:#edf5ee;color:#132d29;border-bottom:1px solid #d3ddd7"><a style="color:inherit" href="../index.html">Laboratorio</a><a style="color:inherit" href="../guida/index.html">Guida all’uso</a><a style="color:inherit" href="../libreria/index.html">Libreria e fonti</a></nav><header><div class="wrap"><nav><strong>Laboratorio di analisi organica</strong><span><a href="../banchi/Laboratorio_FTIR_Organica.html">IR/FTIR</a> <a href="../banchi/Laboratorio_Raman_Organica.html">Raman</a> <a href="../banchi/Laboratorio_NMR_Organica.html">NMR</a> <a href="../banchi/Laboratorio_MS_Organica.html">MS</a> <a href="../banchi/Laboratorio_UVVis_Organica.html">UV-Vis</a> <a href="../banchi/Laboratorio_Fluorescenza_Organica.html">Fluorescenza</a> <a href="../banchi/Laboratorio_Polarimetria_Organica.html">Polarimetria</a></span></nav><h1>Identificazione molecolare</h1><p>Formula bruta, massa e spettri della stessa molecola, affiancati per ricostruirne la struttura.</p></div></header>
+<main class="wrap">
+<section class="card choose"><label>Caso <select id="case"></select></label><div class="toolbar"><a href="#spettri">Vai agli spettri</a><a href="#identifica">Proponi una struttura</a></div></section>
+<div class="intro-grid">
+<section class="card"><h2 id="caseTitle"></h2><p id="caseSubtitle" class="muted"></p><dl id="facts"></dl><details><summary>Come si ricava la massa dalla formula</summary><p id="massWork"></p></details></section>
+<section class="card"><h2>Grado di insaturazione</h2><p>Conta un’unità per ogni anello o doppio legame e due per ogni triplo legame.</p><div class="toolbar"><label>DBE <input id="dbe" type="number" step="1" min="0" max="40" inputmode="numeric"></label><button id="checkDbe">Verifica</button></div><p id="dbeStatus" class="feedback" aria-live="polite"></p><details id="dbeDetails"><summary>Mostra il calcolo</summary><p id="dbeWork"></p></details></section>
+</div>
+<section class="card" id="spettri"><h2>Spettri a confronto</h2><p class="muted">Tracce didattiche ricostruite da segnali selezionati e assegnazioni di riferimento. Le intensità relative e le forme delle bande sono modellate. Apri gli indizi quando ti servono.</p><div id="filters" class="toolbar" aria-label="Filtra gli spettri"></div><p id="zoomHelp" class="muted">Apri una tecnica dalla barra per concentrarti su un grafico. Usa «Dati selezionati» per leggere i valori anche senza il grafico.</p><div class="spectrum-grid" id="plots"></div></section>
+<section class="card" id="auxPanel" hidden><h2>Esperimenti NMR complementari</h2><p class="muted">Correlazioni selezionate in forma schematica. Il banco indica quali legami o vicinanze verificare sperimentalmente.</p><div id="aux"></div></section>
+<section class="card" id="identifica"><h2 id="identifyTitle">Proponi una struttura</h2><p id="identifyIntro"></p><div class="candidate-grid" id="cands" role="group" aria-label="Strutture candidate"></div><div class="toolbar" id="verifyBar"><button id="verify" class="primary">Verifica l’identificazione</button></div><p id="feedback" class="feedback" aria-live="polite"></p><details id="solution" hidden><summary>Struttura e spiegazione</summary><div id="solutionContent"></div></details><div id="sources"><h3>Fonti del caso</h3><ul id="references"></ul></div></section>
+<section class="card" id="guida"><h2>Guida alla lettura</h2><ol><li>Ricava il DBE e usa la massa per verificare la formula. Formula e massa coincidono per gli isomeri.</li><li>Usa l’IR per cercare i gruppi funzionali. Raman e UV-Vis aggiungono informazioni su vibrazioni e cromofori; confronta i segnali nelle condizioni riportate.</li><li>Combina integrazioni, molteplicità e numero di ambienti ¹³C. Cerca le correlazioni <a href="#glossario-nmr">COSY, HMBC o NOE</a> nei casi che le prevedono.</li><li>Proponi un isomero e giustifica la scelta con un segnale che separa i candidati. In laboratorio controlla le assegnazioni con spettri misurati o con uno standard.</li></ol><div id="glossario-nmr"><h3>Cosa indicano COSY, HMBC e NOE</h3><dl><dt><strong>COSY</strong> · <i>Correlation Spectroscopy</i></dt><dd>È un esperimento NMR bidimensionale che correla protoni ¹H accoppiati attraverso i legami. Su un anello aromatico aiuta a ricostruire la sequenza dei protoni vicini. «Orto» indica due posizioni adiacenti sull’anello.</dd><dt><strong>HMBC</strong> · <i>Heteronuclear Multiple Bond Correlation</i></dt><dd>È un esperimento NMR bidimensionale che collega un ¹H a un ¹³C tipicamente attraverso due o tre legami. Aiuta a stabilire a quale parte dello scheletro è collegato un gruppo, anche se il carbonio coinvolto non porta idrogeni.</dd><dt><strong>NOE</strong> · <i>Nuclear Overhauser Effect</i></dt><dd>È una variazione d’intensità che indica vicinanza nello spazio fra nuclei. Un NOE selettivo mostra quali segnali risentono dell’irradiazione di un protone o gruppo scelto. Aiuta a distinguere isomeri quando i gruppi sono orientati diversamente.</dd></dl><p>Negli esempi, la freccia ↔ indica una correlazione fra segnali. Non rappresenta un legame diretto fra i nuclei.</p><p><a href="https://chem.huji.ac.il/nmr/techniques/2d/2d.html" target="_blank" rel="noopener">Approfondimento · NMR bidimensionale, Hebrew University of Jerusalem</a></p></div><p>Lo spettro IR si apre in trasmittanza percentuale. Le bande di assorbimento scendono rispetto alla linea di base. Il selettore Ordinata permette di vedere lo stesso spettro in assorbanza. La trasmittanza è calcolata come %T = 100 × 10<sup>−A</sup> dal profilo di assorbanza simulato e normalizzato.</p><p>Fluorescenza e polarimetria non sono incluse in questa scheda. I candidati sono achirali e qui non è disponibile una serie di emissioni di riferimento confrontabili.</p></section>
+<footer>Laboratorio virtuale · G. Merola</footer>
+</main><script>
+const cases=[{"key":"par","name":"Paracetamolo","level":"known","subtitle":"Simmetria e funzione ammidica","formula":{"C":8,"H":9,"N":1,"O":2},"nmr":"DMSO-d₆ · segnali selezionati","h":[[1.98,3,"s"],[6.68,2,"d",8.7],[7.12,2,"d",8.7],[9.15,1,"br"],[9.65,1,"br"]],"c":[24,115,121,131.2,153.3,168.3],"ir":[[3320,155,0.7],[3160,110,0.38],[1653,46,1],[1609,38,0.68],[1555,50,0.72],[1257,58,0.65],[836,33,0.52]],"ram":[[3070,32,0.26],[1645,32,0.52],[1610,25,0.89],[1323,27,0.56],[858,21,0.78]],"ms":[[151,28],[109,100],[80,42],[43,24]],"uv":[[243,38,1],[282,47,0.23]],"rings":["NHCOCH₃","","","OH","",""],"ref":[["NIST · spettro IR e massa","https://webbook.nist.gov/cgi/cbook.cgi?ID=C103902&Mask=280"],["PubChem · informazioni spettrali","https://pubchem.ncbi.nlm.nih.gov/compound/1983#section=Spectral-Information"]],"hints":{"ir":"Una banda intorno a 1650 cm⁻¹ e il contributo intorno a 1550 cm⁻¹ orientano verso un’ammide. Nella stessa zona alta possono sovrapporsi OH e NH.","ram":"Le vibrazioni dell’anello sono ben visibili. Usale come riscontro dello scheletro aromatico.","h":"I due insiemi aromatici da 2 H indicano simmetria para. Il singoletto da 3 H a circa 2 ppm è compatibile con un metile acetilico.","c":"Sei ambienti di carbonio per otto atomi rivelano equivalenza nell’anello. Il segnale a circa 168 ppm è compatibile con un carbonile ammidico.","ms":"Lo ione molecolare nominale è compatibile con un numero dispari di azoti. La coppia 151/109 è coerente con una perdita neutra di 42 Da.","uv":"Il profilo UV è compatibile con un cromoforo aromatico. Le posizioni dipendono da solvente e stato acido-base."},"proof":"Due gruppi aromatici da 2 H e quattro ambienti di carbonio sull’anello indicano la sostituzione para. L’ammide e il metile acetilico fissano la catena laterale."},{"key":"caf","name":"Caffeina","level":"known","subtitle":"Eterociclo fuso e tre N-metili","formula":{"C":8,"H":10,"N":4,"O":2},"nmr":"CDCl₃ · segnali selezionati","h":[[3.41,3,"s"],[3.59,3,"s"],[4,3,"s"],[7.52,1,"s"]],"c":[27.88,29.7,33.57,107.51,141.57,148.67,151.66,155.32],"ir":[[3110,57,0.28],[2950,72,0.25],[1700,52,1],[1658,50,0.88],[1547,54,0.68],[1245,55,0.52],[745,34,0.44]],"ram":[[2950,38,0.45],[1695,25,0.61],[1600,25,0.75],[1330,23,0.72],[555,21,0.55]],"ms":[[194,100],[109,58],[82,31],[67,33],[55,38]],"uv":[[272,34,1],[222,30,0.76]],"rings":null,"ref":[["NIST · spettro IR e massa","https://webbook.nist.gov/cgi/cbook.cgi?ID=C58082&Mask=280"],["NP-MRD · ¹H NMR in CDCl₃","https://np-mrd.org/natural_products/spectra/nmr_one_d/1751"],["PubChem · ¹³C NMR","https://pubchem.ncbi.nlm.nih.gov/compound/2519#section=13C-NMR-Spectra"]],"hints":{"ir":"La regione intorno a 1700–1650 cm⁻¹ contiene contributi dei carbonili del sistema xantinico.","ram":"Le vibrazioni dello scheletro eterociclico rafforzano il confronto con un riferimento.","h":"Tre singoletti da 3 H fra 3,4 e 4,0 ppm e un solo CH sp² sono un insieme molto caratteristico.","c":"Ci sono tre carboni metilici distinti e cinque carboni sp². In un sistema azotato i carbonili possono comparire a campi più alti rispetto ai chetoni semplici.","ms":"Il picco molecolare m/z 194 e i frammenti sostengono il confronto con lo standard EI.","uv":"La banda intorno a 272 nm appartiene al cromoforo coniugato. Confrontala con la caffeina già presente nel banco UV-Vis."},"proof":"La formula con quattro azoti, i tre N-metili e il singolo protone dell’eterociclo, insieme ai due carbonili, sono coerenti con la trimetilxantina."},{"key":"eug","name":"Eugenolo","level":"known","subtitle":"Fenolo, metossile e catena allilica","formula":{"C":10,"H":12,"O":2},"nmr":"CDCl₃ · segnali selezionati","h":[[3.33,2,"d",6.7],[3.86,3,"s"],[5.06,1,"dd",10,1.5],[5.12,1,"dd",17,1.5],[5.55,1,"br"],[5.95,1,"m"],[6.69,1,"dd",8,2],[6.76,1,"d",2],[6.84,1,"d",8]],"c":[39.9,55.8,111,114.3,115.6,121.2,132,137.8,144.1,146.5],"ir":[[3520,170,0.62],[3075,55,0.32],[2928,85,0.4],[1638,27,0.45],[1512,29,0.77],[1267,47,1],[995,30,0.57],[915,30,0.64]],"ram":[[3065,37,0.41],[1640,22,1],[1605,27,0.77],[1270,31,0.49],[1005,28,0.58]],"ms":[[164,100],[149,32],[137,44],[103,36],[77,21]],"uv":[[280,38,1],[226,28,0.85]],"rings":["OH","OCH₃","","CH₂–CH=CH₂","",""],"ref":[["NIST · spettro IR e massa","https://webbook.nist.gov/cgi/cbook.cgi?ID=C97530&Mask=280"],["PubChem · informazioni spettrali","https://pubchem.ncbi.nlm.nih.gov/compound/3314#section=Spectral-Information"]],"hints":{"ir":"Le bande intorno a 995 e 915 cm⁻¹ sono coerenti con un alchene terminale. Si osserva anche un contributo OH.","ram":"Il tratto intorno a 1640 cm⁻¹ è coerente con C=C della catena; le bande dell’anello contribuiscono nella stessa regione.","h":"Un CH₂ benzilico verso 3,3 ppm e tre H vinilici tra 5 e 6 ppm identificano –CH₂–CH=CH₂. Il singoletto vicino a 3,9 ppm indica OCH₃.","c":"I due carboni della catena alchenica compaiono fra i segnali sp². Mancano carbonili.","ms":"m/z 164 dà la massa nominale del composto. Una perdita di 15 Da può essere coerente con la perdita di un metile, con più possibili origini.","uv":"La banda UV è compatibile con il cromoforo aromatico fenolico."},"proof":"L’anello aromatico con OH e OCH₃ contribuisce quattro insaturazioni. La quinta appartiene alla catena allilica, riconoscibile dal gruppo CH₂–CH=CH₂."},{"key":"sal","name":"Salicilato di metile","level":"blind","label":"Incognita A · posizione dei sostituenti","formula":{"C":8,"H":8,"O":3},"nmr":"CDCl₃ · segnali selezionati","h":[[3.93,3,"s"],[6.88,1,"m"],[6.99,1,"m"],[7.41,1,"m"],[7.82,1,"m"],[10.74,1,"br"]],"c":[52.2,112.6,117.4,119.4,130,135.7,161.7,170.5],"ir":[[3200,210,0.43],[2954,68,0.22],[1680,47,1],[1615,32,0.59],[1288,66,0.85],[757,35,0.67]],"ram":[[3070,36,0.25],[1682,28,0.62],[1592,26,0.88],[1115,28,0.52],[795,20,0.43]],"ms":[[152,34],[120,100],[92,57],[65,31]],"uv":[[238,33,1],[305,41,0.63]],"rings":["COOCH₃","OH","","","",""],"cands":["sal","meta","para"],"ref":[["NIST · spettro IR e massa","https://webbook.nist.gov/cgi/cbook.cgi?ID=C119368&Mask=280"],["PubChem · NMR in CDCl₃","https://pubchem.ncbi.nlm.nih.gov/compound/4133#section=Spectral-Information"]],"hints":{"ir":"Carbonile di estere e legami C–O. Un legame a idrogeno interno può influire sulla banda carbonilica e sul profilo dell’OH.","ram":"Confronta le vibrazioni dell’anello e del carbonile. Le bande mostrate servono come orientamento.","h":"OCH₃ a 3,93 ppm e quattro H aromatici distinti. L’OH a 10,74 ppm è coerente con un legame a idrogeno intramolecolare.","c":"Otto ambienti di carbonio, fra cui il metossile dell’estere e il carbonile. Il candidato para avrebbe meno ambienti per simmetria.","ms":"m/z 152 è comune ai tre candidati. La perdita di 32 Da è compatibile con perdita di metanolo.","uv":"Il profilo indica un cromoforo aromatico con carbonile coniugato. Le bande UV non fissano da sole la posizione dei sostituenti."},"aux":[["COSY orto · schema previsto","6,99 ↔ 7,41 ↔ 6,88 ↔ 7,82 ppm","Quattro protoni adiacenti formano una catena di tre accoppiamenti orto."]],"proof":"Il COSY mostra quattro protoni aromatici contigui, possibili con i due sostituenti orto. Nel meta ci sono tre protoni contigui e uno isolato rispetto agli accoppiamenti orto. Il para presenta due coppie equivalenti."},{"key":"apo","name":"Acetovanillone (apocinina)","level":"blind","label":"Incognita B · chetone, estere o aldeide","formula":{"C":9,"H":10,"O":3},"nmr":"CDCl₃ · segnali selezionati; OH variabile omesso","h":[[2.56,3,"s"],[3.91,3,"s"],[6.95,1,"d",8.2],[7.53,2,"m"]],"c":[26.16,56.01,109.89,113.97,124.06,130.02,146.77,150.66,197.14],"ir":[[3420,187,0.66],[2925,70,0.29],[1665,51,1],[1593,40,0.75],[1265,72,0.69],[815,33,0.46]],"ram":[[3020,35,0.25],[1665,25,0.7],[1595,24,0.87],[1280,38,0.53]],"ms":[[166,62],[151,100]],"uv":[[275,43,1],[306,53,0.54]],"rings":["COCH₃","","OCH₃","OH","",""],"cands":["etv","apo","etp"],"ref":[["NIST · dati IR e massa","https://webbook.nist.gov/cgi/cbook.cgi?ID=C498022&Mask=280"],["USDA / GLBRC · assegnazioni NMR","https://www.glbrc.org/databases_and_software/nmrdatabase/NMR%20Database%202024-08%20Data%20Pages%20Vol%201%20%28Compounds%201-340%29.pdf#page=7"]],"hints":{"ir":"Una banda C=O coniugata compare intorno a 1665 cm⁻¹. Usa ¹H e ¹³C per distinguere chetone, estere e aldeide.","ram":"Le bande C=O e dell’anello sono coerenti con un carbonile coniugato.","h":"Due singoletti da 3 H, uno a 2,56 e uno a 3,91 ppm. Manca il quartetto/tripletto tipico di un gruppo etossilico. Cerca anche l’eventuale H aldeidico.","c":"Il C=O a 197,14 ppm e il CH₃ a 26,16 ppm sono coerenti con un chetone metilico; non c’è un carbonile nella regione tipica degli esteri aromatici.","ms":"I tre candidati hanno la stessa massa. m/z 151 è coerente con perdita di 15 Da dallo ione molecolare.","uv":"Le bande indicano coniugazione aromatica. Il confronto con IR e NMR stabilisce quale carbonile è presente."},"aux":[["HMBC · schema previsto","¹H 2,56 ↔ ¹³C 197,14 ppm","Una correlazione collega il metile acetilico al carbonile."]],"proof":"Il singoletto a 2,56 ppm si collega al carbonile chetonico. L’etilvanillina avrebbe un H aldeidico e un gruppo etossi; il parabene etilico avrebbe un estere e un gruppo etossi."},{"key":"van","name":"Vanillina","level":"blind","label":"Incognita C · regioisomeri della vanillina","formula":{"C":8,"H":8,"O":3},"nmr":"CDCl₃ · segnali selezionati; valori arrotondati","h":[[3.97,3,"s"],[6.29,1,"br"],[7.05,1,"d",8.1],[7.27,1,"d",1.9],[7.43,1,"dd",8.1,1.9],[9.83,1,"s"]],"c":[56.1,108.7,114.4,127.6,129.9,147.2,151.7,191],"ir":[[3430,210,0.66],[2820,42,0.27],[2725,38,0.26],[1672,45,1],[1590,50,0.7],[1272,57,0.65],[810,30,0.47]],"ram":[[3065,36,0.23],[1674,29,0.68],[1599,27,0.87],[1290,25,0.55]],"ms":[[152,100],[151,78],[123,39],[109,29],[81,25]],"uv":[[279,43,1],[310,51,0.59]],"rings":["CHO","","OCH₃","OH","",""],"cands":["iso","ovan","van"],"ref":[["NIST · spettro IR e massa","https://webbook.nist.gov/cgi/cbook.cgi?ID=C121335&Mask=280"],["University of Utah · assegnazioni e NMR 2D","https://chem.utah.edu/facilities/nmrc/_documents/nmrassignmentspdfs/vanillin.pdf"]],"hints":{"ir":"Le bande deboli circa 2820/2725 cm⁻¹ e il carbonile coniugato sono coerenti con un’aldeide aromatica.","ram":"Ritrova il carbonile e le vibrazioni dell’anello. La posizione di OH e OCH₃ richiede altre evidenze.","h":"Il singoletto a 9,83 ppm identifica CHO. I tre protoni aromatici mostrano un accoppiamento orto e uno meta. Distingui il protone isolato dagli accoppiamenti orto.","c":"Il carbonile sopra 190 ppm si abbina al protone aldeidico. Il carbonio intorno a 56 ppm corrisponde a OCH₃.","ms":"I tre regioisomeri sono isobari e hanno formula identica. Usa EI come riscontro e le correlazioni NMR per la posizione.","uv":"Il cromoforo fenolico con aldeide coniugata assorbe nell’UV; confrontare i profili richiede condizioni omogenee."},"aux":[["COSY orto · schema previsto","7,05 ↔ 7,43 ppm","Il protone a 7,27 ppm rimane isolato dagli accoppiamenti orto."],["NOE selettivo · previsione didattica","Irradia OCH₃ (3,97 ppm): aumento di H a 7,27 ppm","Il metossile è vicino al protone isolato, nel modello strutturale."]],"proof":"Il candidato con tre protoni aromatici contigui è escluso dal COSY. Fra i due isomeri 1,3,4 rimasti, il NOE previsto fra OCH₃ e il protone isolato H-2 pone OCH₃ in posizione 3 e OH in posizione 4."},{"key":"benz","name":"Benzocaina (4-amminobenzoato di etile)","level":"blind","label":"Incognita D · simmetria ed estere","formula":{"C":9,"H":11,"N":1,"O":2},"nmr":"CDCl₃ · segnali selezionati; NH₂ scambiabile","h":[[1.36,3,"t",7.1],[4.32,2,"q",7.1],[4.15,2,"br"],[6.64,2,"d",8.7],[7.86,2,"d",8.7]],"c":[14.4,60.3,113.8,120.1,131.5,150.9,166.4],"ir":[[3465,68,0.49],[3365,86,0.56],[1690,49,1],[1600,41,0.78],[1275,62,0.83],[835,33,0.52]],"ram":[[3070,31,0.27],[1690,30,0.56],[1600,32,0.92],[1285,34,0.55]],"ms":[[165,45],[120,100],[92,47],[65,24]],"uv":[[226,32,0.52],[290,50,1]],"rings":["COOCH₂CH₃","","","NH₂","",""],"cands":["benzm","benz","benzo"],"ref":[["PubChem · dati NMR in CDCl₃","https://pubchem.ncbi.nlm.nih.gov/compound/Benzocaine#section=Spectral-Information"],["NIST Chemistry WebBook · benzocaina","https://webbook.nist.gov/cgi/cbook.cgi?ID=C94097&Mask=280"]],"hints":{"ir":"Due contributi N–H sono compatibili con un’ammina primaria. Le bande C=O e C–O orientano verso un estere.","ram":"Le vibrazioni dell’anello completano il confronto con l’IR. Usa l’NMR per stabilire la posizione dei gruppi.","h":"Il tripletto 3 H a 1,36 ppm e il quartetto 2 H a 4,32 ppm indicano un gruppo etossilico. Cerca la simmetria nella regione aromatica.","c":"Sette ambienti per nove carboni. L’anello contiene due coppie di carboni equivalenti.","ms":"m/z 165 è compatibile con un azoto per la regola dell’azoto. I tre candidati condividono la massa.","uv":"Il profilo è coerente con un cromoforo aromatico con donatore e accettore elettronico. Il pH può influenzarlo."},"proof":"I due insiemi aromatici da 2 H e quattro ambienti ¹³C dell’anello identificano la sostituzione para. Negli isomeri orto e meta con gruppi diversi i quattro protoni aromatici occupano ambienti distinti. Tripletto e quartetto confermano l’estere etilico."},{"key":"lido","name":"Lidocaina (base libera)","level":"blind","label":"Incognita E · dimetili e catena ammidica","formula":{"C":14,"H":22,"N":2,"O":1},"nmr":"CDCl₃ · base libera; regione aromatica resa schematicamente","h":[[1.13,6,"t",7.1],[2.23,6,"s"],[2.69,4,"q",7.1],[3.22,2,"s"],[7.08,2,"d",7.6],[7.11,1,"t",7.6],[8.92,1,"br"]],"c":[12.65,18.55,48.97,57.63,127.03,128.2,134.05,135.08,170.22],"ir":[[3280,132,0.48],[2965,101,0.46],[1660,56,1],[1530,55,0.63],[1450,49,0.55],[760,34,0.52]],"ram":[[2930,42,0.49],[1660,31,0.57],[1595,30,0.85],[1005,28,0.58]],"ms":[[234,10],[120,17],[86,100],[58,26]],"uv":[[226,36,1],[263,39,0.32]],"rings":["NHCOCH₂N(CH₂CH₃)₂","CH₃","","","","CH₃"],"cands":["lid35","lid24","lido"],"ref":[["PubChem · NMR in CDCl₃","https://pubchem.ncbi.nlm.nih.gov/compound/Lidocaine#section=Spectral-Information"],["NIST Chemistry WebBook · lidocaina","https://webbook.nist.gov/cgi/cbook.cgi?ID=C137586&Mask=280"]],"hints":{"ir":"Il carbonile e il contributo N–H sono coerenti con un’ammide secondaria. La catena contiene anche un’ammina terziaria.","ram":"Le bande dell’anello permettono un confronto d’impronta. Per distinguere gli isomeri controlla l’equivalenza dei metili.","h":"Il singoletto da 6 H a 2,23 ppm indica due metili aromatici equivalenti. Tripletto da 6 H e quartetto da 4 H indicano due etili equivalenti.","c":"Il carbonile a 170,22 ppm è compatibile con un’ammide. Un solo ambiente ¹³C per i due metili aromatici conferma l’equivalenza.","ms":"Il frammento m/z 86 è coerente con la parte dietilamminica. La simmetria dell’anello va verificata con NMR.","uv":"Osserva il contributo del cromoforo aromatico. Le bande mostrate non assegnano la posizione dei metili."},"aux":[["COSY orto · previsione didattica","I tre H aromatici formano una catena di tre protoni contigui.","Il protone centrale si accoppia in orto con entrambi i protoni terminali equivalenti. Le risonanze si sovrappongono vicino a 7,1 ppm nella traccia di riferimento."]],"proof":"Il 2,4-dimetile non rende equivalenti i due metili aromatici. Nel 3,5-dimetile i metili sono equivalenti, ma i tre H aromatici sono separati da sostituenti e non hanno vicini in orto. Solo la disposizione 2,6 combina equivalenza dei metili e tre protoni aromatici contigui."},{"key":"coum","name":"Cumarina","level":"blind","label":"Incognita F · composti coniugati","formula":{"C":9,"H":6,"O":2},"nmr":"CDCl₃ · segnali selezionati e assegnazioni indicative","h":[[6.44,1,"d",9.5],[7.29,1,"m"],[7.35,1,"m"],[7.51,1,"m"],[7.54,1,"m"],[7.72,1,"d",9.5]],"c":[116.5,116.8,118.9,124.4,127.9,131.8,143.5,154,160.7],"ir":[[3065,74,0.32],[1725,54,1],[1605,34,0.64],[1565,42,0.52],[1242,65,0.7],[758,32,0.64]],"ram":[[3060,31,0.27],[1725,28,0.53],[1625,27,1],[1567,35,0.58]],"ms":[[146,75],[118,100],[90,43],[89,34],[63,16]],"uv":[[275,43,0.81],[311,52,1]],"rings":{"fused":"coumarin"},"cands":["chromo","propi","coum"],"ref":[["PubChem · spettri della cumarina","https://pubchem.ncbi.nlm.nih.gov/compound/Coumarin#section=Spectral-Information"],["NIST Chemistry WebBook · cumarina","https://webbook.nist.gov/cgi/cbook.cgi?ID=C91645&Mask=280"]],"hints":{"ir":"Il carbonile è coerente con un lattone coniugato. Cerca la banda larga tipica di un acido carbossilico nel caso del candidato con triplo legame.","ram":"Le vibrazioni nella regione dei doppi legami sono coerenti con il sistema coniugato. La distinzione richiede il tipo di carbonile e la connettività.","h":"Due doppietti olefinici con lo stesso J accompagnano quattro protoni aromatici. La struttura con un triplo legame e un fenile monosostituito avrebbe cinque H aromatici e nessuna coppia di H olefinici.","c":"Il carbonile a circa 161 ppm corrisponde alla regione di un lattone coniugato. Il cromone ha un carbonile chetonico, atteso più a basso campo.","ms":"I tre candidati hanno m/z nominale 146. La perdita di 28 Da è compatibile con CO, ma non stabilisce da sola la connettività.","uv":"Le bande sono compatibili con coniugazione estesa. Confronta il tipo di carbonile con IR e ¹³C NMR."},"aux":[["COSY · previsione didattica","6,44 ↔ 7,72 ppm · J vicino a 9,5 Hz","La correlazione collega due H vicinali del doppio legame; confronta il carbonile per distinguere il lattone dal cromone."]],"proof":"I due protoni olefinici e i quattro H aromatici escludono l’acido fenilpropiolico. Il carbonile da estere ciclico intorno a 161 ppm, coerente con IR, distingue la cumarina dal cromone, che contiene un carbonile chetonico."}];
+const alternative={"meta":["3-idrossibenzoato di metile",["COOCH₃","","OH","","",""]],"para":["4-idrossibenzoato di metile",["COOCH₃","","","OH","",""]],"etv":["Etilvanillina",["CHO","","OCH₂CH₃","OH","",""]],"etp":["Parabene etilico",["COOCH₂CH₃","","","OH","",""]],"iso":["Isovanillina",["CHO","","OH","OCH₃","",""]],"ovan":["o-Vanillina",["CHO","OH","OCH₃","","",""]],"benzm":["3-amminobenzoato di etile",["COOCH₂CH₃","","NH₂","","",""]],"benzo":["2-amminobenzoato di etile",["COOCH₂CH₃","NH₂","","","",""]],"lid35":["Analogo 3,5-dimetilico",["NHCOCH₂N(CH₂CH₃)₂","","CH₃","","CH₃",""]],"lid24":["Analogo 2,4-dimetilico",["NHCOCH₂N(CH₂CH₃)₂","CH₃","","CH₃","",""]],"chromo":["Cromone",{"fused":"chromone"}],"propi":["Acido fenilpropiolico",["C≡C–COOH","","","","",""]]};
+
+const $=id=>document.getElementById(id);
+const fmt=(x,n=0)=>x.toLocaleString('it-IT',{minimumFractionDigits:n,maximumFractionDigits:n,useGrouping:false});
+const nmrGlossary={"COSY":["Correlation Spectroscopy","È un esperimento NMR bidimensionale che correla protoni ¹H accoppiati attraverso i legami. Su un anello aromatico aiuta a ricostruire la sequenza dei protoni vicini. «Orto» indica due posizioni adiacenti sull’anello."],"HMBC":["Heteronuclear Multiple Bond Correlation","È un esperimento NMR bidimensionale che collega un ¹H a un ¹³C tipicamente attraverso due o tre legami. Aiuta a stabilire a quale parte dello scheletro è collegato un gruppo, anche se il carbonio coinvolto non porta idrogeni."],"NOE":["Nuclear Overhauser Effect","È una variazione d’intensità che indica vicinanza nello spazio fra nuclei. Un NOE selettivo mostra quali segnali risentono dell’irradiazione di un protone o gruppo scelto. Aiuta a distinguere isomeri quando i gruppi sono orientati diversamente."]};
+const ci=Object.fromEntries(cases.map(item=>[item.key,item]));
+const weights={C:[12.011,12],H:[1.008,1.007825032],N:[14.007,14.003074004],O:[15.999,15.994914620],F:[18.998403,18.998403163],Cl:[35.45,34.96885268],Br:[79.904,78.9183376],I:[126.90447,126.904473]};
+const sub=s=>String(s).replace(/[0-9]/g,c=>'₀₁₂₃₄₅₆₇₈₉'[+c]);
+const formula=f=>Object.entries(f).map(([element,count])=>element+(count===1?'':sub(count))).join('');
+const plotStates=new Map();
+const observer=new ResizeObserver(entries=>entries.forEach(({target})=>paint(target)));
+let current=null, filter='all', selection='', solved=false;
+let irOrdinate='transmittance';
+const techniques={
+ ir:{name:'IR / FTIR',axis:'Numero d’onda (cm⁻¹)',ordinate:'Assorbanza relativa',range:[4000,600],kind:'bands',note:'Bande indicative in fase condensata; matrice e preparazione contano.',zoom:[['Gruppi funzionali',[3700,1450]],['Impronta digitale',[1500,600]]]},
+ ram:{name:'Raman',axis:'Spostamento Raman (cm⁻¹)',ordinate:'Intensità relativa',range:[3400,400],kind:'bands',note:'Profilo didattico modellato; intensità indicative.',zoom:[['Scheletro e carbonili',[1800,800]]]},
+ h:{name:'¹H NMR',axis:'Spostamento chimico δ (ppm)',ordinate:'Intensità relativa',range:[12,0],kind:'proton',zoom:[['Aromatici e aldeidi',[10.3,5.7]],['Catene e metossili',[5.5,0]]]},
+ c:{name:'¹³C NMR',axis:'Spostamento chimico δ (ppm)',ordinate:'Intensità schematica',range:[215,0],kind:'carbon',zoom:[['Carbonili e sp²',[210,98]],['Sp³',[90,0]]]},
+ ms:{name:'Spettrometria di massa EI',axis:'m/z',ordinate:'Intensità relativa',range:[30,215],kind:'sticks',note:'EI nominale · frammenti selezionati; intensità indicative, normalizzate al maggiore picco selezionato.',zoom:[['Ione molecolare',[140,205]]]},
+ uv:{name:'UV–Vis',axis:'Lunghezza d’onda (nm)',ordinate:'Assorbanza relativa',range:[200,440],kind:'bands',note:'Bande elettroniche indicative in soluzione. Profili normalizzati.',zoom:[['UV vicino',[235,370]]]}
+};
+const node=(tag,text,className)=>{
+ const el=document.createElement(tag);
+ if(text)el.textContent=text;
+ if(className)el.className=className;
+ return el;
+};
+function facts(item) {
+ const f=item.formula, entries=Object.entries(f);
+ const calc=i=>entries.reduce((sum,[atom,n])=>sum+n*weights[atom][i],0);
+ const dbe=(2*(f.C||0)+2+(f.N||0)-(f.H||0)-((f.F||0)+(f.Cl||0)+(f.Br||0)+(f.I||0)))/2;
+ const facts=[['Formula bruta',formula(f)],['Massa molare media',fmt(calc(0),2)+' g/mol'],['Massa monoisotopica neutra',fmt(calc(1),5)+' Da'],['Ione molecolare EI nominale','m/z '+Math.round(calc(1))]];
+ $('facts').replaceChildren(...facts.flatMap(([label,value])=>[node('dt',label),node('dd',value)]));
+ $('massWork').textContent=entries.map(([atom,n])=>n+' × '+fmt(weights[atom][0],3)+' ('+atom+')').join(' + ')+' = '+fmt(calc(0),3)+' g/mol, usando masse atomiche medie.';
+ $('dbeWork').textContent='DBE = (2C + 2 + N − H − X) / 2. X indica gli alogeni. O non entra nel calcolo. Per questo caso: (2 × '+(f.C||0)+' + 2 + '+(f.N||0)+' − '+(f.H||0)+' − 0) / 2 = '+dbe+'.';
+ return dbe;
+}
+function makeDetails(summary,child) {
+ const details=node('details');
+ details.append(node('summary',summary),child);
+ return details;
+}
+function pointsTable(values,key) {
+ const table=node('table'), head=node('thead'), line=node('tr'), body=node('tbody');
+ const names={ir:['Centro (cm⁻¹)'],ram:['Centro (cm⁻¹)'],uv:['Centro (nm)'],h:['δ (ppm)','Integrazione','Molteplicità','J (Hz)'],c:['δ (ppm)'],ms:['m/z','Intensità rel. (%)']};
+ names[key].forEach(label=>line.append(node('th',label)));
+ head.append(line);
+ for(const entry of values){
+   const tr=node('tr');
+   let columns;
+   if(key==='h'){
+     const [ppm,count,mult,...j]=entry;
+     columns=[fmt(ppm,2),''+count+' H',mult==='br'?'largo':mult,j.length?j.map(x=>fmt(x,1)).join(' / '):'—'];
+   } else if(key==='ms') columns=entry.map(x=>fmt(x));
+   else columns=[fmt(Array.isArray(entry)?entry[0]:entry,key==='c'?2:0)];
+   columns.forEach(x=>tr.append(node('td',x)));
+   body.append(tr);
+ }
+ table.append(head,body);
+ const box=node('div','', 'points');
+ box.append(table);
+ return box;
+}
+function buildPlot(key) {
+ const t=techniques[key], card=node('article','','spectrum'), canvas=node('canvas');
+ card.dataset.technique=key;
+ canvas.setAttribute('role','img');
+ const description=key==='h'||key==='c'?current.nmr:t.note;
+ const zoom=node('select');
+ zoom.setAttribute('aria-label','Ingrandimento '+t.name);
+ zoom.append(new Option('Intervallo completo','full'));
+ t.zoom.forEach(([label],i)=>zoom.append(new Option(label,i)));
+ const controls=node('div','','chart-tools');
+ controls.append(node('span','Zoom','note-tag'),zoom);
+ if(key==='ir'){
+   const select=node('select');
+   select.setAttribute('aria-label','Ordinata dello spettro IR');
+   select.append(new Option('Trasmittanza (%)','transmittance'),new Option('Assorbanza','absorbance'));
+   select.value=irOrdinate;
+   select.onchange=()=>{irOrdinate=select.value;setRange();};
+   controls.append(node('span','Ordinata','note-tag'),select);
+ }
+ function setRange(){
+   const range=zoom.value==='full'?t.range:t.zoom[+zoom.value][1];
+   const irMode=key==='ir'?irOrdinate:null;
+   const ordinate=irMode==='transmittance'?'Trasmittanza (%)':irMode==='absorbance'?'Assorbanza simulata':t.ordinate;
+   canvas.setAttribute('aria-label',t.name+' · '+ordinate+' in funzione di '+t.axis);
+   plotStates.set(canvas,{t,range,values:current[key],irMode,ordinate});
+   paint(canvas);
+ }
+ zoom.onchange=setRange;
+ card.append(node('h3',t.name),node('p',description,'note-tag'),controls,canvas,
+ makeDetails('Dati selezionati',pointsTable(current[key],key)),makeDetails('Indizio da questo spettro',node('p',current.hints[key])));
+ setRange();
+ observer.observe(canvas);
+ return card;
+}
+function renderPlots() {
+ $('filters').replaceChildren();
+ const choices=[['all','Tutti'],...Object.entries(techniques).map(([k,t])=>[k,t.name])];
+ for(const [key,label] of choices){
+   const button=node('button',label);
+   button.setAttribute('aria-pressed',String(filter===key));
+   button.dataset.filter=key;
+   button.onclick=()=>{filter=key;renderPlots();$('filters').querySelector('[data-filter="'+key+'"]').focus();};
+   $('filters').append(button);
+ }
+ for(const canvas of plotStates.keys())observer.unobserve(canvas);
+ plotStates.clear();
+ $('plots').classList.toggle('focus',filter!=='all');
+ $('plots').replaceChildren(...(filter==='all'?Object.keys(techniques):[filter]).map(buildPlot));
+}
+function gaussian(x,center,width){
+ return Math.exp(-4*Math.LN2*((x-center)/width)**2);
+}
+function protonLines(values){
+ return values.flatMap(([center,n,mult,j1=0,j2=0])=>{
+   const width=mult==='br'?.095:mult==='m'?.043:.014;
+   const ratios=mult==='d'?[[-j1/2,.5],[j1/2,.5]]
+     :mult==='dd'?[[-(j1+j2)/2,.25],[(-j1+j2)/2,.25],[(j1-j2)/2,.25],[(j1+j2)/2,.25]]
+     :mult==='t'?[[-j1,.25],[0,.5],[j1,.25]]
+     :mult==='q'?[[-1.5*j1,.125],[-.5*j1,.375],[.5*j1,.375],[1.5*j1,.125]]
+     :[[0,1]];
+   return ratios.map(([hz,weight])=>[center+hz/400,width,n*weight*(mult==='br'?.23:1)]);
+ });
+}
+function paint(canvas){
+ const spec=plotStates.get(canvas),w=canvas.clientWidth,h=canvas.clientHeight;
+ if(!spec||!w||!h)return;
+ const {range:[start,end],values,t,irMode,ordinate}=spec;
+ const d=devicePixelRatio||1;
+ canvas.width=w*d;canvas.height=h*d;
+ const ctx=canvas.getContext('2d');ctx.scale(d,d);
+ const l=48,r=w-18,top=18,b=h-39;
+ const X=x=>l+(x-start)/(end-start)*(r-l);
+ const Y=y=>b-y*(b-top)/105;
+ ctx.fillStyle='#f8fbff';ctx.fillRect(0,0,w,h);
+ ctx.font='11px system-ui';ctx.textBaseline='middle';
+ for(let i=0;i<=4;i++){
+   const x=start+(end-start)*i/4,y=i*25;
+   ctx.strokeStyle='#dbe4ed';ctx.beginPath();ctx.moveTo(X(x),top);ctx.lineTo(X(x),b);ctx.moveTo(l,Y(y));ctx.lineTo(r,Y(y));ctx.stroke();
+   ctx.fillStyle='#31475b';ctx.textAlign='right';ctx.fillText(irMode==='absorbance'?fmt(y/100,2):fmt(y),l-5,Y(y));
+   ctx.textAlign='center';ctx.fillText(fmt(x,t.kind==='proton'?1:0),X(x),b+13);
+ }
+ ctx.fillText(t.axis,(l+r)/2,h-8);
+ ctx.save();ctx.translate(11,(b+top)/2);ctx.rotate(-Math.PI/2);ctx.fillText(ordinate,0,0);ctx.restore();
+ ctx.save(); ctx.beginPath();ctx.rect(l,top,r-l,b-top);ctx.clip();
+ ctx.lineWidth=1.8;ctx.strokeStyle=t.kind==='sticks'?'#9b480e':'#116781';ctx.beginPath();
+ if(t.kind==='sticks'||t.kind==='carbon'){
+   const peaks=t.kind==='sticks'?values:values.map(x=>[x,72]);
+   peaks.forEach(([x,y])=>{ctx.moveTo(X(x),b);ctx.lineTo(X(x),Y(y));});
+ }else{
+   const bands=t.kind==='proton'?protonLines(values):values.map(([p,width,a])=>[p,width,a]);
+   const intensity=x=>bands.reduce((a,[p,width,amp])=>a+amp*gaussian(x,p,width),0);
+   const fullMax=Math.max(.001,...bands.map(([p])=>intensity(p)));
+   const n=t.kind==='proton'?3000:650;
+   for(let i=0;i<=n;i++){
+     const x=start+(end-start)*i/n;
+     const normalized=intensity(x)/fullMax;
+     const y=irMode==='transmittance'?100*10**(-normalized):100*normalized;
+     if(i)ctx.lineTo(X(x),Y(y));else ctx.moveTo(X(x),Y(y));
+   }
+ }
+ ctx.stroke();ctx.restore();
+}
+
+function drawStructure(canvas,rings){
+ const ratio=devicePixelRatio||1,w=300,h=140;
+ canvas.width=w*ratio;canvas.height=h*ratio;
+ const ctx=canvas.getContext('2d');ctx.scale(ratio,ratio);
+ ctx.lineWidth=2;ctx.strokeStyle='#274352';ctx.fillStyle='#15364b';
+ ctx.font='600 14px system-ui';ctx.textBaseline='middle';
+ function bond(a,b,count=1){
+   const dx=b[0]-a[0],dy=b[1]-a[1],length=Math.hypot(dx,dy);
+   const shift=count===2?[-2,2]:[0];
+   ctx.beginPath();
+   for(const offset of shift){
+     const x=-offset*dy/length,y=offset*dx/length;
+     ctx.moveTo(a[0]+x,a[1]+y);ctx.lineTo(b[0]+x,b[1]+y);
+   }
+   ctx.stroke();
+ }
+ if(rings?.fused){
+   const A=[143,49], B=[173,31], C=[204,49], D=[204,84], E=[173,102], F=[143,84];
+   const benzene=[A,[113,31],[83,49],[83,84],[113,102],F];
+   benzene.forEach((v,i)=>bond(v,benzene[(i+1)%6]));
+   ctx.beginPath();ctx.arc(113,66.5,20,0,Math.PI*2);ctx.stroke();
+   const chromone=rings.fused==='chromone';
+   [[A,B],[B,C],[C,D,chromone?2:1],[D,E,chromone?1:2],[E,F]].forEach(args=>bond(...args));
+   const oxygen=chromone?[176,125]:[229,39];
+   const carbon=chromone?E:C;
+   const end=chromone?[175,114]:[219,43];
+   bond(carbon,end,2);
+   ctx.textAlign='center';
+   ctx.clearRect(B[0]-7,B[1]-8,14,16);
+   ctx.fillText('O',...B);
+   ctx.fillText('O',...oxygen);
+   return;
+ }
+ if(rings) {
+   const point=(angle,d)=>[150+Math.cos(angle)*d,70+Math.sin(angle)*d];
+   const vertices=Array.from({length:6},(_,i)=>point(-Math.PI/2+i*Math.PI/3,29));
+   vertices.forEach((v,i)=>bond(v,vertices[(i+1)%6]));
+   ctx.beginPath();ctx.arc(150,70,17,0,Math.PI*2);ctx.stroke();
+   rings.forEach((label,i)=>{
+     if(!label)return;
+     const a=-Math.PI/2+i*Math.PI/3,p=point(a,46),text=point(a,49);
+     bond(vertices[i],p);
+     const right=Math.cos(a)>.3,left=Math.cos(a)<-.3;
+     ctx.textAlign=right?'left':left?'right':'center';
+     ctx.fillText(label,text[0]+(right?4:left?-4:0),text[1]+(right||left?0:i===0?-8:8));
+   });
+   return;
+ }
+ const A=[63,73],B=[93,97],C=[126,82],D=[126,43],E=[95,25],F=[64,40],G=[163,31],H=[187,62],I=[163,93];
+ [[A,B],[B,C],[C,D,2],[D,E],[E,F],[F,A],[D,G],[G,H,2],[H,I],[I,C],[A,[32,90]],[E,[95,5]],[I,[181,118]],[B,[93,123],2],[F,[39,27],2]].forEach(args=>bond(...args));
+ function atom(point,label){
+   const [x,y]=point;ctx.textAlign='center';ctx.clearRect(x-8,y-8,16,16);ctx.fillText(label,x,y);
+ }
+ [[A,'N'],[E,'N'],[G,'N'],[I,'N'],[[93,125],'O'],[[38,26],'O']].forEach(([p,s])=>atom(p,s));
+ ctx.font='600 12px system-ui';
+ ctx.fillText('H₃C',21,96);ctx.fillText('CH₃',95,9);ctx.fillText('CH₃',190,124);
+}
+function getCandidate(key){
+ return ci[key]?[ci[key].name,ci[key].rings]:alternative[key];
+}
+function renderCandidates(){
+ $('cands').replaceChildren();
+ for(const key of current.cands||[]){
+   const [label,rings]=getCandidate(key);
+   const button=node('button','','candidate'), canvas=node('canvas');
+   button.dataset.candidate=key;
+   button.setAttribute('aria-pressed',String(selection===key));
+   canvas.setAttribute('aria-hidden','true');
+   button.append(canvas,node('span',label));
+   button.onclick=()=>{
+     selection=key;
+     for(const b of $('cands').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===button));
+     if(!solved){$('feedback').textContent='';$('feedback').className='feedback';}
+   };
+   $('cands').append(button);drawStructure(canvas,rings);
+ }
+}
+function reveal(){
+ const item=current;
+ const canvas=node('canvas','','structure');
+ canvas.setAttribute('role','img');canvas.setAttribute('aria-label','Struttura di '+item.name);
+ $('solution').hidden=false;
+ $('solutionContent').replaceChildren(node('h3',item.name),canvas,node('p',item.proof));
+ drawStructure(canvas,item.rings);
+ $('references').replaceChildren(...item.ref.map(([label,url])=>{
+   const li=node('li'), a=node('a',label);
+   a.href=url;a.target='_blank';a.rel='noopener';li.append(a);return li;
+ }));
+ $('sources').hidden=false;
+}
+const groups=[['Esempi guidati','known'],['Incognite','blind']];
+for(const [label,level] of groups){
+ const g=node('optgroup');g.label=label;
+ for(const item of cases.filter(c=>c.level===level)){
+   g.append(new Option(level==='known'?item.name:item.label,item.key));
+ }
+ $('case').append(g);
+}
+let currentDbe;
+function selectCase(){
+ current=ci[$('case').value];
+ filter='all';selection='';solved=false;
+ const known=current.level==='known';
+ $('caseTitle').textContent=known?current.name:current.label;
+ $('caseSubtitle').textContent=known?current.subtitle:'Ricostruisci la struttura a partire dai dati e dai candidati sotto gli spettri.';
+ currentDbe=facts(current);
+ $('dbe').value='';
+ $('dbeStatus').textContent='';
+ $('dbeDetails').open=false;
+ $('feedback').textContent='';
+ $('feedback').className='feedback';
+ $('identifyTitle').textContent=known?'Struttura dell’esempio':'Proponi una struttura';
+ $('identifyIntro').textContent=known?'Confronta la struttura con gli indizi dei singoli spettri.':'Seleziona un candidato. Dopo una risposta corretta potrai leggere la spiegazione e consultare le fonti specifiche.';
+ $('verifyBar').hidden=known;
+ $('solution').hidden=true;$('solution').open=false;$('solutionContent').replaceChildren();
+ $('sources').hidden=true;$('references').replaceChildren();
+ $('auxPanel').hidden=!current.aux;
+ $('aux').replaceChildren(...(current.aux||[]).map(([title,value,tip])=>{
+   const row=node('div','','aux-row');
+   const sigla=title.split(' ')[0];
+   const definition=nmrGlossary[sigla];
+   row.append(node('strong',title));
+   if(definition){
+     const paragraph=node('p',definition[0]+' — '+definition[1]);
+     row.append(makeDetails('Che cos’è '+sigla+'?',paragraph));
+   }
+   row.append(node('span',value),makeDetails('Come interpretarlo',node('p',tip)));
+   return row;
+ }));
+ renderPlots();renderCandidates();
+ if(known){reveal();$('solution').open=true;}
+}
+$('case').onchange=selectCase;
+$('checkDbe').onclick=()=>{
+ const answer=$('dbe').valueAsNumber, valid=Number.isFinite(answer)&&answer===currentDbe;
+ $('dbeStatus').textContent=valid?'Corretto. Ora ripartisci le insaturazioni fra anelli e legami multipli.'
+   :Number.isFinite(answer)?'Rivedi il conteggio di carboni, idrogeni, azoti e alogeni.':'Inserisci il grado di insaturazione.';
+ $('dbeStatus').className='feedback '+(valid?'success':'warning');
+};
+$('dbe').onkeydown=event=>{if(event.key==='Enter')$('checkDbe').click();};
+$('verify').onclick=()=>{
+ const f=$('feedback');
+ if(!selection){f.textContent='Seleziona una delle strutture candidate.';f.className='feedback warning';return;}
+ if(selection!==current.key){
+   f.textContent='Questo candidato è compatibile con la formula. Confronta gli indizi NMR e gli esperimenti complementari.';
+   f.className='feedback warning';return;
+ }
+ f.textContent='Identificazione corretta. La spiegazione indica quali segnali escludono gli altri candidati.';
+ f.className='feedback success';solved=true;reveal();$('solution').open=true;
+};
+selectCase();
+
+</script></body></html>

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guida all’uso · Laboratorio di spettroscopia</title>
+<link rel="stylesheet" href="stile.css">
+</head>
+<body>
+<header class="top"><div class="top-inner">
+<a class="brand" href="rotazionale.html"><span class="brand-icon" aria-hidden="true">∿</span> Laboratorio di spettroscopia</a>
+<nav aria-label="Pagine del laboratorio">
+<a href="rotazionale.html">Rotazionale</a>
+<a href="vibro-rotazionale.html">Vibro-rotazionale</a>
+<a href="bibliografia.html">Bibliografia e dati</a>
+<a href="guida.html" aria-current="page">Guida all’uso</a>
+</nav></div></header>
+<main>
+<header class="hero"><h1>Guida all’uso</h1>
+<p>Acquisisci, leggi e confronta uno spettro nei due banchi virtuali.</p></header>
+<div class="sources">
+<nav class="card guide-index" aria-label="Indice della guida">
+<a href="#versioni">Scegli una versione</a>
+<a href="#avvio">Prima acquisizione</a>
+<a href="#comandi">Comandi e grafico</a>
+<a href="#rotazionale">Banco rotazionale</a>
+<a href="#vibro-rotazionale">Banco FTIR</a>
+<a href="#dati">Dati sperimentali e relazione</a>
+</nav>
+<section class="card" id="versioni">
+<h2>Scegli una versione</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Versione</th><th>Banchi</th><th>Come si usa</th></tr></thead>
+<tbody>
+<tr><th scope="row">Didattica</th><td><a href="rotazionale.html?modo=didattico">Rotazionale</a> · <a href="vibro-rotazionale.html?modo=didattico">FTIR</a></td><td>Quattro esercizi per banco. Ogni caso imposta una finestra spettrale mirata e offre tre o quattro comandi con valori predefiniti. Parti dal primo comando, leggi la traccia e varia gli altri uno alla volta.</td></tr>
+<tr><th scope="row">Avanzata</th><td><a href="rotazionale.html">Rotazionale</a> · <a href="vibro-rotazionale.html">FTIR</a></td><td>Tutti gli esercizi, profili commerciali, scansione configurabile, risposta strumentale e confronto con dati pubblicati. Puoi progettare la misura modificando i parametri di un caso.</td></tr>
+</tbody></table></div>
+<p>Usa i pulsanti <strong>Didattica</strong> e <strong>Avanzata</strong> sul banco per cambiare versione. Entrambe mostrano un banco a microonde e uno a infrarossi, ciascuno nella propria pagina. Estrai lo ZIP e apri <code>guida.html</code> per scegliere la versione offline.</p>
+<h3>Esperienze didattiche</h3>
+<ul><li><strong>Rotazionale.</strong> Prime tre righe del CO, effetto della temperatura, confronto tra isotopi e azoto come controllo senza righe.</li>
+<li><strong>FTIR.</strong> Rami P e R dell’HCl, risoluzione della banda del CO, spostamento isotopico e confronto fra azoto e CO.</li></ul>
+</section>
+<section class="card" id="avvio">
+<h2>1. Prima acquisizione</h2>
+<ol>
+<li>Apri il <a href="rotazionale.html">banco a microonde</a> per studiare la rotazione pura, oppure il <a href="vibro-rotazionale.html">banco FTIR</a> per studiare la struttura rotazionale di una banda vibrazionale.</li>
+<li>Scegli un caso in <strong>Esperienze guidate</strong>. Il banco mostra uno spettro iniziale. Scorri fino ad <strong>Attività guidata</strong> per leggere la consegna e trovare la domanda di verifica.</li>
+<li>Passa tra <strong>Vista fisica</strong> e <strong>Schema a blocchi</strong>. Seleziona un componente per leggere a cosa serve, poi individua il percorso dalla sorgente al rivelatore.</li>
+<li>Modifica una sola impostazione alla volta. Se compare il messaggio che chiede un nuovo fondo, premi <strong>Misura fondo</strong>. Premi quindi <strong>Acquisisci spettro</strong>. Fino alla nuova acquisizione, il grafico mostra il risultato precedente. In versione Didattica la finestra rimane quella del caso selezionato. Il comando Zoom permette di esaminarne un dettaglio.</li>
+<li>Usa <strong>Ripristina impostazioni</strong> per tornare alla configurazione iniziale dell’esperienza. Annota prima i risultati da conservare.</li>
+</ol>
+<p><strong>Uso offline.</strong> Estrai tutto lo ZIP in una cartella. Apri <code>rotazionale.html</code> o <code>vibro-rotazionale.html</code> nel browser. Il pulsante della guida, le simulazioni e le tabelle incluse funzionano anche senza connessione. I siti esterni della bibliografia richiedono Internet.</p>
+</section>
+<section class="card" id="comandi">
+<h2>2. Impostazioni, grafico e zoom</h2>
+<p>In <strong>Configurazione strumentale</strong> scegli un profilo commerciale e mantieni l’intervallo richiesto per confrontare due configurazioni. La scritta sotto la vista fisica dà la gamma nominale. Fai clic su un componente nella vista fisica o nello schema a blocchi per aprire il disegno con la legenda numerata. Le fotografie dei costruttori si aprono con una connessione a Internet.</p>
+<p>Il grafico usa il grigio per la regione fuori gamma o con segnale insufficiente, l’azzurro per la regione molecolare non modellata, il giallo per il fondo debole e il rosso per un campione quasi opaco. Scegli <strong>Segnale di fondo (%)</strong> per osservare la risposta strumentale schematica. Il fondo indica la luce a disposizione della misura e va distinto dall’assorbanza del campione.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Comando</th><th>Come usarlo</th></tr></thead>
+<tbody>
+<tr><td>Gas, temperatura, pressione e cammino</td><td>Confronta gas diversi o mantieni lo stesso gas e modifica un solo parametro. La temperatura cambia le popolazioni dei livelli. Nel modello, pressione e cammino incidono sull’assorbimento e la pressione contribuisce all’allargamento.</td></tr>
+<tr><td>Intervallo di acquisizione</td><td>Imposta un estremo inferiore al valore finale. Il banco rotazionale usa i GHz, il banco FTIR i cm⁻¹. Un intervallo più stretto aiuta a campionare meglio una regione d’interesse a parità di punti.</td></tr>
+<tr><td>Risoluzione e campionamento</td><td>Nel FTIR scegli un valore di risoluzione più piccolo per separare righe vicine. Nel banco a microonde confronta la larghezza strumentale e i punti di scansione. Se compare «Campionamento rado», aumenta i punti, dove disponibili, oppure restringi l’intervallo.</td></tr>
+<tr><td>Media, potenza, guadagno, apodizzazione e tempi</td><td>La media di più scansioni riduce le fluttuazioni simulate. Nel banco a microonde la potenza e il tempo per punto incidono sul rumore. Una costante di tempo lunga rispetto al tempo per punto può allargare le righe. Nel FTIR l’apodizzazione modifica la larghezza strumentale efficace. Il guadagno influenza rumore e saturazione.</td></tr>
+<tr><td>Finestre, rivelatore e spurgo</td><td>In FTIR le finestre e il rivelatore possono ridurre il segnale di fondo. Lo spurgo controlla il contributo residuo di acqua e CO₂ nel modello. Dopo alcuni cambi di profilo il banco seleziona un rivelatore o una risoluzione compatibile e lo segnala.</td></tr>
+<tr><td>Zoom +, Zoom −, frecce e Vista intera</td><td>Trascina sul grafico per selezionare un intervallo, oppure usa i pulsanti. Le frecce spostano la finestra ingrandita. Lo zoom ingrandisce i punti già acquisiti. Per separare righe sovrapposte, regola la risoluzione e riacquisisci.</td></tr>
+<tr><td>Traccia, righe e marcatori</td><td>La curva è il segnale simulato. Le righe teoriche indicano le posizioni calcolate. Fai clic nei pressi di una riga per identificarla. Le tacche viola in alto, quando disponibili, indicano posizioni pubblicate. Nascondi le righe teoriche per verificare quanti massimi si distinguono nella sola curva.</td></tr>
+</tbody></table></div>
+<h3>Come leggere gli avvisi</h3>
+<ul><li><strong>Rosso.</strong> Valore vuoto o fuori dai limiti del simulatore, estremi invertiti, intervallo interamente fuori banda o fondo insufficiente lungo tutta la scansione. Fondo e campione si possono acquisire dopo la correzione.</li>
+<li><strong>Ambra.</strong> Copertura parziale, regione raggiungibile ma senza bande incluse nel modello, combinazioni che riducono la qualità o un’opzione che non si applica al campione. Puoi acquisire e osservare l’effetto. Il riepilogo dello spettro segnala anche il campionamento rado, il fondo debole e la saturazione.</li></ul>
+<p>I limiti dei campi sono gli intervalli implementati nel simulatore. La compatibilità spettrale dipende anche dal profilo, dalle finestre e dal rivelatore.</p>
+<p>Se il grafico sembra vuoto, usa <strong>Vista intera</strong>, controlla l’intervallo e verifica il campione scelto. L’assenza di righe di dipolo elettrico per N₂ è parte delle esperienze guidate.</p>
+</section>
+<section class="card" id="rotazionale">
+<h2>3. Esercitazioni nel banco rotazionale</h2>
+<p>Per un percorso di chimica fisica parti da spaziatura, momento d’inerzia e popolazioni rotazionali. In versione Avanzata puoi isolare gli effetti delle collisioni e della distorsione centrifuga.</p>
+<p>Nel riquadro <strong>Quale guida d’onda devo scegliere?</strong> confronta le aperture interne e scegli una scheda che copra le frequenze da misurare. Per la riga del CO a 230,538 GHz puoi usare WR-4.3 o WR-3.4. La guida resta montata per tutta la scansione nella banda scelta. Se cambi banda, scegli il modulo abbinato e acquisisci di nuovo il fondo. Il banco multibanda riunisce le misure di più moduli.</p>
+<p>La frequenza di taglio indica da quando il modo dominante può propagarsi. Per impostare la scansione usa l’intervallo operativo riportato sulla scheda. I codici dei moduli Mini SGX di Virginia Diodes identificano gli estensori di sorgente. Per l’infrarosso i riferimenti sono gli spettrometri Shimadzu IRSpirit-TX, IRSpirit-ZX e IRTracer-100, anche con i kit vicino e lontano IR.</p>
+<ol>
+<li><strong>CO · Tre righe.</strong> Apri la tabella delle transizioni, annota le prime tre frequenze e sottrai ciascuna dalla successiva. Nel modello rigido attenditi spaziature di circa 115,3 GHz. In <strong>Confronto con i dati pubblicati</strong>, osserva lo scarto dalla frequenza di riferimento.</li>
+<li><strong>CO · Distorsione centrifuga.</strong> Confronta le spaziature a J più alti con la correzione attiva e disattiva. Riacquisisci dopo il cambio e calcola le differenze nella tabella. Cerca lo scostamento dalla spaziatura costante.</li>
+<li><strong>¹³CO · Struttura iperfine.</strong> Ingrandisci il doppietto. L’asse mostra lo scarto in kHz rispetto alla frequenza centrale. Disattiva <strong>Lettura sub-Doppler del ¹³CO</strong> in <strong>Visualizzazione e modello</strong> e riacquisisci. Conta i massimi nella curva e confrontali con le due componenti calcolate.</li>
+<li><strong>CO · Cambia guida d’onda.</strong> Confronta il modulo WR‑6.5 con il banco multibanda. Misura il fondo dopo ogni cambio. Verifica dove compare la transizione a 230,538 GHz e consulta le gamme sotto la vista fisica.</li>
+<li><strong>CO · Allargamento per collisioni.</strong> Acquisisci la stessa riga a 1 e 30 mbar. Leggi nel riepilogo la larghezza a metà altezza e confronta la frequenza teorica nella tabella delle transizioni.</li>
+<li><strong>CO · Media delle scansioni e rumore.</strong> Con WR-3.4 misura la stessa riga con 1 e 16 scansioni mediate. Leggi nel riquadro dell’esperienza la deviazione standard della linea di base e verifica la posizione della riga in tabella.</li>
+</ol>
+</section>
+<section class="card" id="vibro-rotazionale">
+<h2>4. Esercitazioni nel banco FTIR</h2>
+<p>Per un percorso di chimica analitica parti dalla risoluzione e dall’identificazione tramite righe caratteristiche. Prosegui con la taratura simulata del CO.</p>
+<ol>
+<li><strong>HCl · Le prime righe P e R.</strong> Individua P(1) e R(0). Verifica che il marcatore del centro di banda cada tra i due rami. Con l’asse crescente il ramo P è verso numeri d’onda minori del centro e il ramo R verso numeri d’onda maggiori.</li>
+<li><strong>HCl naturale · Risolvi i doppietti.</strong> Osserva la traccia a 4 cm⁻¹, poi imposta 0,5 cm⁻¹, misura il fondo e riacquisisci. Ingrandisci P(1) e conta i massimi alle due risoluzioni. Consulta le posizioni pubblicate dei due isotopologi.</li>
+<li><strong>CO · Banda calda.</strong> Segui le righe magenta di 1 → 2 vicino a 2116,80 cm⁻¹. Confronta l’esempio a 1200 K con un’acquisizione a 295 K. Mantieni fissa la risoluzione e confronta le altezze teoriche relative. Per vedere meglio i picchi deboli, restringi lo zoom e consulta la tabella.</li>
+<li><strong>HCl · Scansione estesa.</strong> Cerca la prima armonica intorno a 5668 cm⁻¹. Confronta le configurazioni TX e ZX a parità di intervallo. Con il kit NIR la fondamentale intorno a 2886 cm⁻¹ cade fuori gamma. Le transizioni armoniche calcolate sono evidenziate in verde.</li>
+<li><strong>CO · Taratura FTIR con la legge di Beer–Lambert.</strong> Acquisisci a 1, 2 e 4 mbar a temperatura e cammino fissi. Il riquadro dell’esperienza integra l’assorbanza della riga R(0). Confronta i rapporti area/pressione.</li>
+<li><strong>FTIR · Interferenza della CO₂ atmosferica.</strong> Misura fondo e campione in condizioni senza spurgo e, poi, con lo spurgo attivo. Confronta il residuo atmosferico intorno a 2350 cm⁻¹ con le righe del CO nella cella. In laboratorio occorre un FTIR con cammino ottico spurgabile.</li>
+</ol>
+</section>
+<section class="card" id="dati">
+<h2>5. Confronto con i dati sperimentali e relazione</h2>
+<ol>
+<li>In <strong>Confronto con i dati pubblicati</strong> scegli la stessa transizione, lo stesso isotopologo e la stessa unità. Leggi il residuo <em>modello − riferimento</em> e il suo segno. Quando la tabella è disponibile, usa <strong>Scarica confronto CSV</strong>.</li>
+<li>Per valutare forma e intensità apri uno spettro misurato da <a href="bibliografia.html">Bibliografia e dati</a>. Prima del confronto controlla scala, risoluzione e condizioni riportate dalla fonte. L’ordinata del FTIR si può commutare tra assorbanza e trasmittanza percentuale.</li>
+<li>Nella relazione annota campione, intervallo, impostazioni prima e dopo, due o tre transizioni assegnate, relativi scarti e fonte. Specifica se la differenza riguarda la posizione, la larghezza, l’intensità o il numero di massimi risolti.</li>
+</ol>
+<p>Le intensità e i profili dipendono dalle approssimazioni del modello. Nel caso iperfine sono calcolate le componenti e simulato il profilo sub-Doppler. Il CSV riporta le posizioni confrontate, mentre gli spettri sperimentali completi si consultano nelle fonti linkate.</p>
+</section>
+</div>
+</main>
+<footer>Laboratorio virtuale · Guida all’uso · Autore <strong>G. Merola</strong></footer>
+</body>
+</html>

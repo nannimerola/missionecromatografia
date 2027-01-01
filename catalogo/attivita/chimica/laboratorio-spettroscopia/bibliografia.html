@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bibliografia e dati · Laboratorio di spettroscopia</title>
+<link rel="stylesheet" href="stile.css">
+</head>
+<body>
+<header class="top"><div class="top-inner">
+<a class="brand" href="rotazionale.html"><span class="brand-icon" aria-hidden="true">∿</span> Laboratorio di spettroscopia</a>
+<nav aria-label="Pagine del laboratorio">
+<a href="rotazionale.html">Rotazionale</a>
+<a href="vibro-rotazionale.html">Vibro-rotazionale</a>
+<a href="bibliografia.html" aria-current="page">Bibliografia e dati</a>
+<a href="guida.html" class="guide-button">Guida all’uso</a>
+</nav></div></header>
+<main>
+<header class="hero"><p class="eyebrow">Guida alle fonti</p><h1>Bibliografia e dati</h1>
+<p>Spettri osservati, dati riga per riga, campioni gassosi e strumenti per leggere le esperienze del banco.</p></header>
+<div class="sources">
+<section class="card">
+<h2>1. Casi di base</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Esperienza</th><th>Campione e strumento</th><th>Dati da confrontare</th><th>Fonti</th></tr></thead>
+<tbody>
+<tr><td>Tre righe rotazionali</td><td>¹²C¹⁶O in cella. Sorgente millimetrica a scansione, guida d’onda e rivelatore.</td>
+<td>115,2712051 GHz, 230,5380016 GHz e 345,7959906 GHz, per J iniziale 0, 1 e 2. La differenza fra due righe consecutive permette di stimare B nel modello rigido.</td>
+<td><a href="https://www.eaobservatory.org/~j.wouterloot/molecules.html">EAO, tabella delle frequenze</a><br>
+<a href="https://doi.org/10.1016/j.jms.2016.03.005">Endres et al. (2016), catalogo CDMS</a></td></tr>
+<tr><td>Fondamentale di HCl</td><td>H³⁵Cl in fase gassosa. FTIR con cella gas, interferometro e rivelatore IR.</td>
+<td>Identifica P(1) a 2865,097721 cm⁻¹ e R(0) a 2906,246352 cm⁻¹. La tabella II contiene le posizioni misurate. Lo spettro Coblentz mostra la banda del campione gassoso con risoluzione di 2 cm⁻¹, in trasmissione.</td>
+<td><a href="https://doi.org/10.1006/jmsp.1993.1124">Rinsland et al. (1993), J. Mol. Spectrosc. 159, 274–278</a><br>
+<a href="https://diverdi.colostate.edu/C372/experiments/ro-vib%20spectra%20of%201HCl%20and%202HCl/references/j_mol_spect_1993_v159_p1274.pdf">Articolo e tabelle</a><br>
+<a href="https://webbook.nist.gov/cgi/cbook.cgi?ID=C7647010&amp;Index=1&amp;Type=IR-SPEC">Spettro sperimentale NIST/Coblentz</a></td></tr>
+<tr><td>CO e risoluzione FTIR</td><td>¹²C¹⁶O in cella ottica. Confronto a 8 e 0,5 cm⁻¹ nel banco.</td>
+<td>Verifica la separazione fra righe successive e confronta le posizioni con la tabella 11 della Commissione di spettroscopia molecolare. NIST offre uno spettro in fase gassosa scaricabile in JCAMP-DX e una traccia Coblentz a 4 cm⁻¹ con la zona più fitta smussata.</td>
+<td><a href="https://d-nb.info/137718319X/34#page=45">Riferimento IUPAC, tabella 11</a><br>
+<a href="https://webbook.nist.gov/cgi/cbook.cgi?ID=C630080&amp;Index=0&amp;Type=IR-SPEC">NIST/EPA, spettro e file JCAMP-DX</a><br>
+<a href="https://webbook.nist.gov/cgi/cbook.cgi?ID=C630080&amp;Index=1&amp;Type=IR-SPEC">NIST/Coblentz, spettro dispersivo</a></td></tr>
+<tr><td>Massa e regole di selezione</td><td>¹²C¹⁶O e ¹³C¹⁶O come campioni da confrontare. N₂ come controllo per l’assorbimento di dipolo elettrico.</td>
+<td>Confronta le prime righe rotazionali dei due isotopologi, circa 115,271 e 110,201 GHz, e la banda IR del ¹³CO, con centro a 2096,071 cm⁻¹.</td>
+<td><a href="https://nvlpubs.nist.gov/nistpubs/jres/55/jresv55n4p183_A1b.pdf">NBS (1955), dati IR del CO, tabella 4</a><br>
+<a href="https://doi.org/10.1006/jmsp.2000.8071">Klapper et al. (2000), spettroscopia sub-Doppler del ¹³CO</a><br>
+<a href="https://doi.org/10.1088/0067-0049/216/1/15">Li et al. (2015), liste di righe di nove isotopologi</a></td></tr>
+</tbody></table>
+</div>
+</section>
+<section class="card">
+<h2>2. Campioni, materiali e componenti</h2>
+<p>I gas sono campioni virtuali. N₂ può rappresentare il controllo o l’atmosfera di spurgo del cammino ottico. H₂O e CO₂ ambientali possono lasciare un contributo residuo nella misura IR.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Elemento</th><th>Funzione nel confronto</th><th>Riferimento</th></tr></thead>
+<tbody>
+<tr><td>CO, HCl, ¹³CO e HCl naturale</td><td>I campioni attivi forniscono le bande. HCl naturale è rappresentato come miscela H³⁵Cl/H³⁷Cl con frazioni molari arrotondate 76/24.</td>
+<td><a href="https://hitran.org/docs/molec-meta/">HITRANonline, isotopologi</a><br>
+<a href="https://www.cdc.gov/niosh/npg/npgd0105.html">NIOSH, CO</a> · <a href="https://www.cdc.gov/niosh/npg/npgd0332.html">NIOSH, HCl</a></td></tr>
+<tr><td>Sorgente millimetrica, guida d’onda, cella, rivelatore</td><td>La frequenza di eccitazione viene scansionata attraverso la riga. L’apparato pubblicato da Ziurys et al. usa sorgenti agganciate in fase e moltiplicatori per coprire 65–550 GHz.</td>
+<td><a href="https://doi.org/10.1063/1.1144885">Ziurys et al. (1994), Rev. Sci. Instrum.</a></td></tr>
+<tr><td>Sorgente IR, Michelson, cella, finestre, DTGS/MCT</td><td>La cella assorbe parte del fascio modulato. La scelta delle finestre e del rivelatore dipende dalla regione spettrale e dal campione. L’apodizzazione modifica il profilo strumentale.</td>
+<td><a href="https://www.shimadzu.com/an/service-support/technical-support/ftir/tips_and_tricks/apodization.html">Shimadzu, trasformata di Fourier e apodizzazione</a><br>
+<a href="https://www.shimadzu.com/an/sites/shimadzu.com.an/files/pim/pim_document_file/journal/talk_letters/10530/jpa212012.pdf">Shimadzu, celle gas e rivelatori</a><br>
+<a href="https://www.agilent.com/cs/library/applications/application-teaching-laboratories-cary-630-ftir-5991-6851en-agilent.pdf">Agilent Cary 630, applicazione didattica FTIR</a></td></tr>
+</tbody></table>
+</div>
+</section>
+<section class="card">
+<h2>3. Casi avanzati e ricerca recente</h2>
+<ol>
+<li><strong>Struttura iperfine del ¹³CO.</strong> Le due componenti di J = 0 → 1 sono calcolate al primo ordine dal baricentro e da Cᵢ = 32,63 kHz. La lettura sub-Doppler è un modello di confronto per mostrare la separazione su scala kHz. La larghezza rappresenta un profilo idealizzato, distinto da una traccia sperimentale di saturazione. <a href="https://doi.org/10.1006/jmsp.2000.8071">Klapper et al., misure sub-Doppler</a> · <a href="https://cdms.astro.uni-koeln.de/cgi-bin/cdmsinfo?file=e029501.cat">Scheda CDMS del ¹³CO</a>.</li>
+<li><strong>Banda calda di ¹²CO.</strong> Il centro della banda 1 → 2 è 2116,80 cm⁻¹, mentre il centro della fondamentale 0 → 1 è 2143,274 cm⁻¹. La struttura P/R della banda calda viene calcolata con B₂ estrapolato da B₀ e B₁. Le intensità relative usano la popolazione termica e un rapporto di forza di banda approssimato. <a href="https://www.govinfo.gov/content/pkg/GOVPUB-C13-PURL-LPS112782/pdf/GOVPUB-C13-PURL-LPS112782.pdf#page=72">Tabelle NBS, origini delle bande</a> · <a href="https://nvlpubs.nist.gov/nistpubs/jres/55/jresv55n4p183_A1b.pdf">Plyler et al., spettri e righe misurate</a>.</li>
+<li><strong>Doppietti dell’HCl naturale.</strong> Le tabelle II e III di Rinsland et al. riportano P(1) a 2865,097721 e 2863,023094 cm⁻¹ per H³⁵Cl e H³⁷Cl. La separazione è di circa 2,075 cm⁻¹. Nel banco, verifica a quale risoluzione si vedono entrambi i contributi. <a href="https://doi.org/10.1006/jmsp.1993.1124">Studio FTIR ad alta risoluzione</a>.</li>
+<li><strong>FTIR quantitativo per gas.</strong> L’esperienza sul CO integra la riga R(0) e confronta l’area con la pressione parziale a temperatura e cammino fissi. Le fonti descrivono il principio della misura e un metodo con spettri di riferimento. <a href="https://goldbook.iupac.org/terms/view/B00626">IUPAC, legge di Beer–Lambert</a> · <a href="https://www.epa.gov/sites/default/files/2019-06/documents/method_320.pdf">EPA, metodo 320</a>.</li>
+<li><strong>Media e rumore nelle misure a microonde.</strong> La deviazione standard della linea di base quantifica le fluttuazioni prima e dopo la media. <a href="https://helpfiles.keysight.com/csg/m9485a/s2_opt/trce_noise.htm">Keysight, riduzione del rumore tramite media</a>.</li>
+<li><strong>Interferenza atmosferica nel FTIR.</strong> Cambiamenti di CO₂ e vapore acqueo tra fondo e campione possono lasciare segnali residui. Lo spurgo stabilizza l’atmosfera del cammino ottico. <a href="https://www.shimadzu.com/an/service-support/technical-support/ftir/faq/affect.html">Shimadzu, effetti dell’ambiente</a>.</li>
+<li><strong>Metrologia IR di concentrazioni molto basse.</strong> Per R(17) di ¹²C¹⁶O, intorno a 2206 cm⁻¹, un lavoro del 2025 riporta S = 1,028 × 10⁻¹⁹ cm molecola⁻¹ a 296 K per l’isotopologo puro, con incertezza standard relativa dello 0,6%. È un riferimento per discutere la differenza tra area integrata, altezza del massimo e intensità tabulata. La scala di assorbanza del banco è didattica. <a href="https://doi.org/10.1016/j.jqsrt.2025.109652">Articolo e dati di metrologia</a>.</li>
+</ol>
+</section>
+<section class="card">
+<h2>4. Interpretazione e provenienza</h2>
+<p>Le gamme dei profili FTIR e delle guide d’onda sono nominali e provengono dalle schede dei produttori. La risposta di fondo, le pendenze ai bordi e le soglie di misura sono approssimazioni didattiche. Le bande armoniche del ¹²CO usano origini tabulate. Per HCl si usano origini arrotondate. Per gli isotopologi minori e per la struttura rotazionale delle bande armoniche si usano stime, con intensità indicative. Il banco non comprende le liste HITRAN complete né l’assorbimento indotto dalle collisioni di N₂.</p>
+<p><a href="https://www.ssi.shimadzu.com/products/molecular-spectroscopy/ftir/comparison/index.html">Shimadzu · Gamme nominali</a> · <a href="https://www.shimadzu.com/es-es/an/products/molecular-spectroscopy/ftir/ftir-spectroscopy/irtracer-100/spec.html">Componenti e risoluzioni dei kit IR</a> · <a href="https://vadiodes.com/signal-generator-extension-modules-sgx/">Virginia Diodes · Moduli commerciali</a> · <a href="https://digital.library.unt.edu/ark:/67531/metadc100705/m1/74/">Krupenie · Origini delle bande del CO</a> · <a href="https://www.physics.dcu.ie/~be/Ps415/Vibrational1_old.pdf#page=24">DCU · Bande armoniche dell’HCl</a> · <a href="https://www.hitran.org/cia/">HITRAN · Assorbimento indotto dalle collisioni</a></p>
+<p>Nel grafico la curva è la traccia del modello. Le tacche viola rappresentano le posizioni pubblicate. La tabella confronta le due posizioni per gas, ramo e J iniziale e riporta il residuo con il segno. Le tracce sperimentali complete si aprono negli archivi linkati.</p>
+<p>Per H³⁵Cl e H³⁷Cl i parametri B₀, B₁, D₀, D₁ e il centro di banda provengono dalla tabella I di Rinsland et al. Per ¹²CO si usano costanti rotazionali arrotondate e i valori ottici di B₁ e del centro di banda riportati dal NBS. Per ¹³CO, B₀ è convertito dalla tabella EAO e B₁, D e il centro di banda dalla tabella 4 del NBS.</p>
+<p>L’allargamento Doppler è calcolato dalla massa e dalla temperatura. L’allargamento collisionale usa coefficienti rappresentativi per ciascun gas a 296 K. Cambiando la risoluzione, il modello ridistribuisce l’area della riga. Il profilo pseudo-Voigt, la scala di assorbanza, il rumore, la saturazione e l’effetto dell’apodizzazione rimangono approssimazioni. Per una misura quantitativa servono intensità e coefficienti di allargamento individuali, composizione della matrice e risposta dello strumento.</p>
+<p><a href="https://www.hitran.org/docs/definitions-and-units/">Unità e definizioni HITRAN</a> · <a href="https://doi.org/10.1016/j.jqsrt.2021.107896">HITRAN2020, descrizione scientifica</a> · <a href="https://csb.web.uniroma1.it/node/6304">Accesso Sapienza alle risorse in abbonamento</a></p>
+</section>
+</div>
+</main>
+<footer>Laboratorio virtuale · Bibliografia e dati · Autore <strong>G. Merola</strong></footer>
+</body>
+</html>

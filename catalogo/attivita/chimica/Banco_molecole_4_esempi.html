@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="it">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Banco degli atomi</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f1e9;color:#172e3a;font:1rem/1.5 system-ui}main{max-width:760px;margin:auto;padding:24px}h1,h2,p{margin:.35em 0}h1{font-size:clamp(2rem,6vw,3rem)}nav,.controls{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}button{font:inherit;color:inherit;background:white;border:1px solid #576b6c;border-radius:8px;padding:8px 14px;cursor:pointer}button[aria-pressed=true]{background:#172e3a;color:white}button:focus-visible{outline:3px solid #b25a13;outline-offset:3px}section{padding:clamp(12px,4vw,24px);background:#fffdf7;border:1px solid #d7d8ca;border-radius:18px}.board{position:relative;background:#e9eee8;border-radius:12px;overflow:hidden}.board svg{display:block;width:100%}.hit{position:absolute;transform:translate(-50%,-50%);width:9%;height:12%;padding:0;border:0;background:transparent;border-radius:50%}.hit[aria-pressed=true]{background:transparent;outline:3px solid #a34b10}.hit:hover{box-shadow:inset 0 0 0 2px #a34b10}.status{min-height:3em}.key{font-size:.9rem}#lattice{display:grid;grid-template-columns:repeat(4,1fr);gap:.3rem;width:min(100%,240px);text-align:center}#lattice span{padding:.32em;background:#dceaf2;border-radius:50%}#lattice .anion{background:#cfe5cd}[hidden]{display:none!important}
+</style>
+<main>
+<h1>Banco degli atomi</h1>
+<nav aria-label="Scegli un esempio" id="levels"></nav>
+<section>
+<h2 id="title"></h2>
+<p id="instructions"></p>
+<div class="board" id="board"><svg id="drawing" viewBox="0 0 520 285" aria-hidden="true"></svg></div>
+<p class="key" id="key"></p>
+<p class="status" id="status" role="status"></p>
+<div class="controls"><button id="reset">Ricomincia</button><button id="lewis" aria-pressed="false" hidden>Mostra Lewis</button></div>
+<div id="crystal" hidden><h2>Reticolo ionico</h2><p>Sezione schematica del reticolo. Il rapporto Na⁺ : Cl⁻ è 1 : 1.</p><div id="lattice" aria-label="Ioni sodio e cloruro alternati"></div></div>
+</section>
+</main>
+<script>
+'use strict';
+const levels = {
+  HCl: {
+    atoms: [['H',125,145,[0]],['Cl',395,145,[180],[0,90,270]]],
+    bonds: [[0,1,1]], result:'Una coppia condivisa. Sul cloro restano tre doppietti solitari.'
+  },
+  'H₂O': {
+    atoms: [['O',260,105,[142,38],[225,315]],['H',108,224,[-38]],['H',412,224,[218]]],
+    bonds: [[0,1,1],[0,2,1]], result:'L’ossigeno ha due vicini e forma un legame singolo con ciascuno.'
+  },
+  'CO₂': {
+    atoms: [['O',80,145,[-26,26],[130,230]],['C',260,145,[206,154,334,26]],['O',440,145,[206,154],[50,310]]],
+    bonds: [[0,1,2],[1,2,2]], result:'Il carbonio ha due vicini e condivide due coppie con ciascun ossigeno.'
+  },
+  NaCl: {
+    atoms: [['Na',135,145,[]],['Cl',385,145,[],[0,90,270]]],
+    result:'Il cloro acquista un elettrone e diventa Cl⁻. Il sodio diventa Na⁺.'
+  }
+};
+const $ = id => document.getElementById(id);
+const palette = {H:'#dceaf2',O:'#f4c4bc',Cl:'#cfe5cd',C:'#d7d9e3',Na:'#f6ddb5'};
+let name, model, ports, joints, selected, transferred, lewis;
+const isIonic = () => name === 'NaCl';
+const complete = () => isIonic() ? transferred : joints.length === model.bonds.reduce((sum,bond)=>sum+bond[2],0);
+const polar = (x,y,angle,radius) => [x+radius*Math.cos(angle*Math.PI/180), y+radius*Math.sin(angle*Math.PI/180)];
+const dot = (x,y,r,fill,stroke='none') => '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2"/>';
+function hit(x,y,label,action,pressed=false) {
+  const button = document.createElement('button');
+  button.className = 'hit';
+  button.style.left = x/520*100+'%';
+  button.style.top = y/285*100+'%';
+  button.setAttribute('aria-label',label);
+  button.setAttribute('aria-pressed',pressed);
+  button.onclick = action;
+  $('board').append(button);
+}
+function render() {
+  const focusLabel = document.activeElement?.classList.contains('hit') ? document.activeElement.getAttribute('aria-label') : null;
+  $('board').querySelectorAll('.hit').forEach(button=>button.remove());
+  const svg = [];
+  model.atoms.forEach(([symbol,x,y,angles,pairs=[]]) => {
+    svg.push(dot(x,y,43,palette[symbol],'#172e3a'));
+    svg.push('<text x="'+x+'" y="'+(y+10)+'" text-anchor="middle" font-size="30" font-weight="700" fill="#172e3a">'+symbol+'</text>');
+    pairs.forEach(angle => {
+      for(const offset of [-10,10]) svg.push(dot(...polar(x,y,angle+offset,57),4,'#172e3a'));
+    });
+    if(isIonic() && transferred) {
+      svg.push('<text x="'+(x+40)+'" y="'+(y-33)+'" font-size="26" font-weight="700">'+(symbol==='Na'?'+':'−')+'</text>');
+    }
+  });
+  joints.forEach(([a,b]) => {
+    const {x,y}=ports[a], destination=ports[b];
+    svg.push('<line x1="'+x+'" y1="'+y+'" x2="'+destination.x+'" y2="'+destination.y+'" stroke="'+(lewis?'#172e3a':'#b16b19')+'" stroke-width="'+(lewis?3:9)+'" stroke-linecap="round"/>');
+    if(!lewis) {
+      const mx=(x+destination.x)/2, my=(y+destination.y)/2;
+      const length=Math.hypot(destination.x-x,destination.y-y);
+      const dx=(destination.x-x)/length*7, dy=(destination.y-y)/length*7;
+      svg.push(dot(mx-dx,my-dy,4,'#172e3a'),dot(mx+dx,my+dy,4,'#172e3a'));
+    }
+  });
+  if(!lewis) ports.forEach(({x,y,atom,number},index) => {
+    const full=joints.some(joint=>joint.includes(index));
+    svg.push(dot(x,y,8,full?'#e69d34':'#fffdf7','#172e3a'));
+    if(!full) {
+      svg.push(dot(x,y,3,'#172e3a'));
+      hit(x,y,'Foro '+number+' · atomo '+(atom+1)+' ('+model.atoms[atom][0]+')',()=>connect(index),selected===index);
+    }
+  });
+  if(isIonic()) {
+    svg.push(dot(328,139,5,'#172e3a'));
+    if(transferred) {
+      svg.push(dot(328,152,5,'#b14b12'));
+      svg.push('<line x1="187" y1="145" x2="311" y2="145" stroke="#526463" stroke-width="3" stroke-dasharray="6 7"/>');
+    } else {
+      svg.push(dot(191,145,7,'#b14b12'));
+      svg.push(dot(328,152,5,'none','#b14b12'));
+      hit(191,145,'Elettrone di valenza del sodio',chooseElectron,selected===0);
+      hit(328,145,'Posizione libera presso il cloro',transferElectron);
+    }
+  }
+  $('drawing').innerHTML=svg.join('');
+  $('lewis').hidden=isIonic()||!complete();
+  $('lewis').setAttribute('aria-pressed',lewis);
+  $('lewis').textContent=lewis?'Mostra incastri':'Mostra Lewis';
+  $('crystal').hidden=!transferred;
+  if(focusLabel) {
+    const same=[...$('board').querySelectorAll('.hit')].find(button=>button.getAttribute('aria-label')===focusLabel);
+    if(same) same.focus();
+    else if(!$('lewis').hidden) $('lewis').focus();
+    else $('reset').focus();
+  }
+}
+function connect(index) {
+  if(selected===null || selected===index) {
+    selected=selected===index?null:index;
+    $('status').textContent=selected===null?'Seleziona un foro libero.':'Ora scegli un foro su un altro atomo.';
+    render();
+    return;
+  }
+  const a=ports[selected].atom,b=ports[index].atom;
+  const target=model.bonds.find(([first,second])=>(a===first&&b===second)||(b===first&&a===second));
+  if(!target) {
+    $('status').textContent=a===b?'Scegli un foro su un altro atomo.':'In questa struttura, ciascun atomo esterno si collega all’atomo centrale.';
+    return;
+  }
+  const [first,second,max]=target;
+  const used=joints.filter(([p,q])=>[ports[p].atom,ports[q].atom].includes(first)&&[ports[p].atom,ports[q].atom].includes(second)).length;
+  if(used===max) { $('status').textContent='Tra questi due atomi sono già inseriti tutti i connettori.';return; }
+  if(max===2 && Math.abs(ports[selected].y-ports[index].y)>10) {
+    $('status').textContent='Allinea i connettori. Abbina il foro alto con quello alto oppure il foro basso con quello basso.';
+    return;
+  }
+  joints.push([selected,index]);
+  selected=null;
+  $('status').textContent=complete()?model.result:'Coppia inserita. Cerca i fori ancora liberi.';
+  render();
+}
+function chooseElectron() {
+  selected=0;
+  $('status').textContent='Tocca la posizione libera accanto al puntino spaiato del cloro.';
+  render();
+}
+function transferElectron() {
+  if(selected!==0) { $('status').textContent='Seleziona prima il puntino arancione sul sodio.';return; }
+  transferred=true;
+  $('status').textContent=model.result;
+  render();
+}
+function load(level) {
+  name=level;
+  model=levels[name];
+  ports=model.atoms.flatMap(([,x,y,angles],atom)=>angles.map((angle,i)=>{
+    const [px,py]=polar(x,y,angle,40);
+    return {x:px,y:py,atom,number:i+1};
+  }));
+  joints=[];selected=null;transferred=false;lewis=false;
+  $('title').textContent=isIonic()?'NaCl · Composto ionico':name+' · Molecola';
+  $('instructions').textContent=isIonic()?'Tocca l’elettrone del sodio e poi il posto libero presso il cloro.':'Tocca due fori liberi su atomi diversi per inserire un connettore.';
+  $('key').textContent=isIonic()?'Arancione: elettrone trasferibile. Puntini scuri: elettroni di valenza del cloro.':'Anello: foro d’incastro. Puntino: elettrone. Ogni connettore contiene una coppia condivisa.';
+  $('status').textContent='';
+  [...$('levels').children].forEach(button=>button.setAttribute('aria-pressed',button.textContent===name));
+  render();
+}
+Object.keys(levels).forEach(level=>{
+  const button=document.createElement('button');
+  button.textContent=level;
+  button.onclick=()=>load(level);
+  $('levels').append(button);
+});
+for(let row=0;row<3;row++) for(let col=0;col<4;col++) {
+  const ion=document.createElement('span');
+  const anion=(row+col)%2===1;
+  ion.textContent=anion?'Cl⁻':'Na⁺';
+  ion.classList.toggle('anion',anion);
+  $('lattice').append(ion);
+}
+$('reset').onclick=()=>load(name);
+$('lewis').onclick=()=>{lewis=!lewis;render()};
+load('HCl');
+</script>
+</html>

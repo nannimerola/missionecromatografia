@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio di chimica fisica · G. Merola</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#153343;background:#eef3f4;font:16px/1.5 system-ui}main{max-width:1180px;margin:auto;padding:20px}a{color:#006963}header,nav,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;font-size:14px}h1{font-size:clamp(28px,4vw,43px);line-height:1.13;margin:24px 0 16px;letter-spacing:-.04em}h2{font-size:20px;margin:0 0 12px}nav{gap:7px}nav a,button,select{font:inherit;font-weight:600;background:white;color:#164354;border:1px solid #bdd0d5;border-radius:9px;padding:10px 14px;text-decoration:none;cursor:pointer;max-width:100%}nav a{font-size:14px}nav [aria-current],button.primary{background:#086961;color:white;border-color:#086961}button:disabled{opacity:.42;cursor:default}button:hover:not(:disabled),nav a:hover{box-shadow:0 0 0 2px #73aea8}section,details{margin-top:16px;border:1px solid #d5e0e3;padding:20px;border-radius:16px;background:white;min-width:0}.grid{display:grid;grid-template-columns:1fr 1.15fr;gap:16px}.bench{background:radial-gradient(ellipse at 50% 30%,#285d74,#0c283d);color:white;text-align:center}.bench svg{max-height:232px}.bench output{display:block;color:#9cf4cf;background:#061e2a;padding:12px;font:600 21px/1.5 monospace;border-radius:9px;overflow-wrap:anywhere}svg{display:block;width:100%;margin:auto}#step{padding:14px;border-left:4px solid #07796e;background:#edf7f5;margin:16px 0}#step b{display:block}#controls{margin-top:12px}#controls label{display:block;font-weight:600}select{margin:6px 6px 6px 0}#results{border-top:1px solid #d0dfe2;margin-top:12px;padding-top:10px}#results strong{color:#006459;font-size:19px}#scroll{overflow:auto;max-height:360px}table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%;font-size:14px;text-align:right}th,td{padding:9px;white-space:nowrap;border-bottom:1px solid #dee8e9}th{position:sticky;top:0;background:#e6f0f1}tr:last-child{background:#edf9f5}#graph{margin:10px 0}summary{cursor:pointer;font-weight:700}small,footer{font-size:14px;color:#496270}footer{margin:20px 0}#bar{height:5px;width:100%;accent-color:#087568}#info{margin:8px 0;color:#425d6c}#principle{line-height:1.7}#formula{font-size:17px;color:#075e61}#note{color:#c7e3ed;margin:8px 0}#display{min-height:54px}.line button{flex:auto}
+@media(max-width:790px){.grid{grid-template-columns:minmax(0,1fr);gap:0}main{padding:12px}section{padding:14px}.bench svg{height:176px}nav a{padding:8px 10px}.bench output{font-size:18px}}
+@media print{body{background:white}nav,button,select,#controls,#bar,.bench,#step{display:none}.grid{display:block}#scroll{max-height:none;overflow:visible}td,th{font-size:10px;padding:4px}section{break-inside:avoid}#graph{max-height:250px}}
+</style></head>
+<body><main>
+<header><a href="/#chimica-fisica">← Catalogo di chimica fisica</a><span>Laboratorio virtuale · G. Merola</span></header>
+<h1>Laboratorio di chimica fisica</h1>
+<nav id="tabs" aria-label="Esperienze"></nav>
+<div class="grid">
+<section class="bench"><h2 id="instrument"></h2><div id="scene"></div><output id="display">—</output><div id="note"></div></section>
+<section><h2 id="title"></h2><p id="aim"></p><div id="controls"></div><progress id="bar" value="0" max="1"></progress><div id="step" role="status"></div>
+<div class="line"><button class="primary" id="next"></button><button id="all">Completa serie</button><button id="reset">Ricomincia</button></div></section>
+</div>
+<div class="grid">
+<section><h2>Quaderno delle misure</h2><div id="info"></div><div id="scroll"><table><thead id="head"></thead><tbody id="data"></tbody></table></div>
+<div class="line" style="margin-top:14px"><button id="csv">Esporta CSV</button><button onclick="window.print()">Stampa o salva PDF</button></div></section>
+<section><h2 id="plotTitle"></h2><div id="choice"></div><div id="graph"></div><div id="results" aria-live="polite"></div></section>
+</div>
+<section><h2>Come si calcola</h2><div id="formula"></div><p id="principle"></p><b>Domanda per la relazione</b><div id="question"></div></section>
+<details><summary>Guida, modelli e fonti</summary>
+<p>Seleziona un’esperienza e configura il banco prima di iniziare. Avanza di un passaggio alla volta. Dopo la preparazione puoi completare la serie automaticamente. Cambiando banco o configurazione riparti da zero. Esporta i dati prima di cambiare prova.</p>
+<p>Le letture sono simulate con piccole perturbazioni casuali. I calcoli usano i valori interni prima dell’arrotondamento. Le fasi operative e i tempi sono abbreviati. Le rette sono stimate con i minimi quadrati.</p>
+<p>Riferimento teorico · P. Atkins e J. de Paula, <a href="https://online.universita.zanichelli.it/chimica/files/2020/06/Anteprima_Atkins_DePaula.pdf">Chimica fisica, Zanichelli</a>. Primo principio, trasformazioni fisiche, miscele, equilibrio e cinetica.</p>
+<ul><li><a href="https://chem.libretexts.org/Bookshelves/General_Chemistry/Map%3A_General_Chemistry_%28Petrucci_et_al.%29/20%3A_Electrochemistry/20.4%3A_Cell_Potential_as_a_Function_of_Concentrations">Nernst e pila Zn/Cu</a> · <a href="https://www.chemistry.utah.edu/wp-content/uploads/2025/09/Electrochemistry-MDM-2016-09-24.pdf#page=11">Elettrolisi e legge di Faraday</a></li><li><a href="https://tsapps.nist.gov/srmext/tables/203.1.pdf">NIST, standard calorimetrici</a> · acido benzoico SRM 39j, 26,434 kJ/g.</li>
+<li><a href="https://www.rsc.org/suppdata/c7/gc/c7gc00329c/c7gc00329c1.pdf">Royal Society of Chemistry, dati supplementari</a> · tensione superficiale e SDS a 25 °C.</li>
+<li><a href="https://tib.flowcenter.de/mfc/medialink/3/dee5360337609de13959e7c33ec079ec2f80e1dd88f21a7f35143d5486256c3698/V1E.pdf">Laboratorio di conducibilità elettrolitica</a> · diagramma di Ostwald.</li></ul>
+</details><footer>Chimica fisica · G. Merola · Simulazioni didattiche</footer></main>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(x,n=3)=>Number.isFinite(x)?x.toFixed(n).replace('.',','):'—';
+const R=8.3144626;
+const error=span=>(Math.random()*2-1)*span;
+const mean=a=>a.reduce((s,v)=>s+v,0)/a.length;
+function fit(points){
+ const x=mean(points.map(p=>p[0])),y=mean(points.map(p=>p[1]));
+ const slope=points.reduce((s,p)=>s+(p[0]-x)*(p[1]-y),0)/points.reduce((s,p)=>s+(p[0]-x)**2,0);
+ const b=y-slope*x;
+ const predict=t=>slope*t+b;
+ const residual=points.reduce((s,p)=>s+(p[1]-predict(p[0]))**2,0);
+ return {slope,b,predict,residual};
+}
+const F=96485.33;
+const electro={
+ daniell:['Pila Daniell','Pila Daniell ed equazione di Nernst','Voltmetro ad alta impedenza · 25 °C','Varia il rapporto tra le concentrazioni delle semicelle. Determina la forza elettromotrice standard e confronta la pendenza con la previsione di Nernst.','Serie di soluzioni',['Zn²⁺ costante · varia Cu²⁺','Cu²⁺ costante · varia Zn²⁺'],['Pulisci gli elettrodi di zinco e rame. Predisponi le semicelle in soluzioni dei rispettivi solfati.','Inserisci il ponte salino di KNO₃. Collega lo zinco al morsetto negativo e il rame al positivo.','Mantieni la semicella fissa a 0,0100 mol/L. Cambia la soluzione nell’altra semicella e leggi a circuito aperto.'],
+ ['log₁₀ Q','E (V)','Zn²⁺ (mol/L)','Cu²⁺ (mol/L)','ΔG (kJ/mol)'],['log₁₀ Q','E (V)'],'Zn + Cu²⁺ → Zn²⁺ + Cu · E = E° − RT ln Q / (2F) · ΔG = −2FE',
+ 'Lo zinco si ossida e Cu²⁺ si riduce. Il ponte salino consente il trasporto di ioni. A circuito chiuso gli elettroni passano dallo zinco al rame nel circuito esterno. Il modello usa E° = 1,100 V e approssima Q con [Zn²⁺]/[Cu²⁺], trascurando le correzioni di attività e il potenziale di giunzione. L’intercetta a log Q = 0 stima E°.','Se aumenti di dieci volte la concentrazione di Cu²⁺ a concentrazione di Zn²⁺ costante, di quanti millivolt cambia la tensione?'],
+ faraday:['Elettrolisi','Deposizione elettrolitica del rame','Cella elettrolitica · CuSO₄','Misura l’aumento di massa del catodo in funzione della carica. Determina la resa di corrente e confronta le prove a corrente diversa.','Corrente e condizioni',['0,25 A · ideale','0,50 A · ideale','0,50 A · reazioni secondarie'],['Lava, asciuga e pesa il catodo di rame prima della deposizione.','Immergi gli elettrodi di rame in CuSO₄. Collega il catodo al polo negativo e l’anodo al positivo del generatore.','Imposta la corrente. A ogni intervallo interrompi l’alimentazione, risciacqua, asciuga e ripesa il catodo. I tempi indicano la durata cumulativa sotto corrente.'],
+ ['Q (C)','Δm (mg)','t (s)','m catodo (g)','Δm teorica (mg)','Resa (%)'],['Q (C)','Δm (mg)'],'Cu²⁺ + 2e⁻ → Cu · Q = I t · Δm teorica = M Q / (2F) · η = 100 Δm misurata / Δm teorica',
+ 'Al catodo si deposita rame. All’anodo il rame si ossida a Cu²⁺. Per M = 63,546 g/mol e F = 96 485,33 C/mol la pendenza ideale è circa 0,3293 mg/C. La resa globale si ottiene dal rapporto tra pendenza osservata e ideale. Il modello con reazioni secondarie destina al rame il 90% della corrente. Le pesate includono un piccolo errore casuale.','A parità di carica quanto rame si deposita a 0,25 A e a 0,50 A? Confronta 600 s nella prima prova con 300 s nella seconda.']
+};
+function cellDrawing(){
+ const pile=id==='daniell';
+ const last=rows.at(-1);
+ const liquid=pile?'<path d="M37 121h123v61H37Z" fill="#b9e3e7"/><path d="M239 121h123v61H239Z" fill="#348ccc"/><path d="M35 90v95h127V90M237 90v95h127V90"/><path d="M129 145V95Q129 74 152 74H248Q270 74 270 95V145" stroke="#fcf1bf" stroke-width="12"/><text x="200" y="106">KNO₃</text>':'<path d="M46 109h308v77H46Z" fill="#3286b3"/><path d="M43 79v110h314V79"/>';
+ const screen=pile?(last?fmt(last[1],4)+' V':'V'):(stage>=3?fmt(config?.5:.25,2)+' A':'A');
+ return '<g font-size="13" text-anchor="middle"><path d="M72 88V32H328V88"/><rect x="143" y="10" width="114" height="43" rx="8" fill="#061e2a"/><text x="200" y="37" fill="#9cf4cf" stroke="none" font-size="18">'+screen+'</text>'+liquid+'<rect x="60" y="77" width="24" height="90" fill="'+(pile?'#9faab8':'#c47a48')+'"/><rect x="316" y="77" width="24" height="90" fill="#c47a48"/><g stroke="none" fill="white"><text x="72" y="67">'+(pile?'Zn −':'Cu −')+'</text><text x="328" y="67">Cu +</text><text x="99" y="206">'+(pile?'ZnSO₄ · anodo':'Catodo')+'</text><text x="302" y="206">'+(pile?'CuSO₄ · catodo':'Anodo')+'</text></g></g>';
+}
+const labs={
+ ...electro,
+ mahler:['Bomba di Mahler','Calorimetria di combustione','Calorimetro a volume costante','Calibra il calorimetro con acido benzoico e determina ΔU e ΔH di combustione per mole di campione.','Campione e massa',['Saccarosio · 0,800 g','Saccarosio · 1,200 g','Naftalene · 0,600 g'],['Verifica la tara e pesa 1,0000 g di acido benzoico.','Chiudi il calorimetro virtuale e stabilizza il bagno a 25 °C.','Acquisisci la combustione dello standard e calcola la capacità termica.','Sostituisci lo standard con il campione scelto e riequilibra il bagno.'],
+ ['Tempo (s)','T (°C)','ΔT (K)'],['t (s)','T (°C)'],'C = (mᵣ qᵣ + qₐᵤₓ) / ΔTᵣ · ΔUₘ = −(C ΔT − qₐᵤₓ) M / m · ΔHₘ ≈ ΔUₘ + Δnᵍ RT',
+ 'Il sistema a volume costante scambia calore pari alla variazione di energia interna. Il calorimetro assorbe anche 0,060 kJ ausiliari per prova. Il modello considera acqua liquida, gas ideali e 298,15 K. Saccarosio + 12 O₂ → 12 CO₂ + 11 H₂O. Naftalene + 12 O₂ → 10 CO₂ + 4 H₂O. Si usa il plateau finale senza correzioni di dispersione.','Perché raddoppiare la massa aumenta il salto termico ma lascia quasi invariata ΔUₘ?'],
+ cmc:['Tensione e CMC','Tensione superficiale e micellizzazione','Tensiometro a lamina di Wilhelmy','Misura l’acqua pura e una serie di soluzioni di sodio dodecilsolfato (SDS) a 25 °C. Stima la concentrazione micellare critica.','Perimetro bagnato',['40 mm','60 mm'],['Pulisci la lamina e azzera il sensore in aria.','Porta il bagno a 25 °C e misura l’acqua pura.','Prepara la serie da una soluzione di SDS 50 mmol/L in matracci da 50,00 mL.'],
+ ['SDS (mM)','Stock (mL)','F (mN)','γ (mN/m)'],['log₁₀(c / mM)','γ (mN/m)'],'γ = F / (P cos θ) · log₁₀(CMC / mM) = (b₂ − b₁) / (a₁ − a₂)',
+ 'Per bagnamento completo cos θ = 1. La forza è corretta per tara e spinta. Il bianco acqua è escluso dal logaritmo. La CMC è l’intersezione delle due rette che minimizzano la somma dei quadrati dei residui con almeno tre punti per ramo. Il modello approssima la regione premicellare e il plateau, con CMC impostata a 8,2 mmol/L.','Perché la forza cambia con la lamina mentre la tensione superficiale rimane confrontabile?'],
+ ka:['Costante acida','Costante di dissociazione dell’acido acetico','Conduttimetro termostatato','Calibra la cella, sottrai la conducibilità dell’acqua e ricava Kₐ e pKₐ dalle diluizioni a 25 °C.','Cella nominale',['1,00 cm⁻¹','0,50 cm⁻¹'],['Termostata lo standard KCl a 25 °C e misura la conduttanza.','Risciacqua la cella e misura l’acqua usata nelle diluizioni.','Prepara da CH₃COOH 0,0100 mol/L, portando ogni aliquota a 100 mL. Procedi dalla soluzione più diluita.'],
+ ['c (mM)','Stock (mL)','G (µS)','κ netta (µS/cm)','Λₘ','α','10⁵ Kₐ'],['c Λₘ','1 / Λₘ'],'κ = Kcella G − κacqua · Λₘ = 1000 κ / c · α = Λₘ / Λ∞ · Kₐ ≈ c α² / (1 − α)',
+ 'Per Λₘ in S cm² mol⁻¹ usa κ in S/cm e c in mol/L. A 25 °C si assume Λ∞ = 390,5 S cm² mol⁻¹. La retta di Ostwald ha intercetta 1/Λ∞ e pendenza 1/(Kₐ Λ∞²). Si trascurano gli effetti delle attività e si usa lo stato standard 1 mol/L.','Come cambiano il grado di dissociazione e la conducibilità specifica al diminuire della concentrazione?'],
+ eccesso:['Miscele','Proprietà molari in eccesso','Densimetro e cella di equilibrio','Confronta miscele binarie simulate A–B a 298,15 K. Misura densità e pressioni parziali per distinguere contrazione ed energia libera di miscelazione.','Sistema modello',['Contrazione · deviazione positiva','Espansione · deviazione negativa','Soluzione ideale'],['Calibra il densimetro e verifica le pressioni di vapore dei componenti puri.','Prepara la serie per frazione molare di B e attendi l’equilibrio liquido-vapore.'],
+ ['xB','ρ (g/mL)','pA (kPa)','pB (kPa)','γA','γB','Vₘ','Vᴱ','Gᴱ','ΔGmix'],['xB','Vᴱ (cm³/mol)'],'Vₘ = ΣxᵢMᵢ / ρ · Vᴱ = Vₘ − ΣxᵢVᵢ* · γᵢ = pᵢ/(xᵢpᵢ*) · Gᴱ = RT Σxᵢ ln γᵢ · ΔGmix = RT Σxᵢ ln xᵢ + Gᴱ',
+ 'A e B sono componenti ipotetici. M = 46 e 60 g/mol, V* = 58 e 76 cm³/mol, p* = 8 e 12 kPa. Il modello di Margules a un parametro assume vapore ideale. I volumi sono in cm³/mol e le energie in J/mol. Ai limiti puri il coefficiente del componente assente resta indefinito. Il grafico usa la proprietà selezionata.','Una miscela può contrarsi e avere Gᴱ positiva? Confronta Gᴱ con ΔGmix allo stesso xB.'],
+ arrhenius:['Cinetica','Energia di attivazione di Arrhenius','Spettrofotometro con termostato','Segui la scomparsa di un colorante in una reazione modello del primo ordine. Ricava k a cinque temperature ed Eₐ dalla pendenza.','Tempo di osservazione',['120 s','180 s'],['Azzeramento con il bianco di matrice e cuvetta da 1 cm.','Imposta A₀ = 0,900. Per ogni temperatura usa una porzione fresca e avvia il cronometro.'],
+ ['T (K)','A₀','A(t)','k (s⁻¹)','ln k'],['1000 K / T','ln(k / s⁻¹)'],'k = ln(A₀/Aₜ)/t · ln k = ln A − Eₐ/(RT)',
+ 'Si assume che solo il reagente assorba e che valga la legge di Beer. Per ciascuna temperatura si misurano due assorbanze. Con 1000/T in ascissa, Eₐ in kJ/mol si ottiene da −R × pendenza.','A quale temperatura una lunga attesa rende più critica la lettura di assorbanza?'],
+ vapore:['Pressione di vapore','Entalpia di vaporizzazione dell’acqua','Cella termostatata e manometro','Misura la pressione di vapore dell’acqua in equilibrio e ricava ΔHᵥₐₚ dalla retta di Clausius–Clapeyron.','Intervallo',['20–50 °C','40–70 °C'],['Verifica lo zero del manometro assoluto.','Introduci acqua pura nella cella virtuale priva di aria. Attendi l’equilibrio a ogni temperatura.'],
+ ['T (°C)','T (K)','p (kPa)','ln(p/kPa)'],['1000 K / T','ln(p / kPa)'],'ln(p / kPa) ≈ costante − ΔHᵥₐₚ / (RT)',
+ 'La pressione è generata da una correlazione di Antoine approssimata per l’acqua. Il calcolo assume vapore ideale e volume del liquido trascurabile. La pendenza fornisce un’entalpia media nell’intervallo selezionato.','Perché il risultato cambia spostando l’intervallo di temperatura?']
+};
+let id,lab,setup,series,rows,points,stage,reading,config,plot;
+function setupLab(){
+ id=location.hash.slice(1);
+ if(!Object.hasOwn(labs,id))id='mahler';
+ lab=labs[id];
+ $('tabs').innerHTML=Object.entries(labs).map(([key,l])=>'<a href="#'+key+'" '+(key===id?'aria-current="page"':'')+'>'+l[0]+'</a>').join('');
+ for(const [key,i] of Object.entries({title:1,instrument:2,aim:3,formula:9,principle:10,question:11}))$(key).textContent=lab[i];
+ $('controls').innerHTML='<label>'+lab[4]+'<select id="config">'+lab[5].map(t=>'<option>'+t+'</option>').join('')+'</select></label>';
+ $('config').onchange=reset;
+ $('choice').innerHTML=id==='eccesso'?'<select id="property" aria-label="Proprietà"><option>Volume in eccesso</option><option>Gibbs in eccesso</option><option>Gibbs di miscelazione</option><option>Volume molare</option></select>':'';
+ if($('property'))$('property').onchange=render;
+ reset();
+}
+function reset(){
+ config=$('config').selectedIndex;
+ setup=lab[6];rows=[];stage=0;
+ series=({mahler:[0,10,20,30,40,50,60,90,120,150,180],cmc:[.25,.5,1,2,3,4,5,6,7,8,9,10,12,16,24,32],ka:[.1,.2,.4,.6,.8,1,2,3,4,5],eccesso:Array.from({length:11},(_,i)=>i/10),arrhenius:[288.15,293.15,298.15,303.15,308.15],vapore:Array.from({length:7},(_,i)=>20+config*20+i*5)})[id];
+ reading={};
+ if(id==='daniell')series=[-1,-.75,-.5,-.25,0,.25,.5,.75,1];
+ if(id==='faraday')series=[60,120,180,240,300,360,420,480,540,600];
+ $('display').textContent='In attesa';
+ $('info').textContent='Serie da acquisire';
+ $('head').innerHTML='<tr>'+lab[7].map(s=>'<th>'+s+'</th>').join('')+'</tr>';
+ render();
+}
+function prepare(){
+ const r=reading;
+ $('display').textContent='Passaggio '+(stage+1)+' completato';
+ if(id==='faraday'&&stage===0){
+  r.tare=12.4567;
+  $('display').textContent=fmt(r.tare,4)+' g';
+  $('info').textContent='Massa iniziale del catodo · '+fmt(r.tare,4)+' g';
+ }
+ if(id==='daniell')$('info').textContent='Zn | Zn²⁺ ‖ Cu²⁺ | Cu · 298,15 K';
+ if(id==='mahler'){
+  if(stage===0)$('display').textContent='1,0000 g';
+  if(stage===1||stage===3)$('display').textContent='25,000 °C';
+  if(stage===2){
+   const rise=26.494/10.25+error(.001);
+   r.C=26.494/rise;
+   $('info').textContent='Standard · ΔT = '+fmt(rise,4)+' K · C = '+fmt(r.C,4)+' kJ/K';
+   $('display').textContent=fmt(r.C,4)+' kJ/K';
+  }
+ }
+ if(id==='cmc'&&stage===1){
+  const water=71.97+error(.08);
+  $('display').textContent=fmt(water,2)+' mN/m';
+  $('info').textContent='Acqua · '+fmt(water,2)+' mN/m · F = '+fmt(water*(config ? .06:.04))+' mN';
+ }
+ if(id==='ka'){
+  if(stage===0){
+   const G=1413/(config ? .502:1.003)+error(.2);
+   r.K=1413/G;
+   $('info').textContent='KCl · 1413 µS/cm · G = '+fmt(G,2)+' µS · K = '+fmt(r.K,5)+' cm⁻¹';
+   $('display').textContent=fmt(r.K,5)+' cm⁻¹';
+  }
+  if(stage===1){
+   r.blank=1.1+error(.05);
+   $('info').textContent+=' · Acqua '+fmt(r.blank,2)+' µS/cm';
+   $('display').textContent=fmt(r.blank,2)+' µS/cm';
+  }
+ }
+ stage++;
+}
+function measure(){
+ const x=series[rows.length],r=reading;
+ let row,display;
+ if(id==='daniell'){
+  const zinc=config?.01*10**x:.01;
+  const copper=config?.01:.01*10**(-x);
+  const E=1.1-R*298.15*Math.log(zinc/copper)/(2*F)+error(.00012);
+  row=[x,E,zinc,copper,-2*F*E/1000];
+  display=fmt(E,4)+' V';
+ }else if(id==='faraday'){
+  const Q=x*(config?.5:.25);
+  const ideal=63546*Q/(2*F);
+  const deposit=Math.round((ideal*(config===2?.90:1)+error(.07))*10)/10;
+  row=[Q,deposit,x,r.tare+deposit/1000,ideal,100*deposit/ideal];
+  display=fmt(row[3],4)+' g';
+ }else if(id==='mahler'){
+  const mass=[.8,1.2,.6][config];
+  const delta=(mass*(config===2?40.22:16.48)+.06)/10.25*(1-Math.exp(-x/18))+(x?error(.0006):0);
+  row=[x,25+delta,delta];display=fmt(row[1],4)+' °C';
+ }else if(id==='cmc'){
+  const perimeter=config ? .06:.04;
+  const force=(37.2+20*Math.max(0,Math.log10(8.2/x))+error(.12))*perimeter;
+  row=[x,x,force,force/perimeter];display=fmt(force,4)+' mN';
+ }else if(id==='ka'){
+  const c=x/1000,k=1.75e-5;
+  const alpha=2/(1+Math.sqrt(1+4*c/k));
+  const G=(x*390.5*alpha+r.blank+error(.018))/r.K;
+  const net=G*r.K-r.blank,L=net/x,a=L/390.5;
+  row=[x,x*10,G,net,L,a,1e5*c*a*a/(1-a)];display=fmt(G,2)+' µS';
+ }else if(id==='eccesso'){
+  const a=1-x,A=[1.05,-.75,0][config],ideal=a*58+x*76;
+  const rho=(a*46+x*60)/(ideal+[ -4,3,0 ][config]*a*x);
+  const pa=8*a*Math.exp(A*x*x),pb=12*x*Math.exp(A*a*a);
+  const ga=a?pa/(8*a):null,gb=x?pb/(12*x):null;
+  const V=(a*46+x*60)/rho;
+  const G=config===2?0:R*298.15*(a*Math.log(ga||1)+x*Math.log(gb||1));
+  row=[x,rho,pa,pb,ga,gb,V,config===2?0:V-ideal,G,G+R*298.15*(a*Math.log(a||1)+x*Math.log(x||1))];
+  display=fmt(rho,5)+' g/mL · '+fmt(pa+pb,2)+' kPa';
+ }else if(id==='arrhenius'){
+  const t=config?180:120;
+  const At=.9*Math.exp(-.006*Math.exp(-52000/R*(1/x-1/298.15))*t)+error(.001);
+  const k=Math.log(.9/At)/t;
+  row=[x,.9,At,k,Math.log(k)];display='A = '+fmt(At,4);
+ }else{
+  const pressure=.133322*10**(8.07131-1730.63/(233.426+x))*(1+error(.001));
+  row=[x,x+273.15,pressure,Math.log(pressure)];
+  display=fmt(pressure)+' kPa';
+ }
+ rows.push(row);
+ $('display').textContent=display;
+}
+function analyze(){
+ const field=[7,8,9,6][$('property')?.selectedIndex||0];
+ const axes=[...lab[8]];
+ if(id==='eccesso')axes[1]=lab[7][field]+(field===7||field===6?' (cm³/mol)':' (J/mol)');
+ points=rows.map(row=>{
+  if(id==='cmc')return [Math.log10(row[0]),row[3]];
+  if(id==='ka')return [row[0]*row[4]/1000,1/row[4]];
+  if(id==='arrhenius')return [1000/row[0],row[4]];
+  if(id==='vapore')return [1000/row[1],row[3]];
+  return [row[0],row[id==='eccesso'?field:1]];
+ });
+ const lines=[];
+ let result='Acquisisci la serie per elaborare i dati.';
+ if(rows.length===series.length){
+  if(id==='daniell'||id==='faraday'){
+   const line=fit(points);
+   lines.push(line);
+   result=id==='daniell'?'<strong>E° = '+fmt(line.b,4)+' V · ΔG° = '+fmt(-2*F*line.b/1000,2)+' kJ/mol</strong><br>Pendenza misurata '+fmt(line.slope*1000,2)+' mV per decade · teorica −29,58 mV per decade.':'<strong>Resa di corrente = '+fmt(line.slope*2*F/63546*100,2)+' %</strong><br>Pendenza misurata '+fmt(line.slope,5)+' mg/C.';
+  }else if(id==='mahler'){
+   const M=config===2?128.17:342.30;
+   const delta=mean(rows.slice(-3).map(r=>r[2]));
+   const U=-(reading.C*delta-.06)*M/[.8,1.2,.6][config];
+   result='<strong>ΔUₘ = '+fmt(U,1)+' kJ/mol · ΔHₘ = '+fmt(U-(config===2?2:0)*R*298.15/1000,1)+' kJ/mol</strong><br>ΔT medio degli ultimi tre punti = '+fmt(delta,4)+' K.';
+  }else if(id==='eccesso'){
+   const mid=rows[5];
+   result='<strong>Miscela equimolare · Vᴱ = '+fmt(mid[7])+' cm³/mol</strong><br>Gᴱ = '+fmt(mid[8],1)+' J/mol · ΔGmix = '+fmt(mid[9],1)+' J/mol';
+  }else if(id==='cmc'){
+   let best=Infinity;
+   for(let i=3;i<=points.length-3;i++){
+    const left=fit(points.slice(0,i)),right=fit(points.slice(i));
+    if(left.residual+right.residual<best){
+     best=left.residual+right.residual;
+     lines.splice(0,2,left,right);
+    }
+   }
+   const [a,b]=lines;
+   const intersection=(b.b-a.b)/(a.slope-b.slope);
+   a.to=intersection;b.from=intersection;
+   result='<strong>CMC = '+fmt(10**intersection,2)+' mmol/L</strong><br>Rami γ = '+fmt(a.slope,2)+' x + '+fmt(a.b,2)+' e γ = '+fmt(b.slope,2)+' x + '+fmt(b.b,2)+'.';
+  }else{
+   const line=fit(points);
+   lines.push(line);
+   if(id==='ka'){
+    const k=line.b**2/line.slope;
+    result='<strong>Kₐ = '+fmt(k*1e5,3)+' × 10⁻⁵ · pKₐ = '+fmt(-Math.log10(k))+'</strong><br>Λ∞ dalla retta = '+fmt(1/line.b,1)+' S cm² mol⁻¹';
+   }else result='<strong>'+(id==='arrhenius'?'Eₐ':'ΔHᵥₐₚ')+' = '+fmt(-R*line.slope,2)+' kJ/mol</strong>';
+   result+='<br>Pendenza '+fmt(line.slope,6)+' · intercetta '+fmt(line.b,6);
+  }
+ }
+ $('results').innerHTML=result;
+ $('plotTitle').textContent=axes[1]+' in funzione di '+axes[0];
+ plotGraph(axes,lines);
+}
+function plotGraph(axes,lines){
+ if(!points.length){$('graph').textContent='Il grafico si aggiorna a ogni misura.';return;}
+ const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
+ const x0=Math.min(...xs),x1=Math.max(...xs);
+ const pad=Math.max((Math.max(...ys)-Math.min(...ys))*.12,1e-6);
+ const y0=Math.min(...ys)-pad,y1=Math.max(...ys)+pad;
+ const X=x=>85+425*(x-x0)/(x1-x0||1);
+ const Y=y=>248-205*(y-y0)/(y1-y0);
+ let svg='<svg viewBox="0 0 540 310" role="img" aria-label="Grafico delle misure"><g font-size="15" fill="#284a57">';
+ for(let i=0;i<5;i++){
+  const y=y0+(y1-y0)*i/4,x=x0+(x1-x0)*i/4;
+  svg+='<path stroke="#d7e4ea" d="M85 '+Y(y)+'H510"/><text x="78" y="'+(Y(y)+5)+'" text-anchor="end">'+fmt(y,id==='ka'?6:2)+'</text>';
+  if(i===0||x1!==x0)svg+='<text x="'+X(x)+'" y="270" text-anchor="middle">'+fmt(x,2)+'</text>';
+ }
+ svg+='<text x="85" y="21">'+axes[1]+'</text><text x="300" y="300" text-anchor="middle">'+axes[0]+'</text></g>';
+ if(!lines.length)svg+='<polyline stroke="#077366" fill="none" stroke-width="2.6" points="'+points.map(([x,y])=>X(x)+','+Y(y)).join(' ')+'"/>';
+ for(const l of lines){
+  const a=l.from??x0,b=l.to??x1;
+  svg+='<path d="M'+X(a)+' '+Y(l.predict(a))+' L'+X(b)+' '+Y(l.predict(b))+'" fill="none" stroke="#cf6229" stroke-width="3"/>';
+ }
+ for(const [x,y] of points)svg+='<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="5" stroke="white" fill="#00596a"><title>'+fmt(x,5)+' · '+fmt(y,6)+'</title></circle>';
+ $('graph').innerHTML=svg+'</svg>';
+}
+function scene(){
+ const n=rows.length;
+ const devices={
+ daniell:cellDrawing(),faraday:cellDrawing(),
+ mahler:'<rect x="81" y="46" width="216" height="144" rx="18" fill="#7092a0"/><rect x="95" y="57" width="188" height="120" rx="12" fill="#65c6ce"/><rect x="139" y="70" width="100" height="100" rx="22" fill="url(#metal)"/><path d="M153 99h70M153 105h70M180 70V27h20v43M110 33v100h20" /><rect x="133" y="61" width="113" height="18" rx="6" fill="#97aebe"/><path d="M261 128V26" stroke="#f4b24f" stroke-width="7"/><circle cx="261" cy="128" r="7" fill="#f3b657"/>',
+ cmc:'<path d="M81 191V21H210"/><rect x="152" y="13" width="110" height="43" rx="9" fill="url(#metal)"/><path d="M207 56v42"/><path d="M124 97v91h166V97" fill="#fff1"/><path d="M127 133H287V185H127Z" fill="#51b9c9"/><rect x="184" y="91" width="46" height="57" fill="url(#metal)"/><path d="M127 133Q179 133 184 125M230 125Q234 133 287 133"/>',
+ ka:'<path d="M88 87v100h154V87M90 123h150v62H90Z" fill="#55bdcb"/><rect x="134" y="43" width="55" height="105" rx="8" fill="#bfdae2"/><path d="M146 126v40M178 126v40" stroke="#394a54" stroke-width="9"/><path d="M161 43Q200 -6 290 63"/><rect x="257" y="61" width="105" height="114" rx="11" fill="url(#metal)"/><rect x="267" y="79" width="85" height="36" fill="#0b394a"/><circle cx="309" cy="143" r="13" fill="#007668"/>',
+ eccesso:'<path d="M76 104V46H315V91"/><rect x="41" y="91" width="129" height="89" rx="11" fill="url(#metal)"/><path d="M74 107v28a30 30 0 0 0 60 0v-28" stroke="#217d88" stroke-width="10"/><path d="M265 70v28Q193 175 269 187H332Q393 160 315 98V70Z" fill="#ffffff15"/><path d="M244 142h104Q365 178 322 181H271Q237 178 244 142Z" fill="#54b7ce"/><circle cx="278" cy="115" r="5"/><circle cx="306" cy="129" r="4"/>',
+ arrhenius:'<rect x="40" y="70" width="330" height="114" rx="15" fill="url(#metal)"/><rect x="65" y="89" width="280" height="74" rx="6" fill="#17394b"/><rect x="173" y="35" width="57" height="128" fill="#fff2"/><rect x="176" y="84" width="51" height="76" fill="#fa9a40" opacity="'+(n?rows.at(-1)[2]+.16:.95)+'"/><circle cx="97" cy="126" r="19" fill="#efb43d"/><path d="M109 126h185" stroke="#ffe597" stroke-width="6"/><rect x="295" y="102" width="21" height="47" fill="#53b8c5"/>',
+ vapore:'<path d="M60 95v98h280V95" fill="#62c2de88"/><path d="M150 80v35Q94 175 166 181h46Q284 175 228 115V80Z" fill="#e1f3fe55"/><path d="M138 148H240Q238 180 206 179H170Q141 179 138 148Z" fill="#69d3da"/><path d="M150 80h78M190 80V43H270"/><circle cx="288" cy="43" r="34" fill="#ebf2ed"/><path d="M288 43l18 -15" stroke="#da6a32" transform="rotate('+(n*17-80)+' 288 43)"/>'
+ };
+ $('scene').innerHTML='<svg viewBox="0 0 400 215" aria-hidden="true"><defs><linearGradient id="metal"><stop stop-color="#7595a5"/><stop offset=".52" stop-color="#e0ebf0"/><stop offset="1" stop-color="#7c96a0"/></linearGradient></defs><g stroke="#c1dfed" fill="none" stroke-width="3" stroke-linejoin="round"><path d="M19 194H381"/>'+devices[id]+'</g></svg>';
+}
+function render(){
+ scene();
+ const done=rows.length===series.length,prep=stage<setup.length;
+ $('bar').max=setup.length+series.length;
+ $('bar').value=stage+rows.length;
+ $('note').textContent=lab[5][config]+' · '+rows.length+' / '+series.length+' misure';
+ const target=series[rows.length];
+ const unit={daniell:'(log₁₀ Q)',faraday:'s',mahler:'s',cmc:'mmol/L',ka:'mmol/L',eccesso:'(xB)',arrhenius:'K',vapore:'°C'}[id];
+ $('step').innerHTML=done?'<b>Serie conclusa</b>Controlla i risultati e salva il quaderno.':prep?'<b>Preparazione '+(stage+1)+' di '+setup.length+'</b>'+setup[stage]:'<b>Prossima misura</b>'+fmt(target,2)+' '+unit;
+ $('next').textContent=done?'Completato':prep?['Esegui il passaggio','Prosegui','Esegui','Prepara campione'][stage]:'Acquisisci misura';
+ $('next').disabled=done;
+ $('all').disabled=prep||done;
+ $('data').innerHTML=rows.map(row=>'<tr>'+row.map((v,i)=>'<td>'+fmt(v,id==='arrhenius'&&i===3?6:id==='eccesso'&&i===1?5:4)+'</td>').join('')+'</tr>').join('');
+ $('scroll').scrollTop=$('scroll').scrollHeight;
+ $('csv').disabled=!rows.length;
+ analyze();
+}
+$('next').onclick=()=>{if(stage<setup.length)prepare();else measure();render()};
+$('all').onclick=()=>{while(rows.length<series.length)measure();render()};
+$('reset').onclick=reset;
+$('csv').onclick=()=>{
+ const table=[[lab[1],lab[5][config]],[$('info').textContent],lab[7],...rows,[$('results').innerText]];
+ const text=table.map(row=>row.map(v=>'"'+(typeof v==='number'?fmt(v,8):String(v??'')).replaceAll('"','""')+'"').join(';')).join('\r\n');
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob(['\ufeff'+text],{type:'text/csv;charset=utf-8'}));
+ a.download=id+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+window.onhashchange=setupLab;
+setupLab();
+</script></body></html>

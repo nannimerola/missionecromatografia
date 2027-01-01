@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Molecole in costruzione · Demo</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef4f1;color:#15352e;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:clamp(14px,4vw,44px)}
+h1{font-size:clamp(2rem,6vw,3.7rem);line-height:1.06;letter-spacing:-.055em;margin:0}
+h2,h3{line-height:1.2;margin:0 0 .6rem}p{margin:.55rem 0}
+header{margin-bottom:20px}
+.card{background:#fff;border:1px solid #c4d7cf;border-radius:18px;padding:clamp(14px,3vw,24px);margin-bottom:14px}
+.grid{display:grid;grid-template-columns:1.18fr 1fr;gap:14px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0}
+button,input,select{font:inherit;color:inherit;background:#fff;border:1px solid #80a399;border-radius:9px;padding:8px 12px}
+button,summary{cursor:pointer}button:disabled{opacity:.55;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #008471;outline-offset:3px}
+.primary{background:#006451;color:#fff;border-color:#006451;font-weight:700}
+label{display:block;margin-top:10px;font-weight:650}
+#formula,#shape{width:100%}
+small,.muted{color:#42635b}
+.meter{height:6px;width:100%;accent-color:#006451;margin-bottom:12px}
+.stage{position:relative;isolation:isolate;height:238px;background:#e5f1eb radial-gradient(#a8cbbf 1px,transparent 1px) 0 0/16px 16px;border-radius:12px;overflow:hidden}
+.atom{position:absolute;display:grid;justify-items:center;gap:2px;top:50%;left:50%;transform:translate(-50%,-50%);width:56px;min-height:56px;padding:5px;border:2px solid #367658;border-radius:14px;background:#ddf3e7;font-weight:800}
+.atom[aria-pressed=true],.atom.guide{outline:3px solid #00755e;outline-offset:4px}
+.atom:disabled{opacity:1}
+.sockets{display:flex;gap:3px;align-items:center}
+.socket{display:inline-block;width:9px;height:9px;border-radius:2px;border:1.5px solid #235541;background:white}
+.socket.used{background:#235541}
+.bond,.cloud{position:absolute;transform-origin:left center;pointer-events:none;z-index:-1}
+.bond{height:4px;background:#27453e;border-radius:4px}
+.cloud{height:48px;border-radius:50%;background:linear-gradient(90deg,#b5baf4,#7350b9);animation:reveal .55s ease-out}
+.metal{background:#e3efff}.metalloid{background:#ffedca}.nonmetal{background:#ddf3e7}
+@keyframes reveal{from{opacity:.15;filter:blur(5px)}to{opacity:1;filter:blur(0)}}
+@media(prefers-reduced-motion:reduce){.cloud{animation:none}}
+.empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:12px}
+.diagram{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}
+.diagram span{background:#e0f1e9;border:1px solid #a0c1b2;border-radius:12px;padding:10px 14px;font-size:clamp(1rem,3vw,1.35rem);font-weight:700}
+.feedback{background:#edf5f0;border-radius:10px;padding:10px 12px;min-height:44px}
+.feedback.error{background:#ffefd2}.feedback.success{background:#d9f1e3}
+.lewis{display:grid;grid-template-columns:1fr minmax(44px,1fr) 1fr;align-items:center;max-width:270px;margin:12px auto;padding:8px;background:#eff6f1;border-radius:12px;text-align:center;color:#172b24}
+.lewis-atom{display:grid;grid-template-columns:1fr 32px 1fr;grid-template-rows:18px 30px 18px;align-items:center}
+.lewis-atom b{font-size:1.5rem}
+.lewis-dots{font-weight:750;white-space:nowrap}
+.lewis-center{font-size:1.3rem;line-height:1}
+.lewis.awake{animation:reveal .4s ease-out}
+@media(prefers-reduced-motion:reduce){.lewis.awake{animation:none}}
+legend{font-weight:650}fieldset{border:1px solid #c4d7cf;border-radius:10px;margin:10px 0;padding:8px 12px}fieldset label{margin:3px 0;font-weight:500}
+.team{font-weight:500}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;border-bottom:1px solid #c4d7cf;padding:5px}
+mark{background:#fff;border-radius:6px;padding:3px 6px;color:#15352e}
+[hidden]{display:none!important}
+@media(max-width:730px){.grid{grid-template-columns:1fr;gap:0}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Molecole in costruzione</h1>
+<p>Demo per il biennio · Legami, formule e polarità</p>
+</header>
+<section class="card" id="setup">
+<h2>Come giocate?</h2>
+<div class="row">
+<button type="button" class="primary" data-mode="solo">Da solo</button>
+<button type="button" data-mode="pair">In coppia</button>
+<button type="button" data-mode="team">A squadre alla LIM</button>
+</div>
+<label><input type="checkbox" id="oxygenOnly"> Prova solo O₂ e il doppio legame</label>
+<p class="muted">Una partita dura circa 10–15 minuti e usa un solo dispositivo. Alla LIM le squadre annotano la previsione prima della verifica comune.</p>
+</section>
+<section class="card" id="lesson" hidden aria-labelledby="lessonTitle">
+<h2 id="lessonTitle" tabindex="-1"></h2>
+<div class="diagram" id="diagram"></div>
+<p id="lessonText"></p>
+<button class="primary" id="begin" type="button">Inizia le sfide</button>
+</section>
+<section id="game" hidden aria-label="Sfide">
+<p id="progress"></p>
+<progress id="meter" class="meter" max="6" value="0" aria-label="Sfide completate"></progress>
+<p id="role"></p>
+<div class="grid">
+<section class="card" aria-labelledby="boardTitle">
+<h2 id="boardTitle">Banco dei legami</h2>
+<div class="row" id="palette" aria-label="Atomi disponibili"></div>
+<div id="bondControls">
+<label for="order">Ordine del legame</label>
+<select id="order"><option value="1">Singolo · una coppia</option><option value="2">Doppio · due coppie</option></select>
+</div>
+<p id="boardHelp"></p>
+<div id="stage" class="stage" role="group" aria-label="Modello molecolare"></div>
+<div class="row" id="edit">
+<button id="undo" type="button">Annulla</button>
+<button id="clear" type="button">Svuota</button>
+</div>
+<details id="reference">
+<summary>Consulta le tessere degli elementi</summary>
+<table><thead><tr><th scope="col">Elemento</th><th scope="col">Categoria</th><th scope="col">Elettronegatività (Pauling)</th></tr></thead><tbody id="elementRows"></tbody></table>
+</details>
+</section>
+<section class="card" aria-labelledby="title">
+<h2 id="title" tabindex="-1"></h2>
+<p id="prompt"></p>
+<form id="form">
+<div id="written">
+<label for="formula">Formula molecolare</label>
+<input id="formula" autocomplete="off" spellcheck="false" maxlength="12" aria-describedby="formulaHelp">
+<small id="formulaHelp">Puoi scrivere i pedici come numeri normali.</small>
+<div id="shapeField">
+<label for="shape">Geometria</label>
+<select id="shape"><option value="">Scegli la forma</option><option>Lineare</option><option>Angolare</option></select>
+</div>
+</div>
+<fieldset id="polarity" hidden>
+<legend>Dove è maggiore la densità elettronica di legame?</legend>
+<label><input type="radio" name="side" value="H"> Verso H</label>
+<label><input type="radio" name="side" value="center"> È distribuita simmetricamente</label>
+<label><input type="radio" name="side" value="Cl"> Verso Cl</label>
+</fieldset>
+<label id="teamBox" class="team" hidden><input type="checkbox" id="ready"> Tutte le squadre hanno annotato la previsione</label>
+<div class="row">
+<button id="verify" class="primary">Verifica</button>
+<button type="button" id="hint">Indizio</button>
+<button type="button" class="primary" id="next" hidden>Continua</button>
+</div>
+</form>
+<p class="feedback" id="feedback" role="status"></p>
+<section id="lewisPanel" hidden aria-labelledby="lewisTitle">
+<h3 id="lewisTitle" tabindex="-1">Da quattro puntini a due linee</h3>
+<div class="lewis" id="lewisPicture" role="img"></div>
+<p id="lewisCaption" aria-live="polite"></p>
+<div class="row">
+<button type="button" id="lewisBack">Indietro</button>
+<button type="button" id="lewisForward">Passo successivo</button>
+</div>
+<form id="lewisQuiz" hidden>
+<label for="neighbors">Per ciascun O, quanti atomi vicini?</label>
+<select id="neighbors" required><option value="">Scegli</option><option>1</option><option>2</option><option>4</option></select>
+<label for="pairs">Quante coppie condivise con quel vicino?</label>
+<select id="pairs" required><option value="">Scegli</option><option>1</option><option>2</option><option>4</option></select>
+<p><button class="primary" id="lewisCheck">Verifica la risposta</button></p>
+</form>
+</section>
+<button type="button" class="primary" id="oxygenFinish" hidden>Continua</button>
+</section>
+</div>
+</section>
+<section class="card" id="end" hidden>
+<h2 id="endTitle" tabindex="-1">Demo completata</h2>
+<p id="summary"></p>
+<button class="primary" type="button" id="restart">Gioca di nuovo</button>
+</section>
+</main>
+<script>
+'use strict';
+const elements = {
+  H:['Idrogeno','Non metallo','2,20'],
+  O:['Ossigeno','Non metallo','3,44'],
+  Cl:['Cloro','Non metallo · alogeno','3,16'],
+  Na:['Sodio','Metallo','0,93'],
+  Si:['Silicio','Metalloide','1,90']
+};
+const rounds = [
+  {level:1,title:'Idrogeno molecolare',prompt:'Unisci due atomi di idrogeno e scrivi la formula.',atoms:['H','H'],palette:['H','Cl'],formula:'H2',guided:true,hint:'Aggiungi due H, poi selezionali uno dopo l’altro. Il pedice conta gli atomi.',answer:'H₂ contiene due atomi H. Il trattino in H–H rappresenta un legame singolo.'},
+  {level:1,title:'Cloro molecolare',prompt:'Costruisci la molecola di cloro e scrivi la formula.',atoms:['Cl','Cl'],palette:['H','Cl'],formula:'Cl2',hint:'Il simbolo del cloro è Cl. Conta quanti atomi Cl ci sono nella molecola.',answer:'Cl₂ contiene due atomi Cl. Ciascuno occupa il suo unico aggancio.'},
+  {level:1,title:'Cloruro di idrogeno',prompt:'Costruisci il cloruro di idrogeno: un H e un Cl.',atoms:['H','Cl'],palette:['H','Cl'],formula:'HCl',answer:'In HCl c’è un atomo per elemento. I pedici 1 si sottintendono.'},
+  {level:2,title:'Acqua',prompt:'Costruisci una molecola d’acqua. Scegli l’atomo centrale, scrivi la formula e prevedi la geometria.',atoms:['H','O','H'],palette:['H','Cl','O'],formula:'H2O',shape:'Angolare',hint:'Ogni H può formare un legame. Quale atomo può collegarsi a entrambi? Le due coppie solitarie dell’ossigeno aiutano a spiegare la forma.',answer:'H₂O ha due legami O–H. Le coppie solitarie sull’ossigeno contribuiscono alla forma angolare. L’angolo H–O–H è circa 104,5°.'},
+  {level:2,title:'Ossigeno molecolare',prompt:'Costruisci la molecola di ossigeno usando tutti gli agganci. Scrivi la formula e scegli la geometria.',atoms:['O','O'],palette:['H','Cl','O'],formula:'O2',shape:'Lineare',lewis:true,answer:'In O₂ entrambi gli agganci di ciascun O sono occupati nello stesso legame doppio. Due atomi definiscono una linea.'},
+  {level:3,title:'Da che parte in H–Cl?',prompt:'Prevedi la distribuzione della densità elettronica di legame. Puoi consultare le elettronegatività nelle tessere.',polarity:true,answer:'Cl è più elettronegativo di H. La densità elettronica è maggiore verso Cl, quindi H è δ⁺ e Cl è δ⁻.'}
+];
+const lessons = {
+  1:['Un aggancio per atomo',['H ○','○ H','H–H → H₂'],'Un aggancio riempito indica una coppia di legame condivisa. Il pedice in H₂ conta gli atomi di idrogeno.'],
+  2:['Due agganci per l’ossigeno',['O ○ ○','H–O–H','O=O'],'Due agganci possono servire per legare due atomi diversi, oppure per formare un doppio legame con lo stesso atomo. Sul banco scegli l’ordine prima di collegare.'],
+  3:['Elettronegatività e polarità',['Cl–Cl · distribuzione simmetrica','Oδ⁻–Hδ⁺ · legame polare'],'L’elettronegatività indica quanto un atomo attrae gli elettroni di legame. Nei due Cl è uguale. Nel legame O–H, O li attrae di più. Prova ad applicare il ragionamento a H–Cl.']
+};
+const el = id => document.getElementById(id);
+const stage = el('stage');
+let mode, index, atoms, bonds, selected, history, solved, review;
+let oxygenOnly, lewisStep, lewisDone;
+const capacity = symbol => symbol === 'O' ? 2 : 1;
+const current = () => rounds[index];
+const used = i => bonds.reduce((sum,bond) => sum + (bond.pair.includes(i) ? bond.order : 0),0);
+const bondBetween = (a,b) => bonds.find(bond => bond.pair.includes(a) && bond.pair.includes(b));
+
+for (const [symbol,data] of Object.entries(elements)) {
+  const row = document.createElement('tr');
+  for (const value of [symbol + ' · ' + data[0],data[1],data[2]]) {
+    const cell = document.createElement('td');
+    cell.textContent = value;
+    row.append(cell);
+  }
+  row.className = {Na:'metal',Si:'metalloid'}[symbol] ?? 'nonmetal';
+  el('elementRows').append(row);
+}
+function say(text,state = '') {
+  el('feedback').className = 'feedback ' + state;
+  el('feedback').textContent = text;
+}
+function fail(text) {
+  review.add(current().title);
+  say(text,'error');
+}
+function saveMove() {
+  history.push({atoms:[...atoms],bonds:[...bonds]});
+}
+function drawBand(from,to,height,offset,className) {
+  const dx = to[0]-from[0], dy = to[1]-from[1];
+  const angle = Math.atan2(dy,dx);
+  const band = document.createElement('span');
+  band.className = className;
+  band.style.left = from[0] - offset*Math.sin(angle) + 'px';
+  band.style.top = from[1] - height/2 + offset*Math.cos(angle) + 'px';
+  band.style.width = Math.hypot(dx,dy) + 'px';
+  band.style.transform = 'rotate(' + angle + 'rad)';
+  stage.append(band);
+}
+function render() {
+  const lastFocus = document.activeElement?.dataset.atom;
+  stage.replaceChildren();
+  const round = current();
+  const center = stage.clientWidth/2;
+  const step = Math.min(80,(stage.clientWidth-64)/2);
+  const positions = atoms.map((atom,i) => [center+step*(i-(atoms.length-1)/2), atoms.length === 3 && i === 1 ? 74 : 119]);
+  if (solved && round.shape === 'Angolare') {
+    const hydrogen = atoms.map((symbol,i) => symbol === 'H' ? i : -1).filter(i => i >= 0);
+    positions[atoms.indexOf('O')] = [center,155];
+    hydrogen.forEach((i,side) => {positions[i] = [center+(side ? step : -step),155-step/Math.tan(52.25*Math.PI/180)];});
+  }
+  if (round.polarity && solved) drawBand(...positions,48,0,'cloud');
+  for (const {pair:[a,b],order} of bonds) {
+    const offsets = order === 2 ? [-5,5] : [0];
+    for (const offset of offsets) drawBand(positions[a],positions[b],4,offset,'bond');
+  }
+  atoms.forEach((symbol,i) => {
+    const atom = document.createElement('button');
+    atom.type = 'button';
+    atom.className = 'atom';
+    if (round.guided && atoms.join() === 'H,H' && !bonds.length && selected !== i) atom.classList.add('guide');
+    atom.dataset.atom = i;
+    atom.style.left = positions[i][0] + 'px';
+    atom.style.top = positions[i][1] + 'px';
+    atom.textContent = round.polarity && solved ? symbol + (i === 0 ? ' δ⁺' : ' δ⁻') : symbol;
+    atom.setAttribute('aria-label',elements[symbol][0] + ' ' + (i+1) + ', agganci occupati ' + used(i) + ' su ' + capacity(symbol));
+    atom.setAttribute('aria-pressed',selected === i);
+    const sockets = document.createElement('span');
+    sockets.className = 'sockets';
+    sockets.setAttribute('aria-hidden','true');
+    for (let count=0;count<capacity(symbol);count++) {
+      const socket = document.createElement('span');
+      socket.className = count<used(i) ? 'socket used' : 'socket';
+      sockets.append(socket);
+    }
+    atom.append(sockets);
+    atom.disabled = solved || Boolean(round.polarity);
+    atom.onclick = () => connect(i);
+    stage.append(atom);
+  });
+  if (!atoms.length) {
+    const message = document.createElement('span');
+    message.className = 'empty';
+    message.textContent = 'Aggiungi gli atomi al banco';
+    stage.append(message);
+  }
+  if (solved && round.shape === 'Angolare') {
+    const angle = document.createElement('mark');
+    angle.style.cssText = 'position:absolute;bottom:10px;right:10px';
+    angle.textContent = 'H–O–H ≈ 104,5°';
+    stage.append(angle);
+  }
+  for (const button of el('palette').children) button.disabled = solved || atoms.length === 3;
+  el('undo').disabled = solved || !history.length;
+  el('clear').disabled = solved || !atoms.length;
+  if (lastFocus !== undefined) stage.querySelector('[data-atom="' + lastFocus + '"]:not(:disabled)')?.focus();
+}
+function connect(i) {
+  if (selected === null || selected === i) {
+    selected = selected === i ? null : i;
+    say(selected === null ? 'Selezione annullata.' : 'Seleziona il secondo atomo.');
+    render();
+    return;
+  }
+  const a = selected;
+  const previous = bondBetween(a,i);
+  const order = Number(el('order').value);
+  selected = null;
+  if (previous?.order === order) {
+    saveMove();
+    bonds = bonds.filter(bond => bond !== previous);
+    say('Legame tolto.');
+  } else if ([a,i].some(atom => used(atom) - (previous?.order ?? 0) + order > capacity(atoms[atom]))) {
+    fail('Gli agganci liberi non bastano per questo legame. Controlla gli atomi o l’ordine scelto.');
+  } else {
+    saveMove();
+    bonds = [...bonds.filter(bond => bond !== previous),{pair:[a,i],order}];
+    say(order === 1 ? 'Legame singolo aggiunto.' : 'Legame doppio aggiunto.');
+  }
+  render();
+}
+function showLesson() {
+  const [title,examples,description] = lessons[current().level];
+  el('game').hidden = true;
+  el('lesson').hidden = false;
+  el('lessonTitle').textContent = title;
+  el('diagram').replaceChildren(...examples.map(text => {
+    const item = document.createElement('span');
+    item.textContent = text;
+    return item;
+  }));
+  el('lessonText').textContent = description;
+  el('lessonTitle').focus();
+}
+function showRound() {
+  const round = current();
+  const polar = Boolean(round.polarity);
+  atoms = polar ? ['H','Cl'] : [];
+  bonds = polar ? [{pair:[0,1],order:1}] : [];
+  history = [];
+  selected = null;
+  solved = false;
+  el('form').reset();
+  el('lewisQuiz').reset();
+  el('lewisPanel').hidden = true;
+  el('oxygenFinish').hidden = true;
+  lewisDone = false;
+  for (const id of ['neighbors','pairs','lewisCheck']) el(id).disabled = false;
+  el('order').value = '1';
+  el('lesson').hidden = true;
+  el('game').hidden = false;
+  el('meter').max = oxygenOnly ? 1 : rounds.length;
+  el('progress').textContent = oxygenOnly ? 'Livello 2 · Il doppio legame' : (polar ? 'Sfida bonus · Polarità' : 'Livello ' + round.level) + ' · Sfida ' + (index+1) + ' di ' + rounds.length;
+  el('meter').value = oxygenOnly ? 0 : index;
+  el('title').textContent = round.title;
+  el('prompt').textContent = round.prompt;
+  el('role').textContent = {
+    solo:'Costruisci o fai la tua previsione, poi verifica.',
+    pair:polar ? 'Uno indica la previsione, il compagno la motiva. Poi verificate insieme.' : 'Studente ' + (index%2+1) + ' al banco. Studente ' + (2-index%2) + ' propone e motiva la risposta.',
+    team:'Fate discutere le squadre, raccogliete le previsioni e poi verificate insieme.'
+  }[mode];
+  el('palette').hidden = polar;
+  el('bondControls').hidden = round.level !== 2;
+  el('edit').hidden = polar;
+  el('written').hidden = polar;
+  el('shapeField').hidden = !round.shape;
+  el('polarity').hidden = !polar;
+  el('polarity').disabled = false;
+  el('teamBox').hidden = mode !== 'team';
+  el('ready').disabled = false;
+  el('reference').open = false;
+  el('verify').hidden = false;
+  el('verify').disabled = mode === 'team';
+  el('next').hidden = true;
+  el('hint').hidden = !round.hint;
+  for (const id of ['formula','shape','order']) el(id).disabled = false;
+  el('boardHelp').textContent = polar ? 'La densità elettronica verrà evidenziata dopo la risposta.' :
+    'Quadratino vuoto = aggancio libero. Seleziona due atomi per collegarli. Ripeti la stessa scelta per togliere il legame.';
+  el('palette').replaceChildren(...(round.palette ?? []).map(symbol => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'nonmetal';
+    button.textContent = '+ ' + symbol + ' · ' + elements[symbol][0];
+    button.onclick = () => {
+      saveMove();
+      atoms.push(symbol);
+      selected = null;
+      say(round.guided && atoms.join() === 'H,H' ? 'Tocca le due tessere evidenziate per collegarle.' : 'Atomo aggiunto.');
+      render();
+      if (button.disabled) stage.querySelector('.atom')?.focus();
+    };
+    return button;
+  }));
+  say(round.guided ? 'Aggiungi due tessere H.' : 'Quando sei pronto, verifica la risposta.');
+  render();
+  el('title').focus();
+}
+document.querySelectorAll('[data-mode]').forEach(button => {
+  button.onclick = () => {
+    mode = button.dataset.mode;
+    oxygenOnly = el('oxygenOnly').checked;
+    index = oxygenOnly ? rounds.findIndex(round => round.lewis) : 0;
+    review = new Set();
+    el('setup').hidden = true;
+    if (oxygenOnly) showRound();
+    else showLesson();
+  };
+});
+el('begin').onclick = showRound;
+el('ready').onchange = () => {el('verify').disabled = !el('ready').checked;};
+el('hint').onclick = () => say(current().hint);
+el('undo').onclick = () => {
+  ({atoms,bonds} = history.pop());
+  selected = null;
+  say('Ultima azione annullata.');
+  render();
+  if (el('undo').disabled) el('palette').firstElementChild?.focus();
+};
+el('clear').onclick = () => {
+  saveMove();
+  atoms = [];
+  bonds = [];
+  selected = null;
+  say('Banco svuotato.');
+  render();
+  el('palette').firstElementChild?.focus();
+};
+el('form').onsubmit = event => {
+  event.preventDefault();
+  if (solved || (mode === 'team' && !el('ready').checked)) return;
+  const round = current();
+  if (round.polarity) {
+    const choice = document.querySelector('input[name="side"]:checked')?.value;
+    if (!choice) {say('Seleziona una previsione prima di verificare.');return;}
+    if (choice !== 'Cl') {fail('Confronta le elettronegatività nelle tessere e riprova.');return;}
+  } else {
+    const formula = el('formula').value.trim().replace(/[₀-₉]/g,digit => '₀₁₂₃₄₅₆₇₈₉'.indexOf(digit));
+    if ([...atoms].sort().join() !== [...round.atoms].sort().join()) {fail('Controlla il tipo e il numero di atomi sul banco.');return;}
+    if (atoms.some((atom,i) => used(i) !== capacity(atom))) {fail('Gli atomi sono giusti. Controlla come sono occupati gli agganci.');return;}
+    if (formula !== round.formula) {fail('Il modello è giusto. Rivedi simboli, ordine e pedici della formula.');el('formula').focus();return;}
+    if (round.shape && el('shape').value !== round.shape) {fail('Modello e formula corretti. Rivedi la geometria.');el('shape').focus();return;}
+  }
+  solved = true;
+  selected = null;
+  if (!round.lewis) el('meter').value = index+1;
+  say(round.lewis ? 'Costruzione corretta. Ora osserva il doppio legame nel modello di Lewis.' : round.answer,'success');
+  for (const id of ['formula','shape','order','polarity','ready']) el(id).disabled = true;
+  el('verify').hidden = true;
+  el('hint').hidden = true;
+  el('next').textContent = index === rounds.length-1 ? 'Vedi riepilogo' : 'Continua';
+  el('next').hidden = Boolean(round.lewis);
+  render();
+  if (round.lewis) {
+    lewisStep = 0;
+    el('lewisPanel').hidden = false;
+    drawLewis();
+    el('lewisTitle').focus();
+  } else {
+    el('next').focus();
+  }
+};
+function drawLewis() {
+  const picture = el('lewisPicture');
+  const atom = (left,middle,right) => '<div class="lewis-atom"><span></span><span class="lewis-dots">' + middle +
+    '</span><span></span><span class="lewis-dots">' + left + '</span><b>O</b><span class="lewis-dots">' +
+    right + '</span><span></span><span class="lewis-dots">••</span></div>';
+  const separate = lewisStep === 0;
+  const center = ['', '••<br>••', '='][lewisStep];
+  picture.innerHTML = (separate ? atom('••','•','•') : atom('','••','')) +
+    '<span class="lewis-center">' + center + '</span>' +
+    (separate ? atom('•','•','••') : atom('','••',''));
+  const caption = [
+    'Due atomi separati. Ogni O ha sei elettroni di valenza, rappresentati da due doppietti e due puntini singoli.',
+    'Le due coppie al centro sono condivise. In questo schema ogni O contribuisce con due elettroni in tutto.',
+    'Ogni linea rappresenta una coppia condivisa. Intorno a ciascun O restano due doppietti solitari.'
+  ][lewisStep];
+  picture.setAttribute('aria-label',caption);
+  picture.classList.remove('awake');
+  void picture.offsetWidth;
+  picture.classList.add('awake');
+  el('lewisCaption').textContent = 'Passo ' + (lewisStep+1) + ' di 3 · ' + caption;
+  el('lewisBack').disabled = separate;
+  el('lewisForward').disabled = lewisStep === 2;
+  el('lewisQuiz').hidden = lewisStep !== 2;
+}
+el('lewisBack').onclick = () => {
+  lewisStep--;
+  drawLewis();
+  if (!lewisStep) el('lewisForward').focus();
+};
+el('lewisForward').onclick = () => {
+  lewisStep++;
+  drawLewis();
+  if (lewisStep === 2) el(lewisDone ? 'lewisBack' : 'neighbors').focus();
+};
+el('lewisQuiz').onsubmit = event => {
+  event.preventDefault();
+  if (lewisDone || lewisStep !== 2) return;
+  if (el('neighbors').value !== '1' || el('pairs').value !== '2') {
+    fail(el('neighbors').value !== '1' ?
+      'Conta gli altri simboli O vicini a un singolo atomo.' :
+      'Conta le linee tra i due O. Ogni linea indica una coppia.');
+    el('lewisCaption').textContent = el('feedback').textContent;
+    return;
+  }
+  lewisDone = true;
+  el('meter').value = oxygenOnly ? 1 : index+1;
+  say('Esatto. Per ciascun O c’è un vicino e ci sono due coppie condivise.','success');
+  el('lewisCaption').textContent = el('feedback').textContent;
+  for (const id of ['neighbors','pairs','lewisCheck']) el(id).disabled = true;
+  el('oxygenFinish').textContent = oxygenOnly ? 'Vedi riepilogo' : 'Continua alla polarità';
+  el('oxygenFinish').hidden = false;
+  el('oxygenFinish').focus();
+};
+el('oxygenFinish').onclick = () => el('next').onclick();
+el('next').onclick = () => {
+  const previousLevel = current().level;
+  index++;
+  if (oxygenOnly || index === rounds.length) {
+    el('game').hidden = true;
+    el('end').hidden = false;
+    el('summary').textContent = (oxygenOnly ? 'Hai completato la sfida su O₂. ' : 'Hai completato 6 sfide. ') + (review.size ? 'Da rivedere: ' + [...review].join(', ') + '.' : 'Tutte le sfide sono riuscite senza errori.');
+    el('endTitle').focus();
+  } else if (current().level !== previousLevel) showLesson();
+  else showRound();
+};
+el('restart').onclick = () => {
+  el('end').hidden = true;
+  el('setup').hidden = false;
+  el('setup').querySelector('button').focus();
+};
+window.addEventListener('resize',() => {if (!el('game').hidden) render();});
+</script>
+</body>
+</html>

@@ -1,0 +1,2141 @@
+<!doctype html>
+<html lang="it">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Banco degli atomi</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f1e9;color:#172e3a;font:1rem/1.5 system-ui}main{max-width:760px;margin:auto;padding:24px}h1,h2,p{margin:.35em 0}h1{font-size:clamp(2rem,6vw,3rem)}nav,.controls{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}button{font:inherit;color:inherit;background:white;border:1px solid #576b6c;border-radius:8px;padding:8px 14px;cursor:pointer}button[aria-pressed=true]{background:#172e3a;color:white}button:focus-visible{outline:3px solid #b25a13;outline-offset:3px}section{padding:clamp(12px,4vw,24px);background:#fffdf7;border:1px solid #d7d8ca;border-radius:18px}.board{position:relative;background:#e9eee8;border-radius:12px;overflow:hidden}.board svg{display:block;width:100%}.hit{position:absolute;transform:translate(-50%,-50%);width:9%;height:12%;padding:0;border:0;background:transparent;border-radius:50%}.hit[aria-pressed=true]{background:transparent;outline:3px solid #a34b10}.hit:hover{box-shadow:inset 0 0 0 2px #a34b10}.status{min-height:3em}.key{font-size:.9rem}#lattice{display:grid;grid-template-columns:repeat(4,1fr);gap:.3rem;width:min(100%,240px);text-align:center}#lattice span{padding:.32em;background:#dceaf2;border-radius:50%}#lattice .anion{background:#cfe5cd}[hidden]{display:none!important}
+
+#mesomeria{margin-top:1.2rem;padding-top:1rem;border-top:1px solid #cbd4cc}
+.forms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin:.8rem 0}
+.forms figure{margin:0;background:#eef2ed;border:2px solid transparent;border-radius:12px;padding:.4rem}
+.forms figure[data-active=true]{border-color:#526864}
+.forms figcaption{text-align:center;font-weight:650}
+.forms svg{display:block;width:100%;height:auto}
+.positive,.negative{display:inline-block;padding:0 .35em;border-radius:5px;color:white;font-weight:750}
+.positive{background:#a23232}.negative{background:#22569d}
+#mesomeria details{margin-top:1rem}#mesomeria summary{cursor:pointer;font-weight:700}
+@media(max-width:480px){.forms{grid-template-columns:1fr}}
+#shapePanel{margin-top:1rem;background:#f4f7f4}
+#shapeDrawing{display:block;width:100%;max-width:520px;margin:auto}
+.shape-options{display:flex;gap:1rem;flex-wrap:wrap;margin:.65rem 0}
+#shapeAngle{font-weight:700}select{font:inherit;max-width:100%}
+#shapeRotation{border:1px solid #b7c6bf;border-radius:10px;margin:.7rem 0;padding:.45rem .7rem}
+#shapeRotation label{display:inline-flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin:.25rem .65rem .25rem 0}
+#shapeRotation input{width:7rem;accent-color:#22569d}
+#electronLesson{margin-top:1rem}#electronLesson summary{cursor:pointer;font-weight:700}
+#electronLesson table{border-collapse:collapse;width:100%;margin:.65rem 0;font-size:.94rem}
+#electronLesson th,#electronLesson td{text-align:left;padding:.4rem;border-bottom:1px solid #d7d8ca}
+#electronLesson .table-wrap{overflow-x:auto}
+#donorScene{background:#eef2ed;border-radius:10px;padding:.7rem;margin:.65rem 0}
+#donorFormula{font-size:clamp(1rem,4vw,1.45rem);font-weight:750}
+.donor-pair{color:#9a410b;background:#ffebd2;border-radius:4px;padding:0 .15em}
+#levelPicker{width:min(100%,440px);padding:.45em;border:1px solid #73827d;border-radius:.5rem;background:#fffdf7;color:inherit}
+#ionicPreview{margin:.9rem 0;background:#f3f6f1}
+#ionicPreview h3{margin:0}
+.ion-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;margin:.55rem 0}
+.ion-pair figure{margin:0;text-align:center;border:1px solid #c6d1cc;border-radius:.65rem;background:#fffdf7}
+.ion-pair svg{display:block;width:100%;height:6rem}
+.ion-pair figcaption{padding:0 .25rem .45rem;font-weight:650}
+#ionBoardLabel{font-weight:650}
+#saltAssembly{border:1px solid #bdc9bb;border-radius:12px;padding:.85rem;margin-top:1rem;background:#f3f6f1}
+#saltContents{min-height:5rem;background:#e9eee8;border-radius:10px;padding:.6rem;margin:.7rem 0}
+#saltContents p{margin:.15rem 0}
+#saltModel{margin-top:.6rem}
+.ion-tiles{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0;margin:.45rem 0}
+.ion-tiles li{width:clamp(3.15rem,17%,6.5rem);display:grid;align-content:start;text-align:center;border:1px solid #b8c8d1;border-radius:.55rem;background:#f4f8fd;font-weight:700}
+.ion-tiles .negative{background:#fff8f0;border-color:#d9c3af}
+.ion-tiles svg{display:block;width:100%;height:4.35rem}
+.ion-tiles .ion-caption{font-size:.88rem;padding:0 .1rem .2rem}
+@media(max-width:520px){.ion-tiles svg{height:3rem}.ion-tiles .ion-caption{font-size:.76rem}#saltContents{padding:.35rem}}
+
+#saltButtons{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin:.65rem 0}
+#saltBalance{font-weight:700}
+#difficulty{max-width:100%}
+#formulaInput{font:inherit;width:9rem;max-width:100%;padding:.32rem;border:1px solid #73827d;border-radius:.4rem}
+#atomTray button{min-width:3rem;font-weight:700}
+#atomTray button:disabled{opacity:.45}
+#placementControls{margin:.65rem 0}
+#delocalizedDrawing{display:block;width:100%;max-height:270px;background:#f1f5f3;border-radius:.55rem}
+#modelLimits,#crystal{margin-top:.75rem}
+#saltElectrons{margin-top:.7rem}
+.electron-salt-figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:.6rem;margin:.6rem 0}
+.electron-salt-figures figure{margin:0;padding:.5rem;border:1px solid #c6d1cc;background:#fffdf7;border-radius:.65rem}
+.electron-salt-figures svg{width:100%;height:8rem;display:block}
+.electron-salt-figures figcaption{text-align:center}
+.electron-salt-figures small{display:block}
+#saltTransfer{margin-top:.75rem;border-top:1px solid #c6d1cc;padding-top:.45rem}
+.transfer-side{min-width:0}
+.transfer-side h4{margin:.3rem 0}
+.transfer-ion{margin:.4rem 0;border-radius:.55rem;background:#fffdf7;padding:.35rem .6rem}
+.transfer-ion svg{height:4.5rem}
+.transfer-ion button{margin:.2rem .15rem .2rem 0;padding:.3rem .6rem}
+.transfer-ion output{display:block;font-size:.9rem}
+#ionicScene,#ionicFormula{margin:.75rem 0;background:#f5f7f3}
+#ionicScene h3,#ionicFormula h3{margin:.2rem 0}
+#ionicSceneDrawing,#ionicFormulaDrawing{display:block;width:100%;max-height:365px;background:#e9eee8;border-radius:.65rem;margin:.5rem 0}
+</style>
+<main>
+<h1>Banco degli atomi</h1>
+<nav aria-label="Scegli un esempio">
+<label>Difficoltà <select id="difficulty">
+<option value="easy">1 · Collega gli atomi</option>
+<option value="medium">2 · Disponi sulle sagome e collega</option>
+<option value="hard">3 · Scrivi la formula, disponi e collega</option>
+</select></label><label>Sostanza o ione <select id="levelPicker"></select></label></nav>
+<section>
+<h2 id="title"></h2>
+<p id="chemicalName"></p>
+<p id="instructions"></p>
+<div id="formulaForm" class="controls" hidden>
+<label>Formula <input id="formulaInput" autocomplete="off" spellcheck="false" maxlength="32" aria-describedby="formulaFeedback"></label>
+<button id="verifyFormula" type="button">Verifica formula</button>
+<p id="formulaFeedback" role="status"></p>
+</div>
+<div id="placementControls" hidden>
+<div id="atomTray" class="controls" aria-label="Atomi da disporre"></div>
+<label id="placementDepthLabel" hidden>Profondità dell’atomo <input id="placementDepth" type="range" min="-120" max="120" value="0"> <output id="placementDepthValue">0 · nel piano</output></label>
+<button type="button" id="checkPositions">Verifica disposizione</button>
+</div>
+<details id="phosphorusCase" hidden>
+<summary>H₃PO₃ · Confronta i due tautomeri</summary>
+<p><strong>P(OH)₃ ⇌ HP(=O)(OH)₂</strong>. La forma predominante è quella con un legame P–H e due gruppi –OH, chiamata <strong>acido fosfonico</strong>. «Acido fosforoso» è il nome tradizionale usato anche per la sostanza H₃PO₃. Nell’altra forma tutti e tre gli idrogeni sono legati a ossigeni.</p>
+<p>Nel passaggio tra le due forme, un idrogeno cambia atomo di legame. È un caso di tautomeria.</p>
+<button type="button" id="switchTautomer">Monta la forma con tre –OH</button>
+</details>
+<section id="ionicScene" aria-labelledby="ionicSceneTitle" hidden>
+<h3 id="ionicSceneTitle" tabindex="-1"></h3>
+<svg id="ionicSceneDrawing" role="img" aria-labelledby="ionicSceneTitle" aria-describedby="ionicSceneNote"></svg>
+<p id="ionicSceneNote" class="key"></p>
+</section>
+<section id="ionicPreview" aria-labelledby="ionicPreviewTitle" hidden>
+<h3 id="ionicPreviewTitle">Ioni del composto</h3>
+<div class="ion-pair">
+<figure><svg id="cationDrawing" viewBox="0 0 150 96" aria-hidden="true"></svg><figcaption id="cationCaption"></figcaption></figure>
+<figure><svg id="anionDrawing" viewBox="0 0 150 96" aria-hidden="true"></svg><figcaption id="anionCaption"></figcaption></figure>
+</div>
+<p class="key" id="ionicPreviewNote"></p>
+<details id="saltElectrons">
+<summary>Come si contano gli elettroni negli ioni?</summary>
+<p id="electronSaltBalance"></p>
+<div id="electronSaltFigures" class="electron-salt-figures"></div>
+<p id="electronSaltLegend" class="key"></p>
+</details>
+</section>
+
+<p id="ionBoardLabel" hidden></p>
+<div class="board" id="board"><svg id="drawing" viewBox="0 0 520 285" aria-hidden="true"></svg></div>
+<section id="saltAssembly" hidden aria-labelledby="saltHeading">
+<h2 id="saltHeading">Componi l’unità di formula</h2>
+<p id="saltInstructions"></p>
+<div id="saltButtons">
+<button type="button" id="addCation"></button><button type="button" id="removeCation"></button>
+<button type="button" id="addAnion"></button><button type="button" id="removeAnion"></button>
+</div>
+<div id="saltContents">
+<p><strong>Ioni sul banco</strong></p>
+<p id="saltEmpty">Aggiungi un catione o un anione per iniziare.</p>
+<ul id="saltIons" class="ion-tiles" aria-label="Ioni collocati sul banco"></ul>
+</div>
+<p id="saltBalance" role="status"></p>
+<button type="button" id="checkSalt">Verifica il rapporto</button>
+<p id="saltFeedback" role="status"></p>
+<div id="saltTransfer" hidden>
+<h3>Bilancio elettronico sul banco</h3>
+<p>Seleziona un elettrone sul lato del metallo, poi scegli a quale anione assegnarlo. I puntini arancioni seguono gli elettroni nel conteggio formale. Le cariche intermedie servono a tenere il conto.</p>
+<p id="saltTransitionNote" hidden>I puntini sul metallo di transizione indicano gli elettroni contati come ceduti, in base alla carica finale.</p>
+<div id="saltTransferBoard" class="electron-salt-figures"></div>
+<p id="saltTransferMessage" role="status"></p>
+</div>
+<details id="saltModel">
+<summary>Mostra l’unità di formula completa</summary>
+<p id="saltModelRatio"></p>
+<ul id="saltModelIons" class="ion-tiles" aria-label="Modello completo dell’unità di formula"></ul>
+</details>
+</section>
+<p class="key" id="key"></p>
+<p id="nitrogenCount" hidden></p>
+<p class="key" id="formalAssembly" hidden>Costruzione formale di una struttura di Lewis. La freccia N→O indica l’origine della coppia condivisa.</p>
+<p class="status" id="status" role="status"></p>
+<div class="controls"><button id="resonance" hidden>Altra forma di risonanza</button><button id="shapeToggle" aria-controls="shapePanel" aria-expanded="false" hidden>Mostra forma e angoli</button><button id="reset">Ricomincia</button><button id="lewis" aria-pressed="false" hidden>Mostra Lewis</button></div>
+<section id="ionicFormula" aria-labelledby="ionicFormulaTitle" hidden>
+<h3 id="ionicFormulaTitle" tabindex="-1"></h3>
+<svg id="ionicFormulaDrawing" role="img" aria-labelledby="ionicFormulaTitle" aria-describedby="ionicFormulaNote"></svg>
+<p id="ionicFormulaNote" class="key"></p>
+</section>
+<details id="crystal" hidden>
+<summary>Dal rapporto tra ioni al reticolo</summary>
+<p>L’unità di formula indica il rapporto minimo fra gli ioni del solido. In un reticolo l’attrazione elettrostatica agisce fra ioni di carica opposta, anche oltre il gruppo di tessere sul banco.</p>
+<p id="latticeContext"></p>
+<div id="lattice" aria-label="Sezione schematica del reticolo del cloruro di sodio"></div>
+</details>
+</section>
+<section id="shapePanel" hidden aria-labelledby="shapeHeading">
+<h2 id="shapeHeading" tabindex="-1">Forma e angoli · VSEPR</h2>
+<div class="shape-options">
+<label id="shapeCenterLabel" hidden>Vista <select id="shapeCenter"></select></label>
+<label id="shapePairsLabel" hidden><input type="checkbox" id="shapePairs"> Mostra i doppietti solitari</label>
+</div>
+<fieldset id="shapeRotation" hidden>
+<legend>Vista assonometrica</legend>
+<label>Rotazione <input type="range" id="shapeYaw" min="-180" max="180" value="32"><output id="shapeYawValue">32°</output></label>
+<label>Inclinazione <input type="range" id="shapePitch" min="-90" max="90" value="15"><output id="shapePitchValue">15°</output></label>
+<button type="button" id="shapeHome">Ripristina vista</button>
+</fieldset>
+<p id="shapeName"></p>
+<svg id="shapeDrawing" viewBox="0 0 520 280" role="img"></svg>
+<p id="shapeAngle"></p>
+<p id="shapeDomains"></p>
+<p id="shapeDepth" class="key" hidden>Cuneo pieno verso chi osserva. Cuneo tratteggiato dietro il piano.</p>
+</section>
+<section id="mesomeria" hidden aria-labelledby="mesomeriaTitle">
+<h2 id="mesomeriaTitle">HNO₃ · Cariche formali e risonanza</h2>
+<p>Tre ossigeni vicini e quattro coppie di legame completano l’ottetto di N. <strong>+5 è il suo numero di ossidazione</strong>. <button type="button" id="explainDonor">Segui il doppietto N → O</button></p>
+<p><span class="positive">N⁺</span> L’azoto ha quattro coppie di legame e nessun doppietto (5 − 4 = +1).
+<span class="negative">O⁻</span> L’ossigeno terminale con legame singolo ha tre doppietti solitari (6 − 6 − 1 = −1). La carica totale è zero.</p>
+<div class="forms"><figure id="formA">
+    <svg viewBox="0 0 310 200" role="img" aria-label="Forma A, azoto positivo e ossigeno inferiore negativo">
+    <path d="M30 100H47 M73 100H132 M162 93L244 48 M162 107L244 152 M166 101L248 56" stroke="#172e3a" stroke-width="2.5" fill="none"/>
+    <g fill="#172e3a" font-size="24" font-weight="700" text-anchor="middle" dominant-baseline="central">
+      <text x="17" y="100">H</text><text x="60" y="100">O</text><text x="147" y="100">N</text>
+      <text x="260" y="44">O</text><text x="260" y="156">O</text>
+    </g>
+    <g fill="#172e3a"><circle cx="254" cy="26" r="2.4"/><circle cx="266" cy="26" r="2.4"/><circle cx="281" cy="39" r="2.4"/><circle cx="281" cy="49" r="2.4"/><circle cx="254" cy="175" r="2.4"/><circle cx="266" cy="175" r="2.4"/><circle cx="281" cy="151" r="2.4"/><circle cx="281" cy="161" r="2.4"/><circle cx="243" cy="152" r="2.4"/><circle cx="243" cy="161" r="2.4"/><circle cx="55" cy="81" r="2.4"/><circle cx="65" cy="81" r="2.4"/><circle cx="55" cy="119" r="2.4"/><circle cx="65" cy="119" r="2.4"/></g>
+    <g font-weight="750" font-size="18" text-anchor="middle" dominant-baseline="central" fill="white">
+      <circle cx="153" cy="71" r="11" fill="#a23232"/><text x="153" y="71">+</text>
+      <circle cx="291" cy="137" r="11" fill="#22569d"/><text x="291" y="137">−</text>
+    </g>
+    <defs><marker id="arrowPi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#286d50"/></marker></defs>
+    <g fill="none" stroke="#286d50" stroke-width="2.5" marker-end="url(#arrowPi)">
+    <path d="M203 81Q239 98 254 61"/><path d="M239 151Q227 172 204 133"/>
+    </g></svg><figcaption>Forma A</figcaption></figure><figure id="formB">
+    <svg viewBox="0 0 310 200" role="img" aria-label="Forma B, azoto positivo e ossigeno superiore negativo">
+    <path d="M30 100H47 M73 100H132 M162 93L244 48 M162 107L244 152 M166 99L248 144" stroke="#172e3a" stroke-width="2.5" fill="none"/>
+    <g fill="#172e3a" font-size="24" font-weight="700" text-anchor="middle" dominant-baseline="central">
+      <text x="17" y="100">H</text><text x="60" y="100">O</text><text x="147" y="100">N</text>
+      <text x="260" y="44">O</text><text x="260" y="156">O</text>
+    </g>
+    <g fill="#172e3a"><circle cx="254" cy="138" r="2.4"/><circle cx="266" cy="138" r="2.4"/><circle cx="281" cy="151" r="2.4"/><circle cx="281" cy="161" r="2.4"/><circle cx="254" cy="63" r="2.4"/><circle cx="266" cy="63" r="2.4"/><circle cx="281" cy="39" r="2.4"/><circle cx="281" cy="49" r="2.4"/><circle cx="243" cy="40" r="2.4"/><circle cx="243" cy="49" r="2.4"/><circle cx="55" cy="81" r="2.4"/><circle cx="65" cy="81" r="2.4"/><circle cx="55" cy="119" r="2.4"/><circle cx="65" cy="119" r="2.4"/></g>
+    <g font-weight="750" font-size="18" text-anchor="middle" dominant-baseline="central" fill="white">
+      <circle cx="153" cy="71" r="11" fill="#a23232"/><text x="153" y="71">+</text>
+      <circle cx="291" cy="25" r="11" fill="#22569d"/><text x="291" y="25">−</text>
+    </g></svg><figcaption>Forma B</figcaption></figure></div>
+<p>Le due frecce verdi mostrano lo spostamento di <strong>coppie di elettroni</strong> da A a B. Il doppietto dell’O⁻ forma il nuovo legame π verso N. La coppia del vecchio legame π torna sull’altro ossigeno, che assume carica formale −1.</p>
+<p>Gli atomi e i legami singoli dello scheletro restano nelle stesse posizioni. L’acido nitrico è descritto da un <strong>ibrido di risonanza</strong>, con la componente π delocalizzata sui due legami N–O terminali. Il gruppo O–H resta lo stesso.</p>
+<details><summary>Confronta con nitrometano e ione nitrato</summary>
+<p><strong>Nitrometano (CH₃NO₂)</strong><br>CH₃–N⁺(=O)–O⁻ ↔ CH₃–N⁺(–O⁻)=O. Due forme limite con N⁺ e O⁻, come in HNO₃. Il gruppo CH₃ è legato direttamente a N.</p>
+<p><strong>Ione nitrato (NO₃⁻)</strong><br>Ha tre forme limite equivalenti. In ciascuna, N ha carica +1, due O hanno carica −1 e l’O del doppio legame ha carica zero. Nell’ibrido i tre legami N–O sono equivalenti.</p>
+</details></section>
+<section id="electronLesson">
+<details id="electronDetails">
+<summary id="electronSummary">Doppietti e cariche formali</summary>
+<h3 id="electronHeading"></h3>
+<p id="electronContext"></p>
+<p id="electronCenter"></p>
+<div id="electronAtomTable" class="table-wrap" hidden>
+<table><caption>Conteggio nella struttura di Lewis mostrata</caption>
+<thead><tr><th>Atomo</th><th>Vicini</th><th>Coppie di legame</th><th>Doppietti liberi</th><th>Spaiati</th><th>Carica formale</th></tr></thead>
+<tbody id="electronRows"></tbody></table>
+</div>
+<p id="electronOxidation"></p>
+<details id="modelLimits" hidden>
+<summary>Che cosa spiega questo modello?</summary>
+<p class="key">Lewis serve a contare e rappresentare gli elettroni di valenza. Il VSEPR descrive la forma locale. Le forme limite e gli orbitali molecolari aiutano a spiegare la delocalizzazione.</p>
+<p id="modelNote"></p>
+<p id="expandedNote" hidden>Il banco mostra una delle possibili rappresentazioni di Lewis, qui con ottetto espanso. Le lineette servono al conteggio formale e non implicano ibridazione con orbitali d.</p>
+<div id="delocalizedPanel" hidden>
+<h4 id="delocalizedHeading"></h4>
+<svg id="delocalizedDrawing" role="img" aria-labelledby="delocalizedHeading"></svg>
+<p id="delocalizedDescription"></p>
+<p>Il simbolo ↔ collega forme limite della stessa specie. Le frecce curve indicano come riscrivere una forma limite a partire da un’altra.</p>
+<details id="additionalForms" hidden>
+<summary>Confronta due forme limite</summary>
+<p id="alternativeStructures"></p>
+</details>
+<details id="delocalizedAnswer" hidden>
+<summary>Perché nello ione nitrato ideale i tre legami N–O sono equivalenti?</summary>
+<p>Nelle tre forme limite equivalenti il doppio legame compare su tre ossigeni diversi. Nello ione reale la componente π è delocalizzata su N e sui tre O.</p>
+</details>
+</div>
+<p><a id="modelSource" hidden></a></p>
+<p class="key" id="resonanceSource" hidden><a href="https://goldbook.iupac.org/terms/view/08205">IUPAC · Forme limite</a></p>
+<p class="key" id="expandedSource" hidden><a href="https://pubs.acs.org/doi/10.1021/ja00160a022">Reed e Schleyer · Legami nelle molecole ipervalenti</a></p>
+</details>
+<div id="nitrogenComparison" hidden>
+<h3>Confronto fra composti dell’azoto</h3>
+<div class="controls" role="group" aria-label="Confronta le strutture">
+<button type="button" data-electrons="NH₃">NH₃</button>
+<button type="button" data-electrons="NH₄⁺">NH₄⁺</button>
+<button type="button" data-electrons="HNO₃">HNO₃</button>
+</div>
+<div id="donorScene" aria-live="polite">
+<p id="donorFormula"></p>
+<p id="donorExplanation"></p>
+</div>
+<div class="table-wrap"><table>
+<caption>Come cambia il conteggio dell’azoto</caption>
+<thead><tr><th>Specie</th><th>Coppie di legame su N</th><th>Doppietti di N</th><th>CF di N</th><th>N.O. di N</th></tr></thead>
+<tbody>
+<tr><th scope="row">NH₃</th><td>3</td><td>1</td><td>0</td><td>−3</td></tr>
+<tr><th scope="row">NH₄⁺</th><td>4</td><td>0</td><td>+1</td><td>−3</td></tr>
+<tr><th scope="row">N₂</th><td>3 (un triplo legame)</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">HNO₂</th><td>3</td><td>1</td><td>0</td><td>+3</td></tr>
+<tr><th scope="row">HNO₃</th><td>4</td><td>0</td><td>+1</td><td>+5</td></tr>
+</tbody></table></div>
+</div>
+<p class="key">Nel calcolo della carica formale, ogni atomo conta i propri elettroni non condivisi più uno per coppia di legame. Per il numero di ossidazione, le coppie eteronucleari si assegnano all’atomo più elettronegativo e quelle fra atomi uguali si dividono a metà.</p>
+<p class="key"><a href="https://goldbook.iupac.org/terms/view/O04365">IUPAC · Numero di ossidazione</a></p>
+</details>
+</section>
+</main>
+<script>
+'use strict';
+function oxoCompound(center,groups,centralPairs,description,extra={}){
+  const cx=350,cy=283;
+  const directions=groups.length===2?[215,325]:groups.length===3?[270,30,150]:[225,315,45,135];
+  const atoms=[[center,cx,cy,[],centralPairs]],bonds=[];
+  const locate=(x,y,angle,length)=>[x+Math.cos(angle*Math.PI/180)*length,y+Math.sin(angle*Math.PI/180)*length];
+  groups.forEach((group,i)=>{
+    const angle=directions[i];
+    const [x,y]=locate(cx,cy,angle,132);
+    const index=atoms.length;
+    const offsets=group==='double'?[-23,23]:[0];
+    atoms[0][3].push(...offsets.map(offset=>angle+offset));
+    if(group==='hydrogen'){
+      atoms.push(['H',x,y,[angle+180]]);
+    }else if(group==='OH'){
+      const towardH=angle+(i%2===0?24:-24);
+      const [hx,hy]=locate(x,y,towardH,98);
+      atoms.push(['O',x,y,[angle+180,towardH],[angle+90,angle-90]],['H',hx,hy,[towardH+180]]);
+      bonds.push([index,index+1,1]);
+    }else{
+      const pairs=group==='single'?[angle-73,angle,angle+73]:[angle-57,angle+57];
+      atoms.push(['O',x,y,offsets.map(offset=>angle+180+offset),pairs]);
+    }
+    bonds.push([0,index,offsets.length]);
+  });
+  return {atoms,bonds,width:700,height:565,result:description,...extra};
+}
+
+const chemicalNames={
+ 'O₂':['Ossigeno','Diossigeno'], 'H₂':['Idrogeno','Diidrogeno'], HCl:['Acido cloridrico in acqua','Cloruro di idrogeno'],
+ HBr:['Acido bromidrico in acqua','Bromuro di idrogeno'],HI:['Acido iodidrico in acqua','Ioduro di idrogeno'],
+ 'H₂O':['Acqua','Ossidano'], 'CO₂':['Anidride carbonica','Diossido di carbonio'],
+ 'NH₃':['Ammoniaca','Azano'], 'NH₄⁺':['Ione ammonio','Azanio'],
+ 'HNO₃':['Acido nitrico','Acido nitrico (nome conservato)'],
+ 'HNO₂':['Acido nitroso','Acido nitroso (nome conservato)'],
+ 'H₂SO₄':['Acido solforico','Acido solforico (nome conservato)'],
+ 'CH₄':['Metano','Metano'], 'C₄H₁₀':['n-Butano','Butano'],
+ NaOH:['Soda caustica','Idrossido di sodio'],NaCl:['Sale da cucina','Cloruro di sodio'],
+ NO:['Ossido nitrico','Monossido di azoto'], 'NO₂':['Biossido di azoto','Diossido di azoto'],
+ HClO:['Acido ipocloroso','Acido ipocloroso (nome conservato)'],
+ 'HClO₂':['Acido cloroso','Acido cloroso (nome conservato)'],
+ 'HClO₃':['Acido clorico','Acido clorico (nome conservato)'],
+ 'HClO₄':['Acido perclorico','Acido perclorico (nome conservato)'],
+ 'Cl₂O':['Anidride ipoclorosa','Monossido di dicloro'],
+ 'ClO₃':['Radicale triossido di cloro','Triossido di cloro'],
+ 'ClO₃⁻':['Ione clorato','Triossidoclorato(1−)'],
+ 'H₃PO₄':['Acido ortofosforico','Acido fosforico (nome conservato)'],
+ 'H₃PO₃':['Acido fosforoso','Acido fosfonico']
+};
+
+const levels = {
+  'O₂': {
+    atoms:[['O',150,145,[-26,26],[135,225]],['O',370,145,[154,206],[45,315]]],
+    bonds:[[0,1,2]],result:'Nel disegno di Lewis O=O, ogni ossigeno ha due doppietti liberi. Apri l’approfondimento per confrontarlo con il magnetismo osservato.'
+  },
+  'H₂': {
+    atoms:[['H',130,145,[0]],['H',390,145,[180]]],
+    bonds:[[0,1,1]],result:'I due idrogeni condividono una coppia di elettroni.'
+  },
+  HCl: {
+    atoms: [['H',125,145,[0]],['Cl',395,145,[180],[0,90,270]]],
+    bonds: [[0,1,1]], result:'Una coppia condivisa. Sul cloro restano tre doppietti solitari.'
+  },
+  'H₂O': {
+    atoms: [['O',260,105,[142,38],[225,315]],['H',108,224,[-38]],['H',412,224,[218]]],
+    bonds: [[0,1,1],[0,2,1]], result:'L’ossigeno ha due vicini e forma un legame singolo con ciascuno.'
+  },
+  'CO₂': {
+    atoms: [['O',80,145,[-26,26],[130,230]],['C',260,145,[206,154,334,26]],['O',440,145,[206,154],[50,310]]],
+    bonds: [[0,1,2],[1,2,2]], result:'Il carbonio ha due vicini e condivide due coppie con ciascun ossigeno.'
+  },
+  'NH₃': {
+    atoms:[['N',260,124,[180,0,90],[270]],['H',107,124,[0]],['H',413,124,[180]],['H',260,234,[270]]],
+    bonds:[[0,1,1],[0,2,1],[0,3,1]],result:'L’azoto forma tre legami singoli e conserva un doppietto solitario. La disposizione sul banco è schematica.'
+  },
+  'HNO₃': {
+    atoms:[['N',254,147,[180,-57,-9,36]],['O',145,147,[0,180],[90,270]],['H',49,147,[0]],
+      ['O',391,57,[123,171],[0,303]],['O',391,237,[216],[0,90,270]]],
+    bonds:[[0,1,1],[1,2,1],[0,3,2],[0,4,1]],charges:{0:'+',4:'−'},height:320,
+    result:'H è legato a O. Le due forme di risonanza differiscono per la posizione del legame N=O e della carica negativa.'
+  },
+  'HNO₂': {
+    atoms:[['N',254,147,[180,-57,-9],[270]],['O',145,147,[0,180],[90,270]],
+      ['H',49,147,[0]],['O',391,57,[123,171],[0,303]]],
+    bonds:[[0,1,1],[1,2,1],[0,3,2]],height:285,
+    result:'HO–N=O. L’azoto ha due vicini, tre coppie di legame e un doppietto solitario.'
+  },
+  'NH₄⁺': {
+    atoms:[['N',260,140,[180,0,90,270]],['H',107,140,[0]],['H',413,140,[180]],
+      ['H',260,244,[270]],['H',260,36,[90]]],
+    bonds:[[0,1,1],[0,2,1],[0,3,1],[0,4,1]],charges:{0:'+'},
+    result:'Il doppietto ha formato il quarto legame N–H. I quattro legami dello ione ammonio sono equivalenti.'
+  },
+  HBr: {
+    atoms:[['H',125,145,[0]],['Br',395,145,[180],[0,90,270]]],
+    bonds:[[0,1,1]],result:'Il bromo condivide una coppia con H e conserva tre doppietti solitari.'
+  },
+  HI: {
+    atoms:[['H',125,145,[0]],['I',395,145,[180],[0,90,270]]],
+    bonds:[[0,1,1]],result:'Lo iodio condivide una coppia con H e conserva tre doppietti solitari.'
+  },
+  'H₂SO₄': {
+    atoms:[['S',260,169,[217,143,-64,-16,16,64]],['O',145,82,[37,180],[90,270]],
+      ['O',145,256,[323,180],[90,270]],['H',47,82,[0]],['H',47,256,[0]],
+      ['O',390,60,[116,164],[0,295]],['O',390,278,[196,244],[0,65]]],
+    bonds:[[0,1,1],[0,2,1],[1,3,1],[2,4,1],[0,5,2],[0,6,2]],height:344,
+    result:'Due gruppi O–H e due legami S=O nella rappresentazione di Lewis a ottetto espanso dello zolfo.'
+  },
+  'CH₄': {
+    label:'Metano',
+    atoms:[['C',260,155,[0,90,180,270]],['H',423,155,[180]],['H',260,262,[270]],['H',97,155,[0]],['H',260,48,[90]]],
+    bonds:[[0,1,1],[0,2,1],[0,3,1],[0,4,1]],height:310,
+    result:'Nel metano il carbonio forma quattro legami singoli. La geometria della molecola è tetraedrica.'
+  },
+  'C₄H₁₀': {
+    label:'n-Butano',
+    atoms:[...Array.from({length:4},(_,i)=>['C',180+i*150,165,[0,90,180,270]]),
+      ['H',53,165,[0]],['H',757,165,[180]],
+      ...Array.from({length:8},(_,i)=>['H',180+Math.floor(i/2)*150,i%2?276:54,[i%2?270:90]])],
+    bonds:[[0,1,1],[1,2,1],[2,3,1],[0,4,1],[3,5,1],
+      ...Array.from({length:8},(_,i)=>[Math.floor(i/2),i+6,1])],width:810,height:330,
+    result:'Il n-butano ha una catena di quattro carboni. I carboni alle estremità sono CH₃ e i due interni sono CH₂.'
+  },
+  NO: {
+    atoms:[['N',135,145,[-26,26],[220]],['O',385,145,[206,154],[50,310]]],
+    bonds:[[0,1,2]],radical:{atom:0,angle:140},
+    result:'Radicale con 11 elettroni di valenza. In questa struttura di Lewis, N ha un doppietto e un elettrone spaiato.'
+  },
+  'NO₂': {
+    atoms:[['N',260,95,[121,36,60]],['O',133,183,[325],[70,160,255]],['O',387,183,[204,228],[55,310]]],
+    bonds:[[0,1,1],[0,2,2]],charges:{0:'+',1:'−'},radical:{atom:0,angle:270},
+    result:'Radicale con 17 elettroni di valenza. Questa forma limite ha N⁺ e O⁻. Nell’altra forma limite il doppio legame si trova sull’altro ossigeno.'
+  },
+  HClO: {
+    atoms:[['O',260,92,[140,40],[220,320]],['H',130,199,[320]],['Cl',390,199,[220],[0,90,270]]],
+    bonds:[[0,1,1],[0,2,1]],result:'La struttura è H–O–Cl. L’idrogeno è legato all’ossigeno e il cloro ha numero di ossidazione +1.'
+  },
+  'HClO₂': oxoCompound('Cl',['OH','double'],[65,115],'Uno schema di Lewis è HO–Cl=O. Cl ha due doppietti e numero di ossidazione +3.'),
+  'HClO₃': oxoCompound('Cl',['OH','double','double'],[90],'Uno schema di Lewis è HO–Cl(=O)₂. Cl ha un doppietto e numero di ossidazione +5.'),
+  'HClO₄': oxoCompound('Cl',['OH','double','double','double'],[],'Uno schema di Lewis è HO–Cl(=O)₃. Cl ha quattro ossigeni vicini e numero di ossidazione +7.'),
+  'Cl₂O': {
+    atoms:[['O',260,92,[140,40],[220,320]],['Cl',130,199,[320],[60,150,240]],['Cl',390,199,[220],[0,90,270]]],
+    bonds:[[0,1,1],[0,2,1]],result:'La struttura è Cl–O–Cl. L’ossigeno centrale forma due legami singoli e conserva due doppietti.'
+  },
+  'ClO₃': oxoCompound('Cl',['double','double','double'],[],'Radicale neutro con 25 elettroni di valenza. Il puntino viola indica l’elettrone spaiato nello schema di Lewis.',{radical:{atom:0,angle:90}}),
+  'ClO₃⁻': oxoCompound('Cl',['single','double','double'],[90],'Lo ione clorato ha 26 elettroni di valenza. Nella forma limite mostrata, l’ossigeno con legame singolo ha carica −1. Le altre forme spostano il legame singolo sugli altri O.',{charges:{1:'−'}}),
+  'H₃PO₄': oxoCompound('P',['double','OH','OH','OH'],[],'La struttura usuale è O=P(OH)₃. Tutti e tre gli idrogeni sono legati a ossigeni.'),
+  'H₃PO₃': oxoCompound('P',['double','OH','OH','hydrogen'],[],'La struttura usuale è HP(=O)(OH)₂. Due H sono legati a O e uno è legato direttamente a P.'),
+  NaOH: {
+    atoms:[['Na',105,145,[]],['O',287,145,[0],[120,240]],['H',451,145,[180]]],
+    bonds:[[1,2,1]],acceptor:1,anion:'OH⁻',
+    result:'Si ottengono Na⁺ e OH⁻. Nello ione idrossido il legame fra O e H è covalente.'
+  },
+  NaCl: {
+    atoms: [['Na',135,145,[]],['Cl',385,145,[],[0,90,270]]],
+    bonds:[],acceptor:1,anion:'Cl⁻',
+    result:'Il cloro acquista un elettrone e diventa Cl⁻. Il sodio diventa Na⁺.'
+  }
+};
+const families={};
+function addLevel(formula,family,common,iupac,configuration){
+  levels[formula]=configuration;
+  families[formula]=family;
+  chemicalNames[formula]=[common,iupac];
+}
+function salt(formula,family,common,iupac,cation,cationCharge,anion,anionCharge,part=null){
+  const result=part?.result??'L’unità di formula esprime il rapporto minimo tra gli ioni nel solido.';
+  addLevel(formula,family,common,iupac,{
+    atoms:[],bonds:[],...part,result,salt:{cation,cationCharge,anion,anionCharge}
+  });
+}
+const salts='Sali e ossidi metallici';
+const halides='Alogenuri';
+const bases='Idrossidi';
+const cyanides='Cianuri e tiocianati';
+const binaryAcids='Idracidi';
+const oxoacids='Ossiacidi';
+const oxides='Ossidi e anidridi';
+const hydrides='Idruri';
+
+const hydroxide={
+  atoms:[['O',175,145,[0],[90,180,270]],['H',345,145,[180]]],
+  bonds:[[0,1,1]],charges:{0:'−'},
+  shape:[[], 'Ione OH⁻ · Lineare', 'O e H', null, 0, ['O','H']],
+  result:'Nello ione OH⁻ il legame O–H è covalente. L’ossigeno ha tre doppietti solitari e carica formale −1.'
+};
+const nitrate=oxoCompound('N',['double','single','single'],[],
+  'Lo ione nitrato ha tre forme limite equivalenti. Nella forma mostrata l’azoto porta +1 e due ossigeni portano −1.',{
+  charges:{0:'+',2:'−',3:'−'},shape:[['N'],'Trigonale planare','O–N–O',120,0,['O','O','O'],true]
+});
+const carbonate=oxoCompound('C',['double','single','single'],[],
+  'Lo ione carbonato ha tre forme limite equivalenti. Nella forma mostrata, i due ossigeni con legame singolo portano −1.',{
+  charges:{2:'−',3:'−'},shape:[['C'],'Trigonale planare','O–C–O',120,0,['O','O','O'],true]
+});
+const sulfate=oxoCompound('S',['double','double','single','single'],[],
+  'Nella forma di Lewis a ottetto espanso mostrata, due O portano carica formale −1. I legami S–O sono equivalenti nello ione solfato ideale.',{
+  charges:{3:'−',4:'−'},shape:[['S'],'Tetraedrica','O–S–O',109.47,0,['O','O','O','O'],true]
+});
+const cyanide={
+  atoms:[['C',160,145,[-42,0,42],[180]],['N',360,145,[138,180,222],[0]]],
+  bonds:[[0,1,3]],charges:{0:'−'},shape:[[],'Ione CN⁻ · Lineare','C e N',null,0,['C','N']],
+  result:'Nella struttura di Lewis, C e N condividono tre coppie. La carica formale −1 è sul carbonio.'
+};
+const thiocyanate={
+  atoms:[['C',260,145,[180,-42,0,42]],['S',78,145,[0],[90,180,270]],['N',435,145,[138,180,222],[0]]],
+  bonds:[[0,1,1],[0,2,3]],charges:{1:'−'},shape:[['C'],'Lineare','S–C–N',180,0,['S','N']],
+  result:'⁻S–C≡N è una forma limite. Un’altra è S=C=N⁻. Il carbonio resta fra zolfo e azoto.'
+};
+for(const [formula,anion,label] of [['KF','F⁻','fluoruro'],['KCl','Cl⁻','cloruro'],['KBr','Br⁻','bromuro'],['KI','I⁻','ioduro']]){
+  salt(formula,halides,label+' di potassio',label+' di potassio','K⁺',1,anion,-1);
+}
+salt('CaCl₂',halides,'Cloruro di calcio','Dicloruro di calcio','Ca²⁺',2,'Cl⁻',-1);
+salt('BaCl₂',halides,'Cloruro di bario','Dicloruro di bario','Ba²⁺',2,'Cl⁻',-1);
+salt('FeCl₂',halides,'Cloruro ferroso','Cloruro di ferro(II)','Fe²⁺',2,'Cl⁻',-1);
+salt('FeCl₃',halides,'Cloruro ferrico','Cloruro di ferro(III)','Fe³⁺',3,'Cl⁻',-1);
+salt('K₂O',salts,'Ossido di potassio','Ossido di dipotassio','K⁺',1,'O²⁻',-2);
+salt('KNO₃',salts,'Salnitro','Nitrato di potassio','K⁺',1,'NO₃⁻',-1,nitrate);
+salt('CaCO₃',salts,'Carbonato di calcio','Carbonato di calcio','Ca²⁺',2,'CO₃²⁻',-2,carbonate);
+salt('BaSO₄',salts,'Solfato di bario','Solfato di bario','Ba²⁺',2,'SO₄²⁻',-2,sulfate);
+salt('Al₂O₃',salts,'Allumina','Triossido di dialluminio','Al³⁺',3,'O²⁻',-2);
+salt('Al₂(SO₄)₃',salts,'Solfato di alluminio','Solfato di alluminio','Al³⁺',3,'SO₄²⁻',-2,sulfate);
+salt('Cu₂O',salts,'Ossido rameoso','Ossido di rame(I)','Cu⁺',1,'O²⁻',-2);
+salt('CuO',salts,'Ossido rameico','Ossido di rame(II)','Cu²⁺',2,'O²⁻',-2);
+salt('ZnO',salts,'Ossido di zinco','Ossido di zinco','Zn²⁺',2,'O²⁻',-2);
+salt('KOH',bases,'Potassa caustica','Idrossido di potassio','K⁺',1,'OH⁻',-1,hydroxide);
+salt('Ca(OH)₂',bases,'Calce spenta','Diidrossido di calcio','Ca²⁺',2,'OH⁻',-1,hydroxide);
+salt('Ba(OH)₂',bases,'Idrossido di bario','Diidrossido di bario','Ba²⁺',2,'OH⁻',-1,hydroxide);
+salt('Al(OH)₃',bases,'Idrossido di alluminio','Triidrossido di alluminio','Al³⁺',3,'OH⁻',-1,hydroxide);
+salt('NaCN',cyanides,'Cianuro di sodio','Cianuro di sodio','Na⁺',1,'CN⁻',-1,cyanide);
+salt('KCN',cyanides,'Cianuro di potassio','Cianuro di potassio','K⁺',1,'CN⁻',-1,cyanide);
+salt('KSCN',cyanides,'Solfocianuro di potassio','Tiocianato di potassio','K⁺',1,'SCN⁻',-1,thiocyanate);
+salt('NH₄SCN',cyanides,'Solfocianuro di ammonio','Tiocianato di ammonio','NH₄⁺',1,'SCN⁻',-1,thiocyanate);
+salt('NaH',hydrides,'Idruro di sodio','Idruro di sodio','Na⁺',1,'H⁻',-1);
+salt('KH',hydrides,'Idruro di potassio','Idruro di potassio','K⁺',1,'H⁻',-1);
+salt('CaH₂',hydrides,'Idruro di calcio','Diidruro di calcio','Ca²⁺',2,'H⁻',-1);
+
+addLevel('HF',binaryAcids,'Acido fluoridrico in acqua','Fluoruro di idrogeno',{
+  atoms:[['H',125,145,[0]],['F',395,145,[180],[0,90,270]]],bonds:[[0,1,1]],
+  shape:[[],'Lineare','H e F',null,0,['H','F']],result:'F condivide una coppia e conserva tre doppietti solitari.'
+});
+addLevel('H₂S',binaryAcids,'Acido solfidrico in acqua','Solfuro di idrogeno',{
+  atoms:[['S',260,102,[142,38],[225,315]],['H',110,220,[-38]],['H',410,220,[218]]],
+  bonds:[[0,1,1],[0,2,1]],shape:[['S'],'Angolare','H–S–H',null,2,['H','H']],
+  result:'Lo zolfo forma due legami singoli e conserva due doppietti solitari.'
+});
+addLevel('HCN',binaryAcids,'Acido cianidrico in acqua','Cianuro di idrogeno',{
+  atoms:[['C',260,145,[180,-42,0,42]],['H',100,145,[0]],['N',435,145,[138,180,222],[0]]],
+  bonds:[[0,1,1],[0,2,3]],shape:[['C'],'Lineare','H–C–N',180,0,['H','N']],
+  result:'H è legato al carbonio. Il carbonio e l’azoto condividono tre coppie.'
+});
+addLevel('H₂CO₃',oxoacids,'Acido carbonico','Acido carbonico (nome conservato)',
+  oxoCompound('C',['double','OH','OH'],[],'La struttura è O=C(OH)₂. Entrambi gli idrogeni sono legati a ossigeni.',
+    {shape:[['C'],'Trigonale planare','O–C–O',120,0,['O','O','O'],true]}));
+addLevel('HBrO₃',oxoacids,'Acido bromico','Acido bromico (nome conservato)',
+  oxoCompound('Br',['OH','double','double'],[90],'In HO–Br(=O)₂ il bromo ha numero di ossidazione +5.',
+    {shape:[['Br'],'Piramidale trigonale','O–Br–O',null,1,['O','O','O']]}));
+addLevel('HIO₃',oxoacids,'Acido iodico','Acido iodico (nome conservato)',
+  oxoCompound('I',['OH','double','double'],[90],'In HO–I(=O)₂ lo iodio ha numero di ossidazione +5.',
+    {shape:[['I'],'Piramidale trigonale','O–I–O',null,1,['O','O','O']]}));
+addLevel('SO₂',oxides,'Anidride solforosa','Diossido di zolfo',
+  oxoCompound('S',['double','double'],[90],'In questo schema di Lewis, lo zolfo conserva un doppietto. La molecola è angolare.',
+    {shape:[['S'],'Angolare','O–S–O',null,1,['O','O']]}));
+addLevel('SO₃',oxides,'Anidride solforica','Triossido di zolfo',
+  oxoCompound('S',['double','double','double'],[],'Il monomero SO₃ ha tre legami S–O equivalenti e geometria trigonale planare.',
+    {shape:[['S'],'Trigonale planare','O–S–O',120,0,['O','O','O']]}));
+addLevel('CO',oxides,'Ossido di carbonio','Monossido di carbonio',{
+  atoms:[['C',145,145,[-42,0,42],[180]],['O',375,145,[138,180,222],[0]]],
+  bonds:[[0,1,3]],charges:{0:'−',1:'+'},shape:[[],'Lineare','C e O',null,0,['C','O']],
+  result:'La struttura di Lewis ha un triplo legame e un doppietto su ciascun atomo. Le cariche formali sono C⁻ e O⁺.'
+});
+addLevel('SiH₄',hydrides,'Silano','Silano',{
+  atoms:[['Si',260,145,[0,90,180,270]],['H',415,145,[180]],['H',260,247,[270]],['H',105,145,[0]],['H',260,43,[90]]],
+  bonds:[[0,1,1],[0,2,1],[0,3,1],[0,4,1]],shape:[['Si'],'Tetraedrica','H–Si–H',109.47,0,['H','H','H','H']],
+  result:'Il silicio forma quattro legami singoli. La molecola è tetraedrica.'
+});
+addLevel('PH₃',hydrides,'Fosfina','Fosfano',{
+  atoms:[['P',260,120,[180,0,90],[270]],['H',115,120,[0]],['H',405,120,[180]],['H',260,235,[270]]],
+  bonds:[[0,1,1],[0,2,1],[0,3,1]],shape:[['P'],'Piramidale trigonale','H–P–H',93.3,1,['H','H','H']],
+  result:'Il fosforo forma tre legami singoli e conserva un doppietto solitario.'
+});
+const originalFamilies={
+  HCl:binaryAcids,HBr:binaryAcids,HI:binaryAcids,
+  'HNO₂':oxoacids,'HNO₃':oxoacids,'H₂SO₄':oxoacids,HClO:oxoacids,'HClO₂':oxoacids,'HClO₃':oxoacids,'HClO₄':oxoacids,
+  'H₃PO₄':oxoacids,'H₃PO₃':oxoacids,NaCl:halides,NaOH:bases,'CO₂':oxides,NO:oxides,'NO₂':oxides,
+  'Cl₂O':oxides,'ClO₃':oxides
+};
+Object.assign(families,originalFamilies);
+
+const traditionalOverrides={
+  NaCl:'Cloruro di sodio',NaOH:'Idrossido di sodio',KOH:'Idrossido di potassio',
+  'KNO₃':'Nitrato di potassio','Al₂O₃':'Ossido di alluminio','Ca(OH)₂':'Idrossido di calcio',
+  'ClO₃':'Triossido di cloro'
+};
+const commonAliases={
+  NaCl:'Sale da cucina',NaOH:'Soda caustica',KOH:'Potassa caustica',
+  'KNO₃':'Salnitro','Al₂O₃':'Allumina','Ca(OH)₂':'Calce spenta'
+};
+const traditionalName=level=>traditionalOverrides[level]??chemicalNames[level][0];
+
+function displayNames(level){
+  if(hydroxylForm) return 'Tradizionale: Acido fosforoso · Tautomero minoritario P(OH)₃';
+  const traditional=traditionalName(level);
+  const iupac=chemicalNames[level][1];
+  const normalize=value=>value.replace(/ \(nome conservato\)$/i,'').toLocaleLowerCase('it');
+  const same=normalize(traditional)===normalize(iupac);
+  const lines=same?
+    ['Tradizionale e IUPAC: '+iupac]:
+    ['Tradizionale: '+traditional,'IUPAC: '+iupac];
+  const common=commonAliases[level];
+  if(common&&![traditional,iupac].some(value=>normalize(value)===normalize(common))) lines.push('Comune: '+common);
+  if(level==='H₃PO₃') lines.push('Forma predominante');
+  return lines.join(' · ');
+}
+
+const hydroxylTautomer=oxoCompound('P',['OH','OH','OH'],[90],
+  'Forma minoritaria P(OH)₃: tre legami P–O singoli, tre gruppi –OH e un doppietto solitario sul fosforo.');
+let hydroxylForm=false;
+const $ = id => document.getElementById(id);
+const palette = {H:'#dceaf2',O:'#f4c4bc',Cl:'#cfe5cd',C:'#d7d9e3',Na:'#f6ddb5',N:'#c8d9f5',S:'#f5e5ac',Br:'#f3d5b5',I:'#e1ccee',P:'#efc7a6',F:'#d5ece2',Si:'#e1d4ed'};
+let name, model, ports, slots, joints, selected, transferred, lewis, otherForm;
+const isIonic = () => Boolean(model.anion);
+const hasDonor = () => name==='HNO₃'||name==='NH₄⁺';
+const donorReady = () => hasDonor()&&joints.length===slots.length-1;
+const completeBonds = () => joints.length === slots.length;
+let cationCount=0,anionCount=0,saltSolved=false,saltMove=null;
+const complete = () => completeBonds() && (!isIonic() || transferred) && (!model.salt || saltSolved);
+const boardWidth = () => model.width ?? 520;
+const boardHeight = () => model.height ?? 285;
+const atomicMass = {H:1.008,C:12.011,N:14.007,O:15.999,Na:22.990,S:32.06,Cl:35.45,Br:79.904,I:126.904,P:30.974,F:18.998,Si:28.085};
+const atomRadius = symbol => Math.round(16 + 6 * Math.cbrt(atomicMass[symbol]));
+const polar = (x,y,angle,radius) => [x+radius*Math.cos(angle*Math.PI/180), y+radius*Math.sin(angle*Math.PI/180)];
+const dot = (x,y,r,fill,stroke='none') => '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2"/>';
+function hit(x,y,label,action,pressed=false,diameter=null) {
+  const button = document.createElement('button');
+  button.className = 'hit';
+  button.style.left = x/boardWidth()*100+'%';
+  button.style.top = y/boardHeight()*100+'%';
+  button.style.width = (diameter??28)/boardWidth()*100+'%';
+  button.style.height = (diameter??24)/boardHeight()*100+'%';
+  button.setAttribute('aria-label',label);
+  button.setAttribute('aria-pressed',pressed);
+  button.onclick = action;
+  $('board').append(button);
+}
+let hydroxideBench=null;
+const usesHydroxideBench=()=>model.salt?.anion==='OH⁻';
+
+function selectHydroxidePort(index,part){
+  const state=hydroxideBench;
+  const group=state.groups[index];
+  if(group.bonded) return;
+  if(state.port?.index===index&&state.port.part!==part){
+    group.bonded=true;
+    state.port=null;
+    if(state.groups.every(item=>item.bonded)){
+      joints=slots.map(pair=>[...pair]);
+      $('status').textContent='Legami O–H montati. Tocca un puntino arancione del metallo, poi un ossigeno.';
+    }else $('status').textContent='Legame O–H montato. Collega gli altri gruppi.';
+  }else{
+    state.port={index,part};
+    $('status').textContent='Tocca l’altro anello dello stesso gruppo O–H.';
+  }
+  render();
+}
+
+function giveHydroxideElectron(index){
+  const state=hydroxideBench;
+  if(state.electron===null||state.groups[index].received) return;
+  state.available[state.electron]=false;
+  state.electron=null;
+  state.groups[index].received=true;
+  if(state.groups.every(group=>group.received)){
+    saltSolved=true;
+    $('status').textContent='Unità di formula completa: '+model.salt.cation+' e '+state.groups.length+
+      ' × OH⁻. Le linee tratteggiate indicano l’attrazione ionica nel reticolo.';
+  }else $('status').textContent='Doppietto completato. Tocca un altro elettrone del metallo, poi l’ossigeno che resta.';
+  render();
+}
+
+function drawHydroxideBench(){
+  const state=hydroxideBench;
+  const board=$('board');
+  board.hidden=false;
+  const lastLabel=document.activeElement?.getAttribute('aria-label');
+  board.querySelectorAll('.hit').forEach(button=>button.remove());
+  for(const id of ['ionicScene','ionicFormula','ionicPreview','ionBoardLabel','saltAssembly',
+    'shapeToggle','lewis','resonance','mesomeria','nitrogenCount','formalAssembly']) $(id).hidden=true;
+  $('crystal').hidden=!saltSolved;
+  $('latticeContext').textContent='L’esempio qui sotto è una sezione del reticolo di NaCl. Ogni solido ha una propria struttura cristallina.';
+  $('key').textContent='Arancione: elettrone del metallo. Linea continua: legame covalente O–H. Tratteggio: attrazione ionica.';
+  const mid=boardHeight()/2;
+  const metal=monoSymbol(model.salt.cation);
+  const art=[];
+  const label=(value,x,y,size=22)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" dominant-baseline="central" font-family="system-ui,sans-serif" font-size="'+size+'" font-weight="750" fill="#172e3a">'+value+'</text>';
+  const disk=(symbol,x,y,r,color)=>dot(x,y,r,color,'#172e3a')+label(symbol,x,y);
+  const line=(x,y,X,Y,extra='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" '+extra+'/>';
+  const ready=state.groups.every(group=>group.bonded);
+  state.groups.forEach(({bonded,received},i)=>{
+    const y=mid+(i-(state.groups.length-1)/2)*126;
+    const xO=285,xH=437,rO=29,rH=21;
+    if(received){
+      art.push(line(138,mid,226,y,'stroke="#647777" stroke-width="2.5" stroke-dasharray="6 5"'));
+      art.push('<path d="M234 '+(y-49)+'h-8v98h8 M481 '+(y-49)+'h8v98h-8" fill="none" stroke="#172e3a" stroke-width="2"/>');
+      art.push(label('−',501,y-45,18));
+    }
+    if(bonded) art.push(line(xO+rO,y,xH-rH,y,'stroke="#b16b19" stroke-width="6"'));
+    art.push(disk('O',xO,y,rO,palette.O),disk('H',xH,y,rH,palette.H));
+    const pairs=[[xO-5,y-40],[xO+5,y-40],[xO-5,y+40],[xO+5,y+40],[xO-39,y-5]];
+    pairs.forEach(([x,Y])=>art.push(dot(x,Y,3.7,'#172e3a')));
+    if(!bonded) art.push(dot(xO+rO+10,y,3.7,'#172e3a'),dot(xH-rH-10,y,3.7,'#172e3a'));
+    if(bonded) art.push(dot(xO+66,y,3.7,'#172e3a'),dot(xO+80,y,3.7,'#172e3a'));
+    if(received) art.push(dot(xO-39,y+5,4.1,'#b14b12'));
+    if(!bonded){
+      for(const [part,x] of [['O',xO+rO],['H',xH-rH]]){
+        art.push(dot(x,y,6,'#fffdf7','#172e3a'));
+        hit(x,y,'Anello '+part+' del gruppo '+(i+1),()=>selectHydroxidePort(i,part),
+          state.port?.index===i&&state.port?.part===part,32);
+      }
+    }else if(ready&&!received){
+      if(state.electron!==null){
+        art.push(dot(xO-39,y+5,5,'none','#b14b12'));
+        hit(xO-39,y+5,'Posto libero sul gruppo '+(i+1),()=>giveHydroxideElectron(i),false,20);
+      }
+      hit(xO,y,'Ossigeno del gruppo '+(i+1)+': assegna un elettrone',()=>giveHydroxideElectron(i),false,58);
+    }
+  });
+  art.push(disk(metal,83,mid,35,'#d9e8fa'));
+  const sent=state.available.filter(value=>!value).length;
+  if(sent) art.push(label(['','+','2+','3+'][sent],129,mid-35,19));
+  state.available.forEach((available,i)=>{
+    if(!available) return;
+    const y=mid+(i-(state.available.length-1)/2)*25;
+    art.push(dot(132,y,5,'#b14b12'));
+    hit(132,y,'Elettrone '+(i+1)+' di '+metal,()=>{
+      if(!ready){$('status').textContent='Monta prima tutti i legami O–H.';return;}
+      state.electron=i;
+      $('status').textContent='Elettrone selezionato. Tocca l’ossigeno di un gruppo O–H.';
+      render();
+    },state.electron===i,23);
+  });
+  $('drawing').setAttribute('viewBox','0 0 '+boardWidth()+' '+boardHeight());
+  $('drawing').innerHTML=art.join('');
+  if(lastLabel) board.querySelectorAll('.hit').find(button=>button.getAttribute('aria-label')===lastLabel)?.focus();
+}
+
+function render() {
+  updateElectronLesson();
+  if(placementStage!=='links'){drawPlacement();return;}
+  if(usesHydroxideBench()){drawHydroxideBench();return;}
+  const focusLabel = document.activeElement?.classList.contains('hit') ? document.activeElement.getAttribute('aria-label') : null;
+  $('board').querySelectorAll('.hit').forEach(button=>button.remove());
+  const svg = [];
+  const pending=hasDonor()&&!completeBonds();
+  const visibleAcceptor=!pending||donorReady();
+  const [donorPort,acceptorPort]=pending?slots[slots.length-1]:[];
+  const [,nx,ny]=model.atoms[0]??[];
+  const pairPosition=name==='NH₄⁺'?[nx+35,ny-25]:[nx,ny-45];
+  const [,ax,ay]=pending?model.atoms[4]:[];
+  model.atoms.forEach(([symbol,x,y,angles,pairs=[]],index) => {
+    if(index===4&&!visibleAcceptor) return;
+    const radius=atomRadius(symbol);
+    const fontSize=Math.round(radius*.82);
+    svg.push(dot(x,y,radius,palette[symbol],'#172e3a'));
+    svg.push('<text x="'+x+'" y="'+(y+fontSize/3)+'" text-anchor="middle" font-size="'+fontSize+'" font-weight="700" fill="#172e3a">'+symbol+'</text>');
+    if(index===4&&pending){
+      if(name==='HNO₃'){
+        for(const [dx,dy] of [[37,-5],[37,5],[-5,37],[5,37],[0,-37],[-37,0]]) svg.push(dot(x+dx,y+dy,4,'#172e3a'));
+      }else{
+        svg.push(dot(x+26,y-12,11,'#a23232','white'));
+        svg.push('<text x="'+(x+26)+'" y="'+(y-12)+'" text-anchor="middle" dominant-baseline="central" fill="white">+</text>');
+      }
+      return;
+    }
+    pairs.forEach(angle => {
+      for(const offset of [-10,10]) svg.push(dot(...polar(x,y,angle+offset,radius+14),4,'#172e3a'));
+    });
+    if(model.radical?.atom===index){
+      svg.push(dot(...polar(x,y,model.radical.angle,radius+13),5,'#71398b'));
+    }
+    const charge = isIonic() && transferred && index === 0 ? '+' : (complete()||(model.salt&&completeBonds())) && model.charges?.[index];
+    if(charge) {
+      if(name==='HNO₃') {
+        const bx=x+(index===0?-21:radius+15), by=y+(index===0?-radius-7:0);
+        svg.push(dot(bx,by,15,charge==='+'?'#a23232':'#22569d','white'));
+        svg.push('<text x="'+bx+'" y="'+by+'" text-anchor="middle" dominant-baseline="central" font-size="23" font-weight="800" fill="white">'+charge+'</text>');
+      } else {
+        svg.push('<text x="'+(x+40)+'" y="'+(y-33)+'" font-size="26" font-weight="700">'+charge+'</text>');
+      }
+    }
+  });
+  joints.forEach(([a,b]) => {
+    const {x,y}=ports[a], destination=ports[b];
+    const donated=name==='HNO₃'&&!otherForm&&[ports[a].atom,destination.atom].includes(0)&&[ports[a].atom,destination.atom].includes(4);
+    svg.push('<line x1="'+x+'" y1="'+y+'" x2="'+destination.x+'" y2="'+destination.y+'" stroke="'+(lewis?'#172e3a':donated?'#a23232':'#b16b19')+'" stroke-width="'+(lewis?3:9)+'" stroke-linecap="round"/>');
+    if(!lewis) {
+      const mx=(x+destination.x)/2, my=(y+destination.y)/2;
+      const length=Math.hypot(destination.x-x,destination.y-y);
+      const dx=(destination.x-x)/length*7, dy=(destination.y-y)/length*7;
+      svg.push(dot(mx-dx,my-dy,4,'#172e3a'),dot(mx+dx,my+dy,4,'#172e3a'));
+    }
+  });
+  if(!lewis) ports.forEach(({x,y,atom,number},index) => {
+    if(pending&&(index===donorPort||index===acceptorPort)) return;
+    const full=joints.some(joint=>joint.includes(index));
+    svg.push(dot(x,y,6,full?'#e69d34':'#fffdf7','#172e3a'));
+    if(!full) {
+      svg.push(dot(x,y,3,'#172e3a'));
+      hit(x,y,'Foro '+number+' · atomo '+(atom+1)+' ('+model.atoms[atom][0]+')',()=>connect(index),selected===index);
+    }
+  });
+  if(donorReady()){
+    const [px,py]=pairPosition;
+    svg.push(dot(px-6,py,4.5,'#a23232'),dot(px+6,py,4.5,'#a23232'));
+    hit(px,py,'Doppietto solitario dell’azoto',selectDonor,selected==='donor');
+    hit(ax,ay,name==='HNO₃'?'Ossigeno terminale':'Protone H⁺',bindDonor);
+    if(selected==='donor'){
+      svg.push('<defs><marker id="donorTip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#a23232"/></marker></defs>');
+      const endX=ax+(name==='HNO₃'?-30:21),endY=ay;
+      const controlX=name==='HNO₃'?ax-39:px+38,controlY=name==='HNO₃'?py-19:ay-2;
+      svg.push('<path d="M'+(px+6)+' '+py+' Q'+controlX+' '+controlY+' '+endX+' '+endY+'" fill="none" stroke="#a23232" stroke-width="3" marker-end="url(#donorTip)"/>');
+    }
+  }
+  if(isIonic()) {
+    const [,sx,sy]=model.atoms[0];
+    const [,ax,ay]=model.atoms[model.acceptor];
+    const sourceRadius=atomRadius(model.atoms[0][0]);
+    const electronX=sx+sourceRadius+14, destinationX=ax-atomRadius(model.atoms[model.acceptor][0])-14;
+    svg.push(dot(destinationX,ay-6,5,'#172e3a'));
+    if(transferred) {
+      svg.push(dot(destinationX,ay+7,5,'#b14b12'));
+      const right=model.anion==='OH⁻'?model.atoms[2][1]+atomRadius('H')+9:ax+atomRadius('Cl')+24;
+      const left=destinationX-9, top=ay-61, bottom=ay+61;
+      svg.push('<path d="M'+(left+8)+' '+top+'H'+left+'V'+bottom+'h8 M'+(right-8)+' '+top+'H'+right+'V'+bottom+'h-8" fill="none" stroke="#172e3a" stroke-width="2"/>');
+      svg.push('<text x="'+(right+4)+'" y="'+(top+2)+'" font-size="24" font-weight="700">−</text>');
+      svg.push('<line x1="'+(sx+sourceRadius+4)+'" y1="'+sy+'" x2="'+(destinationX-14)+'" y2="'+ay+'" stroke="#526463" stroke-width="3" stroke-dasharray="6 7"/>');
+    } else {
+      svg.push(dot(electronX,sy,7,'#b14b12'));
+      svg.push(dot(destinationX,ay+7,5,'none','#b14b12'));
+      hit(electronX,sy,'Elettrone di valenza del sodio',chooseElectron,selected==='electron');
+      hit(destinationX,ay,'Posizione libera presso '+(model.anion==='Cl⁻'?'il cloro':'l’ossigeno'),transferElectron);
+    }
+  }
+  $('drawing').setAttribute('viewBox','0 0 '+boardWidth()+' '+boardHeight());
+  $('shapeToggle').hidden=!complete()||!model.atoms.length;
+  $('formalAssembly').hidden=name!=='HNO₃';
+  $('nitrogenCount').hidden=!hasDonor();
+  if(hasDonor()){
+    const attached=joints.filter(pair=>pair.some(index=>ports[index].atom===0));
+    const neighbors=new Set(attached.map(pair=>pair.map(index=>ports[index].atom).find(atom=>atom!==0)));
+    $('nitrogenCount').textContent='Azoto · '+neighbors.size+' vicini · '+attached.length+' coppie condivise'+
+      (donorReady()?' · 1 doppietto solitario':complete()?' · 0 doppietti solitari':'');
+  }
+  const showResonance=name==='HNO₃'&&complete();
+  $('resonance').hidden=!showResonance;
+  $('mesomeria').hidden=!showResonance;
+  $('resonance').textContent=otherForm?'Confronta la forma limite A':'Confronta la forma limite B';
+  $('formA').dataset.active=String(!otherForm);
+  $('formB').dataset.active=String(otherForm);
+  $('drawing').innerHTML=svg.join('');
+  renderIonicScene();
+  renderIonicScene(true);
+  $('saltElectrons').hidden=!(transferred||saltSolved);
+  if(model.salt||isIonic()) $('board').hidden=!model.atoms.length||transferred||saltSolved;
+  $('ionBoardLabel').hidden=!(model.salt&&model.atoms.length&&!saltSolved);
+  if(model.salt&&model.atoms.length){
+    $('ionBoardLabel').textContent=completeBonds()?'Anione montato · '+model.salt.anion:
+      'Monta la struttura di Lewis di '+model.salt.anion;
+  }
+  renderSalt();
+  $('lewis').hidden=Boolean(model.salt)||!slots.length||!complete();
+  $('lewis').setAttribute('aria-pressed',lewis);
+  $('lewis').textContent=lewis?'Mostra incastri':'Mostra Lewis';
+  $('crystal').hidden=!(transferred||saltSolved);
+  $('latticeContext').textContent=name==='NaCl'?
+    'Qui vedi una sezione del reticolo di NaCl.':
+    (name==='NaOH'?'In NaOH il legame O–H è covalente all’interno di OH⁻. ':'')+
+    'La sezione qui sotto mostra NaCl come esempio. Ogni solido ha una sua struttura cristallina.';
+  if(focusLabel) {
+    const same=[...$('board').querySelectorAll('.hit')].find(button=>button.getAttribute('aria-label')===focusLabel);
+    if(same) same.focus();
+    else if(donorReady()) $('board').querySelectorAll('.hit')[0]?.focus();
+    else if(!$('lewis').hidden) $('lewis').focus();
+    else $('reset').focus();
+  }
+}
+function connect(index) {
+  if(selected===null || selected==='electron' || selected===index) {
+    selected=selected===index?null:index;
+    $('status').textContent=selected===null?'Seleziona un foro libero.':'Ora scegli un foro su un altro atomo.';
+    render();
+    return;
+  }
+  if(!slots.some(([a,b])=>(a===selected&&b===index)||(b===selected&&a===index))) {
+    $('status').textContent='Scegli il foro libero rivolto verso quello selezionato.';
+    return;
+  }
+  joints.push([selected,index]);
+  selected=null;
+  $('status').textContent=complete()?model.result:model.salt&&completeBonds()?model.result:donorReady()?
+    (name==='HNO₃'?'HO–N=O è completo. Seleziona il doppietto rosso su N.':'NH₃ è completa. Seleziona il doppietto rosso su N.'):completeBonds()?'O–H completato. Ora seleziona l’elettrone del sodio.':'Coppia inserita. Cerca i fori ancora liberi.';
+  render();
+}
+function selectDonor(){
+  if(!donorReady()) return;
+  selected='donor';
+  $('status').textContent='La freccia rappresenta la donazione della coppia nel disegno di Lewis. Seleziona '+(name==='HNO₃'?'l’ossigeno terminale.':'H⁺.');
+  render();
+}
+function bindDonor(){
+  if(!donorReady()) return;
+  if(selected!=='donor'){
+    $('status').textContent='Seleziona prima il doppietto rosso sull’azoto.';
+    return;
+  }
+  joints.push([...slots[slots.length-1]]);
+  selected=null;
+  $('status').textContent=name==='HNO₃'?'La coppia forma un nuovo legame singolo. Compaiono N⁺ e O⁻.':model.result;
+  render();
+}
+function chooseElectron() {
+  if(!completeBonds()) { $('status').textContent='Prima costruisci il legame O–H.';return; }
+  selected='electron';
+  $('status').textContent='Tocca la posizione libera vicino al puntino spaiato.';
+  render();
+}
+function transferElectron() {
+  if(selected!=='electron') { $('status').textContent='Seleziona prima il puntino arancione sul sodio.';return; }
+  transferred=true;
+  $('status').textContent=model.result;
+  render();
+  if(transferred) $('ionicSceneTitle').focus();
+}
+function load(level,showHydroxylForm=false) {
+  name=level;
+  $('modelLimits').open=false;
+  $('additionalForms').open=false;
+  $('delocalizedAnswer').open=false;
+  $('crystal').open=false;
+  hydroxylForm=level==='H₃PO₃'&&showHydroxylForm;
+  showElectrons(Object.hasOwn(electronExamples,level)?level:'NH₃');
+  model=hydroxylForm?hydroxylTautomer:levels[name];
+  hydroxideBench=null;
+  if(usesHydroxideBench()){
+    const count=model.salt.cationCharge;
+    model={...model,height:Math.max(200,count*126+16)};
+    hydroxideBench={groups:Array.from({length:count},()=>({bonded:false,received:false})),
+      available:Array(count).fill(true),port:null,electron:null};
+  }
+  otherForm=false;
+  cationCount=0;anionCount=0;saltSolved=false;saltMove=null;
+  $('saltFeedback').textContent='';
+  $('saltModel').open=false;
+  resetShape();
+  preparePorts();
+  joints=[];selected=null;transferred=false;lewis=false;
+  $('title').textContent=(isIonic()||model.salt)?name+' · Composto ionico':name+' · '+(model.label??'Molecola');
+  $('chemicalName').textContent=displayNames(name);
+  $('phosphorusCase').hidden=name!=='H₃PO₃'||difficulty!=='easy';
+  if(name!=='H₃PO₃') $('phosphorusCase').open=false;
+  $('switchTautomer').textContent=hydroxylForm?'Monta la forma predominante con P–H':'Monta la forma con tre –OH';
+  $('instructions').textContent=usesHydroxideBench()?
+    'Collega O e H in ogni gruppo. Poi sposta un elettrone dal metallo a ciascun ossigeno sullo stesso banco.':
+    model.salt?
+    (model.atoms.length?'Monta prima lo ione '+model.salt.anion+' con gli incastri di Lewis, poi bilancia gli ioni.':
+      'Scegli gli ioni nel rapporto minimo che rende neutra l’unità di formula.'):
+    name==='NaOH'?'Costruisci O–H, poi seleziona l’elettrone di Na e il posto libero presso O.':
+    hasDonor()?(name==='HNO₃'?'Monta HO–N=O con i fori visibili. Poi usa il doppietto di N per collegare il terzo ossigeno.':'Monta NH₃ con i fori visibili. Poi usa il doppietto di N per legare H⁺.'):
+    isIonic()?'Seleziona l’elettrone del sodio e poi il posto libero presso il cloro.':
+    'Tocca due fori liberi su atomi diversi per inserire un connettore.';
+  $('key').textContent='Anello: foro d’incastro. Puntino: elettrone. Ogni connettore contiene una coppia condivisa.' + ' Dimensioni dei dischi in scala grafica basata sulla massa atomica.';
+  $('board').hidden=!model.atoms.length;
+  $('key').hidden=!model.atoms.length;
+  if(model.radical) $('key').textContent+=' Puntino viola: elettrone spaiato.';
+  $('status').textContent='';
+  $('levelPicker').value=name;
+  startPlacement();
+  renderIonPreview();
+  render();
+}
+function preparePorts() {
+  ports=model.atoms.flatMap(([symbol,x,y,angles],atom)=>angles.map((angle,i)=>{
+    const [px,py]=polar(x,y,angle,atomRadius(symbol)-3);
+    return {x:px,y:py,atom,number:i+1};
+  }));
+  slots=model.bonds.flatMap(([a,b,count])=>{
+    const [,ax,ay]=model.atoms[a];
+    const [,bx,by]=model.atoms[b];
+    const dx=bx-ax,dy=by-ay;
+    const nearest=(atom,direction)=>ports.map((port,index)=>({...port,index}))
+      .filter(port=>port.atom===atom)
+      .sort((p,q)=>direction*((q.x-p.x)*dx+(q.y-p.y)*dy))
+      .slice(0,count)
+      .sort((p,q)=>-dy*(p.x-q.x)+dx*(p.y-q.y));
+    const from=nearest(a,1),to=nearest(b,-1);
+    return from.map((port,i)=>[port.index,to[i].index]);
+  });
+}
+$('resonance').onclick=()=>{
+  otherForm=!otherForm;
+  const original=levels['HNO₃'];
+  model=otherForm?{
+    ...original,
+    atoms:original.atoms.map(([symbol,x,y,angles,pairs])=>[symbol,x,294-y,angles.map(a=>-a),pairs?.map(a=>-a)])
+  }:original;
+  preparePorts();
+  joints=slots.map(pair=>[...pair]);
+  $('status').textContent=model.result;
+  render();
+};
+$('levelPicker').onchange=()=>load($('levelPicker').value);
+for(let row=0;row<3;row++) for(let col=0;col<4;col++) {
+  const ion=document.createElement('span');
+  const anion=(row+col)%2===1;
+  ion.textContent=anion?'Cl⁻':'Na⁺';
+  ion.classList.toggle('anion',anion);
+  $('lattice').append(ion);
+}
+$('switchTautomer').onclick=()=>load('H₃PO₃',!hydroxylForm);
+$('reset').onclick=()=>load(name,hydroxylForm);
+$('lewis').onclick=()=>{lewis=!lewis;render()};
+const ionOctets=new Set(['F⁻','Cl⁻','Br⁻','I⁻','O²⁻']);
+function ionDrawing(formula,negative,added=0,progress=null){
+  const match=formula.match(/^([A-Z][a-z]?)([²³⁺⁻]+)$/);
+  const [symbol,ionCharge]=match?match.slice(1):[formula,''];
+  const charge=progress?((negative?['','⁻','²⁻','³⁻']:['','⁺','²⁺','³⁺'])[progress.count]):ionCharge;
+  const showDots=negative&&(ionOctets.has(formula)||formula==='H⁻');
+  const circle=dot(75,48,27,negative?'#f1dbcb':'#d9e8fa','#465d63');
+  const label='<text x="75" y="48" text-anchor="middle" dominant-baseline="central" fill="#172e3a" font-size="'+
+    (match?24:18)+'" font-weight="750">'+symbol+'</text>';
+  if(!match) return circle+label;
+  const brackets='<path d="M46 11H38V85H46 M104 11H112V85H104" fill="none" stroke="#172e3a" stroke-width="2"/>';
+  const sign='<text x="116" y="25" fill="#172e3a" font-size="19" font-weight="750">'+charge+'</text>';
+  const positions=formula==='H⁻'?[[70,17],[80,17]]:
+    [[70,17],[80,17],[70,79],[80,79],[44,43],[44,53],[106,43],[106,53]];
+  const visible=progress&&negative?positions.slice(0,positions.length-progress.limit+progress.count):positions;
+  let electrons=showDots?visible.map(([x,y],i)=>dot(x,y,3.3,
+    i>=visible.length-added?'#b14b12':'#172e3a')).join(''):'';
+  if(progress&&!negative){
+    const outer=[[75,12],[112,48],[75,83]];
+    electrons=outer.slice(progress.count,progress.limit).map(([x,y])=>dot(x,y,4.2,'#b14b12')).join('');
+  }
+  return circle+label+(charge?brackets+sign:'')+electrons;
+}
+
+function formulaRatio(cationCharge,anionCharge){
+  let a=cationCharge,b=-anionCharge;
+  while(b) [a,b]=[b,a%b];
+  return [-anionCharge/a,cationCharge/a];
+}
+
+function drawIonLewis(species,hydroxylReceived=null,showFormalCharges=true){
+  const {atoms,bonds,charges={}}=species;
+  const minX=Math.min(...atoms.map(([,x])=>x)),maxX=Math.max(...atoms.map(([,x])=>x));
+  const minY=Math.min(...atoms.map(([,,y])=>y)),maxY=Math.max(...atoms.map(([,,y])=>y));
+  const lines=bonds.flatMap(([a,b,order])=>{
+    const [,x,y]=atoms[a], [,X,Y]=atoms[b];
+    const length=Math.hypot(X-x,Y-y);
+    return Array.from({length:order},(_,i)=>{
+      const offset=(i-(order-1)/2)*7;
+      const dx=-(Y-y)*offset/length,dy=(X-x)*offset/length;
+      return '<path d="M'+(x+dx)+' '+(y+dy)+'L'+(X+dx)+' '+(Y+dy)+'" stroke="#172e3a" stroke-width="3"/>';
+    });
+  });
+  const disks=atoms.map(([symbol,x,y,,pairs=[]],index)=>{
+    const radius=atomRadius(symbol);
+    const hydroxylO=hydroxylReceived!==null&&symbol==='O';
+    const electrons=pairs.flatMap((angle,pair)=>[-9,9].map(offset=>{
+      const incoming=hydroxylO&&pair===pairs.length-1&&offset===9;
+      if(incoming&&!hydroxylReceived) return '';
+      return dot(...polar(x,y,angle+offset,radius+13),3.5,incoming?'#b14b12':'#172e3a');
+    }));
+    const label='<text x="'+x+'" y="'+y+'" text-anchor="middle" dominant-baseline="central" font-size="23" font-weight="750">'+symbol+'</text>';
+    const charge=showFormalCharges&&charges[index]&&(!hydroxylO||hydroxylReceived)?'<text x="'+(x+radius+16)+'" y="'+(y-radius+1)+'" fill="#22569d" font-size="19" font-weight="750">'+charges[index]+'</text>':'';
+    return dot(x,y,radius,palette[symbol],'#172e3a')+label+electrons.join('')+charge;
+  });
+  return {viewBox:[minX-72,minY-65,maxX-minX+144,maxY-minY+130].join(' '),art:[...lines,...disks].join('')};
+}
+
+function renderSaltElectrons(ions){
+  const {cation,anion,cationCharge,anionCharge}=ions;
+  const [cations,anions]=formulaRatio(cationCharge,anionCharge);
+  const chargeAmount=-anionCharge;
+  const total=cations*cationCharge;
+  const ammonium=cation==='NH₄⁺';
+  const anionModel=model.salt?(model.atoms.length?model:null):name==='NaOH'?hydroxide:null;
+  const transition=/^(Fe|Cu|Zn)/.test(cation);
+  $('electronSaltBalance').textContent=ammonium?
+    'Nell’unità di formula, '+cations+' '+cation+' bilancia '+anions+' '+anion+'.':
+    'Per unità di formula: '+cations+' × '+cationCharge+' e⁻ ceduti nel bilancio formale = '+
+      anions+' × '+chargeAmount+' e⁻ acquistati = '+total+' e⁻.';
+  const figure=(formula,count,view,caption)=>'<figure><svg viewBox="'+view.viewBox+'" role="img" aria-label="'+
+    formula+'">'+view.art+'</svg><figcaption><strong>'+count+' × '+formula+
+    '</strong><small>'+caption+'</small></figcaption></figure>';
+  const valenceCount=species=>species.atoms.reduce((sum,[symbol])=>sum+valenceElectrons[symbol],0);
+  const metal=ammonium?drawIonLewis(levels['NH₄⁺']):{viewBox:'0 0 150 96',art:ionDrawing(cation,false)};
+  const negative=anionModel?drawIonLewis(anionModel):{viewBox:'0 0 150 96',art:ionDrawing(anion,true,ammonium?0:chargeAmount)};
+  $('electronSaltFigures').innerHTML=figure(cation,cations,metal,ammonium?
+    'Lewis: '+(valenceCount(levels['NH₄⁺'])-1)+' e⁻ di valenza nello ione.':
+    'Carica '+signed(cationCharge)+'. Nel conteggio formale: −'+cationCharge+' e⁻ per catione.')+
+    figure(anion,anions,negative,anionModel?
+      'Lewis: '+valenceCount(anionModel)+' e⁻ dagli atomi + '+chargeAmount+' per la carica = '+(valenceCount(anionModel)+chargeAmount)+' e⁻.':
+      (anion==='H⁻'?'2':'8')+' e⁻ attorno all’anione. I puntini arancioni evidenziano la differenza rispetto all’atomo neutro.');
+  $('electronSaltLegend').textContent=ammonium?
+    'Le strutture interne dei due ioni si contano separatamente. Il rapporto fra gli ioni rende neutro il solido.':
+    'Il disegno mostra un conteggio formale. Nel solido gli ioni fanno parte di un reticolo.'+
+      (transition?' Per il metallo di transizione è indicata la carica dello ione. I puntini di Lewis dell’anione non descrivono gli orbitali d del metallo.':
+        ' Sul catione monoatomico non si disegnano gli elettroni del guscio interno.');
+}
+
+const metalValence={Na:1,K:1,Ca:2,Ba:2,Al:3,Fe:8,Cu:11,Zn:12};
+const monoSymbol=formula=>formula.replace(/[²³⁺⁻]+$/,'');
+
+function neutralLewisAtom(symbol,x,y){
+  const count=valenceElectrons[symbol]??metalValence[symbol];
+  // First fill the four sides singly, then add partners.
+  const positions=[[0,-31],[31,0],[0,31],[-31,0],[9,-31],[31,9],[9,31],[-31,9],
+    [-9,-31],[31,-9],[-9,31],[-31,-9]];
+  return dot(x,y,22,palette[symbol]??'#d9e8fa','#172e3a')+
+    '<text x="'+x+'" y="'+y+'" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="750">'+symbol+'</text>'+
+    positions.slice(0,count).map(([dx,dy])=>dot(x+dx,y+dy,3.2,'#172e3a')).join('');
+}
+
+function renderIonicScene(reference=false){
+  const ions=model.salt??(isIonic()?{cation:'Na⁺',cationCharge:1,anion:model.anion,anionCharge:-1}:null);
+  const id=reference?'ionicFormula':'ionicScene';
+  const scene=$(id);
+  scene.hidden=!ions||(reference?!(model.salt&&saltSolved):Boolean(model.salt&&saltSolved));
+  if(scene.hidden) return;
+  const {cation,anion,cationCharge,anionCharge}=ions;
+  const [cationTotal,anionTotal]=formulaRatio(cationCharge,anionCharge);
+  const ammonium=cation==='NH₄⁺'?levels['NH₄⁺']:null;
+  const anionModel=model.salt?(model.atoms.length?model:null):name==='NaOH'?hydroxide:null;
+  const drawing=$(id+'Drawing');
+  const finished=reference||saltSolved||transferred;
+  const started=Boolean(saltMove);
+  $(id+'Title').textContent=finished?'Unità di formula · '+name:
+    started?'Bilancio elettronico · '+name:'Partenza · atomi neutri';
+  if(!finished&&!started){
+    const symbols=species=>species.atoms.map(([symbol])=>symbol);
+    const atoms=[
+      ...Array.from({length:cationTotal},()=>ammonium?symbols(ammonium):[monoSymbol(cation)]).flat(),
+      ...Array.from({length:anionTotal},()=>anionModel?symbols(anionModel):[monoSymbol(anion)]).flat()
+    ];
+    const columns=Math.min(5,atoms.length);
+    const height=Math.ceil(atoms.length/columns)*83;
+    drawing.setAttribute('viewBox',[0,0,columns*93,height].join(' '));
+    drawing.innerHTML=atoms.map((symbol,i)=>neutralLewisAtom(symbol,(i%columns)*93+46.5,Math.floor(i/columns)*83+41.5)).join('');
+    $(id+'Note').textContent='Ogni puntino rappresenta un elettrone di valenza. Gli atomi separati servono al conteggio.'+
+      (/^(Fe|Cu|Zn)/.test(cation)?' Per il metallo si contano gli elettroni 3d e 4s.':'');
+    return;
+  }
+
+  const height=126*Math.max(cationTotal,anionTotal)+18;
+  const y=(index,total)=>height/2+(index-(total-1)/2)*126;
+  const ionSvg=(art,viewBox,x,centerY,width)=>'<svg x="'+x+'" y="'+(centerY-54)+
+    '" width="'+width+'" height="108" viewBox="'+viewBox+'">'+art+'</svg>';
+  const surround=(x,centerY,width,charge,art)=>{
+    const top=centerY-51,bottom=centerY+51,right=x+width;
+    return art+'<path d="M'+(x+9)+' '+top+'H'+x+'V'+bottom+'h9 M'+(right-9)+' '+top+'H'+right+
+      'V'+bottom+'h-9" fill="none" stroke="#172e3a" stroke-width="2"/>'+
+      '<text x="'+(right+5)+'" y="'+(top+12)+'" font-size="20" font-weight="750">'+charge+'</text>';
+  };
+  const art=[];
+  if(finished){
+    for(let i=0;i<cationTotal;i++)for(let j=0;j<anionTotal;j++){
+      art.push('<line x1="151" y1="'+y(i,cationTotal)+'" x2="332" y2="'+y(j,anionTotal)+
+        '" stroke="#647777" stroke-width="2.5" stroke-dasharray="6 5"/>');
+    }
+  }
+  for(let i=0;i<cationTotal;i++){
+    const row=y(i,cationTotal);
+    if(ammonium){
+      const {art:structure,viewBox}=drawIonLewis(ammonium);
+      art.push(surround(14,row,137,'⁺',ionSvg(structure,viewBox,18,row,125)));
+    }else{
+      const count=finished?cationCharge:saltMove.sent[i];
+      art.push(ionSvg(ionDrawing(cation,false,0,{count,limit:cationCharge}),'0 0 150 96',4,row,150));
+    }
+  }
+  for(let i=0;i<anionTotal;i++){
+    const row=y(i,anionTotal);
+    const count=finished?-anionCharge:saltMove.received[i];
+    if(anionModel){
+      const {art:structure,viewBox}=drawIonLewis(anionModel,anion==='OH⁻'?count:null,anion!=='OH⁻');
+      const sketch=ionSvg(structure,viewBox,335,row,252);
+      const charge=['','⁻','²⁻','³⁻'][count];
+      art.push(charge?surround(332,row,258,charge,sketch):sketch);
+    }else{
+      art.push(ionSvg(ionDrawing(anion,true,count,{count,limit:-anionCharge}),'0 0 150 96',291,row,150));
+    }
+  }
+  drawing.setAttribute('viewBox','0 0 620 '+height);
+  drawing.innerHTML=art.join('');
+  const composition=cationTotal+' × '+cation+' e '+anionTotal+' × '+anion+'. ';
+  $(id+'Note').textContent=finished?composition+
+    'Il tratteggio indica l’attrazione ionica nel reticolo. I legami continui dentro gli ioni poliatomici sono covalenti.':
+    'Lo schema segue l’assegnazione formale degli elettroni. Usa i comandi del bilancio per completare gli ioni.';
+}
+
+function renderIonPreview(){
+  const ions=model.salt??(isIonic()?{cation:'Na⁺',cationCharge:1,anion:model.anion,anionCharge:-1}:null);
+  $('ionicPreview').hidden=!ions;
+  $('ionBoardLabel').hidden=!(model.salt&&model.atoms.length);
+  if(!ions) return;
+  $('saltElectrons').open=false;
+  renderSaltElectrons(ions);
+  $('cationDrawing').innerHTML=ionDrawing(ions.cation,false);
+  $('anionDrawing').innerHTML=ionDrawing(ions.anion,true);
+  $('cationCaption').textContent='Catione · '+ions.cation;
+  $('anionCaption').textContent='Anione · '+ions.anion;
+  $('ionBoardLabel').textContent=model.salt&&model.atoms.length?'Struttura di Lewis dell’anione '+ions.anion:'';
+  $('ionicPreviewNote').textContent=!model.salt?'Questi sono gli ioni rappresentati alla fine del conteggio. Il modello di trasferimento serve a ricavare le cariche ioniche.':
+    model.atoms.length?'Collega gli atomi dell’anione qui sotto. Poi scegli quanti cationi e anioni servono.':
+      'Scegli quanti ioni di ciascun tipo servono per ottenere un’unità di formula neutra.';
+}
+
+function renderSalt(){
+  const compound=model.salt;
+  $('saltAssembly').hidden=!compound;
+  $('saltModel').hidden=!saltSolved;
+  $('saltTransfer').hidden=!compound||!saltMove;
+  if(!compound) return;
+  const ready=completeBonds();
+  $('saltButtons').hidden=!ready;
+  $('saltContents').hidden=!ready;
+  $('saltBalance').hidden=!ready;
+  $('checkSalt').hidden=!ready;
+  const {cation,cationCharge,anion,anionCharge}=compound;
+  $('saltInstructions').textContent=ready?
+    (model.atoms.length?'L’anione montato resta visibile sopra. ':'')+
+      'Usa i pulsanti qui sotto per aggiungere cationi e anioni, poi verifica il rapporto minimo.':
+    'Completa la struttura di Lewis sopra per collocare gli ioni sul banco.';
+  $('saltEmpty').hidden=Boolean(cationCount||anionCount);
+  $('addCation').textContent='Aggiungi '+cation;
+  $('removeCation').textContent='Togli '+cation;
+  $('addAnion').textContent='Aggiungi '+anion;
+  $('removeAnion').textContent='Togli '+anion;
+  $('addCation').disabled=Boolean(saltMove)||saltSolved||cationCount>=12;
+  $('addAnion').disabled=Boolean(saltMove)||saltSolved||anionCount>=12;
+  $('removeCation').disabled=Boolean(saltMove)||saltSolved||!cationCount;
+  $('removeAnion').disabled=Boolean(saltMove)||saltSolved||!anionCount;
+  $('checkSalt').disabled=Boolean(saltMove)||saltSolved;
+  const total=cationCount*cationCharge+anionCount*anionCharge;
+  $('saltBalance').textContent=cationCount+' × (+'+cationCharge+') + '+anionCount+
+    ' × (−'+Math.abs(anionCharge)+') = '+(total>0?'+':'')+total;
+  drawSaltTiles($('saltIons'),cationCount,anionCount,ready);
+  const [cations,anions]=formulaRatio(cationCharge,anionCharge);
+  $('saltModelRatio').textContent=name+' · '+cations+' '+cation+' e '+anions+' '+anion;
+  drawSaltTiles($('saltModelIons'),cations,anions,ready);
+  if(saltMove) drawSaltTransfer();
+}
+
+function drawSaltTiles(list,cations,anions,ready){
+  const {cation,anion}=model.salt;
+  list.replaceChildren();
+  const lewisAnion=ready&&model.atoms.length?$('drawing').innerHTML:null;
+  for(const [formula,count,negative] of [[cation,cations,false],[anion,anions,true]]){
+    for(let i=0;i<count;i++){
+      const tile=document.createElement('li');
+      if(negative) tile.className='negative';
+      const structure=negative&&lewisAnion;
+      const viewBox=structure?'0 0 '+boardWidth()+' '+boardHeight():'0 0 150 96';
+      tile.innerHTML='<svg viewBox="'+viewBox+'" aria-hidden="true">'+
+        (structure||ionDrawing(formula,negative))+'</svg><span class="ion-caption">'+formula+'</span>';
+      list.append(tile);
+    }
+  }
+}
+
+function changeSalt(cations,anions){
+  if(!model.salt||!completeBonds()||saltSolved||saltMove) return;
+  cationCount=Math.max(0,Math.min(12,cationCount+cations));
+  anionCount=Math.max(0,Math.min(12,anionCount+anions));
+  $('saltFeedback').textContent='';
+  renderSalt();
+}
+
+function checkSalt(){
+  if(!model.salt||!completeBonds()||saltSolved||saltMove) return;
+  const {cationCharge,anionCharge}=model.salt;
+  if(!cationCount||!anionCount){
+    $('saltFeedback').textContent='Inserisci almeno un catione e un anione.';
+    return;
+  }
+  if(cationCount*cationCharge+anionCount*anionCharge!==0){
+    $('saltFeedback').textContent='La somma delle cariche deve essere zero. Rivedi il numero di ioni.';
+    return;
+  }
+  for(let fraction=2;fraction<=Math.min(cationCount,anionCount);fraction++){
+    if(cationCount%fraction===0&&anionCount%fraction===0){
+      $('saltFeedback').textContent='La carica è zero. Riduci i due numeri mantenendo lo stesso rapporto.';
+      return;
+    }
+  }
+  if(model.salt.cation!=='NH₄⁺'){
+    saltMove={sent:Array(cationCount).fill(0),received:Array(anionCount).fill(0),selected:null};
+    $('saltFeedback').textContent='Rapporto corretto. Ora completa il bilancio elettronico.';
+    $('saltTransferMessage').textContent='';
+    render();
+    return;
+  }
+  finishSalt();
+}
+function finishSalt(){
+  saltSolved=true;
+  $('saltFeedback').textContent='Unità di formula corretta per '+name+': '+cationCount+
+    ' cationi e '+anionCount+' anioni. È il rapporto rappresentato dalla formula del solido.';
+  render();
+  $('ionicFormulaTitle').focus();
+}
+function drawSaltTransfer(){
+  const {cation,anion,cationCharge,anionCharge}=model.salt;
+  const {sent,received,selected}=saltMove;
+  const hydroxyl=anion==='OH⁻';
+  $('saltTransitionNote').hidden=!/^(Fe|Cu|Zn)/.test(cation);
+  const needed=-anionCharge;
+  const board=$('saltTransferBoard');
+  board.replaceChildren();
+  for(const [negative,counts,limit,formula] of [[false,sent,cationCharge,cation],[true,received,needed,anion]]){
+    const side=document.createElement('div');
+    side.className='transfer-side';
+    const heading=document.createElement('h4');
+    heading.textContent=negative?'Anioni':'Cationi';
+    side.append(heading);
+    counts.forEach((count,index)=>{
+      const card=document.createElement('div');
+      card.className='transfer-ion';
+      const structure=negative&&model.atoms.length?drawIonLewis(model,hydroxyl?count:null):null;
+      const art=structure?.art??ionDrawing(formula,negative,negative?count:0,{count,limit});
+      const shown=structure?(hydroxyl&&!count?'O–H':formula):
+        formula.replace(/[²³⁺⁻]+$/,'')+(negative?['','⁻','²⁻','³⁻']:['','⁺','²⁺','³⁺'])[count];
+      card.innerHTML='<strong>'+shown+' · '+(index+1)+'</strong><svg viewBox="'+
+        (structure?.viewBox??'0 0 150 96')+'" aria-hidden="true">'+art+'</svg><output>'+
+        count+' / '+limit+' e⁻ '+(negative?'assegnati':'ceduti nel conteggio')+'</output>';
+      if(negative){
+        const button=document.createElement('button');
+        button.type='button';
+        button.textContent=hydroxyl?'Assegna 1 e⁻ all’ossigeno':'Assegna 1 e⁻';
+        button.setAttribute('aria-label','Assegna un elettrone a '+formula+' '+(index+1));
+        button.disabled=saltSolved||selected===null||count>=limit;
+        button.onclick=()=>assignSaltElectron(index);
+        card.append(button);
+      }else{
+        for(let electron=count;electron<limit;electron++){
+          const button=document.createElement('button');
+          button.type='button';
+          button.textContent='e⁻';
+          button.setAttribute('aria-label','Seleziona un elettrone da cedere per il catione '+(index+1));
+          button.setAttribute('aria-pressed',String(selected?.index===index&&selected?.electron===electron));
+          button.onclick=()=>{
+            saltMove.selected={index,electron};
+            $('saltTransferMessage').textContent='Elettrone selezionato. Scegli un anione.';
+            drawSaltTransfer();
+            board.querySelector('button:not(:disabled)[aria-label^="Assegna"]')?.focus();
+          };
+          card.append(button);
+        }
+      }
+      side.append(card);
+    });
+    board.append(side);
+  }
+}
+
+function assignSaltElectron(index){
+  if(!saltMove||saltSolved||saltMove.selected===null) return;
+  const {sent,received,selected}=saltMove;
+  if(received[index]>=-model.salt.anionCharge||sent[selected.index]>=model.salt.cationCharge) return;
+  sent[selected.index]++;
+  received[index]++;
+  saltMove.selected=null;
+  if(received.every(count=>count===-model.salt.anionCharge)){
+    $('saltTransferMessage').textContent=model.salt.anion==='OH⁻'?
+      'Bilancio completato. Nel solido il catione attrae gli ioni OH⁻. All’interno di ogni OH⁻ il legame O–H è covalente.':
+      'Bilancio completato. Nel solido, cationi e anioni si attraggono nel reticolo.';
+    finishSalt();
+    return;
+  }
+  $('saltTransferMessage').textContent=model.salt.anion==='OH⁻'?'L’ossigeno ha completato il terzo doppietto. Seleziona il prossimo elettrone.':'Elettrone assegnato. Seleziona il prossimo.';
+  drawSaltTransfer();
+  renderIonicScene();
+  $('saltTransferBoard').querySelector('button[aria-pressed]')?.focus();
+}
+
+$('addCation').onclick=()=>changeSalt(1,0);
+$('removeCation').onclick=()=>changeSalt(-1,0);
+$('addAnion').onclick=()=>changeSalt(0,1);
+$('removeAnion').onclick=()=>changeSalt(0,-1);
+$('checkSalt').onclick=checkSalt;
+
+const geometry = {
+  'O₂':[[], 'Lineare', 'O e O', null, 0, ['O','O']],
+  'H₂': [[], 'Lineare', 'H e H', null, 0, ['H','H']],
+  HCl: [[], 'Lineare', 'H e Cl', null, 0, ['H','Cl']],
+  HBr: [[], 'Lineare', 'H e Br', null, 0, ['H','Br']],
+  HI: [[], 'Lineare', 'H e I', null, 0, ['H','I']],
+  'NH₄⁺': [['N'], 'Tetraedrica', 'H–N–H', 109.47, 0, ['H','H','H','H']],
+  'HNO₂': [['N'], 'Angolare', 'O–N–O', null, 1, ['O','O']],
+  'H₂O': [['O'], 'Angolare', 'H–O–H', 104.5, 2, ['H','H']],
+  'CO₂': [['C'], 'Lineare', 'O–C–O', 180, 0, ['O','O']],
+  'NH₃': [['N'], 'Piramidale trigonale', 'H–N–H', 107, 1, ['H','H','H']],
+  'CH₄': [['C'], 'Tetraedrica', 'H–C–H', 109.47, 0, ['H','H','H','H']],
+  'HNO₃': [
+    [['N'], 'Trigonale planare', 'O terminale–N–O terminale', 130.3, 0, ['O','O','O']],
+    [['O', 'O del gruppo –OH'], 'Angolare', 'N–O–H', 102.2, 2, ['N','H']]
+  ],
+  'H₂SO₄': [
+    [['S'], 'Tetraedrica', 'O–S–O', 109.47, 0, ['O','O','O','O'], true],
+    [['O', 'O di un gruppo –OH'], 'Angolare', 'S–O–H', null, 2, ['S','H']]
+  ],
+  'C₄H₁₀': [
+    [['C', 'Carbonio terminale (CH₃)'], 'Tetraedrica', 'H–C–H', 109.47, 0, ['H','H','C','H'], true],
+    [['C', 'Carbonio interno (CH₂)'], 'Tetraedrica', 'C–C–C', 109.47, 0, ['C','C','H','H'], true]
+  ],
+  NO: [[], 'Lineare', 'N e O', null, 0, ['N','O']],
+  'NO₂': [['N'], 'Angolare', 'O–N–O', 134.1, 0, ['O','O']],
+  HClO: [['O'], 'Angolare', 'Cl–O–H', null, 2, ['Cl','H']],
+  'HClO₂': [['Cl'], 'Angolare', 'O–Cl–O', null, 2, ['O','O']],
+  'HClO₃': [['Cl'], 'Piramidale trigonale', 'O–Cl–O', null, 1, ['O','O','O']],
+  'HClO₄': [['Cl'], 'Tetraedrica', 'O–Cl–O', 109.47, 0, ['O','O','O','O'], true],
+  'Cl₂O': [['O'], 'Angolare', 'Cl–O–Cl', null, 2, ['Cl','Cl']],
+  'ClO₃': [['Cl'], 'Piramidale trigonale', 'O–Cl–O', null, 0, ['O','O','O'], false, true],
+  'ClO₃⁻': [['Cl'], 'Piramidale trigonale', 'O–Cl–O', null, 1, ['O','O','O']],
+  'H₃PO₄': [['P'], 'Tetraedrica', 'O–P–O', 109.47, 0, ['O','O','O','O'], true],
+  'H₃PO₃': [['P'], 'Tetraedrica', 'O–P–O', 109.47, 0, ['O','O','O','H'], true],
+  NaCl: [[], 'Reticolo ionico', '', null, 0, []],
+  NaOH: [[], 'Ione OH⁻ · Lineare', 'O e H', null, 0, ['O','H']]
+};
+
+function geometryOptions(){
+  const options=hydroxylForm?
+    [[['P'],'Piramidale trigonale','O–P–O',null,1,['O','O','O']]]:
+    model.shape?[model.shape]:
+    !geometry[name]?[]:Array.isArray(geometry[name][0][0])?[...geometry[name]]:[geometry[name]];
+  // A representative hydroxyl centre is enough when a species contains several –OH groups.
+  const {atoms,bonds}=model;
+  const hydroxyl=atoms.findIndex(([symbol],index)=>{
+    if(symbol!=='O') return false;
+    const adjacent=bonds.filter(([a,b])=>a===index||b===index)
+      .map(([a,b,order])=>[atoms[a===index?b:a][0],order]);
+    return adjacent.length===2&&adjacent.every(([,order])=>order===1)&&
+      adjacent.filter(([element])=>element==='H').length===1;
+  });
+  if(hydroxyl===-1||options.some(([center])=>center[0]==='O')) return options;
+  const parent=bonds.filter(([a,b])=>a===hydroxyl||b===hydroxyl)
+    .map(([a,b])=>atoms[a===hydroxyl?b:a][0]).find(element=>element!=='H');
+  return [...options,[['O','O di un gruppo –OH'],'Angolare',parent+'–O–H',null,2,[parent,'H']]];
+}
+const fullMoleculeNames=['H₃PO₄','C₄H₁₀'];
+const hasFullMolecule=()=>fullMoleculeNames.includes(name);
+const addVector=(a,b)=>a.map((value,i)=>value+b[i]);
+const scaleVector=(v,factor)=>v.map(value=>value*factor);
+const unitVector=v=>scaleVector(v,1/Math.hypot(...v));
+const difference=(a,b)=>addVector(a,scaleVector(b,-1));
+
+function completeMolecule(){
+  if(name==='H₃PO₄'){
+    const a=Math.sqrt(2/3),b=Math.sqrt(1/3);
+    const directions=[[-a,-b,0],[a,-b,0],[0,b,a],[0,b,-a]];
+    const atoms=[['P',[0,0,0]]];
+    const bonds=[];
+    directions.forEach((axis,i)=>{
+      const oxygen=scaleVector(axis,i===0?77:86);
+      const index=atoms.length;
+      atoms.push(['O',oxygen]);
+      bonds.push([0,index,i===0?2:1]);
+      if(i===0)return;
+      const tangent=unitVector([-axis[1],axis[0],0]);
+      const outward=addVector(scaleVector(axis,.34),scaleVector(tangent,Math.sqrt(1-.34**2)*(i===2?-1:1)));
+      atoms.push(['H',addVector(oxygen,scaleVector(outward,50))]);
+      bonds.push([index,index+1,1]);
+    });
+    return {atoms,bonds};
+  }
+  // Staggered, extended carbon backbone with schematic tetrahedral C–H directions.
+  const carbons=Array.from({length:4},(_,i)=>[(i-1.5)*81,i%2?27:-27,0]);
+  const atoms=carbons.map(position=>['C',position]);
+  const bonds=[[0,1,1],[1,2,1],[2,3,1]];
+  carbons.forEach((carbon,i)=>{
+    const neighbors=[i-1,i+1].filter(j=>j>=0&&j<carbons.length)
+      .map(j=>unitVector(difference(carbons[j],carbon)));
+    const [axis]=neighbors;
+    const hydrogenDirections=[];
+    if(neighbors.length===1){
+      const side=[-axis[1],axis[0],0];
+      const twist=i===0?Math.PI/6:-Math.PI/6;
+      for(let j=0;j<3;j++){
+        const theta=twist+j*2*Math.PI/3;
+        const around=addVector(scaleVector(side,Math.cos(theta)),[0,0,Math.sin(theta)]);
+        hydrogenDirections.push(addVector(scaleVector(axis,-1/3),scaleVector(around,Math.sqrt(8/9))));
+      }
+    } else {
+      const bisector=addVector(...neighbors);
+      const opposite=unitVector(scaleVector(bisector,-1));
+      const share=2/(3*Math.hypot(...bisector));
+      const depth=Math.sqrt(1-share**2);
+      for(const z of [-depth,depth]) hydrogenDirections.push(addVector(scaleVector(opposite,share),[0,0,z]));
+    }
+    hydrogenDirections.forEach(direction=>{
+      bonds.push([i,atoms.length,1]);
+      atoms.push(['H',addVector(carbon,scaleVector(direction,55))]);
+    });
+  });
+  return {atoms,bonds};
+}
+
+function shapeProjector(spatial){
+  const yawDegrees=spatial?Number($('shapeYaw').value):0;
+  const pitchDegrees=spatial?Number($('shapePitch').value):0;
+  $('shapeYawValue').textContent=yawDegrees+'°';
+  $('shapePitchValue').textContent=pitchDegrees+'°';
+  const yaw=yawDegrees*Math.PI/180,pitch=pitchDegrees*Math.PI/180;
+  return ([x,y,z],radius=1)=>{
+    const horizontal=x*Math.cos(yaw)+z*Math.sin(yaw);
+    const depth=z*Math.cos(yaw)-x*Math.sin(yaw);
+    return [260+horizontal*radius,141+(y*Math.cos(pitch)-depth*Math.sin(pitch))*radius,
+      y*Math.sin(pitch)+depth*Math.cos(pitch)];
+  };
+}
+
+function drawCompleteMolecule(){
+  const {atoms,bonds}=completeMolecule();
+  const diagram=$('shapeDrawing');
+  const phosphoric=name==='H₃PO₄';
+  $('shapeName').textContent='Molecola intera · '+(phosphoric?'Acido fosforico':'n-Butano');
+  $('shapeAngle').textContent=phosphoric?'P centrale con tre gruppi –OH e un legame P=O nella forma di Lewis mostrata.':
+    'Catena C–C–C–C con due gruppi CH₃ alle estremità e due gruppi CH₂ interni.';
+  $('shapeDomains').textContent='Modello spaziale schematico. Seleziona un centro per vedere l’angolo di riferimento.';
+  $('shapePairsLabel').hidden=true;
+  $('shapeDepth').hidden=true;
+  $('shapeRotation').hidden=false;
+  diagram.removeAttribute('hidden');
+  diagram.setAttribute('aria-label',phosphoric?'Modello ruotabile con un fosforo, quattro ossigeni e tre idrogeni, ciascuno legato a un ossigeno.':
+    'Modello ruotabile del n-butano con una catena a quattro carboni e dieci idrogeni.');
+  const project=shapeProjector(true);
+  const scale=phosphoric?.93:.79;
+  const projected=atoms.map(([symbol,v])=>[symbol,...project(v,scale)]);
+  const layers=bonds.map(([a,b,order])=>{
+    const [,x,y,z]=projected[a], [,X,Y,Z]=projected[b];
+    const length=Math.hypot(X-x,Y-y)||1;
+    const dx=-(Y-y)/length,dy=(X-x)/length;
+    const svg=(order===2?[-3,3]:[0]).map(offset=>
+      '<path d="M'+point(x+dx*offset,y+dy*offset)+'L'+point(X+dx*offset,Y+dy*offset)+
+      '" stroke="#52676b" stroke-width="4" stroke-linecap="round"/>').join('');
+    return {depth:(z+Z)/2,svg};
+  });
+  projected.forEach(([symbol,x,y,z])=>{
+    const radius=atomRadius(symbol)*.53;
+    layers.push({depth:z,svg:dot(x,y,radius,palette[symbol],'#172e3a')+
+      '<text x="'+x+'" y="'+y+'" dominant-baseline="central" text-anchor="middle" font-size="'+
+      (symbol==='H'?13:17)+'" font-weight="750" fill="#172e3a">'+symbol+'</text>'});
+  });
+  diagram.innerHTML=layers.sort((a,b)=>a.depth-b.depth).map(layer=>layer.svg).join('');
+}
+
+const point = (x,y) => x.toFixed(2)+' '+y.toFixed(2);
+
+function drawShape() {
+  const view=$('shapeCenter').value;
+  if(hasFullMolecule()&&view==='full'){drawCompleteMolecule();return;}
+  const [center,shape,angleName,angle,lonePairs,neighbors,ideal,radicalPyramid] = geometryOptions()[Number(view)||0];
+  $('shapeName').textContent=shape;
+  $('shapePairsLabel').hidden=!lonePairs;
+  const degrees = angle===109.47 ? '109,5' : String(angle).replace('.',',');
+  const readout = angle ? angleName+' '+(angle===180?'= ':'≈ ')+degrees+'°'+(ideal?' (riferimento ideale)':'') :
+    center.length ? angleName+' · Angolo variabile; schema qualitativo.' :
+    neighbors.length ? 'Due atomi individuano un asse. Un angolo di legame richiede tre atomi.' :
+    'Gli ioni Na⁺ e Cl⁻ si dispongono nel reticolo mostrato qui sopra.';
+  $('shapeAngle').textContent=readout+(name==='HNO₃'&&center[0]==='N'?
+    ' (sperimentale). Gli altri angoli O–N–O sono 113,9° e 115,1°. Riferimento trigonale ideale: 120°.':
+    name==='HNO₃'||name==='NO₂'?' (sperimentale).':'');
+  $('shapeDomains').textContent=center.length ?
+    (neighbors.length+lonePairs)+' regioni elettroniche · '+neighbors.length+' di legame · '+lonePairs+' di non legame.'+
+    (name==='CO₂'?' Ogni doppio legame occupa una regione.':'')+(model.radical?' Il modello include anche un elettrone spaiato.':'') : '';
+
+  const diagram=$('shapeDrawing');
+  diagram.toggleAttribute('hidden',!neighbors.length);
+  $('shapeDepth').hidden=true;
+  $('shapeRotation').hidden=true;
+  diagram.setAttribute('aria-label',shape+'. '+readout);
+  if(!neighbors.length){diagram.innerHTML='';return}
+  const atom=(symbol,x,y)=>dot(x,y,atomRadius(symbol)*.76,palette[symbol],'#172e3a')+
+    '<text x="'+x+'" y="'+y+'" dominant-baseline="central" text-anchor="middle" font-size="19" font-weight="750" fill="#172e3a">'+symbol+'</text>';
+  if(!center.length){
+    diagram.innerHTML='<path d="M160 126H360" stroke="#172e3a" stroke-width="4"/>'+
+      atom(neighbors[0],160,126)+atom(neighbors[1],360,126);
+    return;
+  }
+
+  const radians=(angle??(neighbors.length===3&&(lonePairs===1||radicalPyramid)?109.47:105))*Math.PI/180;
+  const side=Math.sin(radians/2), rise=Math.cos(radians/2);
+  const directions=[[-side,-rise,0],[side,-rise,0]];
+  if(neighbors.length===3 && lonePairs===0 && !radicalPyramid){
+    const offset=name==='HNO₃'?0.6*Math.PI/180:0;
+    directions.push([Math.sin(offset),Math.cos(offset),0]);
+  }
+  if(neighbors.length===3 && (lonePairs===1||radicalPyramid)){
+    const down=-Math.cos(radians)/rise;
+    directions.push([0,down,Math.sqrt(1-down*down)]);
+  }
+  if(neighbors.length===4) directions.push([0,rise,side],[0,rise,-side]);
+
+  const spatial=directions.some(([, ,z])=>Math.abs(z)>.1);
+  $('shapeRotation').hidden=!spatial;
+  const cx=260,cy=141;
+  const project=shapeProjector(spatial);
+  const line=(x,y,X,Y,width)=>'<path d="M'+point(x,y)+'L'+point(X,Y)+'" stroke="#172e3a" stroke-width="'+width+'"/>';
+  const bonds=[], atoms=[{z:0,svg:atom(center[0],cx,cy)}];
+  neighbors.forEach((symbol,i)=>{
+    const [x,y,z]=project(directions[i],108);
+    const length=Math.hypot(x-cx,y-cy)||1;
+    const px=-(y-cy)/length,py=(x-cx)/length;
+    if(z>.18) {
+      bonds.push('<path d="M'+point(cx,cy)+'L'+point(x+px*9,y+py*9)+'L'+point(x-px*9,y-py*9)+'Z" fill="#172e3a"/>');
+    } else if(z<-.18){
+      for(let j=1;j<=9;j++){
+        const f=j/10, X=cx+(x-cx)*f,Y=cy+(y-cy)*f;
+        bonds.push(line(X-px*9*f,Y-py*9*f,X+px*9*f,Y+py*9*f,2));
+      }
+    } else if(name==='CO₂'){
+      for(const offset of [-3,3]) bonds.push(line(cx+px*offset,cy+py*offset,x+px*offset,y+py*offset,2.8));
+    } else {
+      bonds.push(line(cx,cy,x,y,3.5));
+    }
+    atoms.push({z,svg:atom(symbol,x,y)});
+  });
+
+  let arc='';
+  if(angle||shape==='Angolare'){
+    const arcLabel=angle?degrees+'°'+(ideal?' ideale':''):angleName+' · schema';
+    const path=Array.from({length:25},(_,i)=>{
+      const theta=radians*(i/24-.5);
+      const [x,y]=project([Math.sin(theta),-Math.cos(theta),0],57);
+      return (i?'L':'M')+point(x,y);
+    }).join(' ');
+    arc='<path d="'+path+'" fill="none" stroke="#22569d" stroke-width="2.5"/>'+
+      '<text x="'+cx+'" y="27" text-anchor="middle" font-weight="750" font-size="18" fill="#22569d">'+
+      arcLabel+'</text>';
+  }
+  if(lonePairs&&$('shapePairs').checked){
+    let pairs=[[cx-37,cy+43,0],[cx+37,cy+43,0]];
+    if(lonePairs===1){
+      const opposite=directions[0].map((_,axis)=>-directions.reduce((sum,direction)=>sum+direction[axis],0));
+      const length=Math.hypot(...opposite);
+      pairs=[project(opposite.map(value=>value/length),67)];
+    }
+    pairs.forEach(([x,y,z])=>atoms.push({z,svg:dot(x-5,y,3.6,'#8d4c15')+dot(x+5,y,3.6,'#8d4c15')}));
+  }
+  diagram.innerHTML=bonds.join('')+arc+atoms.sort((a,b)=>a.z-b.z).map(item=>item.svg).join('');
+  $('shapeDepth').hidden=!spatial;
+}
+
+function resetShapeOrientation(){
+  const whole=hasFullMolecule()&&$('shapeCenter').value==='full';
+  const [yaw,pitch]=whole?(name==='H₃PO₄'?[25,0]:[-60,-20]):[32,15];
+  $('shapeYaw').value=String(yaw);
+  $('shapePitch').value=String(pitch);
+}
+
+function resetShape() {
+  $('shapePanel').hidden=true;
+  $('shapeToggle').setAttribute('aria-expanded','false');
+  $('shapePairs').checked=false;
+  const selector=$('shapeCenter');
+  selector.replaceChildren();
+  if(hasFullMolecule()){
+    const whole=document.createElement('option');
+    whole.value='full';
+    whole.textContent='Molecola intera';
+    selector.append(whole);
+  }
+  geometryOptions().forEach(([center],i)=>{
+    const option=document.createElement('option');
+    option.value=String(i);
+    option.textContent=center[1]??center[0]??name;
+    selector.append(option);
+  });
+  selector.value=hasFullMolecule()?'full':'0';
+  resetShapeOrientation();
+  $('shapeCenterLabel').hidden=selector.children.length<=1;
+}
+$('shapeToggle').onclick=()=>{
+  const panel=$('shapePanel');
+  panel.hidden=!panel.hidden;
+  $('shapeToggle').setAttribute('aria-expanded',String(!panel.hidden));
+  if(!panel.hidden){drawShape();$('shapeHeading').focus()}
+};
+$('shapeCenter').onchange=()=>{resetShapeOrientation();drawShape()};
+$('shapePairs').onchange=drawShape;
+$('shapeYaw').oninput=drawShape;
+$('shapePitch').oninput=drawShape;
+$('shapeHome').onclick=()=>{resetShapeOrientation();drawShape()};
+
+const electronExamples={
+  'NH₃':[
+    'H₃N<span class="donor-pair">••</span>',
+    'L’azoto neutro porta cinque elettroni di valenza. Tre formano legami N–H e due restano come doppietto solitario, in arancione. La carica formale è 5 − (2 + 3) = 0.'
+  ],
+  'NH₄⁺':[
+    'H₃N<span class="donor-pair">••</span> + H⁺ → [NH₄]⁺',
+    'Il doppietto di N diventa una coppia di legame verso H⁺. N ha quattro legami equivalenti, carica formale +1 e numero di ossidazione −3.'
+  ],
+  'HNO₃':[
+    'HO–N<span class="donor-pair">••</span>=O &nbsp; → &nbsp; HO–<span class="positive">N⁺</span>(=O)<span class="donor-pair">–</span><span class="negative">O⁻</span>',
+    'Come costruzione formale, parti dallo scheletro HO–N=O e usa entrambi gli elettroni del doppietto di N per il nuovo legame N→O terminale, in arancione. Nel conteggio di Lewis, uno dei due elettroni del nuovo legame viene attribuito a N e uno a O. N passa da 5 a 4 elettroni assegnati (CF +1); il nuovo O ne conta 7 (CF −1). Il doppietto diventa condiviso: il trasferimento di un elettrone descrive il conteggio formale, mentre la freccia N→O indica la provenienza della coppia. È una costruzione di Lewis, distinta da un meccanismo di reazione. La risonanza coinvolge entrambi gli ossigeni terminali.'
+  ]
+};
+const modelNotes={
+  NO:['Orbitali molecolari','Lewis mostra un elettrone spaiato e due lineette fra N e O. Nel modello a orbitali molecolari, l’elettrone spaiato occupa un orbitale π* e l’ordine di legame è 2,5.',
+    'https://utheme.univ-tlse3.fr/access/files/original/d93f90ba976b362b282df792706efb1aeb04414e.pdf','Università di Tolosa · NO e orbitali molecolari'],
+  'O₂':['Orbitali molecolari e magnetismo','Lewis rappresenta O=O con tutti gli elettroni appaiati. Il modello a orbitali molecolari prevede due elettroni spaiati in due orbitali π* e spiega il paramagnetismo osservato.',
+    'https://openstax.org/books/chemistry/pages/8-4-molecular-orbital-theory','OpenStax · Orbitali molecolari'],
+  'NO₂':['Radicale e delocalizzazione','Il puntino indica un elettrone spaiato nella formula di Lewis. Le due forme limite hanno lo stesso scheletro. La struttura reale ha due legami N–O equivalenti e un angolo O–N–O sperimentale di circa 134,1°.',
+    'https://cccbdb.nist.gov/listangleexp3x.asp?bi=25&descript=aONO&mi=2','NIST · Angolo di NO₂'],
+  'HNO₃':['Costruzione formale e delocalizzazione','La freccia N→O indica la provenienza della coppia nella costruzione formale. Il passaggio sul banco è un modo di costruire il disegno di Lewis. La componente π si delocalizza soprattutto fra i due ossigeni terminali, con distanze N–O molto simili (1,199 e 1,211 Å).',
+    'https://cccbdb.nist.gov/listgeomexpx.asp?casno=7697372','NIST · Geometria sperimentale di HNO₃'],
+  'H₃PO₃':['Tautomeria','Nell’equilibrio fra P(OH)₃ e HP(=O)(OH)₂ un idrogeno cambia atomo di legame. La seconda forma predomina. Il simbolo ⇌ mette in relazione specie diverse, mentre ↔ collega forme limite della stessa specie.',
+    'https://goldbook.iupac.org/terms/view/T06252','IUPAC · Tautomeria']
+};
+const expandedLewis=new Set(['H₂SO₄','H₃PO₄','H₃PO₃','HClO₂','HClO₃','HClO₄','HBrO₃','HIO₃','ClO₃','ClO₃⁻','SO₂','SO₃']);
+function delocalizedBonds(){
+  const anion=model.salt?.anion;
+  if(name==='HNO₃')return model.bonds.filter(([a,b])=>a===0&&b>=3);
+  if(['NO₂','ClO₃⁻','SO₂','SO₃'].includes(name)||['NO₃⁻','CO₃²⁻','SO₄²⁻','SCN⁻'].includes(anion)){
+    return model.bonds;
+  }
+  return [];
+}
+function drawDelocalization(edges){
+  const xs=Math.min(...model.atoms.map(([,x])=>x));
+  const ys=Math.min(...model.atoms.map(([,,y])=>y));
+  const maxX=Math.max(...model.atoms.map(([,x])=>x));
+  const maxY=Math.max(...model.atoms.map(([,,y])=>y));
+  const drawing=$('delocalizedDrawing');
+  drawing.setAttribute('viewBox',[xs-45,ys-45,maxX-xs+90,maxY-ys+90].join(' '));
+  const bondArt=model.bonds.map(edge=>{
+    const [a,b,order]=edge;
+    const [,x,y]=model.atoms[a], [,X,Y]=model.atoms[b];
+    const length=Math.hypot(X-x,Y-y);
+    const dx=-(Y-y)/length,dy=(X-x)/length;
+    const path=(offset,color,dashed=false)=>'<path d="M'+(x+dx*offset)+' '+(y+dy*offset)+'L'+
+      (X+dx*offset)+' '+(Y+dy*offset)+'" stroke="'+color+'" stroke-width="4"'+
+      (dashed?' stroke-dasharray="7 5"':'')+'/>';
+    return edges.includes(edge)?path(0,'#172e3a')+path(8,'#22569d',true):
+      order===2?path(-4,'#172e3a')+path(4,'#172e3a'):path(0,'#172e3a');
+  }).join('');
+  const atomArt=model.atoms.map(([symbol,x,y])=>dot(x,y,19,palette[symbol],'#172e3a')+
+    '<text x="'+x+'" y="'+y+'" text-anchor="middle" dominant-baseline="central" font-size="17" font-weight="700">'+symbol+'</text>').join('');
+  drawing.innerHTML=bondArt+atomArt;
+}
+function renderModelNotes(){
+  const anion=model.salt?.anion;
+  const hypervalent=(expandedLewis.has(name)&&!hydroxylForm)||anion==='SO₄²⁻';
+  const note=modelNotes[name];
+  const edges=delocalizedBonds();
+  $('modelLimits').hidden=!(note||edges.length||hypervalent);
+  $('modelNote').textContent=note?note[0]+'. '+note[1]:'';
+  $('expandedNote').hidden=!hypervalent;
+  $('expandedSource').hidden=!hypervalent;
+  $('resonanceSource').hidden=!edges.length;
+  $('modelSource').hidden=!note;
+  if(note){
+    $('modelSource').href=note[2];
+    $('modelSource').textContent=note[3];
+  }
+  $('delocalizedPanel').hidden=!edges.length;
+  $('delocalizedAnswer').hidden=anion!=='NO₃⁻';
+  const forms={
+    'NO₂':'O=N⁺(•)–O⁻ ↔ ⁻O–N⁺(•)=O. Il puntino indica l’elettrone spaiato.',
+    'NO₃⁻':'Il doppio legame N=O si può disegnare con uno qualsiasi dei tre ossigeni. In ogni forma, N è +1 e gli altri due O sono −1.',
+    'CO₃²⁻':'Il doppio legame C=O si può disegnare con uno qualsiasi dei tre ossigeni. Gli altri due O sono −1.',
+    'SO₄²⁻':'Nella rappresentazione a ottetto espanso, i due doppi legami possono essere disegnati con coppie diverse di ossigeni. Gli altri due O sono −1.',
+    'ClO₃⁻':'Nella rappresentazione mostrata, il legame singolo può essere disegnato verso uno qualsiasi dei tre ossigeni. In ogni forma, quell’O è −1.',
+    'SCN⁻':'⁻S–C≡N ↔ S=C=N⁻. Le due forme mantengono lo scheletro S–C–N e non contribuiscono necessariamente allo stesso modo.'
+  }[anion??name];
+  $('additionalForms').hidden=!forms;
+  $('alternativeStructures').textContent=forms??'';
+  if(!edges.length) return;
+  const subject=anion??name;
+  $('delocalizedHeading').textContent='Legame delocalizzato · '+subject;
+  $('delocalizedDescription').textContent='Il tratteggio indica qualitativamente la componente condivisa fra più atomi. Le linee continue mostrano lo scheletro. I tratti non assegnano ordini di legame numerici né indicano come si muovono gli elettroni.';
+  drawDelocalization(edges);
+}
+
+const valenceElectrons={H:1,C:4,N:5,O:6,F:7,Si:4,P:5,S:6,Cl:7,Br:7,I:7};
+const oxidationExamples={
+  HCl:['Cl',-1],HBr:['Br',-1],HI:['I',-1],HF:['F',-1],
+  HClO:['Cl',1],'HClO₂':['Cl',3],'HClO₃':['Cl',5],'HClO₄':['Cl',7],
+  'Cl₂O':['Cl',1],'ClO₃':['Cl',6],'ClO₃⁻':['Cl',5],'HBrO₃':['Br',5],'HIO₃':['I',5],
+  'NH₃':['N',-3],'NH₄⁺':['N',-3],'HNO₂':['N',3],'HNO₃':['N',5],
+  NO:['N',2],'NO₂':['N',4],'KNO₃':['N',5],
+  'CO₂':['C',4],CO:['C',2],'H₂CO₃':['C',4],'H₂SO₄':['S',6],
+  'SO₂':['S',4],'SO₃':['S',6],'H₃PO₄':['P',5],'H₂O':['O',-2],'CH₄':['C',-4]
+};
+const signed=value=>value>0?'+'+value:value<0?'−'+(-value):'0';
+
+function updateElectronLesson(){
+  const hidden=difficulty==='hard'&&(placementStage!=='links'||!complete());
+  $('electronLesson').hidden=hidden;
+  if(hidden) return;
+  const ions=model.salt??(isIonic()?{cation:'Na⁺',anion:model.anion}:null);
+  const ionOnly=model.salt&&!model.atoms.length||name==='NaCl';
+  const atoms=ionOnly?[]:model.atoms;
+  const rows=atoms.flatMap(([element,,,,pairs=[]],index)=>{
+    if(isIonic()&&index===0) return [];
+    const bonds=model.bonds.filter(([a,b])=>a===index||b===index);
+    const neighbors=bonds.length;
+    const shared=bonds.reduce((sum,[,,order])=>sum+order,0);
+    const lone=pairs.length+(name==='NaOH'&&index===model.acceptor?1:0);
+    const radical=Number(model.radical?.atom===index);
+    const assigned=2*lone+shared+radical;
+    return [{element,neighbors,shared,lone,radical,assigned,charge:valenceElectrons[element]-assigned,index}];
+  });
+  const centralSymbol=geometryOptions()[0]?.[0]?.[0];
+  const center=rows.find(row=>row.element===centralSymbol)
+    ??rows.reduce((best,row)=>!best||row.neighbors>best.neighbors||best.element==='H'&&row.element!=='H'?row:best,null);
+  const hasCenter=Boolean(center&&center.neighbors>=2);
+  $('electronSummary').textContent='Doppietti e cariche formali · '+name;
+  $('electronHeading').textContent=traditionalName(name)+' · '+name;
+  $('electronContext').textContent=ions?
+    'Ioni del composto: '+ions.cation+' e '+ions.anion+(rows.length?'. La tabella riguarda l’anione.':'. Le cariche indicate sono quelle dei singoli ioni.')+
+      (rows.length?' '+model.result:''):
+    model.result;
+  $('electronCenter').textContent=center?
+    (hasCenter?'Atomo centrale: ':'Atomo in evidenza: ')+center.element+'. Carica formale: '+
+      valenceElectrons[center.element]+' − '+center.assigned+' = '+signed(center.charge)+'.':
+    'Per l’unità di formula, bilancia le cariche degli ioni.';
+  $('electronAtomTable').hidden=!rows.length;
+  $('electronRows').innerHTML=rows.map(row=>{
+    const repeated=rows.some(other=>other!==row&&other.element===row.element);
+    const label=row.element+(repeated?' ('+(row.index+1)+')':'')+(row===center&&hasCenter?' · centrale':'');
+    return '<tr><th scope="row">'+label+'</th>'+[row.neighbors,row.shared,row.lone,row.radical,signed(row.charge)]
+      .map(value=>'<td>'+value+'</td>').join('')+'</tr>';
+  }).join('');
+  const oxidation=oxidationExamples[name];
+  $('electronOxidation').textContent=oxidation?'Numero di ossidazione di '+oxidation[0]+': '+signed(oxidation[1])+'.':'';
+  $('nitrogenComparison').hidden=center?.element!=='N';
+  renderModelNotes();
+}
+function showElectrons(species){
+  const [formula,explanation]=electronExamples[species];
+  $('donorFormula').innerHTML=formula;
+  $('donorExplanation').textContent=explanation;
+  for(const button of document.querySelectorAll('[data-electrons]')){
+    button.setAttribute('aria-pressed',String(button.dataset.electrons===species));
+  }
+}
+for(const button of document.querySelectorAll('[data-electrons]')){
+  button.onclick=()=>showElectrons(button.dataset.electrons);
+}
+$('explainDonor').onclick=()=>{
+  showElectrons('HNO₃');
+  $('electronDetails').open=true;
+  $('electronDetails').querySelector('summary').focus();
+};
+
+const hardAngles={
+  'H₂':[],HCl:[],HBr:[],HI:[],HF:[],NO:[],CO:[],
+  'H₂O':[[1,0,2,104.5]],'CO₂':[[0,1,2,180]],HCN:[[1,0,2,180]],
+  'SO₃':[[1,0,2,120],[2,0,3,120],[3,0,1,120]],
+  'NH₃':[[1,0,2,107],[2,0,3,107],[3,0,1,107]],
+  'CH₄':[[1,0,2,109.5],[1,0,3,109.5],[1,0,4,109.5],[2,0,3,109.5],[2,0,4,109.5],[3,0,4,109.5]]
+};
+const angleTolerance=12;
+const spatialChallenge=()=>difficulty==='hard'&&['NH₃','CH₄'].includes(name);
+let difficulty='easy',placementStage='links',picked=null,positions=[];
+
+function eligibleLevels(){
+  if(difficulty==='hard') return Object.keys(hardAngles);
+  if(difficulty==='easy') return Object.keys(levels);
+  return Object.keys(levels).filter(level=>{
+    const item=levels[level];
+    return !item.salt&&!item.anion&&!['NH₄⁺','HNO₃'].includes(level);
+  });
+}
+
+function rebuildLevelPicker(){
+  const picker=$('levelPicker');
+  picker.replaceChildren();
+  const groups=new Map();
+  for(const level of eligibleLevels()){
+    const family=families[level]??'Molecole e ioni di base';
+    if(!groups.has(family)){
+      const group=document.createElement('optgroup');
+      group.label=family;
+      groups.set(family,group);
+      picker.append(group);
+    }
+    const option=document.createElement('option');
+    option.value=level;
+    option.textContent=traditionalName(level)+(difficulty==='hard'?'':' · '+level);
+    groups.get(family).append(option);
+  }
+}
+
+function startPlacement(){
+  picked=null;
+  positions=model.atoms.map(()=>null);
+  placementStage=difficulty==='hard'?'formula':difficulty==='medium'?'position':'links';
+  $('formulaInput').value='';
+  $('formulaFeedback').textContent='';
+  $('placementDepth').value='0';
+  $('placementDepth').oninput();
+  $('formulaForm').hidden=placementStage!=='formula';
+  $('placementControls').hidden=placementStage!=='position';
+  if(placementStage==='formula'){
+    $('title').textContent='Trova la formula';
+    $('instructions').textContent='Scrivi la formula chimica a partire dai nomi nella scheda.';
+    $('chemicalName').textContent='Tradizionale: '+traditionalName(name)+' · IUPAC: '+chemicalNames[name][1];
+  }else if(placementStage==='position'){
+    $('instructions').textContent='Scegli un atomo e tocca la sagoma su cui vuoi collocarlo.';
+  }
+}
+
+function positionNote(message){
+  $('status').textContent=message;
+}
+
+function drawPlacement(){
+  $('ionicScene').hidden=true;
+  $('ionicFormula').hidden=true;
+  const board=$('board');
+  board.querySelectorAll('.hit').forEach(button=>button.remove());
+  const placing=placementStage==='position';
+  board.hidden=!placing;
+  $('key').hidden=true;
+  $('shapeToggle').hidden=true;
+  $('lewis').hidden=true;
+  $('resonance').hidden=true;
+  $('mesomeria').hidden=true;
+  $('nitrogenCount').hidden=true;
+  $('formalAssembly').hidden=true;
+  $('crystal').hidden=true;
+  $('saltAssembly').hidden=true;
+  if(!placing) return;
+  $('drawing').setAttribute('viewBox','0 0 '+boardWidth()+' '+boardHeight());
+  $('placementDepthLabel').hidden=!spatialChallenge();
+  const tray=$('atomTray');
+  tray.replaceChildren();
+  const taken=new Set(positions.map(p=>p?.token));
+  model.atoms.forEach(([symbol],token)=>{
+    const label=document.createElement('button');
+    label.type='button';
+    label.textContent=symbol;
+    label.setAttribute('aria-label','Seleziona '+symbol+' '+(token+1));
+    label.setAttribute('aria-pressed',String(picked===token));
+    label.disabled=taken.has(token);
+    label.onclick=()=>{
+      picked=picked===token?null:token;
+      positionNote(picked===null?'Seleziona un atomo.':'Ora scegli la posizione di '+symbol+'.');
+      drawPlacement();
+      $('atomTray').children[token].focus();
+    };
+    tray.append(label);
+  });
+
+  const art=[];
+  model.atoms.forEach(([symbol,x,y],index)=>{
+    const placed=positions[index];
+    if(difficulty==='medium'&&!placed){
+      art.push('<circle cx="'+x+'" cy="'+y+'" r="'+atomRadius(symbol)+
+        '" fill="#f8faf5" stroke="#728881" stroke-width="2" stroke-dasharray="5 5"/>');
+      hit(x,y,'Sagoma '+(index+1),()=>placeOnSilhouette(index));
+    }
+    if(!placed) return;
+    const atom=model.atoms[placed.token][0];
+    const radius=atomRadius(atom);
+    if(difficulty==='hard'&&picked===placed.token){
+      art.push(dot(placed.x,placed.y,radius+4,'none','#a34e1e'));
+    }
+    art.push(dot(placed.x,placed.y,radius,palette[atom],'#172e3a'));
+    art.push('<text x="'+placed.x+'" y="'+placed.y+'" text-anchor="middle" dominant-baseline="central"'+
+      ' fill="#172e3a" font-size="21" font-weight="750">'+atom+'</text>');
+    if(spatialChallenge()){
+      art.push('<text x="'+placed.x+'" y="'+(placed.y+13)+'" text-anchor="middle" fill="#172e3a" font-size="10">'+
+        (placed.z>0?'+':'')+placed.z+'</text>');
+    }
+    const free=difficulty==='hard';
+    hit(placed.x,placed.y,(free?'Seleziona per spostare ':'Rimetti nella vaschetta ')+atom,()=>{
+      picked=placed.token;
+      if(free){
+        if(spatialChallenge()){
+          $('placementDepth').value=String(placed.z??0);
+          $('placementDepth').oninput();
+        }
+        positionNote(atom+' selezionato. Ora tocca un punto vuoto del banco.');
+      }else{
+        positions[index]=null;
+        positionNote(atom+' è pronto per una nuova posizione.');
+      }
+      drawPlacement();
+      if(!free) $('atomTray').children[placed.token].focus();
+    },free&&picked===placed.token,radius*2);
+  });
+  $('drawing').innerHTML=art.join('');
+  $('checkPositions').disabled=positions.some(value=>!value);
+}
+
+function placeOnSilhouette(index){
+  if(picked===null){positionNote('Seleziona un atomo dalla vaschetta.');return;}
+  const [symbol,x,y]=model.atoms[index];
+  if(model.atoms[picked][0]!==symbol){
+    positionNote('Questa sagoma è destinata a un altro atomo.');
+    return;
+  }
+  positions[index]={x,y,token:picked};
+  picked=null;
+  positionNote(positions.every(Boolean)?'Tutte le sagome sono occupate. Verifica la disposizione.':'Atomo collocato.');
+  drawPlacement();
+  const next=[...$('atomTray').children].find(button=>!button.disabled)??$('checkPositions');
+  next.focus();
+}
+
+function placeFree(event){
+  if(difficulty!=='hard'||placementStage!=='position'||event.target.closest('.hit')) return;
+  if(picked===null){positionNote('Seleziona un atomo dalla vaschetta.');return;}
+  const bounds=$('drawing').getBoundingClientRect();
+  const x=(event.clientX-bounds.left)*boardWidth()/bounds.width;
+  const y=(event.clientY-bounds.top)*boardHeight()/bounds.height;
+  const radius=atomRadius(model.atoms[picked][0]);
+  if(x<radius+8||y<radius+8||x>boardWidth()-radius-8||y>boardHeight()-radius-8){
+    positionNote('Lascia un po’ di spazio tra l’atomo e il bordo.');
+    return;
+  }
+  if(positions.some(spot=>spot&&spot.token!==picked&&Math.hypot(x-spot.x,y-spot.y)<radius+atomRadius(model.atoms[spot.token][0])+10)){
+    positionNote('Lascia spazio tra i dischi per poter inserire i legami.');
+    return;
+  }
+  const moving=Boolean(positions[picked]);
+  positions[picked]={x,y,z:spatialChallenge()?Number($('placementDepth').value):0,token:picked};
+  picked=null;
+  positionNote(positions.every(Boolean)?(moving?'Atomo spostato. Verifica di nuovo forma e angoli.':'Tutti gli atomi sono sul banco. Verifica forma e angoli.'):'Atomo collocato.');
+  drawPlacement();
+}
+
+function angleAt(a,center,b){
+  const ax=a.x-center.x,ay=a.y-center.y,bx=b.x-center.x,by=b.y-center.y;
+  const az=(a.z??0)-(center.z??0),bz=(b.z??0)-(center.z??0);
+  const cosine=(ax*bx+ay*by+az*bz)/(Math.hypot(ax,ay,az)*Math.hypot(bx,by,bz));
+  return Math.acos(Math.max(-1,Math.min(1,cosine)))*180/Math.PI;
+}
+
+function freeElectronDirections(bondDirections,count){
+  if(!count) return [];
+  // Use bond axes so multiple connectors to one neighbour count as one occupied direction.
+  const axes=bondDirections.map(angle=>(angle+360)%360).sort((a,b)=>a-b);
+  let start=axes[0]??0,gap=axes.length?0:360;
+  axes.forEach((angle,i)=>{
+    const next=axes[i+1]??axes[0]+360;
+    if(next-angle>gap){start=angle;gap=next-angle;}
+  });
+  return Array.from({length:count},(_,i)=>(start+gap*(i+1)/(count+1))%360);
+}
+
+function checkPlacement(){
+  if(placementStage!=='position'||positions.some(value=>!value)) return;
+  if(difficulty==='hard'){
+    for(const [a,center,b,expected] of hardAngles[name]){
+      const measured=angleAt(positions[a],positions[center],positions[b]);
+      if(Math.abs(measured-expected)>angleTolerance){
+        const atoms=[a,center,b].map(i=>model.atoms[i][0]).join('–');
+        positionNote('Angolo '+atoms+': '+Math.round(measured)+'°. Cerca '+expected.toLocaleString('it')+
+          '° (tolleranza ±'+angleTolerance+'°). Tocca un atomo per spostarlo.');
+        return;
+      }
+    }
+    if(spatialChallenge()){
+      const neighbors=model.bonds.map(([a,b])=>a===0?b:a);
+      const projected=[];
+      for(let i=0;i<neighbors.length;i++)for(let j=i+1;j<neighbors.length;j++){
+        projected.push(angleAt({...positions[neighbors[i]],z:0},{...positions[0],z:0},{...positions[neighbors[j]],z:0}));
+      }
+      if(projected.some(angle=>angle<45)){
+        positionNote('Gli angoli nello spazio sono corretti, ma alcuni attacchi si sovrappongono in pianta. Distribuisci meglio gli atomi attorno al centro.');
+        return;
+      }
+    }
+    let radical=model.radical;
+    const layout=model.atoms.map(([symbol,,,,pairs=[]],index)=>{
+      const {x,y}=positions[index];
+      const direction=j=>Math.atan2(positions[j].y-y,positions[j].x-x)*180/Math.PI;
+      const bondDirections=[];
+      const angles=model.bonds.flatMap(([a,b,order])=>{
+        if(a!==index&&b!==index) return [];
+        const center=direction(a===index?b:a);
+        bondDirections.push(center);
+        const offsets=order===3?[-38,0,38]:order===2?[-23,23]:[0];
+        return offsets.map(offset=>center+offset);
+      });
+      const hasRadical=radical?.atom===index;
+      const orientations=freeElectronDirections(bondDirections,pairs.length+Number(hasRadical));
+      if(hasRadical) radical={...radical,angle:orientations.pop()};
+      return [symbol,x,y,angles,orientations];
+    });
+    model={...model,atoms:layout,radical};
+    preparePorts();
+  }
+  placementStage='links';
+  $('placementControls').hidden=true;
+  $('key').hidden=false;
+  $('instructions').textContent='Tocca due fori liberi su atomi diversi per inserire un connettore.';
+  positionNote(difficulty==='hard'?'Disposizione corretta. Ora collega gli atomi.':'Sagome riempite. Ora collega gli atomi.');
+  render();
+}
+
+function checkFormula(){
+  if(placementStage!=='formula') return;
+  const plain=value=>value.trim().replace(/\s+/g,'').replace(/[₀-₉]/g,digit=>String('₀₁₂₃₄₅₆₇₈₉'.indexOf(digit)));
+  if(plain($('formulaInput').value)!==plain(name)){
+    $('formulaFeedback').textContent='La formula non corrisponde. Controlla simboli, maiuscole e indici.';
+    return;
+  }
+  placementStage='position';
+  $('formulaForm').hidden=true;
+  $('placementControls').hidden=false;
+  $('title').textContent=name+' · Disponi gli atomi';
+  $('instructions').textContent='Scegli un atomo dalla vaschetta e tocca il banco per collocarlo. Per spostarlo, tocca il disco e poi un punto vuoto.'+
+    (hardAngles[name].length?' Gli angoli vengono controllati con una tolleranza di gioco di ±'+angleTolerance+'°.':'')+
+    (spatialChallenge()?' Usa il cursore per collocare gli atomi davanti o dietro il piano del banco.':'');
+  positionNote('Formula corretta.');
+  render();
+  $('atomTray').children[0]?.focus();
+}
+
+$('placementDepth').oninput=()=>{
+  const depth=Number($('placementDepth').value);
+  $('placementDepthValue').textContent=depth===0?'0 · nel piano':
+    (depth>0?'+'+depth+' · davanti':depth+' · dietro');
+};
+$('verifyFormula').onclick=checkFormula;
+$('formulaInput').onkeydown=event=>{
+  if(event.key==='Enter'&&!event.isComposing){
+    event.preventDefault();
+    checkFormula();
+  }
+};
+$('checkPositions').onclick=checkPlacement;
+$('board').onclick=placeFree;
+$('difficulty').onchange=()=>{
+  const previous=name;
+  difficulty=$('difficulty').value;
+  rebuildLevelPicker();
+  const choices=eligibleLevels();
+  load(difficulty==='hard'?'H₂O':choices.includes(previous)?previous:choices[0]);
+};
+rebuildLevelPicker();
+
+load('HCl');
+</script>
+</html>

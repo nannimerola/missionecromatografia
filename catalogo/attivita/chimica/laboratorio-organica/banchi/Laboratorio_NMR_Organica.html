@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="it">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NMR · Laboratorio di analisi organica</title>
+<style>
+:root{--ink:#172b30;--muted:#425861;--paper:#eef3f6;--line:#cbd9de;--accent:#185d76}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,sans-serif}a{color:var(--accent);text-underline-offset:.2em}h1,h2,h3,p{margin:0}h1{font:500 clamp(2.8rem,6vw,4.7rem)/1 Georgia,serif;letter-spacing:-.05em}h2{font-size:1.2rem}h3{font-size:1rem}p+p{margin-top:7px}.wrap{width:min(1280px,100% - 32px);margin:auto}header{background:#173449;color:white;padding:23px 0 30px}header a{color:#d8f3ff}header nav,.toolbar,.tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header nav{justify-content:space-between;margin-bottom:25px}header p{color:#cfe3ed;margin-top:12px}.tabs{margin:15px 0}.layout{display:grid;grid-template-columns:minmax(245px,295px) minmax(0,1fr);gap:14px;align-items:start}.stack{display:grid;gap:14px;min-width:0}.card{padding:15px;border:1px solid var(--line);border-radius:11px;background:white;min-width:0}.card h2{margin-bottom:8px}.fields{display:grid;gap:8px;margin:9px 0}.fields label{display:grid;gap:3px;font-size:.88rem;font-weight:650}.fields :is(input,select){width:100%;min-width:0}select,input,button{font:inherit;color:inherit}button,select,input:not([type=checkbox]){background:white;border:1px solid #9bb4c0;border-radius:6px;min-height:36px;padding:4px 8px}button{cursor:pointer}button[aria-pressed=true],.primary{background:var(--accent);color:white;border-color:var(--accent)}button:disabled{opacity:.55;cursor:default}:focus-visible{outline:3px solid #b65b23;outline-offset:2px}.toolbar{margin:9px 0}.toolbar>*{max-width:100%}.note{background:#e2f0f7;padding:8px;border-left:3px solid var(--accent);margin-top:8px}.note[data-error=true]{background:#ffede7;border-color:#a43830;color:#78271f}.muted,small{font-size:.87rem;color:var(--muted)}[hidden]{display:none!important}.plot{display:block;width:100%;height:330px;touch-action:pan-y}.table{overflow:auto}table{border-collapse:collapse;width:100%;font-size:.88rem}th,td{text-align:left;padding:5px;border-bottom:1px solid var(--line)}th{background:#e8f1f5}.flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.flow li{position:relative;min-width:0}.flow li:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:7px;color:var(--accent)}.flow button{width:100%;overflow-wrap:anywhere;font-size:.82rem}.cutaway{display:block;width:100%;background:#edf4f7;border-radius:8px}.guide{margin:15px 0}.guide h3{margin-top:10px}footer{margin:15px 0;font-size:.87rem;color:var(--muted)}@media(max-width:740px){.layout{grid-template-columns:1fr}.plot{height:275px}.card{padding:12px}.flow{grid-template-columns:1fr;gap:8px}.flow li:not(:last-child)::after{content:"↓";top:auto;bottom:-13px;right:9px}.flow button{text-align:left}}
+</style></head>
+<body><nav aria-label="Menu del laboratorio" style="display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem 1rem;padding:.65rem 1rem;background:#edf5ee;color:#132d29;border-bottom:1px solid #d3ddd7"><a style="color:inherit" href="../index.html">Laboratorio</a><a style="color:inherit" href="../guida/index.html">Guida all’uso</a><a style="color:inherit" href="../libreria/index.html">Libreria e fonti</a><a style="color:inherit" href="../identificazione/index.html">Identificazione integrata</a></nav>
+<header><div class="wrap"><nav aria-label="Percorso di spettroscopia"><strong>Laboratorio di analisi organica</strong><span><a href="Laboratorio_FTIR_Organica.html">IR/FTIR</a> · <a href="Laboratorio_Raman_Organica.html">← Raman</a> · <a href="Laboratorio_MS_Organica.html">Banco MS →</a> · <a href="Laboratorio_UVVis_Organica.html">Banco UV&#8209;Vis →</a> · <a href="#guida">Guida e fonti</a></span></nav><h1>Risonanza magnetica nucleare</h1><p>Leggi gli spettri ¹H e ¹³C, distingui isomeri e quantifica l’etanolo con uno standard interno.</p></div></header>
+<main class="wrap">
+<nav class="tabs" aria-label="Attività"><button data-mode="known" aria-pressed="true">Analisi qualitativa</button><button data-mode="blind" aria-pressed="false">Identifica un’incognita</button><button data-mode="quant" aria-pressed="false">Analisi quantitativa</button></nav>
+<div class="layout"><aside class="card"><h2>Campione e acquisizione</h2><div class="fields">
+<label id="sampleLabel">Campione <select id="sample"></select></label>
+<label id="blindLabel" hidden>Incognita <select id="blind"></select></label>
+<label>Profilo commerciale <select id="instrument"></select></label>
+<label>Nucleo <select id="nucleus"><option value="h">¹H</option><option value="c">¹³C disaccoppiato da ¹H</option></select></label>
+<label>Scansioni mediate <select id="scans"><option>1</option><option selected>16</option><option>64</option><option>256</option></select></label>
+<label>Larghezza aggiunta (Hz) <select id="broaden"><option value="0">0 · buon omogeneamento</option><option value="1">1 · moderata</option><option value="3">3 · pronunciata</option></select></label>
+<label id="delayLabel" hidden>Intervallo fra impulsi (s) <select id="delay"><option>2</option><option>10</option><option selected>30</option></select></label></div>
+<button id="acquire" class="primary">Acquisisci spettro</button><p id="status" class="note" role="status"></p></aside>
+<div class="stack"><section class="card"><h2 id="spectrumTitle">Spettro NMR</h2><p id="sampleInfo" class="muted"></p><div class="toolbar"><button id="full">Vista intera</button><button id="guideBands" aria-pressed="false">Mostra segnali guida</button><button id="csv">Esporta CSV</button></div><canvas id="chart" class="plot" role="img" aria-label="Spettro NMR simulato, spostamento chimico in ppm"></canvas><p id="cursor" class="muted">Trascina per ingrandire o fai clic per leggere un punto.</p><div id="signals" class="table" hidden></div><p id="reference" class="muted"></p></section>
+<section id="blindPanel" class="card" hidden><h2>Identificazione</h2><p id="blindHelp"></p><div class="toolbar"><label>Candidato <select id="guess"></select></label><button id="verify" class="primary">Verifica</button></div><p id="blindResult" role="status"></p></section>
+<section id="quantPanel" class="card" hidden><h2>qNMR dell’etanolo</h2><p>Il campione contiene etanolo incognito e <strong>dimetilsolfone a 0,100 mol/L</strong>. Acquisisci in ¹H. Integra il tripletto CH₃ dell’etanolo (3 H) e il singoletto dello standard (6 H), poi confronta le aree per protone.</p><div class="toolbar"><button id="integrate">Integra le due regioni</button><button id="estimate" class="primary">Calcola la concentrazione</button></div><div class="table" id="quantTable"></div><p id="quantResult" class="note" role="status">Acquisisci lo spettro. L’intervallo lungo fra impulsi riduce l’errore da rilassamento incompleto.</p></section>
+<section class="card"><h2>Banco NMR</h2><div class="toolbar"><button data-view="physical" aria-pressed="true">Vista fisica</button><button data-view="flow" aria-pressed="false">Schema a blocchi</button></div><div id="bench"></div><div class="note"><strong id="partTitle"></strong><p id="partText"></p></div><p id="instrumentLink"></p></section></div></div>
+<section id="guida" class="card guide"><h2>Guida e fonti</h2><h3>Leggi i segnali</h3><p>Lo spostamento chimico δ si misura in ppm. Nel ¹H l’area di un segnale è legata al numero di protoni equivalenti quando le condizioni di misura sono adeguate. La separazione fra le righe di un multipletto si esprime con J in Hz. Il ¹³C del banco è disaccoppiato da ¹H e le sue altezze sono indicative.</p><h3>Confronta 60 e 400 MHz</h3><p>Acquisisci l’acetato di etile in ¹H, ingrandisci il tripletto e ripeti sull’altro strumento. I centri in ppm e J in Hz rimangono fissi, mentre a campo più alto la separazione J occupa meno ppm. Il modello usa multipleti di primo ordine e linee lorentziane.</p><h3>Riferimenti</h3><p>Le tracce sono simulate con spostamenti, accoppiamenti e larghezze rappresentativi. Il database SDBS consente il confronto con spettri sperimentali cercando i numeri CAS indicati. In qNMR si usa un modello semplice di rilassamento e uno standard interno. <a href="https://sdbs.db.aist.go.jp/" target="_blank" rel="noopener">AIST SDBS</a> · <a href="https://www.bipm.org/documents/20126/27085544/bipm%20publication-ID-3141.pdf/3e1311b4-d4c3-7b98-6f93-f2bcd6478b07" target="_blank" rel="noopener">BIPM · Dimetilsolfone come standard qNMR</a></p></section>
+<footer>Laboratorio virtuale · G. Merola</footer></main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const num=(n,d=2)=>n.toLocaleString("it-IT",{maximumFractionDigits:d});
+const h=(ppm,count,mult,j,label)=>({ppm,count,mult,j,label});
+const c=(ppm,label)=>({ppm,count:1,mult:"s",j:0,label});
+const samples={
+  acetate:{name:"Acetato di etile",formula:"C₄H₈O₂",cas:"141-78-6",h:[h(4.12,2,"q",7.1,"OCH₂"),h(2.05,3,"s",0,"CH₃–C=O"),h(1.26,3,"t",7.1,"CH₃ dell’etile")],c:[c(170.6,"C=O"),c(60.4,"OCH₂"),c(20.8,"CH₃–C=O"),c(14.2,"CH₃ dell’etile")]},
+  propionate:{name:"Propionato di metile",formula:"C₄H₈O₂",cas:"554-12-1",h:[h(3.66,3,"s",0,"OCH₃"),h(2.32,2,"q",7.5,"CH₂–C=O"),h(1.13,3,"t",7.5,"CH₃ terminale")],c:[c(174.4,"C=O"),c(51.5,"OCH₃"),c(27.5,"CH₂–C=O"),c(9.1,"CH₃ terminale")]},
+  ethanol:{name:"Etanolo",formula:"C₂H₆O",cas:"64-17-5",h:[h(3.64,2,"q",7,"OCH₂"),h(2.05,1,"s",0,"OH · posizione variabile"),h(1.19,3,"t",7,"CH₃")],c:[c(58.3,"OCH₂"),c(18.4,"CH₃")]},
+  acetone:{name:"Acetone",formula:"C₃H₆O",cas:"67-64-1",h:[h(2.17,6,"s",0,"Due CH₃ equivalenti")],c:[c(206.7,"C=O"),c(30.7,"Due CH₃ equivalenti")]},
+  propanal:{name:"Propanale",formula:"C₃H₆O",cas:"123-38-6",h:[h(9.77,1,"t",1.7,"CHO"),h(2.45,2,"qd",7.4,"CH₂–CHO"),h(1.06,3,"t",7.4,"CH₃")],c:[c(201.8,"CHO"),c(44,"CH₂"),c(6.6,"CH₃")]},
+  isopropanol:{name:"2-Propanolo",formula:"C₃H₈O",cas:"67-63-0",h:[h(3.93,1,"sept",6.2,"CHOH"),h(2.05,1,"s",0,"OH · posizione variabile"),h(1.19,6,"d",6.2,"Due CH₃ equivalenti")],c:[c(64.5,"CHOH"),c(25.3,"Due CH₃ equivalenti")]},
+  toluene:{name:"Toluene",formula:"C₇H₈",cas:"108-88-3",h:[h(7.21,5,"m",7,"Protoni aromatici · inviluppo"),h(2.34,3,"s",0,"CH₃ aromatico")],c:[c(137.8,"Carbonio ipso"),c(129.0,"Carboni orto"),c(128.2,"Carboni meta"),c(125.4,"Carbonio para"),c(21.3,"CH₃")]},
+  cyclohexane:{name:"Cicloesano",formula:"C₆H₁₂",cas:"110-82-7",h:[h(1.43,12,"s",0,"CH₂ equivalenti per scambio conformazionale rapido")],c:[c(26.9,"CH₂ equivalenti")]}
+};
+const unknowns={
+  A:{answer:"propionate",choices:["acetate","propionate"],formula:"C₄H₈O₂",dbu:1,clue:"Il singoletto OCH₃ a circa 3,66 ppm e il quartetto CH₂ vicino al carbonile identificano il propionato di metile."},
+  B:{answer:"propanal",choices:["acetone","propanal"],formula:"C₃H₆O",dbu:1,clue:"Il protone aldeidico a circa 9,77 ppm distingue il propanale dal singoletto dei due metili equivalenti dell’acetone."}
+};
+const profiles={
+  oxford:{name:"Oxford Instruments X‑Pulse 60 Broadband",freq:59.7,line:.72,noise:.0011,link:"https://nmr.oxinst.com/assets/uploads/products/magres/documents/X-Pulse-combined-brochure.pdf"},
+  bruker:{name:"Bruker AVANCE · configurazione 400 MHz",freq:400,line:.64,noise:.0008,link:"https://www.bruker.com/it/products-and-solutions/mr/nmr/avance-nmr-spectrometer.html"}
+};
+const weights={s:[1],d:[1,1],t:[1,2,1],q:[1,3,3,1],sept:[1,6,15,20,15,6,1],m:[1,2,2,1]};
+const quantAreas=[[.91,1.48,"Tripletto CH₃ etanolo · 3 H"],[2.97,3.33,"Singoletto dimetilsolfone · 6 H"]];
+const unknownConcentration=.075,standardConcentration=.100;
+let mode="known",measured,view,identified=false,showGuides=false,benchView="physical",selectedPart=0,axis,drag;
+const options=(id,entries)=>$(id).replaceChildren(...entries.map(([key,label])=>new Option(label,key)));
+options("sample",Object.entries(samples).map(([key,s])=>[key,s.name]));
+options("blind",Object.entries(unknowns).map(([key,u])=>[key,"Incognita "+key+" · "+u.formula]));
+options("instrument",Object.entries(profiles).map(([key,p])=>[key,p.name]));
+function config(){
+  const key=mode==="quant"?"ethanol":mode==="blind"?unknowns[$("blind").value].answer:$("sample").value;
+  return {mode,key,profile:$("instrument").value,nucleus:$("nucleus").value,scans:+$("scans").value,broaden:+$("broaden").value,delay:+$("delay").value};
+}
+function groups(s){
+  if(s.mode!=="quant")return samples[s.key][s.nucleus];
+  return [h(1.19,3,"t",7,"CH₃ etanolo"),h(3.64,2,"q",7,"OCH₂ etanolo"),h(3.15,6,"s",0,"Dimetilsolfone")];
+}
+const domain=s=>s.nucleus==="h"?[-.5,10.5]:[-5,220];
+const key=s=>Object.values(s).join("|");
+function experiment(s){
+  const profile=profiles[s.profile];
+  const freq=profile.freq*(s.nucleus==="c"?.25145:1);
+  const width=(profile.line+s.broaden+(s.nucleus==="c"?.24:0))/freq;
+  const lines=groups(s).flatMap(g=>{
+    const factors=weights[g.mult]||weights.q;
+    const sum=factors.reduce((a,b)=>a+b,0);
+    const amount=s.mode==="quant"?(g.ppm===3.15?standardConcentration*(1-Math.exp(-s.delay/4.2)):unknownConcentration*(1-Math.exp(-s.delay/2.5))):1;
+    return factors.flatMap((w,i)=>{
+      const position=g.ppm+(i-(factors.length-1)/2)*g.j/freq;
+      const area=g.count*amount*w/sum;
+      return g.mult==="qd"?[-.85,.85].map(offset=>({p:position+offset/freq,area:area/2})): [{p:position,area}];
+    });
+  });
+  const [lo,hi]=domain(s);
+  const n=Math.ceil((hi-lo)/Math.min(width/3,s.nucleus==="c"?.02:.004));
+  const half=width/2;
+  const noise=profile.noise*freq/Math.sqrt(s.scans)*(s.nucleus==="c"?1.8:1);
+  const points=Array.from({length:n+1},(_,i)=>{
+    const x=lo+(hi-lo)*i/n;
+    const base=lines.reduce((sum,line)=>sum+line.area*half/(Math.PI*((x-line.p)**2+half**2)),0);
+    const random=Math.sin(i*12.971+profile.freq)*43758.5453;
+    return {x,y:base+noise*(2*(random-Math.floor(random))-1)};
+  });
+  return {s,freq,width,points,lines};
+}
+function say(message){$("status").textContent=message;}
+function acquire(){
+  measured=experiment(config());view=null;
+  say("Acquisito a "+num(measured.freq)+" MHz · "+measured.s.scans+" scansioni · larghezza simulata "+num(measured.width*measured.freq,2)+" Hz.");
+  $("quantTable").replaceChildren();
+  if(mode==="quant")$("quantResult").textContent="Spettro acquisito. Integra i due segnali.";
+  render();
+}
+function setMode(next){
+  mode=next;identified=false;measured=undefined;view=null;
+  document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===mode));
+  $("sampleLabel").hidden=mode!=="known";$("blindLabel").hidden=$("blindPanel").hidden=mode!=="blind";
+  $("quantPanel").hidden=$("delayLabel").hidden=mode!=="quant";
+  $("nucleus").disabled=mode==="quant";
+  if(mode==="quant")$("nucleus").value="h";
+  const u=unknowns[$("blind").value];
+  options("guess",[["","Scegli un candidato"],...u.choices.map(id=>[id,samples[id].name])]);
+  $("blindHelp").textContent="Formula "+u.formula+" · indice di insaturazione "+u.dbu+". Confronta segnali, molteplicità e aree.";
+  $("blindResult").textContent="";
+  say("Seleziona le condizioni e acquisisci il campione.");render();
+}
+function canReveal(){return mode!=="blind"||identified;}
+function render(){
+  const s=config(),sample=samples[s.key],open=canReveal();
+  $("spectrumTitle").textContent=mode==="quant"?"Miscela per qNMR":open?sample.name:"Spettro dell’incognita "+$("blind").value;
+  $("sampleInfo").textContent=mode==="quant"?"Etanolo incognito e dimetilsolfone a concentrazione nota":open?sample.formula:unknowns[$("blind").value].formula;
+  $("signals").hidden=!showGuides;
+  if(showGuides){
+    if(!open)$("signals").textContent=s.nucleus==="c"?"Zone guida · alifatici circa 0–60 ppm, carboni legati a O circa 50–90 ppm, carbonili circa 160–220 ppm.":"Zone guida · alifatici circa 0,7–2 ppm, protoni su carboni legati a O circa 3–4,5 ppm, protoni aldeidici circa 9–10 ppm.";
+    else {
+      const showH=s.nucleus==="h";
+      $("signals").innerHTML="<table><thead><tr><th>δ (ppm)</th><th>Assegnazione</th>"+(showH?"<th>Molteplicità</th><th>J (Hz)</th><th>Protoni equivalenti</th>":"")+"</tr></thead><tbody>"+groups(s).map(g=>"<tr><td>"+num(g.ppm)+"</td><td>"+g.label+"</td>"+(showH?"<td>"+g.mult+"</td><td>"+(g.j?num(g.j)+(g.mult==="qd"?" e 1,7":""):"—")+"</td><td>"+g.count+"</td>":"")+"</tr>").join("")+"</tbody></table>";
+    }
+  }
+  $("reference").textContent=mode==="quant"?"Metodo didattico con standard interno · riferimento BIPM nella guida.":open?"Riferimento sperimentale AIST SDBS · cerca CAS "+sample.cas+".":"";
+  $("csv").disabled=!measured;draw();
+}
+function zoom(lo,hi){view=[lo,hi];draw();}
+function draw(){
+  const canvas=$("chart"),w=Math.max(210,canvas.clientWidth),h=canvas.clientHeight||275,d=window.devicePixelRatio||1;
+  canvas.width=w*d;canvas.height=h*d;
+  const ctx=canvas.getContext("2d");ctx.scale(d,d);ctx.font="11px system-ui";ctx.fillStyle="#405a66";ctx.strokeStyle="#d6e0e6";
+  const s=measured?.s||config(),[lo,hi]=view||domain(s),left=42,right=w-15,top=15,bottom=h-34;
+  const pts=measured?.points.filter(p=>p.x>=lo&&p.x<=hi)||[];
+  const ymax=pts.reduce((a,p)=>Math.max(a,p.y),.5)*1.12,ymin=-.04*ymax;
+  const x=v=>left+(hi-v)/(hi-lo)*(right-left),y=v=>bottom-(v-ymin)/(ymax-ymin)*(bottom-top);
+  axis={left,right,ppm:px=>hi-(px-left)/(right-left)*(hi-lo)};
+  const bands=mode==="quant"?quantAreas:showGuides&&canReveal()?groups(s).map(g=>[g.ppm-.075,g.ppm+.075,g.label]):[];
+  for(const [a,b] of bands){
+    if(a>=hi||b<=lo)continue;
+    ctx.fillStyle="#77b1c447";const start=x(Math.min(hi,b));
+    ctx.fillRect(start,top,x(Math.max(lo,a))-start,bottom-top);
+  }
+  ctx.fillStyle="#405a66";
+  for(let i=0;i<=6;i++){
+    const px=left+i*(right-left)/6;
+    ctx.beginPath();ctx.moveTo(px,top);ctx.lineTo(px,bottom);ctx.stroke();ctx.textAlign="center";ctx.fillText(num(hi-(hi-lo)*i/6,2),px,bottom+15);
+  }
+  ctx.beginPath();ctx.moveTo(left,y(0));ctx.lineTo(right,y(0));ctx.stroke();
+  ctx.textAlign="center";ctx.fillText("Spostamento chimico δ (ppm)",(left+right)/2,bottom+30);
+  if(!pts.length){ctx.fillText("Acquisisci lo spettro.",(left+right)/2,(top+bottom)/2);return;}
+  ctx.strokeStyle="#185d76";ctx.lineWidth=1.5;ctx.beginPath();
+  pts.forEach((p,i)=>{if(i)ctx.lineTo(x(p.x),y(p.y));else ctx.moveTo(x(p.x),y(p.y));});ctx.stroke();
+}
+function integration(){
+  if(!measured||measured.s.mode!=="quant"||key(config())!==key(measured.s)){
+    $("quantResult").textContent="Acquisisci con le impostazioni correnti.";return null;
+  }
+  const areas=quantAreas.map(([lo,hi])=>{
+    const points=measured.points.filter(p=>p.x>=lo&&p.x<=hi);
+    const edgeCount=Math.max(2,Math.floor(points.length*.12));
+    const mean=edge=>({x:edge.reduce((sum,p)=>sum+p.x,0)/edge.length,y:edge.reduce((sum,p)=>sum+p.y,0)/edge.length});
+    const first=mean(points.slice(0,edgeCount)),last=mean(points.slice(-edgeCount));
+    const corrected=p=>p.y-first.y-(last.y-first.y)*(p.x-first.x)/(last.x-first.x);
+    return points.slice(1).reduce((area,p,i)=>area+(p.x-points[i].x)*(corrected(p)+corrected(points[i]))/2,0);
+  });
+  if(areas.some(area=>!(area>0))){
+    $("quantResult").textContent="Segnale insufficiente per integrare. Aumenta le scansioni e riacquisisci.";return null;
+  }
+  $("quantTable").innerHTML="<table><thead><tr><th>Segnale</th><th>Area</th><th>Area per protone</th></tr></thead><tbody>"+areas.map((a,i)=>"<tr><td>"+quantAreas[i][2]+"</td><td>"+num(a,4)+"</td><td>"+num(a/(i?6:3),4)+"</td></tr>").join("")+"</tbody></table>";
+  return areas;
+}
+const parts=[
+  ["Magnete","Il campo magnetico statico B₀ determina la frequenza di Larmor. Nell’esperienza, il profilo seleziona il campo nominale e la frequenza del nucleo."],
+  ["Sonda e campione","La sonda accoppia il campo a radiofrequenza ai nuclei nel tubo. Bobina e campione sono posizionati nella zona omogenea del magnete."],
+  ["Trasmissione e ricezione RF","Gli impulsi RF eccitano i nuclei. Dopo l’impulso la catena riceve e digitalizza il decadimento di induzione libera (FID)."],
+  ["Elaborazione","Phase correction e trasformata di Fourier permettono di ottenere lo spettro. L’asse viene riferito in ppm e si possono integrare regioni separate."]
+];
+function renderBench(){
+  const physical=benchView==="physical";
+  const buttons=parts.map(([name],i)=>'<button data-part="'+i+'" aria-pressed="'+(i===selectedPart)+'">'+name+'</button>');
+  const svg='<svg class="cutaway" viewBox="0 0 760 220" role="img" aria-label="Spaccato concettuale con magnete, tubo, sonda e console di acquisizione">'+
+    '<rect x="75" y="34" width="370" height="154" rx="26" fill="#acc6d3" stroke="#587589" stroke-width="2"/><rect x="200" y="35" width="109" height="152" rx="15" fill="#eaf4f8" stroke="#587589"/>'+
+    '<rect x="244" y="20" width="21" height="130" rx="9" fill="#f3f6df" stroke="#65838d"/><path d="M230 85q55-13 48 6-7 12-48 12m0 1q55-13 48 6-7 12-48 12" fill="none" stroke="#ac5531" stroke-width="4"/>'+
+    '<path d="M278 105h220" fill="none" stroke="#185d76" stroke-width="3" stroke-dasharray="6 4"/><rect x="498" y="54" width="199" height="113" rx="14" fill="#d2e6ef" stroke="#587589" stroke-width="2"/>'+
+    '<path d="M525 120l20-28 16 31 16-18 17 10 16-5 20 3 35-1" fill="none" stroke="#185d76" stroke-width="3"/>'+
+    '<g fill="#234641" font-size="15"><text x="101" y="172">Magnete</text><text x="225" y="211">Sonda e campione</text><text x="540" y="151">Console RF</text></g></svg>';
+  $("bench").innerHTML=(physical?svg:"")+'<ol class="flow">'+buttons.map(b=>"<li>"+b+"</li>").join("")+"</ol>";
+  $("partTitle").textContent=parts[selectedPart][0];$("partText").textContent=parts[selectedPart][1];
+  const p=profiles[$("instrument").value],link=document.createElement("a");
+  link.href=p.link;link.target="_blank";link.rel="noopener";link.textContent=p.name+" · Caratteristiche e immagini del costruttore";
+  $("instrumentLink").replaceChildren(link);
+}
+document.querySelector(".tabs").addEventListener("click",event=>{const next=event.target.dataset.mode;if(next&&next!==mode)setMode(next);});
+for(const id of ["sample","blind"])$(id).addEventListener("change",()=>setMode(mode));
+for(const id of ["nucleus","scans","broaden","delay","instrument"])$(id).addEventListener("change",()=>{
+  if(id==="nucleus"){measured=undefined;view=null;render();}
+  if(id==="instrument")renderBench();
+  say("Configurazione modificata. Acquisisci di nuovo.");
+});
+$("acquire").addEventListener("click",acquire);
+$("full").addEventListener("click",()=>{view=null;draw();});
+$("guideBands").addEventListener("click",()=>{showGuides=!showGuides;$("guideBands").setAttribute("aria-pressed",showGuides);render();});
+$("chart").addEventListener("pointerdown",e=>{drag=e.offsetX;});
+$("chart").addEventListener("pointercancel",()=>{drag=undefined;});
+$("chart").addEventListener("pointerup",e=>{
+  if(drag===undefined||!axis)return;
+  const clamp=x=>Math.max(axis.left,Math.min(axis.right,x)),a=axis.ppm(clamp(drag)),b=axis.ppm(clamp(e.offsetX));
+  if(Math.abs(drag-e.offsetX)>8){const lo=Math.min(a,b),hi=Math.max(a,b);if(hi-lo>.008)zoom(lo,hi);}
+  else $("cursor").textContent="δ = "+num(b,3)+" ppm.";
+  drag=undefined;
+});
+$("verify").addEventListener("click",()=>{
+  if(!measured||key(config())!==key(measured.s)){ $("blindResult").textContent="Acquisisci lo spettro con le impostazioni correnti.";return;}
+  const u=unknowns[$("blind").value];identified=$("guess").value===u.answer;
+  $("blindResult").textContent=identified?"Identificazione corretta. "+u.clue:"Riesamina spostamenti, numero di protoni e molteplicità.";render();
+});
+$("integrate").addEventListener("click",()=>{
+  if(integration())$("quantResult").textContent="Aree registrate. Calcola la concentrazione dal rapporto tra le aree per protone.";
+});
+$("estimate").addEventListener("click",()=>{
+  const areas=integration();
+  if(!areas)return;
+  const concentration=standardConcentration*(areas[0]/3)/(areas[1]/6);
+  $("quantResult").textContent="Etanolo stimato: "+num(concentration,4)+" mol/L. "+(measured.s.delay<30?"Confronta con 30 s per ridurre l’effetto del diverso rilassamento.":"Si usa il rapporto fra aree per protone, moltiplicato per 0,100 mol/L.");
+});
+$("bench").addEventListener("click",e=>{const b=e.target.closest("[data-part]");if(b){selectedPart=Number(b.dataset.part);renderBench();$("bench").querySelector('[aria-pressed="true"]').focus();}});
+for(const b of document.querySelectorAll("[data-view]"))b.addEventListener("click",()=>{
+  benchView=b.dataset.view;document.querySelectorAll("[data-view]").forEach(other=>other.setAttribute("aria-pressed",other===b));renderBench();
+});
+$("csv").addEventListener("click",()=>{
+  if(!measured)return;
+  const csv=["delta_ppm,intensita",...measured.points.map(p=>p.x.toFixed(5)+","+p.y.toFixed(6))].join("\n");
+  const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+  const link=document.createElement("a");link.href=url;link.download="spettro_NMR.csv";link.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+});
+renderBench();setMode("known");acquire();
+new ResizeObserver(draw).observe($("chart"));
+</script></body></html>

@@ -1,0 +1,2080 @@
+<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Laboratorio di chimica analitica strumentale</title>
+<style>
+:root{color-scheme:light;--ink:#172538;--soft:#43576b;--blue:#124d73;--teal:#007b73;--line:#cbd9df;--paper:#f0f5f6}*{box-sizing:border-box}body{margin:0;background:var(--paper);font:16px/1.53 system-ui,sans-serif;color:var(--ink)}header{background:#102e42;color:white;padding:2.1rem max(1.2rem,calc((100vw - 1180px)/2));border-bottom:5px solid #35bcab}header p{margin:.5rem 0;color:#d7e8ef}h1{font-size:clamp(2rem,4vw,3.55rem);line-height:1.04;margin:.25rem 0 1rem;letter-spacing:-.043em}h2,h3{line-height:1.2}main,footer{max-width:1220px;margin:auto;padding:1.2rem}section,.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:1.1rem;margin-bottom:1rem}.layout{display:grid;grid-template-columns: minmax(270px,.87fr) minmax(400px,1.4fr);gap:1rem}.line,.filters,.flow{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center}label{display:inline-grid;gap:.2rem;font-weight:650}button,input,select{font:inherit;border:1px solid #8da7b7;border-radius:7px;background:white;color:var(--ink);padding:.42rem .65rem}button{cursor:pointer}button.primary,button[aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}button:disabled{opacity:.55;cursor:default}input[type=number]{width:118px}input[type=checkbox]{accent-color:var(--teal)}.bad{border:2px solid #ac3432;color:#8f2926}.status{border-left:4px solid var(--teal);background:#e8f5f2;padding:.7rem;min-height:3rem}.status.error{background:#faeee9;border-color:#ac3432}.hint,small{color:var(--soft)}.numbers{font-variant-numeric:tabular-nums}.case-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(194px,1fr));gap:.5rem;margin-top:.85rem}.case-list button{text-align:left;padding:.63rem;min-height:65px}.case-list small{display:block;color:inherit}.flow button{font-size:.87rem}.apparatus{display:flex;gap:.5rem;flex-wrap:wrap;background:#e8eff3;padding:1rem;border:1px solid #8da7b7;border-radius:15px;box-shadow:inset 0 0 0 5px #f7fafb}.apparatus button{min-width:105px;flex:1;background:#f9fbfd}.apparatus button span{display:block;font:800 1.15rem system-ui;color:var(--teal)}.plot{width:100%;height:auto;min-height:180px;background:#f8fbfc;border:1px solid var(--line);border-radius:10px}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:.42rem;border-bottom:1px solid var(--line)}details{margin:.6rem 0}summary{cursor:pointer;font-weight:750}a{color:#07557a}header a{color:white}footer{color:var(--soft)}[hidden]{display:none!important}@media(max-width:780px){.layout{grid-template-columns:1fr}section,.panel{padding:.85rem}}
+
+.bench-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(153px,1fr));gap:.5rem}.bench-nav button{text-align:left;font-weight:650}.catalog-tools{display:flex;flex-wrap:wrap;gap:.65rem;align-items:end}.catalog-tools input{max-width:100%}.cutaway{display:block;width:100%;max-width:760px;margin:0 auto .8rem}.steps{display:flex;flex-wrap:wrap;gap:.45rem;list-style:none;padding:0}.steps li{border:1px solid #cbd9df;border-radius:20px;padding:.2rem .65rem;background:#f1f6f7}.steps .done{background:#d7f0e9;border-color:#84b6a8}.step-summary{background:#f5faf9;border:1px solid #cbd9df;border-radius:10px;padding:.55rem .85rem;margin:.75rem 0}.step-summary p{margin:0}.diagram button{padding:.35rem .7rem}.livemode{margin:.75rem 0}.panel-count,.origin{color:#43576b}.origin{font-size:.92rem;margin:0}figure{margin:.65rem 0}figure img{display:block;border-radius:10px;background:#edf3f5;max-width:100%;max-height:350px;object-fit:contain}figcaption{margin-top:.5rem}fieldset{border:1px solid #cbd9df;border-radius:8px;max-width:100%}button:focus-visible,a:focus-visible{outline:3px solid #139385;outline-offset:3px}#next{font-weight:600}#bench,#catalog{scroll-margin:1rem}
+
+.live-bench{display:grid;grid-template-columns:minmax(105px,.55fr) 1fr;gap:1rem;align-items:center;background:#182c3d;color:#eef8fc;border:1px solid #34516a;border-radius:14px;padding:.85rem;margin:.75rem 0}.live-bench svg{width:100%;max-height:120px}.live-bench p{margin:.22rem 0}.live-target{font-weight:750}.live-model{color:#c6d9e7;font-size:.81rem}.instrument-value{display:block;color:#a8f4da;background:#091b23;border:1px solid #436579;border-radius:8px;padding:.45rem .65rem;font:700 clamp(1.05rem,3vw,1.58rem)/1.2 ui-monospace,monospace;overflow-wrap:anywhere}.reading-now{animation:reading-pulse .48s ease-out}@keyframes reading-pulse{from{box-shadow:0 0 0 5px #71dbc07a}to{box-shadow:0 0 0 0 transparent}}.result-card{background:#e5f6ef;border:1px solid #8cc6b3;border-left:5px solid #007b73;border-radius:10px;padding:.8rem;margin:.8rem 0}.result-card strong{display:block;font-size:1.55rem;color:#124d42;overflow-wrap:anywhere}.result-card p{margin:.3rem 0}.result-card.invalid{background:#fff1df;border-color:#ac6b25}.calc-table th,.calc-table td{font-variant-numeric:tabular-nums}#dilution-detail{margin:.45rem 0}.current-measure{background:#e2f5ee}.actions-note{font-size:.86rem;color:#43576b}
+@media(max-width:480px){.live-bench{grid-template-columns:92px 1fr;gap:.55rem}}@media(prefers-reduced-motion:reduce){.reading-now{animation:none}}
+#pratica{--pblue:#103b54;--pgreen:#086a5f;scroll-margin-top:12px;padding:clamp(14px,2.4vw,27px);border-top:4px solid #148c7c}
+#pratica h2,#pratica h3,#pratica p{margin:.32rem 0 .65rem}
+.p-kicker{color:var(--pgreen);font-weight:750;letter-spacing:.09em;text-transform:uppercase;font-size:.81rem}
+.p-top,.p-controls{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.7rem}
+.p-controls{justify-content:flex-start;align-items:end;margin:.45rem 0 1rem}
+#pratica :is(label,input,select,button),.layout label,.layout select{min-width:0;max-width:100%}
+#pratica button{font-weight:620;line-height:1.28;min-height:42px}
+#pratica button:hover:not(:disabled){box-shadow:0 0 0 2px #12998755}
+#pratica .primary{background:#086a5f;border-color:#086a5f;color:white}
+#p-steps{display:flex;list-style:none;padding:0;gap:4px;margin:.7rem 0 1rem;flex-wrap:wrap}
+#p-steps li{flex:auto;border-top:4px solid #d5e0e5;padding:.33rem .24rem;font-size:.88rem;color:#596e7b}
+#p-steps .complete{border-color:#149782;color:#086a5f}
+#p-steps .active{border-color:#cb7717;color:#874501;font-weight:720}
+.p-workgrid,.p-data{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:1rem}
+.p-bay,.p-operation,.p-data>div{border:1px solid #c5d6dd;border-radius:12px;min-width:0;overflow:hidden}
+.p-bay{background:#f3f8fa;align-self:start}
+.p-operation,.p-data>div{padding:1rem}
+#p-scene svg{width:100%;display:block}
+.p-lcd{background:#102d40;color:#eff8ff;padding:.75rem 1rem;display:grid;grid-template-columns:1fr auto;align-items:center;gap:.2rem .55rem}
+.p-lcd strong{color:#8bf2cc;font:650 clamp(1.05rem,2.3vw,1.6rem) ui-monospace,monospace;text-align:right}
+.p-lcd small{grid-column:1/-1;color:#c5dbe5}.p-lcd span{font-weight:650}
+#p-shelf{padding:.75rem;gap:.4rem}#p-shelf span{border-radius:5px;font-size:.85rem;padding:.25rem .4rem;border:1px solid #c6d8df;background:white}
+#p-shelf span.now{background:#fff1d9;border-color:#d58d35;color:#774000}
+#p-shelf span.ready{color:#076659;background:#dcf4eb}
+#p-feedback,#p-message:not(:empty){border-radius:7px;background:#e6f4f0;color:#115e54;padding:.6rem .8rem;margin:.75rem 0}
+#p-feedback:empty{display:none}
+#p-feedback.warn,#p-message.warn{background:#fff0dd;color:#7e3f09}
+#p-actions{align-items:end;margin-bottom:.75rem}
+#p-actions input[type=range]{width:100%;padding:0;accent-color:#147d6d}
+#p-actions .wide,.p-notes{width:100%}
+#p-actions .next-action{outline:2px solid #d6983c;outline-offset:2px}
+#p-review{margin-left:auto}
+.p-data{margin-top:1rem}.p-records{max-height:300px;overflow:auto;font-variant-numeric:tabular-nums}
+.p-records thead{position:sticky;top:0;background:#f3f8fa}
+#p-book{border-top:1px solid #d3e2e8;margin-top:1rem;padding-top:1rem}
+#p-book summary{font-size:1.08rem}
+#p-book label,#p-repeat,#p-view{margin:.65rem 0}
+#p-book textarea{font:inherit;border:1px solid #9aafba;border-radius:7px;padding:.55rem;width:100%}
+#p-fit,#p-stats,#p-principle{font-size:.92rem;color:#34546a}
+#p-result strong{color:#00695c;font-size:1.45rem;display:block}
+#p-rows tr:last-child{background:#e8f6f1}#p-log tr.mistake{background:#fff1dd}
+#p-grade:not(:empty){padding:1rem;background:#edf5f8;margin-top:.7rem}
+#p-work .p-data:has(#p-rows:empty):has(#p-plot:empty){display:none}
+#p-printout{display:none}
+@media(max-width:780px){.p-workgrid,.p-data{grid-template-columns:1fr}.p-lcd{grid-template-columns:1fr}.p-lcd strong{text-align:left}.p-controls label{width:100%}#p-steps li{flex-basis:28%}#p-review{margin:0}}
+@media print{body.printing>*:not(#p-printout){display:none!important}body.printing #p-printout{display:block;color:#111;background:white;font-size:11pt}#p-printout tr,#p-printout svg{break-inside:avoid}#p-printout svg{max-height:10cm}#p-printout .p-records{max-height:none;overflow:visible}#p-printout p{white-space:pre-wrap;overflow-wrap:anywhere}}
+
+#pratica [hidden]{display:none!important} .p-brief{margin:0 0 .85rem;color:#34546a}.p-brief summary{cursor:pointer;font-weight:650}#p-work #p-grade td{white-space:nowrap}#p-work #p-grade .scroll{max-width:100%}#p-printout td,#p-printout th{font-size:9pt;white-space:normal} #p-work :is(td,th){white-space:normal} #p-plot{width:100%;height:auto}#p-work .p-data:has(#p-rows:empty):has(#p-plot:empty):has(#p-stats:not(:empty)){display:grid} @media(max-width:520px){main{padding:.5rem}#pratica .p-operation,#pratica .p-data>div{padding:.65rem}#p-teacher label{width:100%}}body{background:#edf3f6;color:#102f44}header{position:relative;padding-block:1.55rem 1.25rem;background:linear-gradient(112deg,#08293e 0%,#123e57 67%,#115767);border-bottom:0;isolation:isolate}header p:first-child{color:#8ce4d8;font-size:.88rem;text-transform:uppercase;letter-spacing:.11em;font-weight:700}header h1{font-size:clamp(2rem,4vw,3rem);margin:.55rem 0}header .line{margin-top:1rem}header a{display:inline-flex;align-items:center;gap:.45rem;font-weight:600;text-decoration:none;padding:.46rem .7rem;border-radius:8px;background:#ffffff12;border:1px solid #ffffff30}header a:hover,header a:focus-visible{background:#24667b}header .brand-art{position:absolute;right:max(1rem,calc((100vw - 1180px)/2));width:min(32vw,380px);top:10%;height:80%;z-index:-1}
+.symbol{width:1.28em;height:1.28em;flex:none;vertical-align:middle;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}select{appearance:none;padding-right:2.1rem;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M3 6l5 5 5-5' stroke='%23225674' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-position:right .65rem center;background-repeat:no-repeat;background-size:1rem}
+button,input,select{min-height:44px}button:hover:not(:disabled){background-color:#f1faf9;color:#07495d}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #e5942b;outline-offset:3px}input[type=checkbox]{min-height:0}section{border-color:#d4e0e6;box-shadow:0 3px 8px #1c425308}#pratica{border-top:0}#p-gallery{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.65rem;margin:.75rem 0 1.1rem}#p-gallery button{position:relative;padding:.4rem .42rem .65rem;background:#f4f8fa;color:#133a54;border:1px solid #c9dbe3;text-align:left;display:flex;flex-direction:column;border-radius:11px}#p-gallery button[aria-pressed=true]{border:2px solid #08786d;padding:calc(.4rem - 1px) calc(.42rem - 1px) calc(.65rem - 1px);background:#e2f5f0}#p-gallery button[aria-pressed=true]:after{content:'✓';position:absolute;right:6px;top:6px;background:#067766;color:white;text-align:center;width:22px;border-radius:50%;line-height:22px}#p-gallery svg{width:100%;height:auto}#p-gallery small,#p-gallery b{margin:.12rem .25rem}#p-gallery small{color:#366074;font-size:.84rem;font-weight:550}
+#p-work,#bench,#banchi,#catalog,.p-data{scroll-margin-top:12px}#p-work .p-top{background:#edf6fa;padding:.65rem .85rem;border-radius:9px}#p-counter{font-size:.9rem;color:#366074}#p-steps{gap:.3rem;margin-bottom:.6rem}#p-steps li{border-radius:7px;border:0;background:#f1f5f7;display:flex;align-items:center;gap:.42rem;padding:.54rem .63rem;font-weight:620;font-size:.92rem}#p-steps .complete{background:#dcf4ed}#p-steps .active{background:#163f58;color:white}#p-steps i{font-style:normal;text-align:center;border-radius:50%;width:1.5rem;line-height:1.5rem;color:#133a54;background:white;flex:none}
+.p-bay{position:relative;background:#eff6f8}.p-workgrid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.p-operation{align-self:start}#p-scene{position:relative;background:linear-gradient(#e7f2f5,#f4fbfc);isolation:isolate}#p-scene svg{width:100%;max-height:340px}#p-focus{background:#fff;display:flex;align-items:center;justify-content:space-between;font-size:.93rem;gap:.55rem;color:#19415a;padding:.7rem 1rem;font-weight:650}#p-focus em{font-style:normal;border-left:3px solid #f4a539;padding-left:.6rem}#p-focus button{min-height:34px;background:#fff;color:#155673;display:inline-flex;align-items:center;gap:.3rem;font-size:.9rem;padding:.35rem .55rem}#p-optics{padding:.75rem;background:white}#p-optics button{min-height:36px;font-size:.92rem;margin:2px}#p-optics p{padding:.5rem .3rem 0}#p-lamp{display:flex;gap:.6rem;align-items:center;padding:.5rem .85rem 0;background:#092d40;color:#bef5ed;font-size:.88rem;letter-spacing:.02em}#p-lamp:before{content:'';height:10px;width:10px;border-radius:50%;background:#a3b8c2}#p-lamp.ready:before{background:#64f3bc;box-shadow:0 0 9px #57fac4}#p-lamp.busy:before{background:#ffc470;animation:flash 1.2s ease-in-out infinite alternate}.p-lcd{background:#092d40;padding:.45rem .85rem .88rem}.p-lcd strong{font-size:clamp(1.2rem,2.4vw,1.85rem);letter-spacing:-.03em}.p-lcd small{font-size:.9rem}#p-shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(55px,1fr));gap:.22rem;padding:.48rem;background:#fff}#p-shelf span{text-align:center;padding:.35rem .04rem;overflow-wrap:anywhere;font-weight:650;border:1px solid transparent;color:#34546a}#p-shelf small{font-size:.81rem;display:block;font-weight:500;line-height:1.3}#p-shelf .now{box-shadow:inset 0 0 0 1px #da8c20}#p-shelf svg{width:100%;height:40px;display:block}
+#p-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.58rem;margin-top:1rem}#p-actions button,#p-start,#p-book button,#actions button{display:inline-flex;align-items:center;gap:.5rem;justify-content:flex-start;text-align:left}#p-actions button,#actions button{border-color:#a4bfce;min-height:48px}#p-actions label,#p-actions .primary,#p-actions button:only-child,#p-actions button:last-child:nth-child(odd),#p-actions [data-op=reagent],#p-actions [data-op=water],#p-actions [data-op=rinseTip]{grid-column:1/-1}#p-actions label{grid-template-columns:minmax(0,1fr) minmax(125px,55%);align-items:center;font-size:.95rem}#p-actions input,#p-actions select{width:100%}#p-actions button.done{background:#e1f4ef;border-color:#94cfc1;color:#136353}#p-actions button.next-action{outline:0;background:#087268;color:white;border:2px solid #087268}#p-actions button.next-action:hover,#p-start:hover{background:#005748}#p-actions button.primary:not(.next-action){background:#174866;color:#fff;border-color:#174866}#p-actions button.done:after{content:'✓';margin-left:auto}#p-instructions .hint{border-left:3px solid #dda04a;background:#fff7e6;color:#6b4611;padding:.62rem .75rem;border-radius:5px}#p-instructions .hint b{display:block;color:#734811}#p-result:not(:empty){border-radius:9px;background:#ddf6ed;padding:.65rem .85rem;margin-bottom:.7rem}#p-result.invalid:not(:empty){background:#ffe5d4}#p-result.invalid strong{color:#953e14}#p-grade .scroll{overflow:auto}#p-signal{padding:.4rem .85rem;background:#092d40}#p-signal svg{display:block;width:100%;height:35px}#p-signal small{color:#b4dce6}#p-quick{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.7rem}#p-quick:empty,#p-signal:empty{display:none}#p-quick button{min-height:36px;border-color:#aac1cd;padding:.2rem .65rem}#p-quick b{width:100%;font-size:.9rem}
+#bench-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:.55rem}#bench-list button{display:flex;align-items:center;gap:.55rem;text-align:left;font-size:.95rem;min-height:64px;overflow-wrap:anywhere;line-height:1.25}#bench-list svg{width:29px;height:29px;color:#08776e}#bench-list [aria-pressed=true] svg{color:#aff7dc}#cases{max-height:26rem;overflow:auto;padding:.22rem}#cases button{border-color:#c3d6e0}.p-data>div:has(#p-plot:empty):has(#p-fit:empty){display:none}#p-work .p-data:has(#p-plot:empty):has(#p-fit:empty){grid-template-columns:1fr}#p-method{width:100%}.p-controls label{font-size:.94rem}.p-controls>label:first-child{min-width:min(100%,290px)}.p-controls .primary{padding-inline:1.1rem}#p-actions .symbol{color:#146476}#p-actions .primary .symbol,#p-actions .next-action .symbol{color:inherit}#p-work .p-data:has(#p-rows:empty):has(#p-plot:empty):has(#p-stats:empty):has(#p-fit:empty){display:none}
+@keyframes flash{to{opacity:.35}}@keyframes drop{0%{transform:translateY(-3px);opacity:0}30%{opacity:1}100%{transform:translateY(25px);opacity:0}}.fluid-drop{animation:drop .8s ease-in 1 forwards}.stir{transform-box:fill-box;transform-origin:center;animation:mix 1.1s linear infinite}@keyframes mix{50%{transform:scaleX(.22)}}@media(max-width:1050px){header .brand-art{display:none}#p-gallery{grid-template-columns:repeat(3,1fr)}.p-workgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#p-actions label{display:grid;grid-template-columns:1fr}#p-shelf{grid-template-columns:repeat(4,1fr)}}@media(max-width:840px){.p-workgrid,.p-data{grid-template-columns:1fr}.p-lcd{display:grid;grid-template-columns:1fr auto}.p-lcd strong{text-align:right}#p-shelf{grid-template-columns:repeat(auto-fit,minmax(52px,1fr))}#p-actions label{grid-template-columns:1fr minmax(125px,55%)}}@media(max-width:560px){header{padding:1.1rem}header .line{gap:.3rem}header a{font-size:.9rem;padding:.38rem .48rem}#p-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}#p-gallery small{font-size:.82rem}#p-gallery svg{height:68px}#p-actions label,.p-lcd{grid-template-columns:minmax(0,1fr)}.p-lcd strong{text-align:left}#p-steps li{font-size:.86rem;gap:.28rem;padding:.4rem}#p-focus{font-size:.87rem;padding:.5rem}#p-shelf{grid-template-columns:repeat(4,1fr)}#p-actions button{padding:.5rem;font-size:.92rem;overflow-wrap:anywhere}#p-shelf span{font-size:.8rem}#bench-list{grid-template-columns:repeat(2,minmax(0,1fr))}#bench-list button{font-size:.9rem;padding:.35rem}.p-operation h3{margin-top:0}#p-gallery b{font-size:.94rem}#p-gallery small{line-height:1.3}#p-actions .symbol{width:1.15rem}#p-book textarea{min-width:0}#p-steps li.active{flex-basis:100%}#p-steps li:not(.active){display:none}}@media(prefers-reduced-motion:reduce){.stir,.fluid-drop,#p-lamp.busy:before{animation:none}}
+
+.p-mini,#p-preview-copy{width:100%;border-radius:8px;background:#0e354b;padding:.55rem .8rem;color:#fff}.p-mini>div{display:flex;flex-wrap:wrap;justify-content:space-between;font-variant-numeric:tabular-nums;gap:.35rem}#p-quick .p-mini b{width:auto;color:#ffdc94;font-size:1rem}.p-mini strong{color:#8cf0d2}.p-mini a{color:#cff4ff;font-size:.92rem}.p-mini svg{display:block;width:100%;height:78px}#p-preview-copy{display:none}#p-plot{scroll-margin-top:2rem}#p-quick>strong{font-size:1.55rem;color:#006a5d}#p-actions button.next-action,#p-actions .primary.next-action{background:#087268}#p-actions .primary:not(.next-action){background:#174866}#p-actions button[disabled]{opacity:.64}#p-quick:has(#p-preview-copy){margin:0}@media(max-width:840px){#p-preview-copy{display:block}#p-quick:has(#p-preview-copy){margin-top:.7rem}}@media(max-width:480px){#p-shelf span{overflow-wrap:normal}#p-shelf{grid-template-columns:repeat(4,minmax(0,1fr))}#p-quick .p-mini b,.p-mini strong{font-size:.92rem}#p-shelf span:last-child{font-size:.78rem}#p-work .p-data{display:block}#p-work .p-data>div{margin-bottom:.75rem}}@media(min-width:1051px) and (max-width:1180px){header .brand-art{width:27vw}} 
+</style>
+<header><svg class="brand-art" aria-hidden="true" viewBox="0 0 360 172"><g fill="none" stroke="#90d5db" opacity=".27"><path d="M10 24H350M10 54H350M10 84H350M10 114H350M45 10V142M110 10V142M175 10V142M240 10V142M305 10V142"/></g><path d="M6 121Q38 118 51 84T72 60C87 63 84 124 105 122S125 28 152 28S176 117 197 119S211 81 227 81S246 116 278 120" stroke="#64dbc7" stroke-width="3" fill="none"/><g stroke="#c6ecff" stroke-width="2.5" stroke-linejoin="round"><path d="M259 24h30m-25 0v55l-44 66q-5 9 10 9h88q14 0 8-11l-43-64V24" fill="#184a61"/><path d="M248 111q24 6 50 0l22 36h-94z" stroke="none" fill="#48caba"/><path d="M263 48h11m-11 12h11m-11 12h11m-44 67l15-22"/><path d="M182 90h23v63h-23z" fill="#215f76"/><path d="M185 109h17v41h-17z" stroke="none" fill="#fcb568"/></g></svg><p>Chimica analitica e strumentale · G. Merola</p><h1>Dal campione al risultato</h1><p>Laboratorio virtuale per acque, vino, birra, alimenti e leghe metalliche.</p><div class="line"><a href="#pratica"><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h8M10 2v8l-7 10q0 2 2 2h14q2 0 2-2l-7-10V2M7 15h10M10 6h4"/></svg>Prova pratica</a><a href="#banchi"><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10v11h14V10M6 14h12M10 2h4v15h-4z"/></svg>Banchi degli strumenti</a><a href="#catalog"><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Esperienze</a><a href="#guida"><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 3v18M11 8h5M11 12h5"/></svg>Guida all’uso</a><a href="#fonti"><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 .01 0M12 11v6M12 7v.5"/></svg>Fonti e testi</a></div></header>
+<main><section id="pratica" aria-label="Prova pratica">
+<div class="p-top"><div><p class="p-kicker">Prova pratica</p><h2 id="p-title">Banco operativo</h2></div><a href="#banchi">Tutti gli strumenti</a></div>
+<div id="p-gallery" aria-label="Scegli una prova"></div><div class="p-controls">
+<label>Esperienza<select id="p-method">
+<option value="fe">UV-Vis · Ferro con fenantrolina</option>
+<option value="ph">pHmetro · Acqua minerale</option>
+<option value="wine">pHmetro · Acidità del vino</option>
+<option value="cond">Conduttimetro · Acqua di rete</option>
+<option value="hcl">Conduttimetria · HCl e NaOH</option>
+<option value="weak">Conduttimetria · Acido acetico</option>
+</select></label>
+<label>Modalità<select id="p-level"><option value="guide">Guidata</option><option value="help">Assistita</option><option value="exam">Autonoma</option><option value="teacher">Docente</option></select></label>
+<button id="p-start" class="primary">Inizia la prova</button>
+</div>
+<div id="p-teacher" hidden><div class="p-controls">
+<label id="p-unknown-label">Valore assegnato<input type="number" step="any" id="p-unknown"></label>
+<label>Imprevisto<select id="p-fault"><option value="none">Nessuno</option><option value="drift">Deriva dopo la taratura</option><option value="matrix">Interferenza della matrice</option><option value="noisy">Segnale instabile</option></select></label>
+<label>Tolleranza sul risultato (%)<input type="number" id="p-limit" step="any" value="5" min="0.1" max="50"></label>
+<label>Consegna<select id="p-assignment"><option value="exam">Autonoma</option><option value="help">Assistita</option><option value="guide">Guidata</option></select></label>
+</div><small>La tolleranza per il pH è in unità di pH. Le impostazioni servono per esercitazioni in classe e sono accessibili sul dispositivo.</small></div>
+<p id="p-message" role="status"></p>
+<div id="p-work" hidden>
+<div class="p-top"><b id="p-task"></b><span id="p-counter"></span></div>
+<ol id="p-steps"></ol><details class="p-brief"><summary>Come svolgere la prova e come viene valutata</summary><p>Segui il percorso sul banco. Il display conserva l’ultima lettura identificata dal nome della soluzione. La posizione evidenziata sul ripiano indica quale preparare adesso. I dati sono simulati con errori casuali.</p><p>In modalità guidata leggi il suggerimento in ogni fase. In assistita richiedilo con il pulsante. In autonoma interpreta i dati e controlla la sequenza. La modalità docente permette di fissare campione, tolleranza e imprevisto, senza protezione con password.</p><p>Puoi ottenere 4 punti per la procedura, 4 per l’ultimo risultato in tolleranza e 2 per almeno due preparazioni indipendenti. Prima di concludere annota le osservazioni e confronta le repliche. Esporta il quaderno prima di chiudere il file.</p></details>
+<div class="p-workgrid">
+<div class="p-bay">
+<div id="p-focus"><em id="p-focus-name"></em><button id="p-explain" aria-controls="p-optics" aria-expanded="false">Componenti</button></div><div id="p-optics" hidden></div><div id="p-scene"></div><div id="p-lamp"></div>
+<div class="p-lcd"><span id="p-object"></span><strong id="p-reading" aria-live="off"></strong><small id="p-detail"></small></div>
+<div id="p-signal"></div><div id="p-rack-title" style="padding:.45rem .7rem 0;background:white;font-size:.88rem">Soluzioni · mg Fe/L · QC = controllo</div><div id="p-shelf" class="line"></div>
+</div>
+<div class="p-operation">
+<h3 id="p-heading"></h3><div id="p-instructions"></div>
+<div id="p-quick"></div><div id="p-actions" class="line"></div>
+<p id="p-feedback" role="status"></p>
+<div class="line"><button id="p-help">Suggerimento</button><button id="p-redo">Rifai questa preparazione</button></div>
+</div>
+</div>
+<div class="p-data">
+<div><div id="p-view" class="line"></div><svg id="p-plot" viewBox="0 0 660 265" class="plot" role="img" aria-label="Grafico della prova pratica"></svg><div id="p-fit"></div></div>
+<div><div id="p-result"></div><div class="scroll p-records"><table><thead id="p-head"></thead><tbody id="p-rows"></tbody></table></div><div id="p-stats"></div></div>
+</div>
+<div id="p-repeat" class="line"></div>
+<details id="p-book"><summary>Quaderno di laboratorio e relazione</summary>
+<p id="p-principle"></p><label>Nome o gruppo<input id="p-name" maxlength="80"></label>
+<div class="scroll p-records"><table><thead><tr><th>Serie</th><th>Operazione</th><th>Osservazione</th></tr></thead><tbody id="p-log"></tbody></table></div>
+<label class="p-notes">Osservazioni, calcoli e conclusioni<textarea id="p-notes" rows="4" placeholder="Quali letture hai utilizzato? Quali fonti di errore hai riconosciuto?"></textarea></label>
+<div class="line"><button id="p-csv">Esporta CSV</button><button id="p-print">Stampa o salva PDF</button><button id="p-review">Concludi e correggi</button></div>
+<div id="p-grade"></div>
+</details>
+</div>
+</section>
+<section id="banchi"><div class="line"><h2>Banchi degli strumenti</h2><span class="panel-count" id="bench-count"></span></div><div class="bench-nav" id="bench-list"></div><div class="line"><a href="../elettrogravimetria/">Elettrogravimetria del rame</a><a href="../leghe/#bronzi">Elettrogravimetria dei bronzi</a><a href="../leghe/#acciai">UV-Vis · Cr e Mn negli acciai</a></div></section><section id="catalog"><h2>Scegli un’analisi</h2><div class="catalog-tools"><label>Cerca un’esperienza<input id="find-case" type="search" placeholder="Analita, tecnica o matrice"></label><label>Matrice<select id="matrix"></select></label><label>Tecnica<select id="tech"></select></label><span class="panel-count" id="case-count"></span></div><div id="cases" class="case-list"></div></section>
+<section id="bench"><p class="origin" id="method-kind"></p><h2 id="title"></h2><p id="subtitle"></p><div class="line livemode"><button id="guided" aria-pressed="true">Esperienza guidata</button><button id="free" aria-pressed="false">Banco libero</button></div><div class="line"><button id="scheme" aria-pressed="true">Schema a blocchi</button><button id="physical" aria-pressed="false">Schema fisico</button><button id="photo" aria-pressed="false">Foto reali</button></div><div id="instrument" class="flow" style="margin-top:.7rem"></div><p id="part" class="hint" aria-live="polite"></p><div class="step-summary"><ol id="steps" class="steps"></ol><p id="next" aria-live="polite"></p></div></section>
+<div class="layout"><div>
+<section><h2>1. Prepara il campione</h2><details id="preparazione-riferimenti" open><summary>Bianco, standard e preparazione</summary>
+<dl><dt><strong>Composizione del bianco o del riferimento</strong></dt><dd id="protocol-composition"></dd>
+<dt><strong>Come prepararlo</strong></dt><dd id="protocol-preparation"></dd>
+<dt><strong>Standard e controllo</strong></dt><dd id="protocol-standards"></dd></dl>
+<p id="protocol-sequence"></p><small id="protocol-links"></small></details><p id="reagents"></p><div id="prep"></div><div id="sample-controls" class="line"></div><p id="dilution-detail" class="hint" aria-live="polite"></p><label>Ripetibilità dell’operatore<select id="operator-profile"><option value="1">Attento</option><option value="2.5">In addestramento</option></select></label></section>
+<section><h2>2. Configura il banco</h2><div id="settings" class="line"></div><p id="method" class="hint"></p></section></div>
+<div><section><h2>3. Acquisisci ed elabora</h2><div class="live-bench"><svg id="live-art" viewBox="0 0 150 110" role="img"></svg><div><p id="live-model" class="live-model"></p><p id="live-target" class="live-target"></p><output id="live-value" class="instrument-value" aria-live="polite">—</output><p id="live-detail" class="live-model"></p></div></div><div id="actions" class="line"></div><button hidden id="fresh-portion">Prepara una nuova aliquota e misura</button><p class="actions-note" id="reading-note"></p><p id="status" role="status" class="status"></p><svg id="plot" viewBox="0 0 660 265" class="plot" role="img" aria-label="Grafico della misura"></svg><div class="line" style="margin:.6rem 0"><button id="trace" aria-pressed="true">Traccia</button><button id="calplot" aria-pressed="false">Taratura</button><button id="export" disabled>Esporta CSV</button><button id="reset">Ricomincia</button></div><div class="scroll"><table><thead><tr><th>Misura</th><th>Riferimento</th><th id="signal-label">Segnale</th></tr></thead><tbody id="results"></tbody></table></div><div id="result-box" class="result-card" hidden><span>Risultato nel campione</span><strong id="result-value"></strong><p id="result-detail"></p><details id="uncertainty"><summary>Calcolo dell’incertezza</summary><div id="error-budget"></div></details></div><p id="report" class="numbers"></p></section></div></div>
+<section id="guida"><h2>Guida all’uso</h2><ol><li>Scegli una matrice e un’analisi. Leggi la scheda del banco e seleziona gli strumenti di preparazione richiesti.</li><li>Controlla lunghezza d’onda, flusso o temperatura. Per i solidi annota massa, volume del digestato e diluizione.</li><li>Per una taratura, acquisisci bianco, quattro standard e controllo indipendente. In cromatografia confronta il tempo di ritenzione e l’area del picco. In GC-FID usa il rapporto delle aree.</li><li>Misura il campione e risali alla concentrazione nella matrice originale. Se il segnale supera la taratura, aumenta la diluizione e misura di nuovo.</li><li>Per colore della birra, conducibilità, pH e acidità, segui la sequenza specifica di riferimento, misura diretta o titolazione.</li></ol><p>Per un solido, c<sub>letta</sub> × D × V dà i mg di elemento nella porzione analizzata. Dividendo per la massa in kg ottieni mg/kg. Per % m/m dividi il risultato in mg/kg per 10 000. Per la titolazione a pH 7, il risultato in g/L come acido tartarico è c<sub>NaOH</sub> × V<sub>NaOH</sub>/V<sub>campione</sub> × 75,04 g/eq.</p><p>In <strong>Banco libero</strong> scegli un’incognita e prova reagenti alternativi e standard personalizzati quando previsti. In caso di interferenza o campione fuori scala correggi la configurazione e misura di nuovo. Il banco adotta un insieme finito di combinazioni didattiche. Le foto raggiungibili tramite link richiedono internet.</p><p>Concentrazioni, segnali, rumore, limiti operativi e cromatogrammi sono simulati. I modelli commerciali illustrano la famiglia strumentale. Le fonti documentano i principi o la metodica di riferimento.</p></section>
+<section id="fonti"><h2>Fonti e testi</h2><p>Nel volume <em>Analisi chimica dei materiali</em>, terza edizione, i capitoli di riferimento sono 1 (processo analitico totale), 2 (acque), 4 (alimenti), 6 (vino) e 8 (metalli e leghe). Nel capitolo 8, la sezione sui metodi di analisi si apre alle pp. D78–D79 nel lettore consultato. Nel volume <em>Tecniche di analisi per Chimica e materiali</em> si vedano i capitoli 2 (potenziometria), 6 (conduttimetria), 10 (UV–Vis), 13 (assorbimento atomico), 14 (emissione atomica), 18 (metodi cromatografici), 21 (GC), 22 (HPLC) e 31 (statistica). Ogni esercizio rimanda anche a una fonte tecnica.</p><p>Le esperienze didattiche aggiuntive sono adattamenti originali. La copertura delle esperienze dei due volumi e dei materiali collegati è parziale. Il confronto conduttimetrico con KOH e ammoniaca riprende il tema dell’approfondimento collegato al capitolo 6, p. 77.</p><ul id="references"></ul></section></main><footer>Laboratorio offline · Simulazioni didattiche di analisi quantitativa</footer><div id="p-printout"></div><script>
+function pict(key){
+ const paths={
+ power:'M12 2v10 M6.5 5a9 9 0 1 0 11 0',drop:'M12 2C10 6 5 10 5 14a7 7 0 0 0 14 0C19 10 14 6 12 2ZM8 14q0 3 3 4',pip:'M15 5l4 4L8 20l-5 1 1-5zM13 3l8 8M16 6l4-4 2 2-4 4M8 13l3 3',flask:'M8 2h8M10 2v8l-7 10q0 2 2 2h14q2 0 2-2l-7-10V2M7 15h10M10 6h4',chart:'M3 3v18h18M6 17l4-8 4 5 6-10',cell:'M6 3h12v18H6zM6 10h12M9 14v4',lamp:'M9 18h6M10 21h4M8 15c0-3-3-3-3-7a7 7 0 1 1 14 0c0 4-3 4-3 7z',scale:'M12 3v17M5 21h14M3 6h18M6 6l-4 9h8zM18 6l-4 9h8z',check:'M3 12l6 6L21 6',time:'M12 3a9 9 0 1 0 .1 0M12 7v5l4 3',probe:'M5 10v11h14V10M6 14h12M10 2h4v15h-4z',repeat:'M3 10a9 9 0 1 1 2 8M3 4v6h6',book:'M5 3h14v18H5zM8 3v18M11 8h5M11 12h5',target:'M3 12h6m6 0h6M12 3v6m0 6v6M12 5a7 7 0 1 1-.01 0',eye:'M2 12Q12 -2 22 12Q12 26 2 12zM12 9a3 3 0 1 0 .01 0',grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',wave:'M2 12h4l3-9 5 18 3-9h5',fire:'M12 2c1 7-10 9-6 16 3 5 11 4 13-1 1-4-1-8-3-9l-2 4z',filter:'M2 4h20l-8 9v6l-4 2v-8z',ray:'M2 4l8 8-8 8M12 3v18M16 6l6-3M16 12h6M16 18l6 3',dose:'M9 2h6v12H9zM6 14h12M12 14v4m0 3v1M9 6h3m-3 4h3',wash:'M3 7l4-4 5 5-4 4zM10 5h8l3 4M18 14l2-2 2 2M4 13l7 7M3 18l3 3',rotate:'M4 5v6h6M20 19v-6h-6M4 11a8 8 0 0 1 15-3M20 13a8 8 0 0 1-15 3',info:'M12 3a9 9 0 1 0 .01 0M12 11v6M12 7v.5',vial:'M8 2h8v4H8zM9 6v3l-3 3v9h12v-9l-3-3V6M7 14h10'};
+ const type={uv:'ray',aa:'fire',icp:'fire',ion:'chart',lc:'chart',gc:'chart',toc:'vial',cond:'probe',ph:'probe',flame:'fire',fl:'ray',ise:'probe',turb:'cell',brix:'ray',pol:'ray',grav:'scale',ir:'wave',tlc:'cell',condtit:'dose',tga:'scale',xrf:'ray',density:'vial',cert:'vial',balance:'scale',tare:'scale',add:'scale',empty:'repeat',dissolve:'flask',rinseTip:'wash',aspirate:'pip',transfer:'pip',control:'vial',reagent:'vial',water:'drop',mark:'target',mix:'rotate',finishPrep:'time',rinseCell:'wash',fillCell:'cell',wipe:'cell',insert:'cell',spectrum:'wave',choose:'target',read:'wave',approve:'check',degas:'rotate',stir:'rotate',pour:'flask',dip:'probe',bubble:'rotate',settle:'time',probeRead:'wave',endpoint:'chart',restart:'repeat',newPrep:'flask',blank:'cell',sample:'flask',qc:'target'}[key]||key;
+ return `<svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[type]||paths.vial}"/></svg>`;
+}
+
+
+const sources={
+ book:['Cozzi, Protti, Ruaro · Elementi di chimica analitica strumentale','https://www.zanichelli.it/ricerca/prodotti/analisichimicastrumentale3ed'],
+ materials:['Zanichelli · Analisi chimica dei materiali','https://online.scuola.zanichelli.it/analisichimicastrumentale3ed/analisichimicastrumentale3ed-analisi-chimica-dei-materiali/'],
+ techniques:['Zanichelli · Tecniche di analisi per Chimica e materiali, ISBN 9788808520722','https://esercizi.zanichelli.it/corso/Elementi-di-chimica-analitica-strumentale-Tecniche-di-analisi-per-Chimica-e-materiali/2000064014'],
+ classic:['Cozzi, Protti, Ruaro · Analisi chimica: teoria, strumentazione ed esperienze','https://www.zanichelli.it/storico/ricerca/prodotti/analisi-chimica-moderni-metodi-strumentali'],
+ p:['EPA 365.1 · Colorimetria del fosforo','https://www.epa.gov/sites/default/files/2015-08/documents/method_365-1_1993.pdf'],
+ beer:['Analytica EBC 9.6 · Colore della birra','https://brewup.eu/ebc-analytica/beer/colour-of-beer-spectrophotometric-method-im/9.6'],
+ k:['OIV-MA-AS322-02A · Potassio nel vino','https://www.oiv.int/public/medias/7373/oiv-compendium-volume-2-2020.pdf#page=261'],
+ icp:['EPA 200.7 · ICP-AES per acque','https://www.epa.gov/sites/default/files/2015-08/documents/method_200-7_rev_4-4_1994.pdf'],
+ ic:['EPA 300.0 · Anioni in cromatografia ionica','https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P101CIL8.txt'],
+ lc:['OIV-MA-AS313-04 · Acidi organici per HPLC','https://www.oiv.int/standards/annex-a-methods-of-analysis-of-wines-and-musts/section-3-chemical-analysis/section-3-1-organic-compounds/section-3-1-3-acids/organic-acids-%3A-hplc-%28type-iv%29'],
+ gc:['OIV · Metanolo nel vino per GC-FID','https://www.oiv.int/standards/annex-a-methods-of-analysis-of-wines-and-musts/section-3-chemical-analysis/section-3-1-organic-compounds/section-3-1-2-alcohols/methanol-%28gc%29-%28type-iv%29'],
+ toc:['EPA 415.3 · Carbonio organico in acqua','https://f.hubspotusercontent00.net/hubfs/6549100/EPA%20Method%20415.3.pdf'],
+ cond:['USGS · Conducibilità specifica','https://pubs.usgs.gov/tm/09/a6.3/tm9-a6_3.pdf'],
+ acid:['OIV · Acidità totale del vino','https://www.oiv.int/it/standards/annex-a-methods-of-analysis-of-wines-and-musts/section-3-chemical-analysis/section-3-1-organic-compounds/section-3-1-3-acids/total-acidity-%28type-i%29'],
+ brass:['NIST SRM 1107 · Ottone navale','https://tsapps.nist.gov/srmext/certificates/1107.pdf'],
+ alloy:['NIST SP 260-198 · Materiali di riferimento e composizione delle leghe','https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.260-198.pdf'],
+ food:['FDA Elemental Analysis Manual · Principio della preparazione dei campioni alimentari','https://www.fda.gov/media/191258/download']
+};
+const equipment={
+ uv:['UV–Vis','Agilent Cary 60 / Shimadzu UV-1900i Plus','Sorgente|Selettore λ|Cuvetta|Rivelatore','Fornisce luce nelle regioni UV e visibile.|Isola la banda di lunghezze d’onda.|Definisce il cammino ottico del campione o del bianco.|Misura la trasmissione per calcolare A.'],
+ aa:['FAAS','Agilent 240FS AA','Lampada catodo cavo|Nebulizzatore|Bruciatore|Monocromatore|Rivelatore','Emette le righe dell’elemento.|Trasforma il liquido in aerosol.|La fiamma forma atomi liberi.|Isola la riga analitica.|Misura l’attenuazione della riga.'],
+ icp:['ICP–OES','Agilent 5800 ICP-OES','Nebulizzatore|Camera spray|Torcia e RF|Ottica|Rivelatore','Genera l’aerosol.|Seleziona le gocce fini.|Il plasma di argon forma specie eccitate.|Separa le righe di emissione.|Integra la riga e il fondo vicino.'],
+ ion:['Cromatografia ionica','Thermo Scientific Dionex Integrion HPIC','Eluente|Iniettore|Colonna anionica|Soppressore|Conduttimetro','Trasporta gli ioni.|Introduce un volume definito.|Separa gli anioni per interazione con la resina.|Riduce la conducibilità dell’eluente.|Rileva la variazione di conducibilità.'],
+ lc:['HPLC–UV','Agilent 1260 Infinity II','Pompa|Iniettore|Colonna|Rivelatore UV','Mantiene il flusso della fase mobile.|Carica il campione filtrato.|Separa gli acidi organici.|Registra i picchi all’uscita della colonna.'],
+ gc:['GC–FID','Agilent 8890 GC','Gas vettore|Iniettore|Colonna e forno|FID','Trasporta i vapori.|Introduce il campione.|Separa le specie volatili.|Rileva ioni prodotti nella fiamma.'],
+ toc:['TOC','Shimadzu TOC-L','Preparazione IC|Iniettore|Forno catalitico|NDIR','Nella modalità NPOC si allontana il carbonio inorganico come CO₂.|Dosaggio del volume.|Ossidazione del carbonio a CO₂.|Misura il CO₂ prodotto.'],
+ cond:['Conduttimetria','Metrohm 912 Conductometer','Sonda|Sensore T|Elettronica','Misura la conduttanza della soluzione.|Legge la temperatura.|Applica la costante di cella e la compensazione scelta.'],
+ ph:['Potenziometria','Metrohm 913 pH Meter / titolatore Metrohm','Elettrodo|Temperatura|Dosatore|Misuratore mV','L’elettrodo a vetro risponde all’attività degli ioni H⁺.|Corregge la pendenza della risposta elettrodica.|Aggiunge titolante nel caso dell’acidità.|Converte i mV in pH dopo la calibrazione.']
+};
+const stocks={
+ filter:['Filtro a membrana e siringa','Riduce i particolati. L’analita riportato è quello della frazione preparata.'],
+ glass:['Pipetta e matraccio tarato','Imposta aliquota e volume finale per la diluizione.'],
+ color:['Reattivo molibdato–ascorbato','Lo sviluppo del colore serve per leggere l’ortofosfato.'],
+ degas:['Sistema di degasaggio','Rimuove bolle e CO₂ nelle prove previste.'],
+ acid:['Mineralizzatore / digestione assistita','Preparazione simulata del digestato. Si seleziona un protocollo validato per matrice ed elemento.'],
+ balance:['Bilancia analitica','Registra la porzione solida pesata in grammi.'],
+ matrix:['Standard con matrice abbinata','Allinea la composizione fra taratura e campione.'],
+ distill:['Apparato di distillazione','Separa la frazione volatile nella preparazione GC.'],
+ is:['Standard interno','Aggiunto a standard e campione. Si usa il rapporto delle aree.'],
+ purge:['Acidificazione e spurgo NPOC','Allontana il carbonio inorganico. Le specie organiche spurgabili possono essere perse.'],
+ mix:['Omogeneizzatore','Rende rappresentativa la porzione di alimento pesata.']
+};
+const rows=[
+ {id:'po4',b:'uv',m:'Acque',title:'Ortofosfato in acqua superficiale',a:'Ortofosfato come P',u:'mg P/L',truth:.46,max:1,at:880,width:42,slope:.79,ops:['filter','color'],r:'Molibdato, antimonio, acido ascorbico, standard fosfato e acqua reagente',src:'p',tip:'A 880 nm si rileva il complesso colorato. La filtrazione individua la frazione disciolta. Per fosforo totale servirebbe una digestione dedicata.'},
+ {id:'ebc',b:'uv',m:'Birra',title:'Colore della birra',a:'Colore',u:'EBC',truth:14,max:60,at:430,width:95,ops:['degas','filter'],r:'Acqua per bianco, cuvetta da 10 mm',src:'beer',mode:'color',tip:'Con cuvetta da 10 mm si applica EBC = 25 × A₄₃₀ × fattore di diluizione. Torbidità e bolle aumentano il segnale apparente.'},
+ {id:'k',b:'aa',m:'Vino',title:'Potassio nel vino',a:'K',u:'mg/L',truth:1035,max:8,dil:200,at:766.5,width:.22,slope:.098,ops:['glass','matrix'],r:'Standard K, matrice idroalcolica, cloruro di cesio e bianco',src:'k',tip:'La lampada è specifica per il K. Il cesio limita le differenze di ionizzazione. La diluizione 1:200 è rappresentata come un unico fattore.'},
+ {id:'ca',b:'icp',m:'Acque',title:'Calcio in acqua minerale',a:'Ca',u:'mg/L',truth:82,max:25,dil:5,at:317.933,width:.06,slope:530,ops:['filter','glass'],r:'Standard Ca in matrice nitrica, bianco e argon',src:'icp',tip:'Confronta la riga di emissione e il fondo. Il caso riguarda il calcio disciolto nella frazione filtrata.'},
+ {id:'zn',b:'icp',m:'Materiali',title:'Zinco in ottone',a:'Zn',u:'% m/m',truth:35.2,max:25,dil:50,at:213.856,width:.05,slope:460,ops:['balance','acid','glass','matrix'],r:'Standard Zn in matrice compatibile con il digestato, bianco e argon',src:'brass',solid:true,tip:'L’ottone è una lega a base Cu–Zn. Il certificato NIST è un riferimento per il controllo qualità. Il campione simulato ha una composizione didattica.'},
+ {id:'sn',b:'icp',m:'Materiali',title:'Stagno in bronzo',a:'Sn',u:'% m/m',truth:9.6,max:25,dil:20,at:189.989,width:.05,slope:310,ops:['balance','acid','glass','matrix'],r:'Standard Sn, bianco e matrice acida adatta a mantenere Sn in soluzione',src:'alloy',solid:true,tip:'Confronta con l’ottone. Qui si dosa Sn. La digestione e la stabilità dello stagno in soluzione richiedono un metodo specifico per la lega.'},
+ {id:'mn',b:'icp',m:'Materiali',title:'Manganese in acciaio',a:'Mn',u:'% m/m',truth:.78,max:12,dil:5,at:257.610,width:.05,slope:610,ops:['balance','acid','glass','matrix'],r:'Standard Mn e bianco con matrice abbinata al digestato ricco di ferro',src:'alloy',solid:true,tip:'La matrice di ferro può produrre righe vicine e modificare il fondo. Il singolo tenore di Mn non assegna il grado commerciale dell’acciaio.'},
+ {id:'mg',b:'icp',m:'Materiali',title:'Magnesio in lega di alluminio',a:'Mg',u:'% m/m',truth:2.45,max:18,dil:10,at:285.213,width:.05,slope:480,ops:['balance','acid','glass','matrix'],r:'Standard Mg, bianco e matrice con alluminio',src:'alloy',solid:true,tip:'Il Mg è un elemento di lega. Confronta la diversa diluizione richiesta rispetto a ottone e bronzo.'},
+ {id:'na',b:'icp',m:'Alimenti',title:'Sodio in patatine',a:'Na',u:'mg/kg',truth:5200,max:20,dil:2,at:589.592,width:.07,slope:510,ops:['mix','balance','acid','glass','matrix'],r:'Standard Na, bianco di preparazione, acqua ad alta purezza e argon',src:'food',solid:true,tip:'La porzione pesata deve rappresentare l’intero alimento. Il riferimento FDA riguarda la preparazione e illustra ICP-MS. Questo esercizio didattico usa ICP-OES per Na.'},
+ {id:'cl',b:'ion',m:'Acque',title:'Cloruro in acqua di rete',a:'Cl⁻',u:'mg/L',truth:32.4,max:50,dil:1,tr:3.4,slope:1.9,ops:['filter'],r:'Eluente carbonato/bicarbonato, standard misto anioni, acqua reagente',src:'ic',tip:'Identifica il picco dal tempo di ritenzione dello standard. Si quantifica usando la sua area.'},
+ {id:'no3',b:'ion',m:'Acque',title:'Nitrato in acqua di pozzo',a:'NO₃⁻',u:'mg NO₃⁻/L',truth:38.2,max:50,tr:5.7,slope:1.25,ops:['filter'],r:'Eluente carbonato/bicarbonato, standard nitrato e acqua reagente',src:'ic',tip:'Il risultato è espresso come NO₃⁻. Per esprimerlo come N si moltiplica per 14,01/62,00.'},
+ {id:'tar',b:'lc',m:'Vino',title:'Acido tartarico nel vino',a:'Acido tartarico',u:'g/L',truth:3.12,max:2,dil:2,tr:4.2,slope:620,ops:['degas','filter','glass'],r:'Fase mobile acquosa acida, standard di acidi organici, bianco',src:'lc',tip:'Il profilo didattico usa colonna C8 e UV a 210 nm. Controlla la separazione da malico e altri acidi.'},
+ {id:'met',b:'gc',m:'Vino',title:'Metanolo nel vino',a:'Metanolo',u:'mg/L',truth:148,max:500,tr:2.15,slope:.0042,ops:['distill','is'],r:'Standard metanolo, miscela acqua–etanolo e standard interno 4-metil-2-pentanolo',src:'gc',tip:'Si quantifica con area metanolo / area dello standard interno. I tempi del cromatogramma sono simulati.'},
+ {id:'toc',b:'toc',m:'Acque',title:'Carbonio organico non spurgabile',a:'NPOC',u:'mg C/L',truth:3.82,max:8,tr:2.5,slope:640,ops:['purge'],r:'Ftalato acido di potassio, acqua a basso contenuto di carbonio, bianco e gas',src:'toc',tip:'Il caso simula NPOC con ossidazione, rilevazione di CO₂ e taratura come carbonio. TC − IC è un approccio distinto.'},
+ {id:'cond',b:'cond',m:'Acque',title:'Conducibilità dell’acqua',a:'Conducibilità a 25 °C',u:'µS/cm',truth:612,ops:[],r:'Standard KCl 1413 µS/cm a 25 °C, sonda e acqua per risciacquo',src:'cond',mode:'cond',tip:'La compensazione usa un coefficiente didattico di circa 2%/°C. La conducibilità non dà direttamente la concentrazione di uno specifico sale.'},
+ {id:'ph',b:'ph',m:'Vino',title:'pH del vino',a:'pH',u:'pH',truth:3.42,ops:['degas'],r:'Tamponi certificati pH 4,01 e 7,00, elettrodo a vetro',src:'acid',mode:'ph',tip:'Si calibra la risposta dell’elettrodo e si legge il pH. Il pH non misura l’acidità totale.'},
+ {id:'acid',b:'pottit',m:'Vino',title:'Acidità totale del vino per titolazione potenziometrica',a:'Acidità totale',u:'g/L come acido tartarico',truth:6.15,ops:['degas'],r:'NaOH standardizzato 0,100 mol/L, tamponi pH 4,01 e 7,00',src:'acid',mode:'acid',tip:'Si titola un’aliquota di 10,00 mL fino a pH 7,00. La curva è simulata e l’acidità si esprime come acido tartarico.'}
+];
+
+const chapters={uv:10,aa:13,icp:14,ion:18,lc:22,gc:21,cond:6,ph:2};
+const $=id=>document.getElementById(id);
+const fmt=(x,n=3)=>Number(x).toLocaleString('it-IT',{maximumSignificantDigits:n,useGrouping:false});
+const option=(v,t)=>'<option value="'+v+'">'+t+'</option>';
+const btn=(a,t)=>'<button data-action="'+a+'">'+pict(a)+t+'</button>';
+const link=key=>'<a target="_blank" rel="noopener" href="'+sources[key][1]+'">'+sources[key][0]+'</a>';
+const g=(x,c,w)=>Math.exp(-.5*((x-c)/w)**2);
+let c=rows[0], records=[], sample=null, settings, plotMode='trace', view='scheme', seq=0, zero=false, checked=false;
+function numberField(id,label,value,min,max,step){
+ return '<label>'+label+'<input id="'+id+'" type="number" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'"></label>';
+}
+function filters(){
+ $('matrix').innerHTML=option('','Tutte')+[...new Set(rows.map(r=>r.m))].map(x=>option(x,x)).join('');
+ $('tech').innerHTML=option('','Tutte')+Object.entries(equipment).map(([k,v])=>option(k,v[0])).join('');
+}
+function cases(){
+ const selected=rows.filter(r=>(!$('matrix').value||$('matrix').value===r.m)&&(!$('tech').value||$('tech').value===r.b));
+ $('cases').innerHTML=selected.map(r=>'<button data-case="'+r.id+'" aria-pressed="'+(c.id===r.id)+'">'+r.title+'<small>'+r.m+' · '+equipment[r.b][0]+'</small></button>').join('') || '<p>Nessun caso per questi filtri.</p>';
+}
+function instrument(){
+ const [name,model,parts,desc]=equipment[c.b];
+ $('subtitle').textContent=name+' · Esempi commerciali: '+model+' · Analita o parametro: '+c.a;
+ $('scheme').setAttribute('aria-pressed',view==='scheme');
+ $('physical').setAttribute('aria-pressed',view==='physical');
+ $('instrument').className=view==='physical'?'apparatus':'flow';
+ $('instrument').innerHTML=parts.split('|').map((p,i)=>'<button data-part="'+i+'">'+(view==='physical'?'<span>'+String(i+1).padStart(2,'0')+'</span>':'')+p+'</button>').join(view==='scheme'?'<span aria-hidden="true"> → </span>':'');
+ $('part').textContent='Seleziona un componente per leggerne la funzione.';
+ $('instrument').onclick=e=>{const b=e.target.closest('button');if(b)$('part').textContent=parts.split('|')[b.dataset.part]+' · '+desc.split('|')[b.dataset.part];};
+}
+function openCase(r){
+ c=r;records=[];sample=null;seq=0;zero=false;checked=false;plotMode='trace';
+ $('title').textContent=c.title;
+ $('reagents').textContent='Reagenti e riferimenti: '+c.r+'.';
+ $('prep').innerHTML=c.ops.map(k=>'<p><label><span><input type="checkbox" data-prep> '+stocks[k][0]+'</span></label><br><small>'+stocks[k][1]+'</small></p>').join('')||'<p>Risciacqua la sonda e usa il campione tal quale.</p>';
+ $('sample-controls').innerHTML=(c.mode&&c.mode!=='color'?'':numberField('dil','Fattore D',c.dil||1,1,1000,'any'))+
+ (c.solid?numberField('mass','Massa (g)',.25,.01,10,'any')+numberField('volume','Digestato (mL)',100,10,1000,'any'):'')+
+ (c.mode==='acid'?numberField('aliquot','Aliquota (mL)',10,5,50,'any'):'');
+ $('settings').innerHTML=(c.at?numberField('wavelength',c.b==='xrf'?'Energia della riga (keV)':"Lunghezza d'onda (nm)",c.at,c.at-c.width*8,c.at+c.width*8,'any'):'')+
+ (c.tr&&c.b!=='toc'?numberField('flow','Flusso relativo',1,.5,2,'any'):'')+
+ (['ph','cond','acid'].includes(c.mode)?numberField('temperature','Temperatura (°C)',25,5,45,'any'):'')+
+ (c.mode==='cond'?'<label><span><input id="comp" type="checkbox" checked> Compensa a 25 °C</span></label>':'')+
+ (c.mode==='acid'?numberField('base','NaOH (mol/L)',.1,.02,.25,'any'):'')+
+ (!c.mode?'<label>Condizione del banco<select id="condition">'+option('normal','Ottimale')+option('interference','Interferenza')+option('drift','Deriva prima del controllo')+'</select></label>':'');
+ $('method').innerHTML=c.tip+' '+link(c.src)+(chapters[c.b]?' <br><small>Cozzi–Protti–Ruaro · Tecniche di analisi per Chimica e materiali, cap. '+chapters[c.b]+(c.b==='ion'?' (quadro dei metodi cromatografici)':'')+'.</small>':'');
+ $('actions').innerHTML=c.mode?btn('blank',({color:'Misura il bianco',cond:'Calibra con KCl',ph:'Calibra con due tamponi',acid:'Calibra con due tamponi'})[c.mode])+btn('sample',c.mode==='acid'?'Avvia titolazione':'Misura campione'):
+ btn('blank','Bianco')+[.25,.5,.75,1].map((x,i)=>btn('s'+i,'Standard '+fmt(c.max*x))).join('')+btn('qc','Controllo')+btn('sample','Campione');
+ $('trace').hidden=false;$('calplot').hidden=!!c.mode;
+ $('bench').setAttribute('data-case',c.id);
+ cases();instrument();status(c.mode?'Prepara campione e riferimento.':'Inizia dal bianco e misura gli standard in ordine crescente.');
+ update();
+}
+function status(s,bad=false){$('status').textContent=s;$('status').className='status'+(bad?' error':'');}
+function readSettings(){
+ for(const n of document.querySelectorAll('input[type=number]:not([id^="p-"])')){n.classList.toggle('bad',!n.validity.valid||!n.value);n.setAttribute('aria-invalid',String(n.classList.contains('bad')));}
+ if(document.querySelector('input.bad:not([id^="p-"])'))return null;
+ const value=(k,v)=>$(k)?Number($(k).value):v;
+ return {d:value('dil',1),mass:value('mass',.25),vol:value('volume',100)/1000,lambda:value('wavelength',c.at),flow:value('flow',1),temp:value('temperature',25),base:value('base',.1),aliquot:value('aliquot',10),comp:$('comp')?.checked,condition:$('condition')?.value||'normal'};
+}
+function concentration(r,s){
+ if(!r.solid)return r.truth/s.d;
+ const massMgKg=r.u==='% m/m'?r.truth*10000:r.truth;
+ return massMgKg*(s.mass/1000)/s.vol/s.d;
+}
+function original(r,s,x){
+ if(!r.solid)return x*s.d;
+ const mgkg=x*s.d*s.vol/(s.mass/1000);
+ return r.u==='% m/m'?mgkg/10000:mgkg;
+}
+function response(x,s,n,alter=1){
+ const sensitivity=c.at?g(s.lambda,c.at,c.width):1;
+ const slope=c.slope*sensitivity;
+ const base=c.max*c.slope*.012;
+ const noise=normalDraw()*signalSigma(x,s);
+ return base+slope*x*alter+noise;
+}
+function regression(points){
+ const n=points.length, mx=points.reduce((s,p)=>s+p.x,0)/n,my=points.reduce((s,p)=>s+p.y,0)/n;
+ const xx=points.reduce((s,p)=>s+(p.x-mx)**2,0), yy=points.reduce((s,p)=>s+(p.y-my)**2,0);
+ const xy=points.reduce((s,p)=>s+(p.x-mx)*(p.y-my),0), a=xy/xx;
+ return {a,b:my-a*mx,r2:xy*xy/(xx*yy)};
+}
+function modeReading(s){
+ switch(c.mode){
+ case 'color':{const signal=c.truth/(25*s.d)*g(s.lambda,c.at,c.width);return {signal,value:25*signal*s.d,unit:'A₄₃₀',explain:'25 × A₄₃₀ × D'};}
+ case 'cond':{const signal=c.truth*(1+.02*(s.temp-25));return {signal,value:s.comp?signal/(1+.02*(s.temp-25)):signal,unit:'µS/cm alla temperatura di misura',out:s.comp?'µS/cm a 25 °C':'µS/cm a '+fmt(s.temp)+' °C',explain:s.comp?'κT / [1 + 0,02 × (T − 25)]':'Lettura alla temperatura misurata'};}
+ case 'ph':{const slope=59.16*(s.temp+273.15)/298.15, signal=slope*(7-c.truth);return {signal,value:7-signal/slope,unit:'mV',explain:'pH = 7 − E / pendenza(T)'};}
+ case 'acid':{const signal=c.truth*s.aliquot/(75.04*s.base);return {signal,value:75.04*s.base*signal/s.aliquot,unit:'mL di NaOH',explain:'75,04 × cNaOH × Veq / Vcampione'};}
+ }
+}
+function graphFor(s,signal,type){
+ if(c.mode==='acid'){
+  const end=Math.max(signal*1.35,12);
+  return [0,end,'NaOH (mL)','pH',x=>7+4*Math.tanh((x-signal)/(signal*.19)),signal];
+ }
+ if(c.mode==='ph'||c.mode==='cond'){
+  const end=c.mode==='ph'?7:1413;
+  return [0,end,c.mode==='ph'?'pH':'κ a 25 °C (µS/cm)',c.mode==='ph'?'Potenziale (mV)':'Lettura (µS/cm)',x=>c.mode==='ph'?59.16*(s.temp+273.15)/298.15*(7-x):x*(1+.02*(s.temp-25)),c.truth];
+ }
+ if(c.at){
+  const half=c.width*4;
+  const height=c.mode?signal:Math.max(0,(signal-c.max*c.slope*.012)/g(s.lambda,c.at,c.width));
+  return [c.at-half,c.at+half,'Lunghezza d’onda (nm)',c.b==='icp'?'Intensità (u.a.)':'Assorbanza',x=>height*g(x,c.at,c.width)+(c.b==='icp'?height*.025:0),s.lambda];
+ }
+ const tr=c.tr/s.flow, width=.12*(1+Math.abs(1-s.flow)*2), end=c.b==='toc'?5:10/s.flow;
+ const areas=c.b==='gc'?[Math.max(0,signal)*100,100]:[Math.max(0,signal)];
+ const extra=type==='sample'&&c.b!=='toc';
+ return [0,end,c.b==='toc'?'Tempo di risposta (min)':'Tempo di ritenzione (min)',c.b==='toc'?'Segnale NDIR (u.a.)':'Risposta del rivelatore (u.a.)',
+ x=>areas[0]*g(x,tr,width)/(width*Math.sqrt(2*Math.PI))+(c.b==='gc'?100*g(x,5.1/s.flow,width)/(width*Math.sqrt(2*Math.PI)):0)+
+ (extra?areas[0]*(.26*g(x,(c.tr+1.35)/s.flow,width)+.42*g(x,(c.tr+.68)/s.flow,width))/(width*Math.sqrt(2*Math.PI)):0),tr];
+}
+function traceReading(s,signal,type){
+ const [lo,hi,x,y,fn,marker]=graphFor(s,signal,type);
+ const points=Array.from({length:421},(_,i)=>{const a=lo+(hi-lo)*i/420;return [a,fn(a)];});
+ return {points,x,y,marker};
+}
+function paint(graph,svg=$('plot')){
+ if(!graph){svg.innerHTML='<text x="330" y="130" text-anchor="middle" fill="#43576b">Acquisisci una misura per vedere il grafico.</text>';return;}
+ const {points,x,y,marker,dots}=graph;
+ const lo=points[0][0],hi=points.at(-1)[0],ys=[...points.map(p=>p[1]),...(dots||[]).map(p=>p.y)],bottom=Math.min(0,...ys),top=Math.max(0.001,...ys)*1.08;
+ const px=k=>76+(k-lo)/(hi-lo)*546, py=k=>211-(k-bottom)/(top-bottom)*174;
+ const grid=Array.from({length:5},(_,i)=>{const a=lo+(hi-lo)*i/4,b=bottom+(top-bottom)*i/4;return '<path d="M76 '+py(b)+'H622 M'+px(a)+' 37V211" stroke="#dce8ed"/><text x="'+px(a)+'" y="230" text-anchor="middle">'+fmt(a,6)+'</text><text x="68" y="'+(py(b)+4)+'" text-anchor="end">'+fmt(b,3)+'</text>';}).join('');
+ svg.innerHTML='<g font-size="12" fill="#43576b">'+grid+'<path d="M76 37V211H622" stroke="#43576b" fill="none"/>'+
+ (marker!==undefined?'<path d="M'+px(marker)+' 37V211" stroke="#ae6c22" stroke-dasharray="4 4"/>':'')+
+ '<polyline fill="none" stroke="#007b73" stroke-width="2.5" points="'+points.map(p=>px(p[0]).toFixed(2)+','+py(p[1]).toFixed(2)).join(' ')+'"/>'+
+ (dots||[]).map(p=>'<circle cx="'+px(p.x)+'" cy="'+py(p.y)+'" r="4" fill="#124d73"/>').join('')+
+ '<text x="349" y="253" text-anchor="middle">'+x+'</text><text x="76" y="19">'+y+'</text></g>';
+}
+function update(){
+ const calibration=records.filter(r=>r.kind==='blank'||r.kind.startsWith('s'));
+ const fit=calibration.length>=3&&!c.mode?regression(calibration):null;
+ const last=records.at(-1);
+ const graph=plotMode==='cal'&&fit?{points:[[0,fit.b],[c.max,fit.a*c.max+fit.b]],x:'Concentrazione dello standard',y:'Segnale',dots:calibration}:last?.graph;
+ $('trace').setAttribute('aria-pressed',plotMode==='trace');$('calplot').setAttribute('aria-pressed',plotMode==='cal');
+ $('calplot').disabled=!fit;$('export').disabled=!last;
+ paint(graph);
+ $('results').innerHTML=records.map(r=>'<tr><td>'+r.label+'</td><td>'+(r.x===null?'—':fmt(r.x,6)+' '+concentrationUnit())+'</td><td>'+fmt(r.y,6)+(r.unit?' '+r.unit:'')+'</td></tr>').join('');
+ $('report').innerHTML=(fit?'Retta y = '+fmt(fit.a,5)+' × c '+(fit.b<0?'− ':'+ ')+fmt(Math.abs(fit.b),4)+' · R² '+fmt(fit.r2,6)+'<br>':'')+(sample?'<strong>'+sample+'</strong>':'');
+}
+function acquire(action){
+ const s=readSettings();if(!s){status('Correggi i parametri evidenziati in rosso.',true);return;}
+ settings=s;
+ if(c.at&&Math.abs(s.lambda-c.at)>c.width*(c.mode==='color'?.02:1.55)){status('Lunghezza d’onda incompatibile con la misura di questo metodo.',true);return;}
+ if(action==='blank'){records=[];sample=null;zero=true;checked=false;seq=0;}
+ if(!zero){status('Esegui prima la misura del riferimento.',true);return;}
+ if(action==='sample'&&[...document.querySelectorAll('[data-prep]')].some(e=>!e.checked)){
+  status('Completa le operazioni di preparazione del campione.',true);return;
+ }
+ if(c.mode){
+  const read=action==='sample'?modeReading(s):{signal:c.mode==='cond'?1413:0,unit:c.mode==='color'?'A':'',value:null};
+  records=records.filter(r=>r.kind!==action);
+  records.push({kind:action,label:action==='blank'?'Riferimento':'Campione',x:null,y:read.signal,unit:read.unit,graph:action==='sample'?traceReading(s,read.signal,action):null});
+  sample=action==='sample'?fmt(read.value,5)+' '+(read.out||c.u)+' · '+read.explain:null;
+  status(action==='sample'?'Misura completata.':'Riferimento acquisito.');update();return;
+ }
+ const points=records.filter(r=>r.kind==='blank'||r.kind.startsWith('s'));
+ if(['qc','sample'].includes(action)&&points.length!==5){status('Acquisisci il bianco e tutti e quattro gli standard.',true);return;}
+ if(action==='sample'&&!checked){status('Verifica prima il controllo indipendente.',true);return;}
+ if(action.startsWith('s')&&action!=='sample'&&Number(action[1])+1!==points.length){status('Misura gli standard in ordine crescente.',true);return;}
+ const target=action==='blank'?0:action==='qc'?c.max*.62:action==='sample'?concentration(c,s):c.max*(Number(action[1])+1)*.25;
+ if(action==='sample'&&target>c.max){sample=null;status('Segnale oltre taratura. Aumenta il fattore di diluizione e riacquisisci il campione.',true);update();return;}
+ if(action==='sample'&&target<c.max*.25){sample=null;status('Segnale sotto il primo standard. Riduci la diluizione o scegli una taratura più sensibile.',true);update();return;}
+ const altered=(action==='qc'&&s.condition==='drift')?1.19:(action==='sample'&&s.condition==='interference')?1.14:1;
+ const signal=response(target,s,++seq,altered);
+ const fit=points.length===5?regression(points):null;
+ const y=(fit&&(signal-fit.b)/fit.a)||0;
+ records=records.filter(r=>r.kind!==action);
+ records.push({kind:action,label:action==='blank'?'Bianco':action==='qc'?'Controllo':action==='sample'?'Campione':'Standard '+(Number(action[1])+1),x:action==='sample'?null:target,y:signal,graph:traceReading(s,signal,action)});
+ if(action==='qc'){
+  const recovery=y/target*100;
+  checked=recovery>=90&&recovery<=110;
+  sample=null;status('Recupero '+fmt(recovery,4)+'%. '+(checked?'Controllo accettato.':'Fuori dall’intervallo didattico 90–110%. Ripristina il banco e ripeti il controllo.'),!checked);
+ }else if(action==='sample'){
+  sample=fmt(original(c,s,y),5)+' '+c.u+' nel campione · lettura '+fmt(y,4)+' · D '+fmt(s.d,5);
+  status(s.condition==='interference'?'Risultato apparente: la matrice interferisce nella misura. Confronta con il profilo ottimale.':'Campione acquisito e risultato calcolato.',s.condition==='interference');
+ }else status('Misura registrata.');
+ plotMode='trace';update();
+}
+$('matrix').onchange=cases;$('tech').onchange=cases;
+$('cases').onclick=e=>{const b=e.target.closest('[data-case]');if(b){openCase(rows.find(r=>r.id===b.dataset.case));$('bench').scrollIntoView({block:'start'});}};
+$('scheme').onclick=()=>{view='scheme';instrument();};$('physical').onclick=()=>{view='physical';instrument();};
+$('actions').onclick=e=>{const b=e.target.closest('[data-action]');if(b)acquire(b.dataset.action);};
+$('trace').onclick=()=>{plotMode='trace';update();};$('calplot').onclick=()=>{plotMode='cal';update();};$('reset').onclick=()=>openCase(c);
+$('settings').onchange=e=>{if(e.target.id==='condition')return;if(records.length){records=[];sample=null;zero=false;checked=false;status('Configurazione cambiata. Acquisisci di nuovo il riferimento e la taratura.');update();}};
+$('export').onclick=()=>{
+ const graph=records.at(-1)?.graph;
+ const stats=sample&&resultStats;
+ const budget=stats?[
+  'risultato;'+stats.value+';'+stats.unit,
+  'incertezza estesa k=2;'+(2*Math.hypot(...stats.parts.map(p=>p.contribution)))+';'+stats.unit,
+  'errore rispetto al riferimento;'+(stats.value-stats.truth)+';'+stats.unit,
+  '', 'contributo;incertezza standard in ingresso;unità ingresso;incertezza standard sul risultato;unità risultato',
+  ...stats.parts.map(p=>[p.label,p.u,p.unit,p.contribution,stats.unit].join(';'))
+ ]:['risultato;'+(sample||'')];
+ const csv=['misura;riferimento;unità riferimento;segnale;unità segnale',
+  ...records.map(r=>[r.label,r.x??'',r.x===null?'':concentrationUnit(),r.y??'',r.unit||(c.mode?'':signalUnit())].join(';')),
+  '',...budget,'',...(graph?[graph.x+';'+graph.y,...graph.points.map(p=>p.join(';'))]:[])].join('\r\n');
+ const url=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='Analisi_'+c.id+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+};
+
+Object.assign(sources,{manuals:['Zanichelli · Indici e risorse dei volumi Cozzi, Protti, Ruaro','https://www.zanichelli.it/ricerca/prodotti/analisichimicastrumentale3ed'],lab:['Zanichelli · Analisi non strumentali','https://online.scuola.zanichelli.it/cozzianalitica/'],uvDesign:['Shimadzu · Schema ottico UV-Vis','https://www.ssi.shimadzu.com/service-support/faq/uv-vis/instrument-design/1/index.html']});
+Object.assign(equipment,{
+ flame:['Emissione di fiamma','Fotometro con canali Na, K e Li','Nebulizzatore|Bruciatore|Filtro ottico|Fotodiodo','Forma aerosol.|Eccita gli atomi, che emettono luce.|Seleziona la banda di emissione del canale scelto.|Converte la luce in segnale.'],
+ fl:['Fluorimetria','Spettrofluorimetro a 90°','Lampada|Selettore di eccitazione|Cuvetta|Selettore di emissione|Fotomoltiplicatore','Fornisce luce di eccitazione.|Isola la banda di eccitazione.|Contiene la soluzione e trasmette la luce.|Seleziona la luce emessa a 90°.|Amplifica il segnale.'],
+ ise:['Elettrodo ionoselettivo','Misuratore mV con ISE a fluoruro','Membrana selettiva|Riferimento|Ponte salino|Misuratore mV','Risponde all’attività del fluoruro.|Fornisce un potenziale stabile.|Chiude il circuito.|Legge il potenziale, lineare rispetto al logaritmo della concentrazione a forza ionica costante.'],
+ turb:['Nefelometria','Torbidimetro con rilevazione a 90°','LED|Cella|Sensore a 90°|Display','Illumina la sospensione.|Contiene il campione.|Rileva la luce diffusa lateralmente.|Riporta il segnale sulla scala NTU.'],
+ brix:['Rifrattometria','Rifrattometro digitale','LED|Prisma|Sensore T|Sensore ottico','Invia luce al prisma.|Definisce l’interfaccia col campione.|Legge la temperatura.|Rileva l’angolo critico per stimare l’indice di rifrazione.'],
+ pol:['Polarimetria','Polarimetro con tubo da 1 dm','Sorgente|Polarizzatore|Tubo portacampione|Analizzatore','Fornisce luce a lunghezza d’onda definita.|Imposta il piano di polarizzazione.|Definisce il cammino ottico.|Misura la rotazione angolare.'],
+ grav:['Gravimetria','Bilancia analitica con paravento','Piatto|Paravento|Cella di pesata|Display','Sostiene il recipiente.|Limita le correnti d’aria.|Trasduce la forza peso.|Indica massa e tara.'],
+ ir:['FTIR-ATR','FTIR con accessorio ATR','Sorgente IR|Interferometro|Cristallo ATR|Rivelatore','Fornisce radiazione infrarossa.|Genera l’interferogramma mediante specchi e divisore di fascio.|L’onda evanescente sonda la superficie.|Registra il segnale per ricavare lo spettro mediante trasformata di Fourier.'],
+ tlc:['Cromatografia TLC','Camera di sviluppo e lastrina su silice','Camera|Eluente|Lastrina|Rivelazione','Limita l’evaporazione.|Risale per capillarità.|Separa i soluti per le diverse interazioni.|Mostra le macchie per confrontare gli Rf.'],
+ pottit:['Titolazioni potenziometriche','Titolatore automatico con elettrodo a vetro','Dosatore|Elettrodo combinato|Becher e agitatore|Misuratore pH','Aggiunge una dose nota di titolante.|Rileva il potenziale della soluzione rispetto al riferimento.|Mantiene omogeneo il campione durante le aggiunte.|Converte i mV in pH dopo la calibrazione e associa ogni lettura al volume.'],
+ condtit:['Titolazione conduttimetrica','Conduttimetro, buretta e agitatore','Buretta|Cella a immersione|Sensore T|Conduttimetro','Eroga il titolante.|Rileva la conduttanza della soluzione.|Misura la temperatura che influenza la mobilità ionica.|Fornisce la traccia per individuare il cambio di pendenza.']
+});
+Object.assign(stocks,{rinse:['Risciacqua con il bianco','Riduci la contaminazione tra misure.'],indic:['Aggiungi l’indicatore','Scegli un indicatore compatibile.'],tisab:['Aggiungi TISAB','Mantieni forza ionica e pH confrontabili.'],dry:['Verifica massa costante','Ripeti essiccamento, raffreddamento e pesata.'],spot:['Deposita incognita e standard','Poni la linea di deposizione sopra l’eluente.'],atr:['Pulisci il cristallo e verifica il contatto','Acquisisci lo sfondo con cristallo pulito.']});
+const extra=[
+ ['blue','uv','Soluzioni','Blu brillante e legge di Beer','Blu brillante','mg/L',2.45,5,630,43,.16,'rinse','Acqua deionizzata','Studia l’effetto della lunghezza d’onda sulla sensibilità.'],
+ ['perm','uv','Soluzioni','Permanganato e legge di Beer','Permanganato','mg/L',4.35,8,525,29,.07,'rinse','Acqua deionizzata','Confronta l’incognita con gli standard.'],
+ ['ironphen','uv','Acque','Ferro con 1,10-fenantrolina','Fe','mg/L',1.45,2.5,510,37,.28,'filter glass','1,10-fenantrolina, riducente e tampone','Il complesso di Fe(II) assorbe intorno a 510 nm.'],
+ ['nitrateuv','uv','Acque','Nitrato per assorbimento UV','NO₃⁻ come N','mg N/L',4.7,8,220,12,.061,'filter','Acqua priva di nitrato','Modello a una lunghezza d’onda per acque con bassa materia organica.'],
+ ['griess','uv','Acque','Nitrito con reattivo di Griess','Nitrito come N','mg N/L',.125,.25,540,32,2.2,'filter','Reattivo di Griess','Misura nel visibile il prodotto colorato.'],
+ ['cu','aa','Acque','Rame in acqua per assorbimento atomico','Cu','mg/L',1.38,3,324.8,.18,.16,'filter matrix','Standard Cu e bianco abbinato','Controlla lampada e riga del rame.'],
+ ['feaa','aa','Acque','Ferro in acqua per assorbimento atomico','Fe','mg/L',2.8,5,248.3,.16,.12,'filter matrix','Standard Fe e bianco abbinato','Confronta questo banco con il metodo UV-Vis.'],
+ ['naf','flame','Acque','Sodio per emissione di fiamma','Na','mg/L',12,20,589,.9,45,'glass','Standard sodio e bianco','Seleziona la banda di emissione del sodio.'],
+ ['kf','flame','Acque','Potassio per emissione di fiamma','K','mg/L',6.4,10,766.5,.9,38,'glass','Standard potassio e bianco','Seleziona la banda di emissione del potassio.'],
+ ['quin','fl','Bevande','Chinino in acqua tonica','Chinino','mg/L',18,12,450,31,34,'degas glass','Standard chinino in matrice acida','Eccitazione a 350 nm. Seleziona la banda di emissione.',2],
+ ['f','ise','Acque','Fluoruro con elettrodo selettivo','F⁻','mg/L',.72,2,null,null,-57,'tisab','TISAB e standard fluoruro','Costruisci la retta del potenziale rispetto a log₁₀ c.'],
+ ['turb','turb','Acque','Torbidità in acqua','Torbidità','NTU',8.4,16,null,null,1,'rinse','Standard di torbidità e acqua a bassa torbidità','Le bolle possono alterare la luce diffusa.'],
+ ['sulf','ion','Acque','Solfato in acqua','SO₄²⁻','mg/L',26,50,null,null,1.42,'filter','Eluente carbonato/bicarbonato e standard solfato','Confronta il picco con lo standard.',1,7.2],
+ ['caff','lc','Bevande','Caffeina in bevanda','Caffeina','mg/L',112,80,null,null,11,'degas filter glass','Acqua e acetonitrile, colonna C18','Rivelazione a 272 nm nel metodo didattico.',2,5.25],
+ ['benz','lc','Bevande','Benzoato in bibita','Benzoato','mg/L',82,150,null,null,13,'degas filter','Fase mobile acquosa acida con metanolo, colonna C18','L’acidità influenza la ritenzione.',1,6.1],
+ ['etgc','gc','Soluzioni','Etanolo in miscela acquosa','Etanolo','mg/L',560,400,null,null,.0038,'glass is','Matrice acquosa e standard interno propan-1-olo','Usa il rapporto delle aree.',2,2.85]
+];
+rows.push(...extra.map(([id,b,m,title,a,u,truth,max,at,width,slope,ops,r,tip,dil,tr])=>({id,b,m,title,a,u,truth,max,at,width,slope,ops:ops.split(' '),r,tip,dil,tr,src:'manuals',extra:true})));
+const direct=[
+ ['phwater','ph','Acque','Misura del pH di un’acqua','pH','pH',7.45,'ph','rinse','Tamponi pH 7,00 e 10,01','Usa due tamponi che comprendano il pH atteso.'],
+ ['juicesugar','brix','Bevande','Solidi solubili di un succo','Solidi solubili','°Bx',11.8,'brix','filter','Acqua deionizzata per lo zero','Il valore è espresso come saccarosio equivalente.'],
+ ['sucrose','pol','Soluzioni','Saccarosio per polarimetria','Saccarosio','g/L',142,'pol','filter','Acqua e tubo portacampione','Calcola c da α = [α] × l × c. Usa l in dm e c in g/mL.'],
+ ['wateracid','condtit','Soluzioni','HCl per titolazione conduttimetrica','Cloruro di idrogeno','mmol/L',28.2,'ct','rinse','NaOH e cella conduttimetrica','Individua l’intersezione dei tratti prima e dopo l’equivalenza.',1,'NaOH standardizzato',null,1000,.05],
+ ['drywater','grav','Acque','Residuo fisso dell’acqua','Residuo fisso','mg/L',386,'grav','dry','Capsula tarata e aliquota misurata','Calcola la massa di residuo per unità di volume.'],
+ ['dryfood','grav','Alimenti','Umidità per perdita all’essiccamento','Perdita di massa','% m/m',14.6,'moist','mix dry','Capsula tarata e campione omogeneizzato','Calcola la perdita rispetto alla massa iniziale.'],
+ ['ftir','ir','Materiali','Identificazione ATR di un polimero','Polimero incognito',null,0,'ir','atr','Cristallo ATR pulito','Confronta le bande con quelle degli standard PET, PE e PVC.'],
+ ['tlc','tlc','Alimenti','Separazione di coloranti su lastrina','Coloranti dell’incognita',null,0,'tlc','spot','Silice, eluente e standard giallo, rosso e blu','Confronta gli Rf sviluppati sulla stessa lastrina.']
+];
+const instrumentalCases=[
+ ['red40','uv','Bevande','Rosso Allura in bibita','Rosso Allura AC','mg/L',11.4,20,505,34,.035,'degas filter','Acqua e standard di Rosso Allura','Osserva il massimo nel visibile. Campione e standard hanno una matrice semplificata.'],
+ ['yellow','uv','Soluzioni','Tartrazina per spettrofotometria','Tartrazina','mg/L',7.9,14,427,30,.052,'rinse','Acqua e standard di tartrazina','Confronta spettro e taratura, quindi sposta la lunghezza d’onda.'],
+ ['riboflavin','fl','Bevande','Riboflavina per fluorescenza','Riboflavina','mg/L',1.18,2,525,28,125,'filter glass','Standard riboflavina e bianco di matrice','Lo spettro di emissione simulato ha il massimo intorno a 525 nm. Proteggi il campione dalla luce intensa.'],
+ ['iron-icp','icp','Acque','Ferro disciolto per ICP-OES','Fe','mg/L',1.56,3,259.940,.06,670,'filter','Standard ferro, bianco di matrice e argon','Confronta i risultati con i banchi a fenantrolina e ad assorbimento atomico.'],
+ ['mgwater','icp','Acque','Magnesio in acqua minerale per ICP-OES','Mg','mg/L',30.5,20,285.213,.06,510,'filter glass','Standard magnesio, bianco abbinato e argon','La diluizione riporta il campione nell’intervallo di lavoro.',2],
+ ['znaa','aa','Acque','Zinco disciolto per assorbimento atomico','Zn','mg/L',.68,1.2,213.9,.18,.39,'filter matrix','Standard Zn e bianco abbinato','Controlla la riga e il bianco. Confronta la tecnica con l’ICP-OES.'],
+ ['li-flame','flame','Soluzioni','Litio per emissione di fiamma','Li','mg/L',2.6,6,670.8,.85,42,'glass','Standard litio e bianco','La banda emessa dal litio è nel rosso. L’intensità è proporzionale alla concentrazione nel modello.'],
+ ['bromide','ion','Acque','Bromuro in acqua per cromatografia ionica','Br⁻','mg/L',2.35,5,null,null,5.1,'filter','Standard bromuro e fase mobile per anioni','Usa tempo di ritenzione e area. I tempi dipendono da colonna ed eluente.',1,4.4],
+ ['fluoride-ic','ion','Acque','Fluoruro in acqua per cromatografia ionica','F⁻','mg/L',1.18,2,null,null,4.5,'filter','Standard fluoruro e fase mobile per anioni','Confronta il dosaggio con l’elettrodo ionoselettivo e valuta i limiti di ciascuna tecnica.',1,1.7],
+ ['saccharin','lc','Bevande','Saccarina in una bevanda per HPLC','Saccarina','mg/L',31.5,60,null,null,13,'degas filter','Colonna C18, fase mobile acquosa tamponata e standard','Identifica il picco con lo standard e determina la concentrazione con l’area.',1,4.8],
+ ['acetone','gc','Soluzioni','Acetone in una miscela per GC-FID','Acetone','mg/L',74,150,null,null,.0095,'glass is','Soluzione standard e propan-1-olo come standard interno','Integra il picco e usa il rapporto con lo standard interno. I tempi sono simulati.',1,3.3],
+ ['toc-blank','toc','Acque','Carbonio organico in acqua trattata','NPOC','mg C/L',1.75,3,null,null,830,'purge','Ftalato acido di potassio, acqua reagente e bianco','Un bianco alto è critico quando il livello di carbonio residuo è basso.',1,2.4],
+ ['xrfzn','xrf','Materiali','Zinco in ottone per fluorescenza X','Zn','% m/m',33.7,50,8.64,.065,120,'polish','Standard solidi in leghe simili e riferimento senza Zn','La riga Zn Kα è intorno a 8,64 keV. La taratura lineare è un modello per matrici simili.'],
+ ['xrfcu','xrf','Materiali','Rame in lega per fluorescenza X','Cu','% m/m',72.4,100,8.04,.065,110,'polish','Standard solidi in leghe simili e riferimento senza Cu','La riga Cu Kα è intorno a 8,04 keV. Tieni conto della finitura superficiale.']
+];
+const caseSources={'iron-icp':'icp',mgwater:'icp',bromide:'ic','fluoride-ic':'ic','toc-blank':'toc',xrfzn:'xrfLines',xrfcu:'xrfLines'};
+sources.xrfLines=['NIST · Energie di transizione dei raggi X','https://physics.nist.gov/PhysRefData/XrayTrans/Html/search.html'];
+rows.push(...instrumentalCases.map(([id,b,m,title,a,u,truth,max,at,width,slope,ops,r,tip,dil,tr])=>({id,b,m,title,a,u,truth,max,at,width,slope,ops:ops.split(' '),r,tip,dil,tr,src:caseSources[id]||'manuals',extra:true})));
+equipment.xrf=['Fluorescenza a raggi X','Spettrometro EDXRF da banco','Tubo a raggi X|Filtro primario|Portacampione|Rivelatore SDD','Eccita il materiale.|Seleziona la distribuzione energetica del fascio incidente.|Mantiene la superficie in posizione durante la misura.|Distingue i fotoni fluorescenti per energia.'];
+stocks.polish=['Controlla superficie e appoggio del solido','Una superficie disomogenea altera la geometria di misura e il segnale.'];
+equipment.density=['Densimetria','Densimetro digitale a tubo oscillante','Ingresso|Tubo a U|Termostato|Sensore di oscillazione','Introduce il liquido senza bolle.|Il periodo dipende dalla massa del liquido contenuto.|Stabilizza la temperatura del campione.|Misura il periodo e lo converte in densità.'];
+rows.push(
+ {id:'density-saline',b:'density',m:'Soluzioni',title:'Densità di una soluzione salina',a:'Densità a 20 °C',u:'g/mL',truth:1.0346,mode:'density',ops:['rinse'],r:'Acqua e aria come riferimenti, soluzione salina incognita',tip:'Il periodo di oscillazione aumenta con la densità. Osserva la conversione dalla lettura in ms alla densità in g/mL.',src:'manuals',extra:true},
+ {id:'density-syrup',b:'density',m:'Alimenti',title:'Densità di uno sciroppo',a:'Densità a 20 °C',u:'g/mL',truth:1.1842,mode:'density',ops:['filter','degas'],r:'Acqua e aria come riferimenti, sciroppo incognito',tip:'Elimina le bolle prima della misura. Confronta densità e rifrattometria, che misurano grandezze diverse.',src:'manuals',extra:true}
+);
+rows.push(...direct.map(([id,b,m,title,a,u,truth,mode,ops,r,tip,dil,reagent,indicator,factor,base])=>({id,b,m,title,a,u,truth,mode,ops:ops.split(' '),r,tip,dil,reagent,indicator,factor,base,src:'lab',extra:true})));
+equipment.tga=['Termogravimetria','Termobilancia con forno programmabile','Crogiolo|Forno|Sensore T|Termobilancia','Sostiene una piccola porzione di campione.|Esegue il programma di temperatura.|Associa la temperatura alla pesata.|Registra la massa durante il riscaldamento.'];
+rows.push({id:'tgacarb',b:'tga',m:'Materiali',title:'Perdita di CO₂ da una miscela MgCO₃/MgO',a:'Carbonato di magnesio',u:'% m/m',truth:37.5,mode:'tga',ops:['rinse'],r:'Crogiolo pulito, atmosfera di misura e riferimento a vuoto',tip:'Nel modello MgCO₃ libera CO₂ formando MgO. Dalla perdita di massa si ricava la frazione di carbonato. Il caso è confrontabile con il tema discusso nel cap. 26, p. D275.',src:'manuals',extra:true});
+
+
+const embeddedPhotos={};
+
+
+const diagramShapes={
+ lamp:'<circle r="16" fill="#ffd47a"/><path d="M-36 0h12m48 0h12M0-29v-8M0 29v8"/>',
+ prism:'<path d="M-21 17 0-19 21 17Z" fill="#beddf8"/><path d="M-36 0h28m13 5 31-13"/>',
+ cell:'<path d="M-17-24h34v48h-34z" fill="#eefaff"/><path d="M-17 1h34v23h-34z" fill="#7ed6cc"/>',
+ signal:'<rect x="-32" y="-21" width="64" height="42" rx="6" fill="#163a49"/><path d="M-23 7h8l6-11 7 11 8-20 6 20h10" stroke="#76ead4"/>',
+ jet:'<path d="M0-27v34l-7 11m7-11 8 11M-11-25h22v18h-22z" fill="#c6dded"/><circle cx="-11" cy="24" r="2"/><circle cx="13" cy="24" r="2"/>',
+ bottle:'<path d="M-9-24h18v13l14 10v27h-46v-27l14-10z" fill="#c6dded"/><path d="M-21 7h42v18h-42z" fill="#7ed6cc"/>',
+ fire:'<path d="M-24 23h48v7h-48z" fill="#8da7b7"/><path d="M0 23C-25 18-21 1-13-6c2 9 9 4 10-20C17-13 30 18 0 23Z" fill="#ffb567"/>',
+ flask:'<path d="M-10-25h20m-7 0v17l19 28q0 7-7 7h-30q-7 0-7-7l19-28v-17" fill="#d9f3f6"/><path d="M-14 10h28"/>',
+ valve:'<circle r="19" fill="#cee7ee"/><path d="M-24 0h48M0-25v14l-11 11 11 10v15m0-14L11 0 0-11"/>',
+ pump:'<rect x="-27" y="-20" width="54" height="40" rx="5" fill="#c6dded"/><circle r="12"/><path d="M-6 0h12m-5-5 5 5-5 5"/>',
+ column:'<rect x="-31" y="-10" width="62" height="20" rx="8" fill="#b9ddf1"/><path d="M-40 0h9m62 0h9M-21 4l8-8m3 8 8-8m3 8 8-8m3 8 8-8"/>',
+ coil:'<rect x="-35" y="-25" width="70" height="50" rx="5" fill="#dce8f1"/><path d="M-28 4h7c-9-21 19-21 10 0s19 20 10 0 19-21 10 0 19 20 10 0h9"/>',
+ probe:'<path d="M0-27v12m-8 0h16V8q0 13-8 13T-8 8v-23z" fill="#c6dded"/><path d="M-24 11v17h48V11M-23 17h46"/>',
+ buret:'<path d="M-8-29h16v47H-8z" fill="#d7eff8"/><path d="M-5-17h8m-8 9h8m-8 9h8m-8 9h8M0 18v12m-11-10h22"/>'
+};
+const physical={
+ uv:'lamp:85:100 prism:245:100 cell:415:100 signal:600:100',
+ aa:'lamp:75:83 jet:210:161 fire:334:83 prism:490:83 signal:618:83',
+ icp:'jet:75:139 flask:200:139 fire:330:86 prism:485:86 signal:618:86',
+ ion:'bottle:72:93 valve:195:140 column:325:88 valve:465:135 signal:610:98',
+ lc:'pump:92:143 valve:255:129 column:425:80 signal:602:129',
+ gc:'bottle:80:110 jet:245:82 coil:416:143 fire:596:81',
+ toc:'flask:84:129 jet:246:81 coil:408:143 signal:600:104',
+ cond:'probe:130:140 probe:290:140 signal:566:91',
+ ph:'probe:134:154 probe:283:144 buret:430:86 signal:602:110',
+ flame:'jet:85:143 fire:259:98 prism:440:98 signal:604:98',
+ fl:'lamp:76:66 prism:218:66 cell:386:66 prism:386:151 signal:596:151',
+ ise:'probe:125:141 probe:280:141 flask:434:141 signal:605:91',
+ turb:'lamp:88:67 cell:304:67 prism:304:153 signal:574:153',
+ brix:'lamp:84:107 prism:251:107 probe:423:123 signal:591:107',
+ pol:'lamp:86:106 prism:248:106 column:418:106 prism:593:106',
+ grav:'flask:118:112 cell:283:99 pump:457:147 signal:603:147',
+ ir:'lamp:87:107 prism:251:107 cell:423:107 signal:602:107',
+ tlc:'cell:87:102 flask:258:147 cell:432:104 lamp:601:104',
+ pottit:'buret:143:77 probe:287:146 cell:429:146 signal:608:103',
+ condtit:'buret:143:77 probe:287:146 probe:429:146 signal:608:103',
+ tga:'cell:130:121 coil:275:121 probe:435:83 signal:600:122',
+ xrf:'lamp:90:75 prism:240:106 cell:403:153 signal:594:75',
+ density:'jet:80:110 coil:257:141 probe:427:145 signal:605:91'
+};
+const referencesPhoto={
+ uv:['Spettrofotometro UV-Vis · Università di Heidelberg','https://www.uni-heidelberg.de/fakultaeten/chemgeo/aci/kraemer/instrumentation.html'],
+ fl:['Strumentazione di fluorescenza · Università di Heidelberg','https://www.uni-heidelberg.de/fakultaeten/chemgeo/aci/kraemer/instrumentation.html'],
+ aa:['Strumentazione di assorbimento atomico · Politecnico di Łódź','https://i52.p.lodz.pl/naszelaboratoriaI52'],
+ gc:['Banchi GC e HPLC · Università Tecnica di Monaco','https://www.crc.tum.de/crc/facilities/analytic-core-facility/chromatography-spectrometry/'],
+ icp:['Strumentazione ICP del laboratorio · National Institute of Hydrology','https://nihroorkee.gov.in/scientific-divisions__environmental-hydrology__water-quality-laboratory.html'],
+ ion:['Cromatografo ionico · National Institute of Hydrology','https://nihroorkee.gov.in/scientific-divisions__environmental-hydrology__water-quality-laboratory.html'],
+ toc:['Banco TOC · National Institute of Hydrology','https://nihroorkee.gov.in/scientific-divisions__environmental-hydrology__water-quality-laboratory.html'],
+ ir:['Spettrometro FTIR · Instituto Federal de Alagoas','https://www2.ifal.edu.br/campus/penedo/noticias/ifal-penedo-conta-com-tres-novos-equipamentos-de-laboratorio-para-analises-quimicas'],
+ lc:['Agilent 1200 HPLC','https://commons.wikimedia.org/wiki/File:Agilent1200HPLC.jpg','Kommando · CC BY-SA 3.0','https://creativecommons.org/licenses/by-sa/3.0/','https://upload.wikimedia.org/wikipedia/commons/4/4b/Agilent1200HPLC.jpg'],
+ ph:['pHmetro elettronico','https://commons.wikimedia.org/wiki/File:PH-meter.jpg','Soulkeeper · Pubblico dominio',null,'https://upload.wikimedia.org/wikipedia/commons/6/69/PH-meter.jpg']
+};
+function physicalDrawing(parts){
+ const nodes=physical[c.b].split(' ').map(item=>item.split(':'));
+ const route=nodes.map(([,x,y])=>x+','+y).join(' ');
+ const path=c.b==='aa'?'<path d="M75 83H618 M210 161L334 83" fill="none" stroke="#1b827b" stroke-dasharray="6 4"/>':'<polyline points="'+route+'" fill="none" stroke="#1b827b" stroke-dasharray="6 4"/>';
+ return '<svg class="cutaway" viewBox="0 0 700 215" role="img" aria-label="Schema fisico con posizioni e collegamenti">'+
+  '<rect x="22" y="12" width="655" height="194" rx="18" fill="#eaf3f7" stroke="#a8bdca"/>'+path+
+  nodes.map(([shape,x,y],i)=>'<g transform="translate('+x+' '+y+')" stroke="#315b73" stroke-width="2" fill="none"><title>'+parts[i]+'</title>'+diagramShapes[shape]+'<circle cx="34" cy="-29" r="10" fill="#124d73" stroke="none"/><text x="34" y="-25" text-anchor="middle" fill="white" stroke="none" font-size="12">'+(i+1)+'</text></g>').join('')+'</svg>';
+}
+function renderInstrument(){
+ const [name,model,partNames,functions]=equipment[c.b];
+ const parts=partNames.split('|'), descriptions=functions.split('|');
+ $('subtitle').textContent=name+' · '+model+' · '+c.a;
+ for(const id of ['scheme','physical','photo']) $(id).setAttribute('aria-pressed',String(id===view));
+ const buttons=parts.map((p,i)=>'<button data-part="'+i+'" aria-pressed="false">'+(view==='physical'?'<strong>'+(i+1)+'</strong> ':'')+p+'</button>');
+ const photo=referencesPhoto[c.b];
+ $('photo').hidden=!photo;
+ if(view==='photo'&&!photo){view='scheme';return renderInstrument();}
+ if(view==='photo'){
+  const [name,url,credit,license,image]=photo;
+  $('instrument').innerHTML=image?'<figure><img alt="'+name+'" src="'+(embeddedPhotos[c.b]||image)+'"><figcaption><a href="'+url+'" target="_blank" rel="noopener">'+name+' · '+credit+'</a>'+(license?' · <a href="'+license+'" target="_blank" rel="noopener">Licenza</a>':'')+'</figcaption></figure>':'<p><a href="'+url+'" target="_blank" rel="noopener">'+name+' · apri la galleria</a></p>';
+ }else{
+  $('instrument').innerHTML=(view==='physical'?physicalDrawing(parts):'')+'<div class="flow">'+buttons.join(view==='scheme'?'<span aria-hidden="true">→</span>':'')+'</div>';
+ }
+ $('part').textContent=view==='photo'?'Esempi reali della famiglia strumentale.':'Seleziona un componente per leggerne la funzione.';
+ if(c.b==='uv') $('part').insertAdjacentHTML('beforeend',' '+link('uvDesign'));
+ $('instrument').onclick=e=>{
+  const button=e.target.closest('[data-part]');
+  if(!button)return;
+  for(const item of $('instrument').querySelectorAll('[data-part]')) item.setAttribute('aria-pressed',String(item===button));
+  $('part').textContent=parts[button.dataset.part]+' · '+descriptions[button.dataset.part];
+ };
+}
+
+
+
+sources.condExtra=['Zanichelli · Approfondimento sulle titolazioni conduttimetriche, cap. 6 p. 77','https://webreader.zanichelli.it/506109/html5/506109/OPS/documents/titolazioni_conduttimetriche_cozzi_52072.pdf'];
+rows.push({id:'weakct',b:'condtit',m:'Soluzioni',title:'Acido debole: confronto tra KOH e ammoniaca',a:'Acido acetico',u:'mmol/L',truth:26.8,mode:'ct',ops:['rinse'],reagent:'KOH standardizzato',base:.05,factor:1000,r:'KOH oppure ammoniaca a concentrazione nota',tip:'Confronta i tratti dopo l’equivalenza. L’eccesso di base forte fa salire il segnale molto più dell’eccesso di ammoniaca.',src:'condExtra',extra:true});
+Object.assign(chapters,{flame:14,fl:16,ise:2,turb:15,brix:8,pol:9,ir:11,tlc:19,pottit:2,condtit:6,tga:26,xrf:17,density:24});
+const selectField=(id,label,values,initial='')=>'<label>'+label+'<select id="'+id+'">'+values.map(v=>'<option'+(v===initial?' selected':'')+'>'+v+'</option>').join('')+'</select></label>';
+const modes={
+ ct:['Verifica cella e zero della buretta','Acquisisci la curva'],
+ brix:['Azzera con acqua','Leggi °Bx'],
+ pol:['Azzera con acqua','Misura la rotazione'],
+ grav:['Tara la capsula','Pesa il residuo secco'],
+ moist:['Tara la capsula','Confronta le pesate'],
+ ir:['Acquisisci lo sfondo','Acquisisci lo spettro'],
+ tlc:['Segna la linea di partenza','Sviluppa la lastrina'],
+ tga:['Tara il crogiolo','Avvia il riscaldamento'],
+ density:['Acquisisci aria e acqua','Misura il periodo di oscillazione']
+};
+const reagentVariations={
+ po4:'Solo acqua deionizzata',ironphen:'Solo tampone',griess:'Solo acqua deionizzata',cu:'Standard di ferro',feaa:'Standard di rame',
+ k:'Taratura senza compensazione di matrice',quin:'Standard di riboflavina',f:'Solo acqua senza TISAB',tar:'Fase mobile non acidificata',
+ caff:'Fase mobile con solo acqua',benz:'Fase mobile non acidificata',cl:'Acqua al posto dell’eluente',no3:'Acqua al posto dell’eluente',
+ toc:'Preparazione senza spurgo',met:'Campione senza standard interno',etgc:'Campione senza standard interno',tlc:'Eluente a bassa forza eluente'
+};
+const isStandard=r=>/^s[0-3]$/.test(r.kind);
+let free=false;
+let benchKey='';
+const legacyOpen=openCase, legacyUpdate=update, legacyGraph=graphFor;
+instrument=renderInstrument;
+function filterCatalog(){
+ $('bench-list').innerHTML=Object.entries(equipment).map(([id,e])=>'<button data-bench="'+id+'" aria-pressed="'+(benchKey===id)+'">'+pict(id)+'<span>'+e[0]+'</span>'+'</button>').join('');
+ $('bench-count').textContent=Object.keys(equipment).length+' banchi · '+rows.length+' esperienze';
+ const term=$('find-case').value.toLocaleLowerCase('it').trim();
+ const selected=rows.filter(r=>(!$('matrix').value||$('matrix').value===r.m)&&(!$('tech').value||$('tech').value===r.b)&&(!term||[r.title,r.a,r.m,equipment[r.b][0]].join(' ').toLocaleLowerCase('it').includes(term)));
+ $('case-count').textContent=selected.length+(selected.length===1?' esperienza':' esperienze');
+ $('cases').innerHTML=selected.map(r=>'<button data-case="'+r.id+'" aria-pressed="'+(c.id===r.id)+'">'+r.title+'<small>'+r.m+' · '+equipment[r.b][0]+'</small></button>').join('')||'<p>Nessun risultato. Modifica i filtri.</p>';
+}
+cases=filterCatalog;
+function levelInputs(){
+ return [.25,.5,.75,1].map((x,i)=>numberField('std'+i,'Standard '+(i+1)+' ('+concentrationUnit()+')',+(x*c.max).toPrecision(6),c.max*.01,c.max,'any')).join('');
+}
+
+const protocol = {
+  "uv": [
+    "Acqua di grado analitico pi\u00f9 tutti i reagenti cromogeni nelle stesse quantit\u00e0. Per il colore diretto della birra, acqua nella stessa cuvetta.",
+    "Per le prove colorimetriche sostituisci l\u2019aliquota del campione con acqua, aggiungi i reagenti nello stesso ordine, porta a volume e attendi lo stesso sviluppo.",
+    "Prepara le diluizioni dell\u2019analita e sviluppa il colore in parallelo. Per il colore diretto usa un controllo fotometrico o un materiale di riferimento."
+  ],
+  "aa": [
+    "Acqua e acidi alla stessa composizione finale degli standard; aggiungi gli eventuali modificatori anche al bianco.",
+    "Se il campione \u00e8 mineralizzato, tratta una seconda aliquota di reagenti senza campione attraverso l\u2019intera preparazione.",
+    "Diluisci lo stock certificato dell\u2019elemento nella stessa matrice acida; controlla la taratura con uno standard indipendente."
+  ],
+  "icp": [
+    "Acqua reagente con gli stessi tipi e concentrazioni finali di acidi degli standard.",
+    "Prepara separatamente il bianco di metodo, facendolo passare per digestione, diluizione e filtrazione se previste.",
+    "Prepara standard mono o multielemento compatibili e un controllo da una fonte indipendente. Verifica anche il fondo presso la riga scelta."
+  ],
+  "ion": [
+    "Acqua reagente a basso tenore di anioni.",
+    "Prepara un vial pulito con acqua. Per il bianco procedurale usa gli stessi filtri e contenitori del campione.",
+    "Diluisci lo stock del singolo anione o la miscela certificata. Confronta ritenzione e area; valuta eventuali picchi nel bianco."
+  ],
+  "lc": [
+    "Diluente degli standard, con gli eventuali reagenti della preparazione.",
+    "Inietta il diluente con lo stesso volume. Se filtri o estrai il campione, prepara a parte un bianco passato per quegli stessi passaggi.",
+    "Diluisci gli standard degli acidi organici nel diluente del metodo. Usa i tempi di ritenzione per orientare l\u2019identificazione e le aree per quantificare."
+  ],
+  "gc": [
+    "Diluente o matrice priva dell\u2019analita, pi\u00f9 standard interno se il metodo lo prevede.",
+    "Prepara e chiudi il vial come per gli standard; usa anche un bianco dopo un campione concentrato per controllare il trascinamento.",
+    "Aggiungi lo stesso livello di standard interno a ogni soluzione prevista dal metodo e usa il rapporto delle aree."
+  ],
+  "toc": [
+    "Acqua a bassissimo carbonio organico con i reagenti richiesti dalla modalit\u00e0 NPOC.",
+    "Usa vial puliti e tratta il bianco con la stessa acidificazione e lo stesso spurgo del campione.",
+    "Per il carbonio organico usa standard da ftalato acido di potassio espressi in mg C/L. Verifica il fondo prima delle letture."
+  ],
+  "cond": [
+    "Acqua di grado analitico a bassa conducibilit\u00e0 come controllo di contaminazione.",
+    "Risciacqua la cella, immergila evitando bolle e registra temperatura e lettura dell\u2019acqua.",
+    "Usa standard di KCl certificato con conducibilit\u00e0 dichiarata alla temperatura di riferimento. L\u2019acqua non \u00e8 il punto di taratura della cella."
+  ],
+  "ph": [
+    "Per il pH diretto il riferimento \u00e8 il tampone certificato. In titolazione il bianco procedurale contiene acqua e reagenti previsti, senza campione.",
+    "Risciacqua l\u2019elettrodo tra soluzioni. Se \u00e8 previsto un bianco di titolazione, usa gli stessi reagenti e lo stesso criterio di fine prova.",
+    "Per il pH scegli due tamponi che racchiudano il valore atteso. Per l\u2019acidit\u00e0 usa titolante standardizzato e contabilizza il volume al punto finale."
+  ],
+  "flame": [
+    "Acqua e gli stessi acidi, diluenti e modificatori degli standard, senza l\u2019elemento da misurare.",
+    "Nebulizza il bianco dopo aver stabilizzato il banco; controlla il fondo dopo soluzioni concentrate.",
+    "Usa standard certificati di Na o K nella stessa matrice e controlla la risposta nel tratto utile."
+  ],
+  "fl": [
+    "Solvente e reagenti nella stessa matrice e allo stesso pH della serie, senza fluoroforo.",
+    "Usa la stessa cuvetta e le stesse impostazioni di eccitazione ed emissione.",
+    "Prepara standard diluiti e proteggili dalla luce quando richiesto. Confronta il fondo e controlla l\u2019effetto filtro interno."
+  ],
+  "ise": [
+    "Acqua e TISAB come controllo dei reagenti. Lo zero di concentrazione non \u00e8 un punto della taratura logaritmica.",
+    "Aggiungi la stessa proporzione di TISAB usata per campioni e standard. Leggi solo a potenziale stabilizzato.",
+    "Prepara standard di fluoruro positivi distribuiti su scala logaritmica e controlla la pendenza in mV per decade."
+  ],
+  "turb": [
+    "Acqua a bassa torbidit\u00e0 come controllo dello zero.",
+    "Usa una cella pulita, asciutta all\u2019esterno e senza bolle, orientata come per il campione.",
+    "Usa standard certificati compatibili con la geometria ottica e l\u2019unit\u00e0 dello strumento, ad esempio standard di formazina stabilizzata."
+  ],
+  "brix": [
+    "Acqua di grado analitico sul prisma pulito per il riferimento a zero.",
+    "Copri il prisma, attendi l\u2019equilibrio termico, azzera e asciuga prima del campione.",
+    "Verifica la lettura con una soluzione certificata di saccarosio. Nei campioni misti il risultato \u00e8 \u00b0Bx apparente."
+  ],
+  "pol": [
+    "Solvente della preparazione nel tubo, ad esempio acqua per soluzioni acquose di saccarosio.",
+    "Riempi lo stesso tubo senza bolle e azzera alla temperatura e lunghezza d\u2019onda del metodo.",
+    "Verifica con piastra di quarzo certificata o soluzione di riferimento prevista. Registra lunghezza del tubo e temperatura."
+  ],
+  "grav": [
+    "Capsula vuota per la tara e acqua reagente come bianco di processo, dove previsto.",
+    "Porta la capsula a massa costante; per il bianco evapora lo stesso volume di acqua e ripeti essiccamento e raffreddamento.",
+    "Verifica la bilancia con masse tarate. Per il residuo secco usa un controllo con residuo noto, se disponibile."
+  ],
+  "ir": [
+    "Sfondo strumentale sul cristallo ATR pulito, asciutto e libero.",
+    "Acquisisci lo sfondo con la stessa risoluzione e numero di scansioni prima di premere il campione sul cristallo.",
+    "Usa riferimenti PET, PE e PVC per l\u2019identificazione. Un film di polistirene certificato serve per la verifica dell\u2019asse dei numeri d\u2019onda con la geometria prevista."
+  ],
+  "tlc": [
+    "Solvente di deposizione ed eventuali reagenti di estrazione, senza analita.",
+    "Deposita il bianco su una corsia separata e sviluppalo sulla stessa lastrina.",
+    "Deposita i riferimenti puri in corsie adiacenti; confronta Rf e aspetto delle macchie e usa una co-deposizione quando utile."
+  ],
+  "condtit": [
+    "Acqua e gli eventuali reagenti di matrice senza analita, se il metodo richiede una prova in bianco.",
+    "Aggiungi il titolante per incrementi identici e registra la curva. Lo zero della buretta e la verifica della cella sono operazioni distinte.",
+    "Verifica la cella con KCl e usa titolante standardizzato. Ricava l\u2019equivalenza dall\u2019intersezione dei tratti utili."
+  ],
+  "tga": [
+    "Crogiolo di riferimento vuoto, dello stesso tipo di quello del campione.",
+    "Acquisisci la linea di base con la stessa atmosfera, portata e rampa termica della prova.",
+    "Verifica massa e temperatura con i riferimenti previsti dal fabbricante; registra perdita in mg e percentuale rispetto alla massa iniziale."
+  ],
+  "xrf": [
+    "Controllo strumentale con riferimento pulito previsto dal costruttore. Per lo zero dell\u2019analita in lega serve un solido con analita assente o trascurabile e matrice compatibile.",
+    "Misura il riferimento con la stessa geometria e tempo di conteggio. Per valutare contaminazione da preparazione lucida il riferimento con la stessa procedura.",
+    "Usa materiali certificati di composizione simile che coprano il tenore atteso. Controlla riga, fondo, finitura e interferenze. Una lega binaria simile a un ottone senza Cu pu\u00f2 non essere disponibile: usa una taratura validata senza forzare lo zero."
+  ],
+  "density": [
+    "Aria e acqua pura sono riferimenti del tubo oscillante; il banco usa il periodo osservato.",
+    "Pulisci e asciuga il tubo per la lettura in aria. Introduci acqua senza bolle e attendi l\u2019equilibrio termico.",
+    "Verifica con un fluido di densit\u00e0 certificata alla temperatura di misura. Registra periodo, temperatura e densit\u00e0."
+  ]
+};
+const blankByCase = {
+  "po4": "Acqua reagente, molibdato di ammonio, antimonio tartrato e acido ascorbico nella miscela acida del metodo. Usa gli stessi volumi della serie e leggi a 880 nm.",
+  "ebc": "Acqua limpida nella cuvetta di riferimento, stesso cammino ottico. A 430 nm esegui il controllo fotometrico; il valore EBC deriva dall\u2019assorbanza e dalla diluizione.",
+  "ironphen": "Acqua reagente, riducente, tampone e 1,10-fenantrolina; sostituisci solo l\u2019aliquota contenente ferro. Usa gli stessi volumi e tempi di sviluppo e leggi a 510 nm.",
+  "griess": "Acqua senza nitrito, sulfanilammide e N-(1-naftil)etilendiammina nella matrice acida del metodo. Ripeti lo sviluppo del colore della serie.",
+  "blue": "Acqua deionizzata nella stessa cuvetta, senza colorante.",
+  "perm": "Acqua deionizzata nella stessa cuvetta, senza permanganato.",
+  "nitrateuv": "Acqua reagente senza nitrato, con gli eventuali reagenti usati nella serie. In matrice reale valuta l\u2019assorbimento organico.",
+  "red40": "Acqua o diluente della serie, senza Rosso Allura.",
+  "yellow": "Acqua o diluente della serie, senza tartrazina.",
+  "quin": "Usa lo stesso diluente acido di campione e standard, senza chinino. Mantieni costanti acidit\u00e0 e impostazioni ottiche.",
+  "dryfood": "Tara la capsula asciutta e fredda; puoi sottoporre una capsula vuota al ciclo per controllare la stabilit\u00e0 della massa."
+};
+function showProtocol(){
+ const info=c.b==='pottit'?[
+ 'Per calibrare usa due tamponi certificati, pH 4,01 e 7,00. Se il metodo prevede un bianco, usa acqua e gli stessi reagenti senza vino.',
+ 'Risciacqua l\'elettrodo tra i tamponi. Degasa il vino e misura 10,00 mL. Mantieni l\'agitazione e registra pH e volume dopo ogni aggiunta.',
+ 'Usa NaOH standardizzato. Per il vino leggi il volume al punto finale prescritto di pH 7,00. Esprimi il risultato in g/L come acido tartarico.'
+ ]:protocol[c.b];
+ const panel=$('preparazione-riferimenti');
+ panel.hidden=!info;
+ if(!info)return;
+ $('protocol-composition').textContent=blankByCase[c.id]||info[0];
+ $('protocol-preparation').textContent=info[1];
+ $('protocol-standards').textContent=info[2];
+ $('protocol-sequence').textContent=c.b==='xrf'
+  ? 'Nel banco virtuale la risposta tra solidi simili segue una retta didattica. Il riferimento nominale a zero della simulazione richiede verifica sperimentale prima di essere usato per una lega reale. Le intensit\u00e0 in unit\u00e0 arbitrarie sono simulate.'
+  : 'Registra preparazione, lotto dei riferimenti, condizioni di misura e il risultato del controllo. Se il controllo non rientra nei limiti del metodo, cerca la causa prima di accettare il risultato.';
+ $('protocol-links').innerHTML=link('classic')+({xrf:' \u00b7 '+link('brass'),icp:' \u00b7 '+link('icp'),ion:' \u00b7 '+link('ic'),lc:' \u00b7 '+link('lc'),gc:' \u00b7 '+link('gc'),cond:' \u00b7 '+link('cond'),ir:' \u00b7 <a href="https://www.agilent.com/cs/library/usermanuals/Public/5500_series_ftir_operation_manual.pdf#page=27" target="_blank" rel="noopener">Manuale Agilent ATR</a>'}[c.b]||'');
+}
+openCase=r=>{cachedPortion=null;
+ lastMeter=null;resultStats=null;
+ legacyOpen(r);
+ showProtocol();
+ $('free').setAttribute('aria-pressed',String(free));
+ $('guided').setAttribute('aria-pressed',String(!free));
+ $('method-kind').textContent=free?'Banco libero':r.extra?'Esperienza didattica aggiuntiva':'Esperienza guidata';
+ if(modes[c.mode]){
+  $('actions').innerHTML=btn('blank',modes[c.mode][0])+btn('sample',modes[c.mode][1]);
+ }
+ if(['ct'].includes(c.mode)){
+  $('sample-controls').innerHTML=numberField('aliquot','Aliquota (mL)',10,1,100,'any')+numberField('dil','Fattore D',c.dil||1,1,1000,'any');
+  $('settings').innerHTML=numberField('base','Titolante (mol/L)',c.base,.0001,2,'any');
+ }
+ if(c.b==='xrf') $('sample-controls').innerHTML='';
+ if(c.mode==='pol') $('settings').innerHTML=numberField('tube','Tubo (dm)',1,.1,3,'any');
+ if(c.mode==='grav') $('sample-controls').innerHTML=numberField('aliquot','Aliquota (mL)',100,5,500,'any');
+ if(c.mode==='moist') $('sample-controls').innerHTML=numberField('mass','Massa iniziale (g)',5,.1,25,'any');
+ if(c.mode==='tga'){
+  $('sample-controls').innerHTML=numberField('mass','Massa iniziale (mg)',12,3,35,'any');
+  $('settings').innerHTML=numberField('ramp','Rampa (°C/min)',10,2,35,'any');
+ }
+ if(c.mode==='ir') $('settings').innerHTML=selectField('ir-ref','Confronta con standard',['Incognita','PET','PE','PVC']);
+ if(c.id==='weakct') $('settings').insertAdjacentHTML('beforeend',selectField('reagent','Titolante',['KOH standardizzato','Ammoniaca standardizzata']));
+ if(c.id==='wateracid') $('method').insertAdjacentHTML('beforeend',' <br>'+link('condExtra'));
+ if(free){
+  if(c.id!=='weakct'){
+   const correct=c.reagent||c.r;
+   const alternative=reagentVariations[c.id]||(c.reagent?'Soluzione di cloruro di sodio':'Ometti il riferimento chimico del metodo');
+   $('settings').insertAdjacentHTML('beforeend',selectField('reagent','Reagente / riferimento',[correct,alternative]));
+  }
+  if(c.indicator) $('settings').insertAdjacentHTML('beforeend',selectField('indicator','Indicatore',[c.indicator,'Nessun indicatore','Indicatore generico non selettivo']));
+  if(!['ir','tlc'].includes(c.mode)) $('sample-controls').insertAdjacentHTML('beforeend',selectField('sample-pick','Campione',['Incognita A','Incognita B','Incognita C']));
+  if(!c.mode) $('settings').insertAdjacentHTML('beforeend','<fieldset><legend>Concentrazioni degli standard</legend><div class="line">'+levelInputs()+'</div></fieldset>');
+ }
+ if(!c.mode){
+  $('actions').querySelector('[data-action="qc"]').textContent='Controllo indipendente';
+  refreshStandardLabels();
+ }
+ if(!c.mode&&c.b==='ise') $('actions').querySelector('[data-action="blank"]').textContent='Bianco (fuori dalla retta)';
+ const signalName=c.b==='gc'?'Rapporto delle aree':c.b==='ise'?'Potenziale (mV)':['fl','flame','icp','xrf'].includes(c.b)?'Intensità (u.a.)':c.b==='uv'||c.b==='aa'?'Assorbanza':'Segnale';
+ $('signal-label').textContent=signalName;
+ renderDilution();renderMeter();drawProgress();
+};
+function drawProgress(){
+ const prep=[...$('prep').querySelectorAll('[data-prep]')].every(e=>e.checked);
+ const reference=records.some(r=>r.kind==='blank');
+ const n=records.filter(isStandard).length;
+ const states=[['Preparazione',prep],['Riferimento',reference]];
+ if(!c.mode)states.push(['Standard '+n+'/4',n===4],['Controllo',checked]);
+ states.push(['Campione',!!sample]);
+ $('steps').innerHTML=states.map(([label,done],i)=>'<li class="'+(done?'done':'')+'">'+(done?'✓ ':String(i+1)+'. ')+label+'</li>').join('');
+ const next=states.find(([label,done])=>!done);
+ $('next').textContent=next?'Da completare: '+next[0]+'.':'Sessione completata. Puoi esportare i dati.';
+}
+function chosenTruth(){
+ const relative={'Incognita B':.78,'Incognita C':1.26}[$('sample-pick')?.value]||1;
+ if(c.mode==='ph') return c.truth+(relative-1)*2;
+ if(c.mode==='density')return c.truth+(relative-1)*.12;
+ return c.truth*relative;
+}
+function numeric(id,fallback){return Number($(id)?.value??fallback);}
+function validReagent(action){
+ if($('reagent')&&c.id!=='weakct'&&$('reagent').selectedIndex!==0&&c.mode!=='tlc'){
+  status('Il reagente o riferimento selezionato è incompatibile con questa misura. Controlla la scheda del metodo.',true);
+  return false;
+ }
+ if(action==='sample'&&$('indicator')?.selectedIndex>0){
+  status('Il viraggio non è interpretabile con l’indicatore scelto.',true);
+  return false;
+ }
+ return true;
+}
+function quantitative(action,s){
+ const levels=[.25,.5,.75,1].map((x,i)=>numeric('std'+i,x*c.max));
+ if(levels.some((v,i)=>i>0&&v<=levels[i-1]))return status('Inserisci quattro concentrazioni strettamente crescenti.',true);
+ const log=c.b==='ise';
+ const convert=x=>log?Math.log10(x):x;
+ const inverse=x=>log?10**x:x;
+ const standards=records.filter(isStandard);
+ if(action==='blank'){records=[];sample=null;seq=0;zero=true;checked=false;}
+ if(!zero)return status('Acquisisci prima il bianco.',true);
+ if(/^s[0-3]$/.test(action)&&Number(action[1])!==standards.length)return status('Misura gli standard in ordine crescente.',true);
+ if(['sample','qc'].includes(action)&&standards.length!==4)return status('Completa le quattro misure degli standard.',true);
+ if(action==='sample'&&!checked)return status('Verifica il controllo indipendente prima del campione.',true);
+ const isUnknown=action==='sample', qc=action==='qc';
+ const target=action==='blank'?0:qc?(levels[0]+levels[3])/2:isUnknown?concentration({...c,truth:chosenTruth()},s):levels[Number(action[1])];
+ if(isUnknown&&(target<levels[0]||target>levels[3])){
+  records=records.filter(r=>r.kind!=='sample');sample=null;
+  resultStats=null;
+  setMeter(action,null,'Fuori scala',null,s,'Controlla il campo di taratura e il fattore D = '+fmt(s.d,5)+'.');
+  status(target>levels[3]?'Campione sopra il campo di taratura. Aumenta la diluizione.':'Campione sotto il campo di taratura. Riduci la diluizione o abbassa il primo standard.',true);
+  return update();
+ }
+ const prep=isUnknown?preparedSample(s):{effective:s,items:[]};
+ const delivered=isUnknown?concentration({...c,truth:chosenTruth()},prep.effective):target*(1+normalDraw()*Math.hypot(.0015,.002*operatorFactor()));
+ const responseFactor=qc&&s.condition==='drift'?1.19:isUnknown&&s.condition==='interference'?1.14:1;
+ const sigma=log?.17:signalSigma(delivered,s);
+ const signal=log?(target===0?228:140+c.slope*convert(delivered*responseFactor))+normalDraw()*sigma:response(delivered,s,++seq,responseFactor);
+ setMeter(action,signal,signalUnit(),isUnknown?null:target,s);
+ const fitPoints=records.filter(p=>isStandard(p)||(!log&&p.kind==='blank')).map(p=>({x:convert(p.x),y:p.y}));
+ const fit=standards.length===4?regression(fitPoints):null;
+ const result=fit?inverse((signal-fit.b)/fit.a):null;
+ const label=action==='blank'?'Bianco':qc?'Controllo':isUnknown?'Campione':'Standard '+(Number(action[1])+1);
+ records=records.filter(r=>r.kind!==action);
+ const graph=log||!c.at&&!c.tr?null:traceReading(s,signal,action);
+ records.push({kind:action,label,x:isUnknown?null:target,y:signal,graph});
+ if(qc){
+  const recovery=result/target*100;
+  checked=recovery>=90&&recovery<=110;
+  records=records.filter(r=>r.kind!=='sample');sample=null;
+  status('Recupero '+fmt(recovery,4)+'%. '+(checked?'Controllo accettato.':'Controllo fuori dall’intervallo 90–110%.'),!checked);
+ }else if(isUnknown){
+  const value=original(c,s,result);
+  const formula=c.solid?'c letta × D × V digestato / massa'+(c.u==='% m/m'?' / 10 000':''):c.b==='xrf'?'Interpolazione su standard solidi':'c letta × D';
+  resultStats={value,unit:c.u,truth:chosenTruth(),detail:formula+' · c letta '+fmt(result,5)+' '+concentrationUnit()+(c.b==='xrf'?'':' · D '+fmt(s.d,5)),parts:quantifiedResult(value,s,fit,fitPoints,sigma,result,prep)};
+  sample=fmt(value,5)+' '+c.u+' nel campione · lettura '+fmt(result,4)+' · D '+fmt(s.d,5);
+  status(s.condition==='interference'?'Risultato apparente: la matrice interferisce nella misura.':'Campione acquisito e risultato calcolato.',s.condition==='interference');
+ }else status('✓ '+label+' acquisito.');
+ plotMode=(log||!graph)&&records.filter(isStandard).length>=2?'cal':'trace';
+ update();
+}
+const lineGraph=(lo,hi,x,y,fn,marker)=>({x,y,marker,points:Array.from({length:321},(_,i)=>{const a=lo+(hi-lo)*i/320;return [a,fn(a)];})});
+const polymers={PET:[[1715,64,23],[1240,47,37],[1100,35,26],[725,29,17]],PE:[[2915,54,30],[2848,45,24],[1470,38,26],[720,38,17]],PVC:[[2920,26,34],[1430,37,29],[1250,24,27],[615,55,28]]};
+function directRead(s){
+ const truth=chosenTruth();
+ if(c.mode==='ct'){
+  const ve=truth*s.aliquot/(c.factor*s.base*s.d);
+  const end=Math.max(ve*1.6,2);
+  const weak=c.id==='weakct', ammonia=weak&&$('reagent').selectedIndex===1;
+  const delta=v=>v<ve?(weak?.35*(v-ve)+2.8*Math.exp(-v/Math.max(.15,ve*.08)):-.48*(v-ve)):(ammonia?.018:.65)*(v-ve);
+  const graph=lineGraph(0,end,'Titolante (mL)','Conducibilità corretta (u.a.)',v=>6+delta(v),ve);
+  return {signal:ve,unit:'mL all’equivalenza',result:fmt(c.factor*s.base*ve*s.d/s.aliquot,5)+' '+c.u+' · V equivalente '+fmt(ve,5)+' mL',graph};
+ }
+ if(c.mode==='density')return {signal:Math.sqrt((truth+1.4)/.62),unit:'ms'};
+ if(c.mode==='brix')return {signal:truth,unit:'°Bx',result:fmt(truth,5)+' °Bx'};
+ if(c.mode==='pol'){
+  const l=numeric('tube',1), angle=66.47*l*truth/1000;
+  return {signal:angle,unit:'°',result:fmt(1000*angle/(66.47*l),5)+' g/L · α = '+fmt(angle,5)+'°'};
+ }
+ if(c.mode==='grav'){
+  const mg=truth*s.aliquot/1000;
+  return {signal:mg,unit:'mg',result:fmt(mg*1000/s.aliquot,5)+' mg/L · residuo '+fmt(mg,5)+' mg'};
+ }
+ if(c.mode==='moist'){
+  const final=s.mass*(1-truth/100);
+  return {signal:final,unit:'g dopo essiccamento',result:fmt((s.mass-final)/s.mass*100,5)+'% m/m · perdita '+fmt(s.mass-final,5)+' g'};
+ }
+ if(c.mode==='tga'){
+  const ramp=numeric('ramp',10), midpoint=470+2.6*(ramp-10), width=23+.35*ramp;
+  const loss=s.mass*truth/100*(44.01/84.313);
+  const graph=lineGraph(25,800,'Temperatura (°C)','Massa (mg)',t=>s.mass-loss/(1+Math.exp(-(t-midpoint)/width)));
+  const final=graph.points.at(-1)[1];
+  return {signal:final,unit:'mg di residuo',result:fmt(100*(s.mass-final)/s.mass*(84.313/44.01),5)+'% m/m di MgCO₃ · perdita '+fmt(s.mass-final,4)+' mg',graph};
+ }
+ if(c.mode==='ir'){
+  const ref=$('ir-ref').value, polymer=ref==='Incognita'?'PET':ref;
+  const graph=lineGraph(3500,550,'Numero d’onda (cm⁻¹)','Trasmittanza (%)',x=>Math.max(0,98-polymers[polymer].reduce((sum,[p,a,w])=>sum+a*g(x,p,w),0)));
+  return {signal:null,unit:'Spettro',result:ref==='Incognita'?'Spettro dell’incognita acquisito. Confronta le bande con quelle degli standard.':'Standard '+ref+' acquisito.',graph};
+ }
+ const shift=$('reagent')?.selectedIndex===1?.59:1;
+ const spots=[.28,.52,.76].map(x=>x*shift);
+ const graph=lineGraph(0,1,'Rf (distanza macchia / fronte)','Intensità relativa',x=>g(x,spots[0],.025)+.75*g(x,spots[2],.03));
+ return {signal:null,unit:'Profilo della lastrina',result:'Incognita: Rf '+fmt(spots[0],3)+' e '+fmt(spots[2],3)+' · standard giallo, rosso, blu: '+spots.map(x=>fmt(x,3)).join(' / '),graph};
+}
+acquire=action=>{if(action==='blank')cachedPortion=null;
+ const s=readSettings();
+ if(!s)return status('Correggi i parametri evidenziati.',true);
+ if(!validReagent(action))return;
+ if(action==='sample'&&[...$('prep').querySelectorAll('[data-prep]')].some(e=>!e.checked))return status('Completa e spunta la preparazione del campione.',true);
+ if(!c.mode){
+  if(c.at&&Math.abs(s.lambda-c.at)>c.width*1.55)return status(c.b==='xrf'?'Energia fuori dal campo utile per questa riga.':'Lunghezza d’onda fuori dal campo utile per questo analita.',true);
+  return quantitative(action,s);
+ }
+ return acquireDirectWithNoise(action,s);
+};
+update=()=>{
+ if(c.mode){
+  legacyUpdate();
+  $('report').textContent='';
+  if(records.some(r=>r.y===null))$('results').innerHTML=records.map(r=>'<tr><td>'+r.label+'</td><td>—</td><td>'+(r.y===null?r.unit:fmt(r.y,6)+(r.unit?' '+r.unit:''))+'</td></tr>').join('');
+  finishMeasureView();return;
+ }
+ const log=c.b==='ise', ps=records.filter(r=>isStandard(r)||(!log&&r.kind==='blank')).map(r=>({x:log?Math.log10(r.x):r.x,y:r.y}));
+ const fit=ps.length>=2?regression(ps):null, last=records.at(-1);
+ const first=ps[0]?.x,end=ps.at(-1)?.x;
+ const calibration=fit?{points:[[first,fit.a*first+fit.b],[end,fit.a*end+fit.b]],x:log?'log₁₀(c in mg/L)':'Concentrazione nello standard ('+concentrationUnit()+')',y:$('signal-label').textContent,dots:ps}:null;
+ $('trace').setAttribute('aria-pressed',String(plotMode==='trace'));
+ $('calplot').setAttribute('aria-pressed',String(plotMode==='cal'));
+ $('calplot').disabled=!fit;$('export').disabled=!last;
+ paint(plotMode==='cal'&&fit?calibration:last?.graph);
+ $('results').innerHTML=records.map(r=>'<tr><td>'+r.label+'</td><td>'+(r.x===null?'—':fmt(r.x,6))+'</td><td>'+fmt(r.y,6)+'</td></tr>').join('');
+ $('report').innerHTML=(fit?'Retta y = '+fmt(fit.a,5)+' × '+(log?'log₁₀ c':'c')+' '+(fit.b<0?'− ':'+ ')+fmt(Math.abs(fit.b),4)+' · R² '+fmt(fit.r2,6)+'<br>':'');
+ finishMeasureView();
+};
+graphFor=(s,signal,type)=>{
+ const trace=legacyGraph(s,signal,type);
+ if(['fl','flame','xrf'].includes(c.b))trace[3]='Intensità (u.a.)';
+ if(c.b==='xrf'){
+  const companion=c.id==='xrfzn'?8.04:8.64;
+  const strength=Math.max(0,trace[4](c.at));
+  const other=Math.max(0,c.max*c.slope*.58-strength*.32);
+  return [6.8,10.4,'Energia (keV)','Intensità (u.a.)',energy=>trace[4](energy)+other*g(energy,companion,c.width)+.12*strength*g(energy,c.id==='xrfzn'?9.57:8.90,c.width)+22+32*g(energy,7.7,.85),s.lambda];
+ }
+ return trace;
+};
+$('photo').onclick=()=>{view='photo';instrument();};
+$('guided').onclick=()=>{if(free){free=false;openCase(c);}};
+$('free').onclick=()=>{if(!free){free=true;openCase(c);}};
+$('find-case').oninput=cases;
+$('tech').onchange=()=>{benchKey=$('tech').value;cases();};
+$('prep').onchange=drawProgress;
+$('bench-list').onclick=e=>{
+ const b=e.target.closest('[data-bench]');if(!b)return;
+ benchKey=b.dataset.bench;
+ history.replaceState(null,'','#banco='+benchKey);
+ $('tech').value=benchKey;$('matrix').value='';$('find-case').value='';
+ openCase(rows.find(r=>r.b===benchKey));
+ $('bench').scrollIntoView({block:'start'});
+};
+const resetSettings=$('settings').onchange;
+$('settings').onchange=e=>{
+ if(e.target.id==='ir-ref'&&c.mode==='ir')return;
+ if(e.target.id!=='condition'){lastMeter=null;resultStats=null;}
+ resetSettings(e);refreshStandardLabels();renderMeter();renderOutcome();drawProgress();
+};
+
+
+
+let lastMeter=null;
+let resultStats=null;
+const quantitativeModes=new Set(['ct','acid','grav','moist','tga','color','pol','brix','cond','ph','density']);
+function normalDraw(){
+ const a=1-Math.random(), b=Math.random();
+ return Math.sqrt(-2*Math.log(a))*Math.cos(2*Math.PI*b);
+}
+function operatorFactor(){return Number($('operator-profile').value);}
+function concentrationUnit(){return c.solid?'mg/L':c.u;}
+function signalUnit(){
+ if(c.b==='gc')return 'area/area';
+ if(c.b==='ise')return 'mV';
+ if(['uv','aa'].includes(c.b))return 'UA';
+ if(c.b==='turb')return 'NTU';
+ return 'u.a.';
+}
+function signalSigma(x,s){
+ const slope=Math.abs(c.slope)*(c.at?g(s.lambda,c.at,c.width):1);
+ return Math.hypot(.0014*c.max*Math.abs(c.slope),.002*slope*x);
+}
+function component(label,value,u,unit,sensitivity){
+ return {label,value,u,unit,contribution:Math.abs(u*sensitivity)};
+}
+function volumetric(kind,nominal){
+ const instrument=kind==='pipetta'?Math.hypot(.0015*nominal,.0006):.0008*nominal;
+ const operator=operatorFactor()*(kind==='pipetta'?Math.hypot(.002*nominal,.0008):.001*nominal);
+ return {instrument,operator,actual:Math.max(nominal*.1,nominal+normalDraw()*instrument+normalDraw()*operator)};
+}
+let cachedPortion=null;
+function preparedSample(s){
+ const signature=JSON.stringify([c.id,s,operatorFactor(),$('sample-pick')?.value]);
+ if(['ct','acid'].includes(c.mode)||cachedPortion?.signature!==signature)cachedPortion={signature,portion:preparePortion(s)};
+ return cachedPortion.portion;
+}
+function preparePortion(s){
+ const items=[];
+ const effective={...s};
+ const addRatio=(label,kind,nominal,perturb,unit='mL')=>{
+  const v=volumetric(kind,nominal);
+  items.push([label+' · vetreria',nominal,v.instrument,unit],[label+' · operatore',nominal,v.operator,unit]);
+  perturb(v.actual);
+ };
+ if(s.d>1){
+  addRatio('Prelievo di diluizione','pipetta',100/s.d,v=>{effective.d=100/v;});
+  addRatio('Matraccio di diluizione','matraccio',100,v=>{effective.d*=v/100;});
+ }
+ if(c.solid){
+  addRatio('Volume del digestato','matraccio',s.vol*1000,v=>{effective.vol=v/1000;});
+ }
+ if(c.solid||['moist','tga'].includes(c.mode)){
+  const mg=c.mode==='tga';
+  const scale=mg?1:.001, uBalance=.08*scale,uOperator=.10*scale*operatorFactor();
+  items.push(['Pesata · bilancia',s.mass,uBalance,mg?'mg':'g'],['Pesata · operatore',s.mass,uOperator,mg?'mg':'g']);
+  effective.mass=Math.max(s.mass*.1,s.mass+normalDraw()*uBalance+normalDraw()*uOperator);
+ }
+ if(['ct','acid','grav'].includes(c.mode)){
+  addRatio('Aliquota di analisi','pipetta',s.aliquot,v=>{effective.aliquot=v;});
+ }
+ return {effective,items};
+}
+function calibrationU(fit,points,x,sigma){
+ const n=points.length, mean=points.reduce((sum,p)=>sum+p.x,0)/n;
+ const xx=points.reduce((sum,p)=>sum+(p.x-mean)**2,0);
+ const residual=Math.sqrt(points.reduce((sum,p)=>sum+(p.y-fit.a*p.x-fit.b)**2,0)/(n-2));
+ return Math.max(residual,sigma)*Math.sqrt(1/n+(x-mean)**2/xx);
+}
+function quantifiedResult(value,s,rawFit,fitPoints,signalNoise,reading,prep){
+ const isLog=c.b==='ise';
+ const x=isLog?Math.log10(reading):reading;
+ const derivative=Math.abs(original(c,s,isLog?reading*Math.LN10:1)/rawFit.a);
+ return [
+  component('Ripetibilità dello strumento',0,signalNoise,signalUnit(),derivative),
+  component('Stima dalla retta di taratura',0,calibrationU(rawFit,fitPoints,x,signalNoise),signalUnit(),derivative),
+  ...prep.items.map(([label,nominal,u,unit])=>component(label,nominal,u,unit,value/nominal))
+ ];
+}
+function directResult(mode,y,s){
+ if(mode==='density')return .62*y*y-1.4;
+ if(mode==='brix')return y;
+ if(mode==='pol')return y*1000/(66.47*numeric('tube',1));
+ if(mode==='grav')return y*1000/s.aliquot;
+ if(mode==='moist')return 100*(1-y/s.mass);
+ if(mode==='tga')return 100*(1-y/s.mass)*84.313/44.01;
+ if(mode==='color')return 25*y*s.d;
+ if(mode==='ph')return 7-y/(59.16*(s.temp+273.15)/298.15);
+ if(mode==='cond')return s.comp?y/(1+.02*(s.temp-25)):y;
+ return (mode==='acid'?75.04:c.factor)*s.base*y*s.d/s.aliquot;
+}
+function directSigma(mode,y){
+ return {density:.00012,brix:.035,pol:.018,grav:.12,moist:.00012,tga:.10,ph:.35,color:.0026,acid:.016,ct:.023,cond:Math.hypot(.8,.003*y)}[mode];
+}
+function scaledGraph(graph,delta,mode){
+ if(!graph)return graph;
+ if(['ct','acid'].includes(mode))return {...graph,marker:graph.marker+delta,points:graph.points.map(([x,y])=>[x+delta,y])};
+ if(['tga','color'].includes(mode))return {...graph,points:graph.points.map(([x,y])=>[x,Math.max(0,y+delta+normalDraw()*Math.abs(delta)*.09)])};
+ if(['ir','tlc'].includes(mode))return {...graph,points:graph.points.map(([x,y])=>[x,Math.max(0,y+normalDraw()*(mode==='ir'?.34:.009))])};
+ return graph;
+}
+function directBudget(mode,value,y,s,sigma,prep,unit){
+ const dy=Math.abs(directResult(mode,y+sigma,s)-directResult(mode,y-sigma,s))/(2*sigma);
+ const rows=[component('Ripetibilità dello strumento',0,sigma,unit,dy)];
+ const massDerivative=['moist','tga'].includes(mode)?Math.abs(directResult(mode,y,s)-directResult(mode,0,s))/s.mass:0;
+ for(const [label,nominal,u,uUnit] of prep.items){
+  rows.push(component(label,nominal,u,uUnit,massDerivative||value/nominal));
+ }
+ if(['ct','acid'].includes(mode)){
+  const endpoint=.022*operatorFactor();
+  rows.push(component('Lettura del punto finale · operatore',y,endpoint,'mL',dy));
+  rows.push(component('Concentrazione del titolante',s.base,.002*s.base,'mol/L',value/s.base));
+ }
+ return rows;
+}
+function renderDilution(){
+ const d=Number($('dil')?.value??1);
+ const hint=$('dilution-detail');
+ if(c.b==='xrf'){hint.textContent='Misura diretta sul solido, senza diluizione né digestione.';return;}
+ if(c.mode==='density'){hint.textContent='Misura sul liquido tal quale. Il risultato è riferito a 20 °C.';return;}
+ const valid=Number.isFinite(d)&&d>=1;
+ hint.textContent=!valid?'Inserisci un fattore D valido, almeno 1.':d===1?'D = 1 · campione senza diluizione aggiuntiva.':'D = '+fmt(d,5)+' = V finale / V prelevato · esempio simulato: porta '+fmt(100/d,5)+' mL a 100 mL. La lettura va riportata al campione prima della diluizione.';
+ if(c.solid)hint.textContent+=' Il digestato è un volume separato dalla diluizione successiva.';
+}
+function instrumentArt(){
+ const key={uv:'cell',aa:'fire',icp:'fire',ion:'column',lc:'column',gc:'coil',toc:'coil',cond:'probe',ph:'probe',flame:'fire',fl:'lamp',ise:'probe',turb:'cell',brix:'prism',pol:'column',grav:'flask',ir:'prism',tlc:'cell',pottit:'buret',condtit:'buret',tga:'coil',xrf:'lamp',density:'coil'}[c.b];
+ const svg=$('live-art');
+ svg.setAttribute('aria-label','Vista semplificata · '+equipment[c.b][0]);
+ svg.innerHTML='<rect x="7" y="12" width="136" height="87" rx="14" fill="#c6d6e1"/><rect x="15" y="24" width="67" height="61" rx="7" fill="#eaf4f8"/><g transform="translate(49 55) scale(.8)" stroke="#34516a" stroke-width="2.6" fill="none">'+diagramShapes[key]+'</g><rect x="91" y="28" width="43" height="31" rx="4" fill="#143244"/><path d="M96 48h8l6-11 5 10 5-6 7 3" fill="none" stroke="#7ee4c6" stroke-width="2"/><circle cx="128" cy="73" r="4" fill="'+(lastMeter?'#00846c':'#6c8193')+'"/><rect x="17" y="95" width="14" height="8" rx="2" fill="#8098a9"/><rect x="119" y="95" width="14" height="8" rx="2" fill="#8098a9"/>';
+}
+function renderMeter(){
+ instrumentArt();
+ $('live-model').textContent=equipment[c.b][0]+' · '+equipment[c.b][1];
+ $('live-target').textContent=lastMeter?.target??'In attesa di una misura';
+ const out=$('live-value');
+ const next=lastMeter?.display??'—';
+ if(out.textContent!==next){
+  out.textContent=next;
+  out.classList.remove('reading-now');
+  void out.offsetWidth;
+  out.classList.add('reading-now');
+ }
+ $('live-detail').textContent=lastMeter?.detail??'Seleziona il riferimento o lo standard per iniziare.';
+ $('reading-note').textContent=c.mode?'Il display mostra la lettura del banco. Il risultato elaborato compare sotto il grafico.':'Ogni standard è indicato con la propria concentrazione. Il campione si misura dopo il controllo.';
+}
+function renderOutcome(){
+ const box=$('result-box'), info=$('uncertainty');
+ box.hidden=!sample;
+ if(!sample)return;
+ box.classList.toggle('invalid',$('status').classList.contains('error'));
+ if(!resultStats){
+  $('result-value').textContent=sample;
+  $('result-detail').textContent=c.mode==='ir'?'Rumore strumentale simulato sulla traccia: u = 0,34 punti percentuali di trasmittanza.':'Rumore strumentale simulato sulla traccia: u = 0,009 unità di intensità relativa.';
+  info.hidden=true;
+  return;
+ }
+ info.hidden=false;
+ const {value,unit,parts,detail,truth}=resultStats;
+ const uc=Math.hypot(...parts.map(p=>p.contribution));
+ $('result-value').textContent=fmt(value,5)+' ± '+fmt(2*uc,2)+' '+unit;
+ $('result-detail').textContent=detail+' · U = 2 × u₍c₎';
+ const difference=value-truth;
+ $('error-budget').innerHTML='<div class="scroll"><table class="calc-table"><thead><tr><th>Contributo</th><th>u in ingresso</th><th>u sul risultato</th></tr></thead><tbody>'+
+ parts.map(p=>'<tr><td>'+p.label+'</td><td>'+fmt(p.u,3)+' '+p.unit+'</td><td>'+fmt(p.contribution,3)+' '+unit+'</td></tr>').join('')+
+ '</tbody></table></div><p>u₍c₎ = √Σuᵢ² = '+fmt(uc,3)+' '+unit+'. Incertezza estesa U = '+fmt(2*uc,3)+' '+unit+' (k = 2). Contributi trattati come indipendenti nel modello.</p>'+
+ '<p>Errore rispetto al valore simulato: '+fmt(difference,4)+' '+unit+(truth!==0&&c.mode!=='ph'?' ('+fmt(100*difference/truth,4)+'%)':'')+'. Valore di riferimento: '+fmt(truth,5)+' '+unit+'.</p>';
+}
+function setMeter(action,signal,unit,target,s,detail){
+ const what=action==='blank'?'Bianco o riferimento':action==='qc'?'Controllo indipendente':action==='sample'?($('ir-ref')?.value==='Incognita'?'Campione incognito':$('ir-ref')?.value||$('sample-pick')?.value||'Campione incognito'):'Standard '+(Number(action[1])+1);
+ lastMeter={target:what+' · '+c.a,display:signal===null?(unit||'Pronto'):fmt(signal,6)+' '+(unit||''),detail:detail??(target!==null&&target!==undefined?fmt(target,5)+' '+concentrationUnit():s.d>1?'Campione misurato dopo diluizione D = '+fmt(s.d,5):'Campione tal quale o aliquota preparata')};
+}
+function acquireDirectWithNoise(action,s){
+ if(c.mode==='color'&&Math.abs(s.lambda-c.at)>c.width*.02)return status('Imposta 430 nm per la misura del colore EBC.',true);
+ if(action==='blank'){
+  const reference=c.mode==='cond'?1413:c.mode==='ph'||c.mode==='acid'?0:0;
+  const sigma=directSigma(c.mode,reference);
+  const measured=Number.isFinite(sigma)?reference+normalDraw()*sigma:null;
+  const unit=c.mode==='cond'?'µS/cm':c.mode==='ph'||c.mode==='acid'?'mV':null;
+  records=[{kind:'blank',label:'Riferimento',x:null,y:measured,unit:unit||'Riferimento pronto'}];
+  zero=true;sample=null;resultStats=null;
+  setMeter(action,unit?measured:null,unit||'Riferimento pronto',null,s,c.mode==='ph'||c.mode==='acid'?'Taratura con tamponi · residuo di zero a pH 7':c.mode==='cond'?'Standard KCl nominale 1413 µS/cm':'Riferimento acquisito');
+  status('✓ Riferimento acquisito.');return update();
+ }
+ if(!zero)return status('Acquisisci prima il riferimento.',true);
+ const prep=preparedSample(s);
+ const baseSettings=prep.effective;
+ let baseRead;
+ if(modes[c.mode])baseRead=directRead(baseSettings);
+ else{
+  const originalTruth=c.truth;
+  c.truth=chosenTruth();
+  try{baseRead=modeReading(baseSettings);}finally{c.truth=originalTruth;}
+ }
+ const numericMode=quantitativeModes.has(c.mode);
+ const ideal=baseRead.signal;
+ const sigma=numericMode?directSigma(c.mode,ideal):0;
+ let variation=numericMode?normalDraw()*sigma:0;
+ if(['ct','acid'].includes(c.mode))variation+=normalDraw()*.022*operatorFactor();
+ const reading=numericMode?ideal+variation:null;
+ const unit=baseRead.unit;
+ let graph=baseRead.graph;
+ if(!graph&&['color','ph','cond','acid'].includes(c.mode))graph=traceReading(s,reading,action);
+ else graph=scaledGraph(graph,variation,c.mode);
+ if(c.mode!=='ir')records=records.filter(r=>r.kind!=='sample');
+ records.push({kind:'sample',label:c.mode==='ir'?$('ir-ref').value:'Campione',x:null,y:reading,unit,graph});
+ if(numericMode){
+  const value=directResult(c.mode,reading,s);
+  const truth=c.mode==='cond'&&!s.comp?chosenTruth()*(1+.02*(s.temp-25)):chosenTruth();
+  const resultUnit=baseRead.out||c.u;
+ const formula={density:'ρ = 0,62 × T² − 1,4 · T in ms',ct:'F × c titolante × V equivalente × D / aliquota',grav:'Massa del residuo / volume dell’aliquota',moist:'100 × (massa iniziale − massa finale) / massa iniziale',tga:'100 × frazione di massa persa × M(MgCO₃) / M(CO₂)',pol:'1000 × α / ([α] × l)'};
+  resultStats={value,unit:resultUnit,truth,detail:baseRead.explain||formula[c.mode]||'Segnale '+fmt(reading,5)+' '+unit,parts:directBudget(c.mode,value,reading,s,sigma,prep,unit)};
+  sample=fmt(value,6)+' '+resultUnit;
+ }else{
+  sample=baseRead.result;
+  resultStats=null;
+ }
+ setMeter(action,reading,unit,null,s);
+ status('✓ Misura acquisita.');update();
+}
+
+
+function refreshStandardLabels(){
+ if(c.mode)return;
+ [.25,.5,.75,1].forEach((portion,i)=>{
+  const button=$('actions').querySelector('[data-action="s'+i+'"]');
+  if(button)button.textContent='Standard '+(i+1)+' · '+fmt(numeric('std'+i,c.max*portion),5)+' '+concentrationUnit();
+ });
+}
+function finishMeasureView(){
+ $('fresh-portion').hidden=!cachedPortion?.portion.items.length||!records.some(r=>r.kind==='sample')||['ct','acid'].includes(c.mode);
+ renderMeter();renderOutcome();drawProgress();
+ const row=$('results').querySelector('tr:last-child');
+ if(row)row.classList.add('current-measure');
+}
+$('sample-controls').oninput=renderDilution;
+$('fresh-portion').onclick=()=>{cachedPortion=null;acquire('sample');};
+$('sample-controls').onchange=()=>{cachedPortion=null;
+ if(!records.some(r=>r.kind==='sample'))return;
+ records=records.filter(r=>r.kind!=='sample');sample=null;resultStats=null;lastMeter=null;
+ status('Campione o preparazione modificati. Acquisisci di nuovo il campione.');update();
+};
+$('operator-profile').onchange=()=>{cachedPortion=null;
+ lastMeter=null;resultStats=null;records=[];sample=null;zero=false;checked=false;plotMode='trace';
+ status('Profilo operatore cambiato. Acquisisci di nuovo il riferimento.');update();
+};
+$('settings').addEventListener('input',e=>{if(/^std/.test(e.target.id))refreshStandardLabels();});
+$('references').innerHTML=Object.keys(sources).map(k=>'<li>'+link(k)+'</li>').join('');
+filters();
+const requestedBench=new URLSearchParams(location.hash.slice(1)).get('banco');
+if(Object.hasOwn(equipment,requestedBench)){
+ benchKey=requestedBench;
+ $('tech').value=benchKey;
+ openCase(rows.find(r=>r.b===benchKey));
+}else openCase(c);
+
+
+;(function practice(){
+const methods={
+ fe:['Ferro con 1,10-fenantrolina','UV-Vis','mg Fe/L',14.5,6,24,'Misura il ferro in un’acqua di processo. Calibra a 510 nm, poi analizza una diluizione 1 a 10.'],
+ ph:['pH dell’acqua minerale','pHmetro','pH',7.62,7.1,9.8,'Calibra su due tamponi a 25 °C. Leggi il pH di un’acqua minerale e valuta la stabilità del segnale.'],
+ wine:['Acidità totale del vino','Titolatore potenziometrico','g/L',6.15,3,10,'Titola 10,00 mL di vino degassato con NaOH 0,1000 mol/L fino a pH 7,00. Esprimi l’acidità come acido tartarico.'],
+ cond:['Conducibilità dell’acqua','Conduttimetro','µS/cm',612,100,1800,'Calibra la cella con KCl e riferisci la conducibilità del campione a 25 °C.'],
+ hcl:['Titolazione di HCl','Titolatore conduttimetrico','mmol/L',28.2,15,45,'Titola 10,00 mL di HCl con NaOH 0,0500 mol/L. Trova il volume equivalente dall’intersezione delle rette.'],
+ weak:['Titolazione dell’acido acetico','Titolatore conduttimetrico','mmol/L',26.8,15,45,'Titola 10,00 mL di acido acetico con KOH o ammoniaca 0,0500 mol/L. Confronta la pendenza dopo l’equivalenza.']
+};
+const by=id=>document.getElementById('p-'+id);
+const num=(n,d=3)=>Number(n).toLocaleString('it-IT',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:false});
+const escapeText=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const get=id=>by(id)?.value;
+const unit=()=>methods[run.id][2];
+const isUV=()=>run.id==='fe';
+const isPH=()=>['ph','wine'].includes(run.id);
+const titration=()=>['wine','hcl','weak'].includes(run.id);
+const guided=()=>run.level==='guide';
+const noise=sd=>normalDraw()*sd*(run.fault==='noisy'?4:1);
+const warnColor='#f9b250';
+let run;
+function smallLab(id){
+ const uv=id==='fe',buret=['wine','hcl','weak'].includes(id),ph=id==='ph'||id==='wine',wine=id==='wine';
+ return `<svg viewBox="0 0 180 94" aria-hidden="true"><ellipse cx="90" cy="82" rx="79" ry="6" fill="#204866" opacity=".12"/><g stroke="#245069" stroke-linejoin="round" stroke-width="1.6">${uv?`<path d="M12 50L30 21H126L146 50V79H12Z" fill="#d0dfe5"/><path d="M12 50H146V79H12Z" fill="#9bb6c6"/><path d="M23 45l12-19h58l-6 19z" fill="#24536d"/><rect x="22" y="55" width="72" height="19" rx="2" fill="#17394d"/><path d="M28 70Q42 70 48 62T62 62T87 70" fill="none" stroke="#77e9c2"/><rect x="106" y="57" width="28" height="13" rx="3" fill="#15897a"/><path d="M143 41h21v41h-21z" fill="#ffffff"/><path d="M145 53h17v27h-17z" fill="#e68330" stroke="none"/>`:`<path d="M42 54C36 9 96 10 109 33" fill="none" stroke-width="2.5"/><rect x="10" y="41" width="74" height="39" rx="6" fill="#adc4ce"/><rect x="16" y="46" width="62" height="21" rx="3" fill="#10374b"/><text x="47" y="61" fill="#96f4ce" stroke="none" text-anchor="middle" font-family="monospace" font-size="15">${ph?'pH':'µS/cm'}</text><circle cx="69" cy="73" r="3" fill="#1e8177"/><path d="M91 46l4 32h55l4-32" fill="#ffffff"/><path d="M95 56h55l-2 20H97z" fill="${wine?'#bf6381':'#62c6d9'}" stroke="none"/><rect x="105" y="26" width="9" height="43" rx="3" fill="#e0e8ed"/><rect x="102" y="23" width="15" height="13" rx="3" fill="#147975"/>${buret?`<rect x="134" y="3" width="9" height="36" fill="#bce3f6"/><path d="M130 39h18m-10 0v7M134 10h5m-5 6h5m-5 6h5m-5 6h5"/><circle cx="138" cy="51" r="2" fill="#3ec2db"/><rect x="91" y="78" width="65" height="5" rx="2" fill="#315c73"/>`:''}`}</g></svg>`;
+}
+function gallery(){
+ const items=[['fe','Ferro','UV-Vis'],['ph','Acqua minerale','pHmetro'],['wine','Acidità del vino','pH in titolazione'],['cond','Acqua di rete','Conducibilità'],['hcl','HCl e NaOH','Curva a V'],['weak','Acido acetico','KOH o NH₃']];
+ by('gallery').innerHTML=items.map(([id,label,tag])=>`<button data-method="${id}" aria-pressed="${get('method')===id}">${smallLab(id)}<b>${label}</b><small>${tag}</small></button>`).join('');
+}
+function bottle(i,label){
+ const active=run.index===i,done=i<run.index||run.stage==='end'||(i===5&&run.stage==='validate');
+ const tint=isUV()&&i>0&&i!==7?`hsl(${36-i*2},83%,${85-(i===6?2.7:i)*7}%)`:run.id==='wine'&&i===2?'#ac4767':'#9edbea';
+ const desc=isUV()&&i>0&&i<7?num(i===6?1.35:i*.5,2):i===7?'D = 10':'';
+ return `<span class="${done?'ready':active?'now':''}"><svg viewBox="0 0 44 48" aria-hidden="true"><path d="M15 8v7L8 21V42Q8 45 11 45H33Q36 45 36 42V21L29 15V8Z" fill="#f1fbff" stroke="#547b8a" stroke-width="1.5"/><path d="M10 23Q22 26 34 23V43H10Z" fill="${tint}"/><rect x="13" y="4" width="18" height="7" rx="2" fill="${done?'#087665':active?'#ba6215':'#57778b'}"/><path d="M13 24v15" stroke="#fff9" stroke-width="3"/>${done?'<path d="M16 31l5 5 9-10" fill="none" stroke="#154939" stroke-width="3"/>':''}</svg>${label==='Controllo'?'QC':label==='Incognita'?'Campione':label}${desc?'<small>'+desc+'</small>':''}</span>`;
+}
+function diagram(){
+ const set=isUV()?[['Lampada','Emette la radiazione prima della selezione della lunghezza d’onda.'],['Selettore λ','Isola la banda di lavoro. Per questo complesso il massimo è vicino a 510 nm.'],['Cuvetta','Il fascio attraversa 1 cm di soluzione. Le facce trasparenti vanno orientate lungo il fascio e pulite.'],['Rivelatore','Confronta l’intensità trasmessa I con il riferimento I₀. A = −log₁₀(I/I₀).']]:[[isPH()?'Elettrodo':'Cella',isPH()?'Il potenziale in mV viene convertito in pH usando i due tamponi.':'Lo strumento misura la conduttanza G. Lo standard di KCl consente di ricavare K per calcolare κ = K·G.'],['Temperatura',isPH()?'In questa prova tamponi e campione sono a 25 °C.':'La conducibilità dipende dalla temperatura. Nella misura diretta puoi attivare la compensazione a 25 °C.'],...(titration()?[['Buretta','Il volume sul display è quello erogato dall’inizio. Vicino al cambio di pendenza riduci il passo.'],['Agitatore','La barretta distribuisce il titolante. Evita il contatto con la sonda.']]:[['Becher','Immergi la zona sensibile senza lasciare bolle a contatto con il sensore.']])];
+ const k=run.part||0;
+ by('optics').innerHTML=set.map(([t],i)=>`<button data-part-no="${i}" aria-pressed="${k===i}">${t}</button>`).join('')+'<p>'+set[k][1]+'</p>';
+}
+
+function labScene(){
+ const s=run.stage,uv=isUV(),ph=isPH(),tit=titration()&&isSample(),wine=run.id==='wine',on=run.powered;
+ const R=(x,y,w,h,fill,r=4,stroke='none')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" rx="${r}" stroke="${stroke}" stroke-width="1.6"/>`,L=(x,y,t,sz=15,cl='#133e56')=>`<text x="${x}" y="${y}" fill="${cl}" font-size="${sz}" font-weight="650" text-anchor="middle">${escapeText(t)}</text>`,P=(d,color='#264d65',fill='none',w=2)=>`<path d="${d}" fill="${fill}" stroke="${color}" stroke-width="${w}" stroke-linejoin="round"/>`,ink='#193e56',metal='url(#steel)',dark='#092b3c',mint='#93f1c7',liquid='url(#water)',glass='url(#glass)';
+ const svg=`<svg viewBox="0 0 580 283" role="img" aria-label="${escapeText(by('heading').textContent)}"><defs>${[['steel','#fdfefe','#a3bbc9'],['glass','#ffffffa8','#9abccc55'],['water','#a9e8ef','#47b7d2'],['iron','#ffd198','#dd6318'],['vino','#c56a85','#84355a']].map(([id,a,b])=>`<linearGradient id="${id}" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`).join('')}<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#d7e7ec"/></pattern></defs><rect width="580" height="218" fill="url(#grid)"/><path d="M0 218H580V283H0Z" fill="#d9e7ed"/><ellipse cx="290" cy="236" rx="253" ry="16" fill="#31556a" opacity=".13"/>`;
+ let art='';
+ if(s==='weigh'||s==='prep'&&run.index!==6){scene();return;}
+ if(uv){
+  const closed=['scan','read','validate','end'].includes(s),filled=run.filled&&s!=='power'&&s!=='stock',cu=s==='cuvette'||closed;
+  art+=P('M32 100L70 48H500L547 100V229H32Z',ink,metal)+R(32,99,515,131,metal,10,ink)+P('M55 92L78 56H489L522 92Z',ink,'#41647b')+R(50,109,478,61,'#183b51',7);
+  art+=L(93,26,'Lampada')+L(201,26,'Selettore λ')+L(330,26,'Cuvetta')+L(469,26,'Rivelatore');
+  for(const x of [93,201,330,469])art+=P(`M${x} 33V110`,'#7494a7','none',1.3);
+  art+=R(67,119,51,40,'#45697e',7)+`<circle cx="92" cy="139" r="13" fill="${on?'#ffda82':'#708b9b'}" stroke="#fff9" stroke-width="3"/>`+P('M180 156L198 118L222 156Z','#c7f1fc','#618da3');
+  if(on)art+=P('M105 139H191','#fff2c9','none',6)+P('M210 139H317','#6fffba','none',4);
+  art+=R(436,119,63,40,'#7aa3b5',6)+P('M451 126v26m9-26v26m9-26v26m9-26v26','#d2eef4');
+  if(cu){
+   art+=R(310,73,40,90,run.rotated?'#91acb8':glass,2,'#d1eaf5');
+   if(filled)art+=R(313,107,34,53,run.index&&run.solution>.01?'url(#iron)':liquid,1);
+   if(run.rotated)for(let i=0;i<6;i++)art+=P(`M313 ${90+i*11}l33 -9`,'#fff8');
+   if(!run.wiped&&filled)art+=P('M322 113q10-8 16 4m-18 2q10-8 17 4','#fffc');
+   if(closed&&on)art+=P('M313 139H436',`rgba(111,255,186,${Math.max(.09,Math.pow(10,-.28*run.cell))})`,'none',4);
+   art+=R(286,62,88,14,closed?'#162f46':'#e0eaf0',3,ink);
+  }
+  art+=R(53,180,254,39,dark,5)+L(118,205,on?(run.lambda||510)+' nm':'OFF',19,mint)+L(236,205,on?(closed?'CHIUSO':'APERTO'):'—',14,'#c7e9ef')+R(326,183,81,31,'#25566c')+L(366,204,'UV-Vis',15,'white')+`<circle cx="491" cy="199" r="14" fill="${on?'#058776':'#758c9b'}"/><path d="M491 189v11m-5-7a8 8 0 1 0 10 0" fill="none" stroke="white" stroke-width="2"/>`;
+  art+=L(290,266,!on?'Strumento spento':closed?'Percorso ottico · 10 mm':s==='cuvette'?(run.rotated?'Orientamento a 90°':filled?'Cuvetta riempita · ⅔':'Cuvetta vuota'):'Vista interna dello spettrofotometro',16);
+ }else{
+  const dipped=run.dipped&&s!=='power',dy=dipped?0:-72,filled=!['power','portion'].includes(s),level=filled?168-Math.min(38,run.volume*2.7):218;
+  const cable=`M125 95Q140 12 256 26Q340 31 349 ${109+dy}`;
+  art+=P(cable,'#25445a','none',5)+P(cable,'#66899c','none',1.5);
+  art+=R(26,86,239,145,metal,13,ink)+R(39,99,213,82,dark,7)+L(145,122,ph?'POTENZIOMETRO':'CONDUTTIMETRO',14,'#bbd2dd');
+  const label=!on?'OFF':run.curve.length?(ph?num(run.curve.at(-1).y,3):run.table.at(-1)?.[1]||'—'):s==='end'?num(run.result,ph?3:1):dipped?(run.stable?'STABILE':'···'):'ON';
+  art+=L(145,161,label,25,mint).replace('<text ','<text id="p-face" ')+R(44,190,69,28,'#28536c')+L(78,209,isSample()?(ph?'pH':'µS/cm'):(ph?'mV':'µS'),14,'white')+L(162,209,num(run.temp??25,1)+' °C',15)+`<circle cx="232" cy="204" r="10" fill="${on?'#0c9177':'#6c8191'}"/>`;
+  art+=R(292,220,218,23,'#31576e',6)+R(300,215,201,8,metal,2)+P('M305 128l9 80q1 7 9 7h151q9 0 10-7l9-80 7-5H299Z','#497b93',glass,2);
+  if(filled)art+=P(`M${310+(level-130)*.1} ${level}Q397 ${level+6} ${489-(level-130)*.1} ${level}L481 210H318Z`,'none',wine&&isSample()?'url(#vino)':liquid);
+  for(let i=0;i<7;i++)art+=P(`M${480-i} ${140+i*10}h-${i%2?9:16}`,'#427491','none',1.6);
+  art+=R(339,98+dy,21,91,metal,7,ink)+R(335,93+dy,29,25,'#106d72',4,ink);
+  if(ph)art+=`<ellipse cx="349" cy="${191+dy}" rx="7" ry="10" fill="#a2d4d2" stroke="#28586d" stroke-width="2"/>`;
+  else art+=R(335,175+dy,29,26,ink,4)+P(`M338 ${182+dy}h23m-23 9h23`,'#adccda');
+  if(dipped&&run.bubbles)art+='<g stroke="#3d90ae" fill="#fff9"><circle cx="365" cy="191" r="6"/><circle cx="370" cy="180" r="4"/><circle cx="330" cy="186" r="4"/></g>';
+  if(tit){
+   art+=R(426,7,21,83,glass,1,ink)+R(429,10+run.volume*3,15,78-run.volume*3,liquid,0)+P('M416 91H457M436 91V111',ink,'none',4);
+   for(let i=0;i<13;i++)art+=P(`M427 ${12+i*6}h${i%2?6:11}`,ink,'none',1);
+   art+=L(510,34,titrant(),17)+L(510,58,num(run.volume,2)+' mL',16)+L(510,79,'erogati',14);
+   if(run.volume&&s==='dose')art+='<circle class="fluid-drop" cx="436" cy="115" r="4" fill="#328eb3"/>';
+   if(run.stirred)art+=`<g class="stir">${R(379,203,44,8,'#fff',4,ink)}</g>`;
+  }else art+=L(450,60,ph?'Elettrodo':'Cella',17)+P(`M409 65L367 ${104+dy}`,'#578198');
+  art+=L(155,266,isSample()?(ph?'pH del campione':'Conducibilità · κ'):(ph?'Potenziale · mV':'Conduttanza · G'),15)+L(402,266,dipped?(run.bubbles?'Bolle sul sensore':run.stable?'Segnale stabile':'Sonda immersa'):filled?sampleName():'Sonda sollevata',15);
+ }
+ by('scene').innerHTML=svg+art+'</svg>';
+}
+
+let timer=0,liveTimer=0;
+function coach(){
+ const a=run,stage=a.stage;
+ const done={tare:a.tared,add:a.mass>0,rinseTip:a.conditioned,aspirate:a.aspirated,transfer:a.transferred,reagent:a.reagent,water:a.vol>=99.79,mark:Math.abs(a.vol-100)<.001,mix:a.mixed,rinseCell:a.cellRinsed,fillCell:a.filled,wipe:a.wiped,spectrum:a.scan&&a.index===1,degas:a.degassed,stir:a.stirred,wash:a.washed,dip:a.dipped,bubble:!a.bubbles,settle:a.stable};
+ const sequence={power:['power'],stock:[],weigh:['tare','add','dissolve'],prep:a.index===6?['control']:a.index&&!a.transferred?['rinseTip','aspirate','transfer']:['reagent','water','mark','mix','finishPrep'],cuvette:['rinseCell','fillCell','wipe',a.rotated?'rotate':'insert'],scan:['spectrum','choose'],read:['read'],validate:['approve'],portion:[...(a.id==='wine'?['degas']:[]),...(titration()?['stir']:[]),'pour'],probe:['wash','dip','bubble','settle','probeRead'],dose:a.curve.length<4?['dose']:[],end:['book']};
+ const next=sequence[stage]?.find(k=>!done[k]);
+ for(const b of by('actions').querySelectorAll('button')){
+  const k=b.dataset.op;
+  if(done[k])b.classList.add('done');
+  if(guided()&&k===next){b.classList.add('next-action');b.setAttribute('aria-current','step');}
+ }
+ const rack=isUV()&&!['power','stock','weigh'].includes(stage);
+ by('shelf').innerHTML=a.bottles.map((label,i)=>bottle(i,label)).join('');
+ by('shelf').style.gridTemplateColumns=isUV()?'':'repeat('+a.bottles.length+',1fr)';
+ by('shelf').hidden=['power','stock','weigh'].includes(stage);
+ by('rack-title').hidden=!rack;
+ by('focus-name').textContent=stage==='power'?methods[a.id][1]:stage==='stock'||stage==='weigh'?'Madre · 100 mg Fe/L':stage==='validate'?'Retta di taratura':stage==='end'?'Risultato finale':'In lavorazione · '+sampleName();
+ const lamp=by('lamp');
+ lamp.className=!a.powered?'':(stage==='power'||(stage==='probe'&&a.dipped&&!a.stable))?'busy':'ready';
+ lamp.textContent=!a.powered?'Spento':stage==='power'?'Stabilizzazione':stage==='probe'&&a.dipped?(a.stable?'Stabile · pronto per acquisire':'Segnale in assestamento'):stage==='end'?'Misura conclusa':stage==='dose'?'Ultima aggiunta':stage==='validate'?'Ultimo standard':'Indicazione dello strumento';
+ by('quick').innerHTML='';if(stage==='probe'&&a.dipped)by('quick').innerHTML='<div id="p-preview-copy"></div>';
+ if(stage==='dose'){
+  const last=a.curve.at(-1),v=last.x,yy=a.curve.map(p=>p.y),hi=Math.max(...yy),lo=Math.min(...yy),points=a.curve.map(p=>[6+p.x/Math.max(.05,v)*308,63-55*(p.y-lo)/Math.max(.001,hi-lo)]);
+  const mini='<div class="p-mini"><div><b>'+num(v,2)+' mL</b><strong>'+(isPH()?'pH '+num(last.y):'κ corr. '+num(last.y,1)+' µS/cm')+'</strong></div><svg viewBox="0 0 320 74" role="img" aria-label="Andamento in funzione del volume"><path d="M5 4V65H315M5 35H315" fill="none" stroke="#92bbcf77"/><polyline points="'+points.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="#81ead6" stroke-width="2.5"/>'+points.map((p,i)=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(i===points.length-1?4:2.6)+'" fill="'+(i===points.length-1?'#ffcd70':'#bdebe6')+'"/>').join('')+'</svg><a href="#p-plot">Curva e tabella dei volumi</a></div>';
+  by('quick').innerHTML=mini+'<b>Passo della buretta</b>'+[.05,.1,.2,.5,1].map(n=>`<button data-vol="${n}" aria-pressed="${a.increment===n}">${num(n,2)} mL</button>`).join('');
+ }else if(stage==='prep'&&a.index!==6&&a.vol>=99.5){
+  const diff=100-a.vol;
+  by('quick').innerHTML='<b>'+(Math.abs(diff)<.001?'Menisco alla tacca':diff<0?'Tacca superata · rifai la preparazione':'Regolazione fine')+'</b>'+(guided()&&diff>0?'Mancano '+num(diff,2)+' mL · '+Math.ceil((diff-.00001)/.05)+' aggiunte da 0,05 mL.':'');
+ }else if(stage==='prep'&&a.index>0&&a.index!==6&&!a.transferred&&guided()){
+  by('quick').innerHTML='<b>'+ (isSample()?'D = V finale / V prelevato':'V₁ = C₂ × V₂ / C₁')+'</b><span>'+(isSample()?'100,00 mL / 10 = 10,00 mL':num(sampleTarget(),2)+' mg/L × 100 mL / (100 mg/L) = '+num(sampleTarget(),2)+' mL')+'</span>';
+ }
+ if(stage==='end'){
+  by('quick').innerHTML='<b>'+ (a.outside?'Fuori campo · ripeti la preparazione':'Risultato calcolato')+'</b><strong>'+num(a.result)+' '+unit()+'</strong>';
+ }
+ by('result').classList.toggle('invalid',!!a.outside);
+ diagram();previewSignal();
+}
+function previewSignal(){
+ clearInterval(liveTimer);
+ by('signal').innerHTML='';
+ if(run.stage!=='probe'||!run.dipped)return;
+ const r=run,ph=isPH(),ref=!isSample();
+ const refX=ph?(r.index===0?7:r.id==='wine'?4.01:10.01):1413;
+ const raw=ref?(ph?5-58.6*(refX-7):refX*.976):titration()?(ph?7+4*Math.tanh(-1/.18):r.id==='hcl'?1250+r.equivalence*1450:315):r.truth+r.portionShift;
+ const unitText=ref?ph?'mV':'µS':ph?'pH':'µS/cm';
+ const history=[],amp=ph?(ref?.25:.006):Math.max(1,raw*.0015);
+ const start=Date.now();
+ function refresh(){
+  if(run!==r||r.stage!=='probe'||!r.dipped){clearInterval(liveTimer);return;}
+  const t=(Date.now()-start)/1000,settled=r.stable;
+  const shift=(r.washed?0:.025)+(r.bubbles?-.06:0);
+  let v=raw;
+  if(ref)v=ph?v-58.6*shift:v*(1+shift);
+  else{
+   const bias=shift+(r.fault==='matrix'&&!titration()?.08:0)+(r.fault==='drift'?.06:0);
+   v=ph?(5-58.6*(raw-7+bias*2.5)-r.fit.b)/r.fit.a:raw*.976*(1+bias)*r.factor*(r.comp?1+.02*(r.temp-25):1);
+  }
+  const variation=noise(amp)*(settled?1:4)+(settled?0:amp*20*Math.exp(-t/1.5));
+  const shown=num(v+variation,ph?(ref?2:3):1);
+  display(sampleName(),shown+' '+unitText,(settled?'Stabile':'In assestamento')+' · '+num(r.temp,1)+' °C · anteprima non registrata');
+  const copy=by('preview-copy');if(copy)copy.textContent=(settled?'Stabile':'In assestamento')+' · '+shown+' '+unitText;
+  const face=by('face');if(face)face.textContent=shown;
+  history.push(Math.max(2,Math.min(38,23-variation/amp*.78)));if(history.length>46)history.shift();
+  by('signal').innerHTML='<svg viewBox="0 0 450 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 23H450" stroke="#fff4" stroke-dasharray="4 5"/><polyline fill="none" stroke="'+(settled?'#67f0c1':'#ffd584')+'" stroke-width="2" points="'+history.map((v,i)=>[i*10,v].join(',')).join(' ')+'"/></svg><small>Fluttuazioni relative · ultimi secondi</small>';
+ }
+ refresh();liveTimer=setInterval(refresh,350);
+}
+function interact(key){
+ if(run.busy)return;
+ if(key==='settle'&&run.dipped&&!run.stable||key==='power'&&run.powered){
+  const r=run;r.busy=true;
+  const msg=key==='settle'?'Stabilizzazione della sonda…':'Stabilizzazione del banco…';
+  feedback(msg);by('lamp').textContent=msg;by('actions').querySelectorAll('button,select,input').forEach(el=>el.disabled=true);by('redo').disabled=true;
+  timer=setTimeout(()=>{if(r!==run)return;run.busy=false;by('redo').disabled=false;op(key);if(!by('actions').querySelector('button:not(:disabled)'))render();},1400);
+  return;
+ }
+ op(key);
+}
+function initVisuals(){
+ by('gallery').onclick=e=>{const b=e.target.closest('[data-method]');if(!b)return;by('method').value=b.dataset.method;setup();by('start').focus({preventScroll:true});by('start').scrollIntoView({block:'nearest'});};
+ by('explain').onclick=()=>{by('optics').hidden=!by('optics').hidden;by('explain').setAttribute('aria-expanded',String(!by('optics').hidden));};
+ by('optics').onclick=e=>{const b=e.target.closest('[data-part-no]');if(!b)return;run.part=+b.dataset.partNo;diagram();};
+ by('quick').onclick=e=>{const b=e.target.closest('[data-vol]');if(!b)return;by('increment').value=b.dataset.vol;run.increment=+b.dataset.vol;by('quick').querySelectorAll('button').forEach(t=>t.setAttribute('aria-pressed',String(t===b)));by('increment').focus({preventScroll:true});};
+ by('actions').addEventListener('input',e=>{if(e.target.id==='p-increment')by('quick').querySelectorAll('[data-vol]').forEach(t=>t.setAttribute('aria-pressed',String(+t.dataset.vol===+e.target.value)));});
+ by('actions').addEventListener('change',e=>{
+  if(!['p-temp','p-comp'].includes(e.target.id)||!run.dipped)return;
+  const t=inputNumber('temp');if(!Number.isFinite(t)){clearInterval(liveTimer);feedback('Scegli una temperatura da 10 a 40 °C.',true);return;}
+  run.temp=t;run.comp=+get('comp');run.stable=false;render();
+ });
+ for(const [id,key] of [['start','power'],['print','book'],['csv','grid'],['review','check'],['help','lamp'],['redo','repeat'],['explain','info']])by(id).insertAdjacentHTML('afterbegin',pict(key));
+}
+
+
+function setup(){gallery();
+ const m=methods[get('method')];
+ by('unknown-label').firstChild.textContent='Valore assegnato ('+m[2]+')';
+ Object.assign(by('unknown'),{min:m[4],max:m[5],value:m[3]});
+ by('limit').value=get('method')==='ph'?.10:5;
+ by('limit').parentElement.firstChild.textContent=get('method')==='ph'?'Tolleranza (unità pH)':'Tolleranza relativa (%)';
+ by('message').className='';by('message').textContent=run?'Per cambiare prova usa il pulsante Nuova prova.':m[6];
+}
+function log(action,note='',mistake=false){
+ run.log.push([run.series+'.'+run.batch,action,note,mistake]);
+}
+function feedback(message,warning=false){
+ by('feedback').textContent=message;
+ by('feedback').className=warning?'warn':'';
+}
+function error(message){
+ log('Operazione da rivedere',message,true);
+ feedback(run.level==='exam'?'Operazione non eseguibile nelle condizioni attuali.':message,true);
+ notebook();
+}
+function start(restart=false){
+ if(!restart){
+  const id=get('method'),m=methods[id],teacher=get('level')==='teacher';
+  if(teacher&&['unknown','limit'].some(key=>!get(key)||!by(key).checkValidity())){
+   by('message').textContent='Valore assegnato tra '+num(m[4],2)+' e '+num(m[5],2)+' '+m[2]+'. Tolleranza tra 0,1 e 50.';
+   by('message').className='warn';return;
+  }
+  if(run?.log.length&&!confirm('Avviare una nuova prova? Il quaderno attuale verrà azzerato.'))return;
+  run={id,level:teacher?get('assignment'):get('level'),truth:teacher?+get('unknown'):m[3],fault:teacher?get('fault'):'none',limit:teacher?+get('limit'):id==='ph'?.10:5,series:0,log:[],deviations:[],readings:[],archive:[],review:false};
+  by('notes').value='';by('grade').textContent='';
+  by('book').open=false;
+  by('teacher').hidden=true;
+  by('level').value=run.level;
+ }
+ clearTimeout(timer);clearInterval(liveTimer);by('redo').disabled=false;run.busy=false;run.part=0;by('optics').hidden=true;by('explain').setAttribute('aria-expanded','false');
+ if(run.series&&run.table.length)archive();
+ Object.assign(run,{series:run.series+1,batch:1,factor:null,recovery:null,ve:undefined,segments:null,outside:false,stable:false,dipped:false,base:0,stirred:false,lambda:510,massSetting:null,stage:'power',powered:false,index:0,blank:0,table:[],curve:[],cal:[],stock:100,reference:[],fit:null,graph:null,scan:null,result:null,check:false,volume:0,ports:[],view:'curve',review:false,ready:false,precision:1});
+ run.bottles=isUV()?['Bianco','S1','S2','S3','S4','S5','Controllo','Incognita']:isPH()?['Tampone 7,00',run.id==='wine'?'Tampone 4,01':'Tampone 10,01','Incognita']:['KCl 1413 µS/cm','Incognita'];
+ run.steps=isUV()?['Accensione','Soluzione madre','Preparazione','Lettura','Taratura','Risultato']:['Accensione','Riferimenti','Campione','Misura','Risultato'];
+ by('message').textContent='';by('work').hidden=false;by('title').textContent=methods[run.id][0];
+ by('task').textContent=methods[run.id][6];by('grade').textContent='';
+ by('start').innerHTML=pict('repeat')+'Nuova prova';
+ by('principle').textContent=methods[run.id][6]+' Le letture sono simulate. Le incertezze delle repliche descrivono solo la dispersione osservata.';
+ log('Inizio serie '+run.series,methods[run.id][1]);
+ feedback('');display('Strumento spento','—','');render();by('work').scrollIntoView({block:'start'});
+}
+function archive(){
+ run.archive.push({columns:columns(),data:run.table.slice(),title:'Serie '+run.series+' · preparazione '+run.batch,head:by('head').innerHTML,body:by('rows').innerHTML,plot:by('plot').innerHTML,fit:by('fit').textContent});
+}
+function display(target,value,detail){
+ by('object').textContent=target;by('reading').textContent=value;by('detail').textContent=detail;
+}
+function stage(name,message=''){
+ run.stage=name;feedback(message);render();
+}
+function sampleName(){return run.bottles[run.index];}
+function sampleTarget(){return run.index<=5?run.index*.5:run.index===6?1.35:null;}
+function isSample(){return run.index===run.bottles.length-1;}
+function render(){
+ const s=run.stage;
+ const step=isUV()?({power:0,stock:1,weigh:1,prep:2,cuvette:3,scan:3,read:3,validate:4,end:5}[s]):(s==='power'?0:s==='end'?4:!isSample()?1:s==='portion'?2:3);
+ by('steps').innerHTML=run.steps.map((x,i)=>'<li class="'+(i===step?'active':i<step?'complete':'')+'">'+'<i>'+(i<step?'✓':i+1)+'</i>'+x+'</li>').join('');
+ by('shelf').innerHTML=run.bottles.map((x,i)=>'<span class="'+(i<run.index||s==='end'?'ready':i===run.index?'now':'')+'">'+x+'</span>').join('');
+ by('counter').textContent='Serie '+run.series+' · Preparazione '+run.batch;
+ by('help').hidden=run.level!=='help';
+ by('redo').hidden=!['prep','cuvette','scan','read','portion','probe','dose'].includes(s);
+ by('repeat').innerHTML='';
+ let actions='',title='',description='',hint='';
+ const button=(key,label,primary=false)=>'<button data-op="'+key+'" class="'+(primary?'primary':'')+'">'+pict(key)+label+'</button>';
+ const field=(id,label,v,min,max,step='any')=>'<label>'+label+'<input id="p-'+id+'" type="number" step="'+step+'" min="'+min+'" max="'+max+'" value="'+v+'"></label>';
+ const select=(id,label,options,selected)=>'<label>'+label+'<select id="p-'+id+'">'+options.map((v,i)=>'<option value="'+i+'"'+(i===selected?' selected':'')+'>'+v+'</option>').join('')+'</select></label>';
+ const target=sampleTarget();
+ const name=sampleName();
+ if(s==='power'){
+  title='Metti in servizio il banco';
+  description='Scegli la manualità simulata. I piccoli scostamenti di prelievo, pesata e lettura cambiano a ogni operazione.';
+  actions=select('skill','Operatore',['Attento','In addestramento'],run.precision===1?0:1)+button('power',run.powered?'Attendi la stabilizzazione':'Accendi '+methods[run.id][1],true);
+  hint='Accendi e lascia stabilizzare lo strumento prima della taratura.';
+ }else if(s==='stock'||s==='weigh'){
+  title='Soluzione madre · 100 mg Fe/L';
+  description='Puoi partire da una soluzione certificata o preparare 100,00 mL da un materiale didattico solubile al 10,00% m/m di Fe.';
+  if(s==='stock')actions=button('cert','Usa la madre certificata',true)+button('balance','Prepara per pesata');
+  else{
+   actions=button('tare','Tara il recipiente')+field('mass','Massa da aggiungere (g)',run.massSetting??'',.0001,1)+button('add','Aggiungi solido')+button('empty','Svuota')+button('dissolve','Sciogli e porta a 100 mL',true);
+  }
+  hint='Occorrono 10,00 mg di ferro. Dividi per la frazione massica 0,1000 e converti in grammi.';
+ }else if(s==='prep'){
+  title='Prepara '+name;
+  description=run.index===0?'Prepara il bianco di reagenti in un matraccio da 100 mL.':run.index===6?'Preleva il controllo indipendente già preparato a 1,35 mg Fe/L.':isSample()?'Diluisci il campione di un fattore 10 in un matraccio da 100,00 mL.':'Prepara 100,00 mL a '+num(target,2)+' mg Fe/L dalla madre nominale di 100 mg Fe/L.';
+  if(run.index===6)actions=button('control','Prendi il controllo certificato',true);
+  else{
+   if(run.index&&!run.transferred){
+    actions=select('tool','Strumento',['P1000 · 0,10–1,00 mL','Pipetta graduata · 0,1–5 mL','Pipetta tarata · 10 mL','Cilindro · 25 mL'],run.tool)+field('take','Prelievo (mL)',run.take??'',.01,25)+button('rinseTip','Avvina o condiziona il puntale')+button('aspirate','Aspira')+button('transfer','Trasferisci nel matraccio',true);
+   }else{
+    actions=button('reagent','Aggiungi riducente, tampone e fenantrolina')+button('water','Aggiungi acqua fino al collo')+button('drop','Aggiungi 0,05 mL')+button('mark','Regola alla tacca')+button('mix','Tappa e capovolgi')+button('finishPrep','Attendi lo sviluppo del colore',true);
+   }
+  }
+  hint=run.index===6?'Usa il materiale di controllo, indipendente dalla madre.':!run.transferred&&run.index?'C₁V₁ = C₂V₂. Preleva '+num(isSample()?10:target,2)+' mL con lo strumento adatto. Condiziona, aspira e trasferisci.':'Aggiungi i reagenti, poi acqua fino al collo. Porta il fondo del menisco alla tacca e omogeneizza.';
+ }else if(s==='cuvette'){
+  title='Cuvetta · '+name;
+  description='Vano portacampioni aperto. Cammino ottico di 1 cm.';
+  actions=select('material','Materiale',['Vetro','Quarzo','Plastica per visibile'],run.material)+button('rinseCell','Avvina la cuvetta')+button('fillCell','Riempi fino a ⅔')+button('wipe','Pulisci le facce ottiche')+button('rotate',run.rotated?'Usa le facce trasparenti':'Ruota di 90°')+button('insert','Inserisci e chiudi il vano',true);
+  hint='Avvina con la soluzione da leggere, riempi senza bolle, pulisci e orienta le facce trasparenti lungo il fascio.';
+ }else if(s==='scan'||s==='read'){
+  title='Lettura · '+name;
+  description=s==='scan'?'Registra lo spettro del primo standard e seleziona il massimo.':'Lunghezza d’onda di lavoro '+num(run.lambda,0)+' nm.';
+  if(s==='scan')actions=button('spectrum','Scansione 400–650 nm')+field('lambda','λ di lavoro (nm)',run.lambda,400,650,1)+button('choose','Conferma λ',true);
+  else actions=button('read',run.index?'Acquisisci assorbanza':'Azzera con il bianco',true);
+  hint='La banda del complesso di Fe(II) ha il massimo vicino a 510 nm. Il bianco è memorizzato sull’intero intervallo.';
+ }else if(s==='validate'){
+  title='Controlla la taratura';
+  description='Esamina retta e residui. La verifica indipendente richiede un recupero tra 90 e 110% per questa prova.';
+  actions=button('approve','Passa al controllo',true)+button('restart','Rifai la serie');
+  hint='Un residuo isolato può indicare un errore nella preparazione di uno standard. R² da solo non garantisce l’accuratezza.';
+ }else if(s==='portion'){
+  title='Prepara l’aliquota';
+  description=titration()?'Trasferisci 10,00 mL nel becher e avvia l’agitazione.':'Prepara un becher pulito con il campione.';
+  if(run.id==='wine')actions+=button('degas','Degassa il vino');
+  if(titration())actions+=field('portion','Volume prelevato (mL)',run.portion??'',1,25)+button('stir','Avvia agitatore');
+  if(run.id==='weak')actions+=select('base','Titolante 0,0500 mol/L',['KOH','Ammoniaca'],run.base);
+  actions+=button('pour','Trasferisci il campione',true);
+  hint=run.id==='wine'?'Elimina la CO₂, misura 10,00 mL e avvia l’agitazione.':titration()?'Preleva 10,00 mL, seleziona il titolante previsto e agita.':'Trasferisci il campione in un becher pulito.';
+ }else if(s==='probe'){
+  title='Sonda · '+name;
+  description=isPH()?(isSample()?'Elettrodo combinato a 25 °C.':'Leggi il potenziale in mV del tampone a 25 °C.'):(isSample()?(titration()?'Cella conduttimetrica a 25 °C.':'Cella conduttimetrica con temperatura regolabile.'):'Lo standard ha κ = 1413 µS/cm a 25 °C. Misura G in µS per calcolare K = κ / G.');
+  if(!isPH()&&isSample()&&!titration())actions+=field('temp','Temperatura (°C)',run.temp,10,40)+select('comp','Compensazione',['A 25 °C','Disattivata'],run.comp);
+  actions+=button('wash','Risciacqua la sonda')+button('dip','Immergi')+button('bubble','Elimina bolle')+button('settle','Attendi stabilità')+button('probeRead',isSample()?(titration()?'Registra il punto iniziale':'Leggi campione'):'Conferma riferimento',true);
+  hint='Risciacqua, immergi e controlla che non vi siano bolle. Attendi una lettura stabile.';
+ }else if(s==='dose'){
+  title='Aggiunte di '+titrant();
+  description=run.id==='wine'?'Segui il pH fino a superare di poco 7,00.':'Registra almeno tre punti per ciascun tratto rettilineo. Escludi la zona curva dalla regressione.';
+  actions=field('increment','Aggiunta (mL)',run.increment,.05,2)+button('dose','Aggiungi e misura',true);
+  if(run.id!=='wine')actions+=field('leftStart','Primo tratto da (mL)',run.leftStart,0,25)+field('left','fino a (mL)',run.left,0,25)+field('right','Secondo tratto da (mL)',run.right,0,25);
+  actions+=button('endpoint',run.id==='wine'?'Interpola a pH 7':'Interseca le rette');
+  hint=run.id==='wine'?'Riduci l’incremento a 0,10 mL quando il pH si avvicina a 7.':'Prosegui oltre il cambio di pendenza. Indica gli estremi osservati dei due tratti. Per l’acido debole escludi anche la prima curvatura.';
+ }else if(s==='end'){
+  title='Risultato e ripetibilità';
+  description='La rilettura conserva la soluzione preparata. Una nuova preparazione ripete i prelievi. Una nuova serie ricomincia dalla taratura.';
+  actions=(!titration()?button('repeat','Rileggi la stessa soluzione',true):'')+button('newPrep','Ripeti la preparazione')+button('restart','Ripeti l’intera analisi')+button('book','Apri il quaderno');
+  hint='Usa almeno tre repliche per studiare la dispersione. Nelle titolazioni serve una nuova aliquota.';
+ }
+ run.hint=hint;by('heading').textContent=title;
+ by('instructions').innerHTML='<p>'+description+'</p>'+(guided()?'<p class="hint"><b>Come procedere</b>'+hint+'</p>':'');
+ by('actions').innerHTML=actions;
+ if(run.stage==='end'&&!run.review)by('instructions').innerHTML+='<p>Per confrontare le preparazioni, ripeti almeno due volte il prelievo. Concludi dal quaderno per vedere il valore assegnato e gli errori.</p>';
+ labScene();showData();notebook();coach();
+}
+function titrant(){return run.id==='weak'?(run.base===1?'NH₃':'KOH'):'NaOH';}
+function resetVessel(){
+ Object.assign(run,{segments:null,ve:undefined,transferred:false,conditioned:false,aspirated:false,take:null,tool:0,actual:0,vol:0,reagent:false,mixed:false,cellRinsed:false,filled:false,wiped:false,rotated:false,material:0,washed:false,dipped:false,bubbles:true,stable:false,degassed:false,stirred:false,portion:null,volume:0,curve:[],leftStart:run.id==='weak'?1:0,left:'',right:'',increment:1,temp:25,comp:0});
+}
+function nextVessel(){
+ resetVessel();
+ display(sampleName(),'—',isUV()?'Matraccio da 100 mL':'Sonda fuori dalla soluzione');
+ stage(isUV()?'prep':isSample()?'portion':'probe');
+}
+function recordIssue(text){
+ log('Anomalia operativa',text,true);
+ if(run.level!=='exam')feedback(text,true);
+}
+function inputNumber(id){
+ const el=by(id);
+ return el&&el.value!==''&&el.checkValidity()?Number(el.value):NaN;
+}
+function op(key){
+ if(run.review&&key!=='book')return error('Prova conclusa. Avvia una nuova prova.');
+ const after=(message)=>{log(by('heading').textContent,message);feedback(message);render();};
+ const precision=run.precision;
+ if(key==='power'){
+  run.precision=+get('skill')===1?2.5:1;
+  if(!run.powered){
+   run.powered=true;log('Operatore',run.precision===1?'Attento':'In addestramento');display(methods[run.id][1],'ON','Stabilizzazione in corso');return after('Alimentazione inserita.');
+  }
+  run.lambda=510;display(methods[run.id][1],'Pronto','Stabilizzazione completata');
+  log('Stabilizzazione','Completata');
+  if(isUV())return stage('stock');
+  return nextVessel();
+ }
+ if(key==='balance'){run.tared=false;run.mass=0;run.massReal=0;display('Bilancia','—','Recipiente vuoto');return stage('weigh');}
+ if(key==='cert'){run.stock=100+normalDraw()*.08;deviation('Concentrazione madre',100,run.stock,'mg Fe/L','Certificato');log('Soluzione madre certificata','100,00 mg Fe/L');return nextVessel();}
+ if(key==='tare'||key==='empty'){
+  if(key==='tare'&&run.mass>0)return error('Svuota il recipiente prima della tara.');
+  run.mass=0;run.massReal=0;run.tared=key==='tare';display('Bilancia',run.tared?'0,0000 g':'—','Recipiente vuoto');return after(run.tared?'Tara eseguita.':'Recipiente svuotato.');
+ }
+ if(key==='add'){
+  const mass=inputNumber('mass');
+  if(!run.tared||!Number.isFinite(mass))return error('Esegui la tara e indica una massa valida in grammi.');
+  run.massSetting=mass;const weighed=Math.max(.00001,mass+normalDraw()*.00008*precision);
+  deviation('Massa aggiunta',mass,weighed,'g','Operatore',5);
+  run.massReal+=weighed;
+  run.mass=Math.max(.00001,run.massReal+normalDraw()*.00003);
+  deviation('Massa netta',run.massReal,run.mass,'g','Bilancia',5);
+  display('Bilancia',num(run.mass,4)+' g','Solido al 10,00% di Fe');return after('Massa netta '+num(run.mass,4)+' g.');
+ }
+ if(key==='dissolve'){
+  if(!run.mass)return error('Manca la pesata.');
+  run.stock=run.massReal*100000/delivered('Matraccio madre',100,.05,.06,'mL');
+  log('Madre da solido',num(run.mass,4)+' g portati a 100,00 mL');
+  if(Math.abs(run.stock-100)>2)recordIssue('Massa incompatibile con la concentrazione nominale.');
+  return nextVessel();
+ }
+ if(['rinseTip','aspirate','transfer'].includes(key)){
+  const tool=+get('tool'),take=inputNumber('take');
+  if(tool!==run.tool){run.conditioned=false;run.aspirated=false;}
+  run.tool=tool;run.take=Number.isFinite(take)?take:null;
+  if(key==='rinseTip'){run.conditioned=true;run.aspirated=false;return after('Strumento di prelievo condizionato.');}
+  const possible=[take>=.1&&take<=1,take>=.1&&take<=5,take===10,take>=1&&take<=25];
+  if(!possible[tool])return error('Volume incompatibile con il campo dello strumento scelto.');
+  if(key==='aspirate'){
+   run.aspirated=true;run.load=take;
+   display('Prelievo',num(take,2)+' mL','Liquido aspirato');return after('Aspirazione di '+num(take,2)+' mL.');
+  }
+  if(!run.aspirated||take!==run.load)return error('Aspira il volume impostato prima di trasferirlo.');
+  const sd=[.003,.014,.012,.16][tool];
+  run.actual=delivered(sampleName()+' · prelievo',take,.6*sd,.8*sd,'mL',run.conditioned?0:-.018*take);
+  run.transferred=true;run.vol=run.actual;
+  log('Trasferimento · '+sampleName(),['P1000','Pipetta graduata','Pipetta tarata','Cilindro'][tool]+' · '+num(take,2)+' mL');
+  if(!run.conditioned)recordIssue('Strumento non condizionato. Il liquido residuo può diluire il prelievo.');
+  if(tool===3)recordIssue('Il cilindro aumenta l’incertezza del prelievo.');
+  if(take!==(isSample()?10:sampleTarget()))recordIssue('Volume prelevato diverso dal volume richiesto.');
+  display('Matraccio',num(run.vol,2)+' mL','Prelievo trasferito');return render();
+ }
+ if(key==='control'){run.solution=1.35+normalDraw()*.002;log('Controllo indipendente','1,35 mg Fe/L');return stage('cuvette');}
+ if(['reagent','water','drop','mark','mix','finishPrep'].includes(key)){
+  if(key==='reagent'){
+   if(run.reagent)return error('Il reattivo è già stato aggiunto.');
+   run.reagent=true;run.vol+=5;run.mixed=false;
+  }
+  if(key==='water'){
+   if(run.vol>=99.79)return error('Il livello ha già raggiunto il collo del matraccio.');
+   run.vol=99.80;run.mixed=false;
+  }
+  if(key==='mark'||key==='drop'){if(run.vol>100.0001)return error('Il livello supera la tacca. Rifai la preparazione.');
+   if(run.vol<99.5)return error('Raggiungi prima il collo del matraccio.');
+   if(key==='mark'&&run.vol>100.0001)return error('Hai superato la tacca. Per correggere la concentrazione occorre rifare la preparazione.');
+   run.vol=key==='mark'?100:+(run.vol+.05).toFixed(2);run.mixed=false;
+  }
+  if(key==='mix'){if(run.vol<90)return error('Completa il riempimento.');run.mixed=true;}
+  if(key==='finishPrep'){
+   if(run.vol>100.0001)return error('La tacca è stata superata. Rifai questa preparazione.');
+   if(run.vol<95)return error('Volume finale insufficiente.');
+   const actualVol=delivered(sampleName()+' · matraccio',100,.04,.045,'mL',run.vol-100);
+   const stock=isSample()?run.truth:run.stock;
+   run.solution=run.actual*stock/actualVol*(run.reagent?1:.04)*(run.mixed?1:1+noise(.06));
+   log(sampleName()+' · preparazione','V finale '+num(run.vol,2)+' mL · '+(run.reagent?'reagenti presenti':'senza reagenti')+' · '+(run.mixed?'omogeneizzata':'non miscelata'));
+   if(!run.reagent)recordIssue('Sviluppo del colore incompleto.');
+   if(!run.mixed)recordIssue('Omogeneizzazione omessa.');
+   if(Math.abs(run.vol-100)>.001)recordIssue('Menisco fuori tacca.');
+   display(sampleName(),'Pronta','Sviluppo del colore simulato');return stage('cuvette');
+  }
+  display('Matraccio',num(run.vol,2)+' mL','Volume indicativo · tacca 100 mL');
+  return after(({water:'Acqua fino al collo.',drop:'Aggiunta di 0,05 mL.',mark:'Menisco alla tacca.',mix:'Soluzione omogeneizzata.',reagent:'Aggiunti 5 mL di reattivi.'})[key]);
+ }
+ if(['rinseCell','fillCell','wipe','rotate','insert'].includes(key)){
+  if(run.material!==+get('material')){run.filled=false;run.cellRinsed=false;run.wiped=false;}
+  run.material=+get('material');
+  if(key==='rinseCell'){run.cellRinsed=true;run.filled=false;}
+  if(key==='fillCell'){run.filled=true;run.wiped=false;}
+  if(key==='wipe')run.wiped=true;
+  if(key==='rotate')run.rotated=!run.rotated;
+  if(key==='insert'){
+   if(!run.filled)return error('La cuvetta è vuota.');
+   if(run.rotated)return error('Le facce opache intercettano il fascio.');
+   if(!run.wiped)recordIssue('Facce ottiche sporche. Possibile assorbanza aggiuntiva.');
+   if(!run.cellRinsed)recordIssue('Avvinamento della cuvetta omesso.');
+   run.cell=run.solution*(run.cellRinsed?1:.978);
+   run.offset=run.wiped?0:.036;
+   log('Vano chiuso · '+sampleName(),['Vetro','Quarzo','Plastica per visibile'][run.material]);
+   display(sampleName(),'Pronta','Cuvetta da 10 mm inserita');
+   return stage(run.index===1?'scan':'read');
+  }
+  return after(({rinseCell:'Cuvetta avvinata.',fillCell:'Cuvetta riempita.',wipe:'Facce pulite.',rotate:'Cuvetta ruotata.'})[key]);
+ }
+ if(key==='spectrum'){
+  run.scan=lineGraph(400,650,'Lunghezza d’onda (nm)','Assorbanza',x=>absorbance(x),run.lambda);
+  run.view='scan';const peak=run.scan.points.reduce((a,b)=>a[1]>b[1]?a:b);
+  display('Massimo osservato',num(peak[0],1)+' nm',num(peak[1],4)+' UA');
+  return after('Scansione acquisita. Massimo osservato a '+num(peak[0],1)+' nm.');
+ }
+ if(key==='choose'){
+  const lambda=inputNumber('lambda');
+  if(!run.scan||!Number.isFinite(lambda))return error('Esegui la scansione e seleziona una lunghezza d’onda valida.');
+  run.lambda=lambda;run.scan.marker=lambda;log('Lunghezza d’onda',lambda+' nm');
+  if(Math.abs(lambda-510)>20)recordIssue('Sensibilità ridotta rispetto al massimo di assorbimento.');
+  return stage('read');
+ }
+ if(key==='read'){return readUV();}
+ if(key==='approve'){if(!(run.fit.a>.005))return error('Pendenza insufficiente. Ripeti la serie controllando gli standard e la lunghezza d’onda.');run.index=6;return nextVessel();}
+ if(key==='stir'||key==='degas'||key==='pour'){
+  if(titration()){
+   run.portion=inputNumber('portion');if(!Number.isFinite(run.portion))run.portion=null;
+   if(run.id==='weak')run.base=+get('base');
+  }
+  if(key==='stir'){run.stirred=true;return after('Agitazione avviata.');}
+  if(key==='degas'){run.degassed=true;return after('CO₂ allontanata.');}
+  if(titration()&&!run.portion)return error('Indica il volume del campione.');
+  if(titration()){
+   run.aliquot=delivered('Pipetta · aliquota',run.portion,.008,.009,'mL');
+   if(run.portion!==10)recordIssue('Aliquota difforme dal metodo. Il calcolo usa 10,00 mL nominali.');
+   if(!run.stirred)recordIssue('Agitazione omessa.');
+   if(run.id==='wine'&&!run.degassed)recordIssue('La CO₂ residua aumenta il consumo di titolante.');
+   run.equivalence=run.truth*run.aliquot/(run.id==='wine'?7.504:50)*(run.degassed||run.id!=='wine'?1:1.07);
+   log('Aliquota',num(run.portion,2)+' mL · '+titrant());
+  }
+  run.portionShift=normalDraw()*(isPH()?.005:.85)*precision;
+  if(!titration())deviation('Campione preparato',run.truth,run.truth+run.portionShift,unit(),'Operatore');display(sampleName(),'—','Campione trasferito');return stage('probe');
+ }
+ if(['wash','dip','bubble','settle','probeRead'].includes(key))return useProbe(key);
+ if(key==='dose'||key==='endpoint')return addOrCalculate(key);
+ if(key==='restart')return start(true);
+ if(key==='newPrep'){
+  archive();run.batch++;run.result=null;run.graph=null;run.view='curve';run.table=[];run.outside=false;
+  return nextVessel();
+ }
+ if(key==='repeat')return isUV()?readUV():useProbe('probeRead');
+ if(key==='book'){by('book').open=true;by('book').scrollIntoView({block:'start'});}
+}
+
+
+
+function deviation(label,target,real,unit,source,digits=4){
+ run.deviations.push([run.series+'.'+run.batch,label,source,num(target,digits),num(real,digits),num(real-target,digits),unit]);
+}
+function delivered(label,target,sdInstrument,sdManual,unit,offset=0){
+ const opError=normalDraw()*sdManual*run.precision,deviceError=normalDraw()*sdInstrument;
+ deviation(label,target,target+opError,unit,'Operatore');
+ deviation(label,target,target+deviceError,unit,'Strumento');
+ if(offset)deviation(label,target,target+offset,unit,'Procedura');
+ return Math.max(.00001,target+opError+deviceError+offset);
+}
+function detailsOfErrors(){
+ const head=['Serie','Grandezza','Fonte','Nominale','Simulato','Δ','Unità'];
+ return '<h3>Origine degli scostamenti</h3><p>Ogni riga isola una sola fonte di errore rispetto al nominale. I valori simulati sono visibili qui dopo la consegna. Per valutare la dispersione strumentale confronta le riletture della stessa soluzione.</p><div class="scroll p-records"><table><thead>'+row(head,'th')+'</thead><tbody>'+run.deviations.map(a=>row(a)).join('')+'</tbody></table></div>';
+}
+
+
+function absorbance(x){
+ return run.cell*.28*g(x,510,37)*(isSample()&&run.fault==='matrix'?1.09:1)+run.offset+.007-run.blank+noise(.001)+(run.index>=6&&run.fault==='drift'?.021:0);
+}
+function finish(value,formula,signal,detail){
+ run.result=value;run.formula=formula;
+ run.readings.push({series:run.series,batch:run.batch,value});
+ log('Risultato',formula+' → '+num(value)+' '+unit());
+ stage('end','Consulta il quaderno per esportare i dati o concludere la prova.');
+ display(sampleName(),signal,detail);
+}
+function readUV(){
+ const i=run.index,name=sampleName(),x=sampleTarget();
+ let y=absorbance(run.lambda);
+ const ideal=run.cell*.28*g(run.lambda,510,37)+run.offset+.007-run.blank;
+ deviation(name+' · lettura',ideal,y,'UA','Segnale e interferenze',5);
+ if(!i){run.blank=y;y=0;}
+ const signal=num(y,4)+' UA',detail=run.lambda+' nm · cammino ottico 1 cm';
+ run.view='curve';
+ run.table.push([name,x===null?'—':num(x,2),num(y,4)]);
+ log(name,signal+' a '+run.lambda+' nm'+(x===null?'':' · '+num(x,2)+' mg Fe/L'));
+ if(i<=5){
+  run.cal.push({x,y});
+  if(i===5){
+   run.fit=regression(run.cal);
+   stage('validate');
+  }else{run.index++;nextVessel();}
+ }else{
+  const c=(y-run.fit.b)/run.fit.a;
+  if(i===6){
+   run.recovery=c/1.35*100;
+   run.check=Math.abs(run.recovery-100)<=10;
+   log('Recupero del controllo',num(run.recovery,1)+' %',!run.check);
+   if(run.check){run.index++;nextVessel();feedback('Controllo accettato. Recupero '+num(run.recovery,1)+' %.');}
+   else{stage('validate');feedback('Recupero '+num(run.recovery,1)+' %. Controlla la cuvetta o ripeti la taratura.',true);}
+  }else{
+   if(c<0||c>2.5)recordIssue('Segnale fuori dal campo di taratura. Ripeti la preparazione e verifica il prelievo.');
+   run.outside=c<0||c>2.5;
+   return finish(c*10,'c = (A − b) / m × 100,00 / 10,00 = '+num(c,4)+' × 10',signal,detail);
+  }
+ }
+ display(name,signal,detail+(run.stage==='validate'?'':' · ultima lettura'));
+}
+function useProbe(key){
+ if(run.id==='cond'&&isSample()&&run.stage==='probe'){
+  const t=inputNumber('temp');
+  if(!Number.isFinite(t))return error('Imposta una temperatura tra 10 e 40 °C.');
+  if(run.temp!==t||run.comp!==+get('comp'))run.stable=false;
+  run.temp=t;run.comp=+get('comp');
+ }
+ const name=sampleName(),direct=isSample()&&!titration();
+ if(key==='wash'){run.washed=true;run.dipped=false;run.bubbles=true;run.stable=false;}
+ if(key==='dip'){run.dipped=true;run.stable=false;}
+ if(key==='bubble'||key==='settle'||key==='probeRead'){
+  if(!run.dipped)return error('Immergi la sonda nella soluzione.');
+  if(key==='bubble'){run.bubbles=false;run.stable=false;}
+  if(key==='settle')run.stable=true;
+ }
+ const status=run.stable?'Stabile':run.dipped?'In assestamento':'Sonda risciacquata';
+ if(key!=='probeRead'){
+  display(name,run.dipped?'…':'—',status+' · '+num(run.temp,1)+' °C');
+  log(name,({wash:'Risciacquo',dip:'Immersione',bubble:'Bolle eliminate',settle:'Stabilità raggiunta'})[key]);
+  feedback(status);return render();
+ }
+ if(guided()&&!run.stable)return error('Attendi la stabilizzazione.');
+ if(run.stage!=='end'){
+  if(!run.washed)recordIssue('Risciacquo omesso. Possibile contaminazione.');
+  if(run.bubbles)recordIssue('Bolle sulla sonda. Contatto incompleto con la soluzione.');
+  if(!run.stable)recordIssue('Segnale non stabilizzato.');
+  if(run.comp&&run.temp!==25)recordIssue('Confronto a 25 °C senza compensazione.');
+ }
+ run.probeShift=(run.washed?0:.025)+(run.bubbles?-.06:0);
+ run.jitter=run.stable?1:7;
+ let signal;
+ if(!isSample()){
+  if(isPH()){
+   const x=!run.index?7:run.id==='wine'?4.01:10.01;
+   const y=5-58.6*(x-7+run.probeShift)+noise(.18*run.jitter);
+   run.reference.push({x,y});signal=num(y,2)+' mV';
+   run.table.push([name,signal,'25 °C']);
+   if(run.index)run.fit=regression(run.reference);
+  }else{
+   const raw=1413*.976*(1+run.probeShift)+noise(1.1*run.jitter);
+   run.factor=1413/raw;signal=num(raw,1)+' µS';
+   run.table.push(['KCl',signal,'1413 µS/cm']);
+  }
+  log(name,signal+' · 25 °C');run.index++;nextVessel();display(name,signal,'Riferimento acquisito a 25 °C');return;
+ }
+ if(direct){
+  const ph=run.id==='ph',value=probeValue(run.truth+run.portionShift);
+  signal=num(value,ph?3:1)+' '+unit();
+  deviation(name+' · lettura',run.truth+run.portionShift,value,unit(),'Misura e taratura');
+  const note=ph?'25 °C':num(run.temp,1)+' °C · '+(run.comp?'senza compensazione':'compensata a 25 °C');
+  run.table.push([name,signal,note]);log(name,signal+' · '+note);
+  return finish(value,ph?'pH = (E − b) / m':'κ = K × G'+(!run.comp?' / [1 + 0,020 × (T − 25)]':''),signal,note);
+ }
+ run.table=[];run.actualDose=0;run.doseScale=1+normalDraw()*.0012;
+ measurePoint();
+}
+function probeValue(v){
+ const shift=run.probeShift+(run.fault==='matrix'&&!titration()?.08:0)+(run.fault==='drift'?.06:0);
+ if(isPH()){
+  const E=5-58.6*(v-7+shift*2.5)+noise(.26*run.jitter);
+  return (E-run.fit.b)/run.fit.a;
+ }
+ const thermal=1+.020*(run.temp-25);
+ return (v*.976*thermal*(1+shift)+noise((.7+v*.001)*run.jitter))*run.factor/(run.comp?1:thermal);
+}
+function measurePoint(){
+ const wine=run.id==='wine',V=run.volume,e=run.equivalence*(run.fault==='matrix'?1.085:1),d=run.actualDose-e;
+ const agitation=run.stirred?0:noise(.08);
+ let y,signal;
+ if(wine){
+  y=probeValue(7+4*Math.tanh((d+agitation)/(.18*e)));
+  signal=num(y)+' pH';run.table.push([num(V,2),num(y)]);
+ }else{
+  const h=run.id==='hcl';
+  const corr=(h?1250+Math.max(0,-d)*1450:160+370*Math.min(run.actualDose,e)+155*Math.exp(-run.actualDose*3))+Math.max(0,d)*(titrant()==='NH₃'?12:1080);
+  const raw=probeValue(corr*(1+agitation)*run.aliquot/(run.aliquot+run.actualDose));
+  y=raw*(10+V)/10;signal=num(raw,1)+' µS/cm';
+  run.table.push([num(V,2),num(raw,1),num(y,1)]);
+ }
+ run.curve.push({x:V,y});
+ log(titrant()+' · '+num(V,2)+' mL',signal+(wine?'':' · corretta '+num(y,1)+' µS/cm'));
+ stage('dose');display(titrant()+' · '+num(V,2)+' mL',signal,wine?'Elettrodo a 25 °C':'κ corretta per diluizione '+num(y,1)+' µS/cm');
+}
+function addOrCalculate(key){
+ const wine=run.id==='wine';
+ if(!wine)for(const id of ['leftStart','left','right'])run[id]=Number.isFinite(inputNumber(id))?inputNumber(id):'';
+ if(key==='dose'){
+  const inc=inputNumber('increment');
+  if(!Number.isFinite(inc)||run.volume+inc>25.00001)return error('Aggiunte da 0,05 a 2,00 mL. Capacità della buretta 25 mL.');
+  run.increment=inc;run.volume=+(run.volume+inc).toFixed(4);
+  run.actualDose+=delivered('Buretta a '+num(run.volume,2)+' mL',inc,.003,.005,'mL',0)+inc*(run.doseScale-1);
+  return measurePoint();
+ }
+ let ve;
+ if(wine){
+  const k=run.curve.findIndex(p=>p.y>=7);
+  if(k<1)return error('Servono due letture a cavallo di pH 7,00.');
+  const a=run.curve[k-1],b=run.curve[k];
+  ve=a.x+(7-a.y)*(b.x-a.x)/(b.y-a.y);
+  if(b.x-a.x>.5)recordIssue('Passo ampio intorno a pH 7. Riducilo nella prossima titolazione.');
+ }else{
+  const {leftStart:l,left:a,right:b}=run;
+  if([l,a,b].includes('')||l>=a||a>=b)return error('Indica gli intervalli in ordine crescente, evitando sovrapposizioni.');
+  const x=run.curve.filter(p=>p.x>=l&&p.x<=a),y=run.curve.filter(p=>p.x>=b);
+  if(x.length<3||y.length<3)return error('Usa almeno tre punti per ciascuna retta.');
+  const m=regression(x),n=regression(y);
+  ve=(n.b-m.b)/(m.a-n.a);
+  if(!Number.isFinite(ve)||ve<a-.15||ve>b+.15||ve<=0||ve>=run.volume)return error('Intersezione esterna alla zona selezionata. Rivedi i due tratti.');
+  run.segments=[m,n];log('Regressioni',num(l,2)+'–'+num(a,2)+' e '+num(b,2)+'–'+num(run.volume,2)+' mL');
+ }
+ run.ve=ve;deviation('Buretta · taratura cumulativa',run.volume,run.volume*run.doseScale,'mL','Scala');
+ finish(ve*(wine?7.504:50)/10,(wine?'7,504':'50,00')+' × '+num(ve,4)+' / 10,00',num(ve,3)+' mL',wine?'Volume a pH 7,00':'Intersezione delle rette');
+}
+
+function scene(){
+ const s=run.stage,uv=isUV(),name=sampleName();
+ const label=(x,y,t,size=14,color='#16425a')=>`<text x="${x}" y="${y}" fill="${color}" font-size="${size}" font-weight="650" text-anchor="middle">${escapeText(t)}</text>`;
+ const rect=(x,y,w,h,fill,r=4,stroke='none')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" rx="${r}" stroke="${stroke}" stroke-width="2"/>`;
+ const path=(d,c='#34576a',f='none',w=2)=>`<path d="${d}" fill="${f}" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`;
+ const metal='url(#p-metal)',glass='#f6fdff',cyan='#75d3e2',orange='#ef9945',ink='#14394d';
+ let art=rect(0,0,520,235,'#edf5f8')+rect(0,193,520,43,'#d7e5ea',0)+path('M0 193H520','#aec7d2');
+ if(s==='weigh'){
+  art+=rect(120,35,280,123,'#d0e6ed',7,'#527183')+rect(132,46,256,98,glass)+path('M174 45V143M346 45V143','#accaDA')+rect(179,126,162,12,metal,4,ink)+path('M199 97H321L304 125H216Z','#607e8e','#e7eff3');
+  if(run.mass)art+=path('M209 99Q260 61 311 99Z','#c7aa72','#f8dd98');
+  art+=rect(105,144,310,55,metal,9,ink)+rect(131,155,183,32,ink)+label(220,177,run.tared?num(run.mass,4)+' g':'Tara',18,'#8bf2cc')+rect(337,156,56,28,'#fff')+label(365,175,'T',16)+label(260,24,'Bilancia analitica · 0,1 mg');
+ }else if(s==='prep'&&run.index!==6){
+  const level=run.vol>=99.5?Math.max(31,67+(100-run.vol)*100):180-Math.min(90,run.vol*2.7),flask='M175 28V102L123 173Q116 190 135 190H243Q262 190 255 173L203 102V28Z';
+  art+=`<clipPath id="p-flask">${path(flask)}</clipPath>`+path(flask,ink,glass)+`<g clip-path="url(#p-flask)">`+rect(120,level,145,192-level,run.reagent&&run.index?orange:cyan)+`</g>`+path('M166 67H212','#d35426',undefined,3)+label(189,216,'100,00 mL');
+  art+=rect(65,35,22,100,metal,6,ink)+rect(60,25,32,36,'#1f6982')+path('M70 135L76 174L82 135Z',ink,run.aspirated&&!run.transferred?cyan:glass)+label(76,216,run.transferred?'Trasferito':run.aspirated?'In pipetta':'Prelievo',12);
+  art+=rect(292,29,203,146,'white',10,'#b3cbd3')+label(393,51,'Menisco · ingrandimento',13)+path('M354 61V165M432 61V165','#578196',glass);
+  if(run.vol>=99.5){
+   const y=Math.min(158,110+(100-run.vol)*165);
+   art+=path(`M355 ${y-9}Q393 ${y+9} 431 ${y-9}V165H355Z`,'#22879d',cyan,1);
+  }
+  art+=path('M316 110H471','#be4e2d')+label(393,204,run.vol<99.5?'Riempi fino al collo':run.vol>100?'Sopra la tacca':run.vol<100?'Sotto la tacca':'Alla tacca');
+ }else if(uv){
+  const on=run.powered,loaded=['read','scan','validate','end'].includes(s);
+  art+=rect(32,56,456,137,metal,14,ink)+rect(49,69,422,67,'#224960',9)+rect(60,82,39,40,on?'#ffc365':'#94adba')+path('M157 79L134 123H180Z','#b7edff','#76acbc')+rect(398,84,55,36,'#6192a5',4,'white');
+  if(on)art+=path('M99 102H145','#fff4ba',undefined,5)+path('M163 102H398','#86f4a0',undefined,4);
+  if(loaded||s==='cuvette'){
+   art+=rect(256,61,44,72,run.rotated?'#8aa9b9':'#fff9',2,'#b5e3ed');
+   if(run.filled)art+=rect(260,88,36,41,run.index?orange:cyan,1);
+   if(run.filled&&!run.wiped)art+=path('M267 94l16 7m-17 1 13 6','#fff');
+  }
+  art+=label(79,45,'Lampada',12)+label(157,27,'Selettore λ',12)+label(278,45,'Cuvetta',12)+label(426,45,'Rivelatore',12)+rect(56,145,198,35,ink)+label(155,168,on?(run.lambda??510)+' nm':'OFF',18,'#94f4d0')+rect(383,146,69,33,on?'#00786e':'#425766')+label(417,168,'UV-Vis',14,'white')+label(260,218,loaded?name+' nel fascio':s==='cuvette'?'Vano aperto':'Spettrofotometro');
+ }else{
+  const dipped=run.dipped&&s!=='power',t=titration()&&isSample(),dy=dipped?0:-62;
+  art+=rect(27,84,203,109,metal,10,ink)+rect(42,99,172,49,ink)+label(128,129,run.powered?(run.stable?'Stabile':'ON'):'OFF',18,'#8bf2cc')+label(128,173,isPH()?'pH / mV':'κ · µS/cm')+path(`M128 84C128 5 295 0 310 ${75+dy}`,ink,undefined,4);
+  art+=rect(264,180,185,24,'#245069',6)+path('M282 99L291 178H417L426 99','#537a8b',glass);
+  if(s!=='portion'&&s!=='power'){
+   const y=138-Math.min(32,run.volume*1.6);
+   art+=path(`M288 ${y}H420L415 176H293Z`,'none',run.id==='wine'&&isSample()?'#c8768e':cyan);
+  }
+  art+=rect(300,74+dy,21,86,'#daebf2',7,ink)+rect(297,71+dy,27,25,'#16746e')+rect(304,142+dy,13,16,ink);
+  if(dipped&&run.bubbles)art+='<circle cx="325" cy="151" r="5" fill="white" stroke="#4290ae"/><circle cx="330" cy="142" r="3" fill="white"/>';
+  if(t){
+   art+=rect(389,9,19,77,glass,2,ink)+rect(392,12+run.volume*2.8,13,70-run.volume*2.8,cyan,0)+path('M381 87H416M398 85V103',ink,undefined,3)+label(460,36,titrant(),13)+label(460,56,num(run.volume,2)+' mL',13);
+   if(run.stirred)art+=rect(338,165,36,7,'white',4,ink);
+  }
+  art+=label(354,224,s==='power'?'Postazione di misura':name+(run.stirred?' · agitazione':''));
+ }
+ by('scene').innerHTML=`<svg viewBox="0 0 520 235" role="img" aria-label="${escapeText(by('heading').textContent)}"><defs><linearGradient id="p-metal" x2="0" y2="1"><stop stop-color="#f8fcff"/><stop offset="1" stop-color="#a7bccb"/></linearGradient></defs>${art}</svg>`;
+}
+
+function row(cols,tag='td',style=''){
+ return '<tr class="'+style+'">'+cols.map(x=>'<'+tag+'>'+escapeText(x)+'</'+tag+'>').join('')+'</tr>';
+}
+function notebook(){
+ by('log').innerHTML=run.log.map(a=>row(a.slice(0,3),'td',a[3]?'mistake':'')).join('');
+ by('review').disabled=run.review||run.result===null;
+}
+function columns(){
+ return isUV()?['Soluzione','Nominale (mg Fe/L)','A (UA)']:run.curve.length?run.id==='wine'?['NaOH (mL)','pH']:[titrant()+' (mL)','κ (µS/cm)','κ corr. (µS/cm)']:['Soluzione','Lettura','Condizioni'];
+}
+function stats(){
+ const series=new Map(),preps=new Map();
+ for(const r of run.readings){
+  const k=r.series+'.'+r.batch;
+  if(!preps.has(k))preps.set(k,[]);
+  preps.get(k).push(r.value);
+ }
+ const avg=x=>x.reduce((a,b)=>a+b,0)/x.length;
+ for(const [k,v] of preps){
+  const n=k.split('.')[0];
+  if(!series.has(n))series.set(n,[]);
+  series.get(n).push(avg(v));
+ }
+ function describe(label,a){
+  if(!a?.length)return '';
+  const m=avg(a),sd=a.length>1?Math.sqrt(a.reduce((s,x)=>s+(x-m)**2,0)/(a.length-1)):null;
+  return '<p><b>'+label+'</b> · n = '+a.length+' · media '+num(m)+' '+unit()+(sd===null?' · s richiede due repliche':' · s = '+num(sd,4)+' '+unit()+' · s/√n = '+num(sd/Math.sqrt(a.length),4)+(run.id==='ph'||!m?'':' · RSD '+num(100*sd/Math.abs(m),2)+' %'))+'</p>';
+ }
+ return describe('Letture della preparazione',preps.get(run.series+'.'+run.batch))+describe('Medie per preparazione',series.get(String(run.series)))+(series.size>1?describe('Medie per serie',[...series.values()].map(avg)):'');
+}
+function showData(){
+ let graph=null,info='',views='';
+ const choice=(k,t)=>'<button data-graph="'+k+'" aria-pressed="'+(run.view===k)+'">'+t+'</button>';
+ const line=f=>num(f.a,5)+' x '+(f.b<0?'− ':'+ ')+num(Math.abs(f.b),5);
+ const fit=run.fit;
+ if(isUV()){
+  if(run.scan)views=choice('scan','Spettro')+choice('curve','Taratura')+(fit?choice('residual','Residui'):'');
+  if(run.view==='scan')graph=run.scan;
+  else if(run.cal.length>1){
+   const f=fit||regression(run.cal),hi=run.cal.at(-1).x;
+   graph={points:[[0,f.b],[hi,hi*f.a+f.b]],dots:run.cal,x:'Ferro (mg/L)',y:'A (UA)'};
+   if(run.view==='residual')graph={points:run.cal.map(p=>[p.x,p.y-p.x*f.a-f.b]),x:'Ferro (mg/L)',y:'Residuo (UA)'};
+  }
+  if(fit){
+   const sy=Math.sqrt(run.cal.reduce((s,p)=>s+(p.y-fit.a*p.x-fit.b)**2,0)/(run.cal.length-2));
+   info='A = '+line(fit)+' · R² = '+num(fit.r2,5)+' · sᵧ/ₓ = '+num(sy,5)+' UA.';
+   if(fit.a>.005)info+=' Stime didattiche nella soluzione letta, LOD ≈ 3,3s/m = '+num(3.3*sy/fit.a)+' e LOQ ≈ 10s/m = '+num(10*sy/fit.a)+' mg Fe/L.';
+   if(run.recovery!==null)info+=' Recupero '+num(run.recovery,1)+' %.';
+  }
+ }else{
+  if(isPH()&&fit){
+   info='E (mV) = '+line(fit)+' con x = pH. Pendenza '+num(fit.a,2)+' mV/pH.';
+   const ref=[...run.reference].sort((a,b)=>a.x-b.x);
+   graph={points:ref.map(p=>[p.x,p.y]),dots:ref,x:'pH',y:'E (mV)'};
+  }else if(!isPH()&&run.factor)info='Costante di cella K = '+num(run.factor,5)+' cm⁻¹.';
+  if(run.curve.length){
+   graph=run.curve.length<2?null:{points:run.curve.map(p=>[p.x,p.y]),x:'Volume di '+titrant()+' (mL)',y:isPH()?'pH':'κ corretta (µS/cm)',dots:run.curve,marker:run.ve};
+   if(!isPH())info+=' κ corr. = κ × (10,00 + V) / 10,00.';
+   if(run.segments)info+=' '+run.segments.map((f,i)=>'Tratto '+(i+1)+' · y = '+line(f)+' · R² = '+num(f.r2,4)).join(' • ');
+  }
+ }
+ by('view').innerHTML=views;
+ if(graph){
+  paint(graph,by('plot'));
+  if(run.segments&&run.curve.length){
+   const pts=graph.points,lo=Math.min(0,...pts.map(p=>p[1])),hi=Math.max(.001,...pts.map(p=>p[1]))*1.08;
+   const xy=(x,f)=>(76+546*x/run.volume)+','+(211-174*(f.a*x+f.b-lo)/(hi-lo));
+   by('plot').innerHTML+=run.segments.map((f,i)=>'<path d="M'+xy(i?run.ve:run.leftStart,f)+'L'+xy(i?run.volume:run.ve,f)+'" stroke="'+(i?'#963a71':'#ca5a07')+'" stroke-width="2.6" stroke-dasharray="6 3"/>').join('');
+  }
+ }else by('plot').innerHTML='';
+ by('plot').style.display=graph?'block':'none';
+ by('fit').textContent=info;
+ by('head').innerHTML=row(columns(),'th');by('rows').innerHTML=run.table.map(a=>row(a)).join('');
+ const panel=by('rows').parentElement.parentElement;
+ panel.scrollTop=panel.scrollHeight;
+ by('result').innerHTML=run.result===null?'':'<p>'+(run.outside?'Fuori campo · valore non valido':'Risultato · '+methods[run.id][0])+'<strong>'+num(run.result)+' '+unit()+'</strong>'+run.formula+'</p>';
+ by('stats').innerHTML=stats();
+}
+function review(){
+ if(run.result===null||run.review)return;
+ run.review=true;
+ const e=run.result-run.truth,ph=run.id==='ph',delta=ph?Math.abs(e):100*Math.abs(e)/run.truth;
+ const issues=new Set(run.log.filter(a=>a[3]).map(a=>a[2])),ok=!run.outside&&delta<=run.limit;
+ const procedure=Math.max(0,4-issues.size),replicas=new Set(run.readings.map(r=>r.series+'.'+r.batch)).size>=2?2:0;
+ const fault={none:'Nessuno',noisy:'Segnale instabile',drift:'Deriva dopo la taratura',matrix:'Interferenza della matrice'}[run.fault];
+ by('grade').innerHTML='<b>Valutazione indicativa · '+(procedure+replicas+(ok?4:0))+'/10</b><p>Procedura '+procedure+'/4 (−1 per ogni tipo di anomalia) · ultima misura '+(ok?4:0)+'/4 · almeno due preparazioni indipendenti '+replicas+'/2.</p><p>Valore assegnato '+num(run.truth)+' '+unit()+' · errore con segno '+num(e,4)+' '+unit()+' · errore assoluto '+num(Math.abs(e),4)+' '+unit()+(ph?'':' · errore relativo assoluto '+num(delta,2)+' %')+'. Tolleranza ±'+num(run.limit,2)+(ph?' pH':' %')+'.</p><p>Imprevisto simulato · '+fault+'.</p>'+(issues.size?'<b>Da rivedere</b><ul>'+[...issues].map(t=>'<li>'+escapeText(t)+'</li>').join('')+'</ul>':'Nessuna anomalia operativa registrata.');
+ by('grade').innerHTML='<div class="summary-grade">'+by('grade').innerHTML+'</div>'+detailsOfErrors();
+ by('actions').innerHTML='';by('help').hidden=true;by('heading').textContent='Prova conclusa';
+ by('instructions').textContent='Puoi esportare la relazione o iniziare una nuova prova.';
+ feedback('Correzione disponibile nel quaderno.');notebook();
+}
+function saveCSV(){
+ const lines=[[methods[run.id][0],get('name')],['Serie.preparazione','Operazione','Osservazione','Anomalia'],...run.log.map(a=>[...a.slice(0,3),a[3]?'Sì':'']),[],['Serie','Preparazione','Risultato',unit()],...run.readings.map(r=>[r.series,r.batch,num(r.value,5),unit()])];
+ for(const a of [...run.archive,{title:by('counter').textContent,columns:columns(),data:run.table,fit:by('fit').textContent}])lines.push([], [a.title],[a.fit],a.columns,...a.data);
+ lines.push([],['Appunti',get('notes')],['Correzione',by('grade').querySelector('.summary-grade')?.innerText||'']);
+ if(run.review)lines.push([],['Serie','Grandezza','Fonte','Nominale','Simulato','Scostamento','Unità'],...run.deviations);
+ const cell=v=>{let s=String(v??'');if(/^\s*[=+@-]/.test(s)&&!/^[-+]\d+(,\d+)?$/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';};
+ const csv=lines.map(r=>r.map(cell).join(';')).join('\r\n');
+ const url=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='Quaderno_'+run.id+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+function reportPrint(){
+ const all=[...run.archive,{title:by('counter').textContent,head:by('head').innerHTML,body:by('rows').innerHTML,plot:by('plot').innerHTML,fit:by('fit').textContent}];
+ by('printout').innerHTML='<h1>'+methods[run.id][0]+'</h1><p>'+escapeText(get('name'))+' · '+new Date().toLocaleDateString('it-IT')+'</p><p>'+escapeText(by('principle').textContent)+'</p>'+by('result').innerHTML+stats()+all.map(a=>'<h2>'+a.title+'</h2><p>'+escapeText(a.fit)+'</p>'+(a.plot?'<svg viewBox="0 0 660 265" width="100%">'+a.plot+'</svg>':'')+'<table><thead>'+a.head+'</thead><tbody>'+a.body+'</tbody></table>').join('')+'<h2>Conclusioni</h2><p>'+escapeText(get('notes'))+'</p>'+by('grade').innerHTML+'<h2>Registro delle operazioni</h2><table>'+by('log').innerHTML+'</table>';
+ document.body.classList.add('printing');try{window.print();}finally{document.body.classList.remove('printing');}
+}
+by('method').onchange=setup;
+by('level').onchange=()=>{by('teacher').hidden=get('level')!=='teacher';};
+by('start').onclick=()=>start();
+by('actions').onclick=e=>{const b=e.target.closest('[data-op]');if(b)interact(b.dataset.op);};
+by('view').onclick=e=>{const b=e.target.closest('[data-graph]');if(b){run.view=b.dataset.graph;showData();}};
+by('help').onclick=()=>feedback(run.hint);
+by('redo').onclick=()=>{
+ if(run.curve.length){
+  archive();run.batch++;run.table=[];
+ }
+ log('Preparazione ripetuta',sampleName());nextVessel();
+};
+by('print').onclick=reportPrint;by('review').onclick=review;by('csv').onclick=saveCSV;
+initVisuals();setup();
+
+
+})();
+</script></html>

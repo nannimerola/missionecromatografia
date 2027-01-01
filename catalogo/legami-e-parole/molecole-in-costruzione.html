@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Molecole in costruzione</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f3;color:#152c29;font:16px system-ui,sans-serif}
+main{max-width:1060px;margin:auto;padding:clamp(16px,4vw,44px)}
+header{border-bottom:1px solid #c8d8d2;margin-bottom:24px;padding-bottom:18px}
+h1{font-size:clamp(2rem,6vw,3.6rem);letter-spacing:-.055em;margin:0}
+h2{margin:0 0 12px;font-size:1.2rem}
+p{line-height:1.5;margin:8px 0}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
+.card{border:1px solid #c8d8d2;background:white;border-radius:18px;padding:18px;min-width:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+button,input,select{font:inherit;border:1px solid #8ca9a0;border-radius:9px;padding:9px 12px;color:inherit;background:white}
+button{cursor:pointer}
+button:hover:not(:disabled){border-color:#006452}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #007c67;outline-offset:3px}
+button:disabled{opacity:.48;cursor:default}
+.primary{color:white;background:#006452;border-color:#006452;font-weight:650}
+.stage{position:relative;isolation:isolate;height:248px;background:#e8f2ed radial-gradient(#adcbc1 1px,transparent 1px) 0 0/16px 16px;border-radius:12px;overflow:hidden}
+.bond{position:absolute;height:6px;background:#34554e;transform-origin:left center;z-index:-1;pointer-events:none}
+.atom{position:absolute;width:50px;height:50px;padding:0;transform:translate(-50%,-50%);border:2px solid #284739;border-radius:50%;font-weight:750}
+.atom[aria-pressed=true]{outline:3px solid #006452;outline-offset:4px}
+.H{background:#fff}.Cl{background:#a4de8d}.O{background:#ffc2b6}
+.empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:15px;color:#34554e;pointer-events:none}
+label{display:block;font-weight:650;margin:14px 0 5px}
+input,select{width:100%}
+small{display:block;color:#34554e;margin-top:5px}
+#feedback{padding:10px 12px;background:#e8f2ed;border-radius:9px;min-height:48px}
+#feedback[data-state=errore]{background:#fff0d4}
+#feedback[data-state=corretto]{background:#d3efde}
+#angle{position:absolute;right:10px;bottom:8px;background:white;border-radius:6px;padding:4px 7px}
+details{margin-top:18px}summary{cursor:pointer;font-weight:650}
+@media(max-width:730px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Molecole in costruzione</h1>
+<p>Laboratorio di chimica per il biennio · Atomi, legami, formule e forma</p>
+</header>
+<div class="grid">
+<section class="card" aria-labelledby="lab-title">
+<h2 id="lab-title">Banco di costruzione</h2>
+<div class="row" aria-label="Atomi disponibili">
+<button class="H" data-add="H">+ H · Idrogeno</button>
+<button class="Cl" data-add="Cl">+ Cl · Cloro</button>
+<button class="O" data-add="O">+ O · Ossigeno</button>
+</div>
+<p>Seleziona due atomi sul banco per aggiungere o togliere un legame singolo.</p>
+<div class="stage" id="stage" role="group" aria-label="Modello della molecola"></div>
+<div class="row">
+<button id="undo">Annulla ultima azione</button>
+<button id="reset">Svuota banco</button>
+</div>
+<small>In queste molecole H e Cl formano un legame ciascuno. O ne forma due.</small>
+</section>
+<section class="card" aria-labelledby="challenge-title">
+<small id="progress"></small>
+<h2 id="challenge-title"></h2>
+<p id="mission"></p>
+<form id="challenge">
+<label for="formula">Formula molecolare</label>
+<input id="formula" type="text" autocomplete="off" spellcheck="false" maxlength="12" aria-describedby="formula-note">
+<small id="formula-note">Usa le maiuscole e le minuscole corrette. Puoi digitare i numeri normali al posto dei pedici.</small>
+<label for="shape">Geometria della molecola</label>
+<select id="shape">
+<option value="">Scegli una forma</option>
+<option value="lineare">Lineare</option>
+<option value="angolare">Angolare</option>
+<option value="trigonale">Trigonale planare</option>
+</select>
+<div class="row">
+<button class="primary" id="verify">Verifica</button>
+<button type="button" id="next" hidden>Prossima sfida</button>
+</div>
+</form>
+<p id="feedback" role="status" aria-live="polite">Costruisci il modello, scrivi la formula e scegli la forma.</p>
+</section>
+</div>
+<details class="card">
+<summary>Attività in coppia · 15–20 minuti</summary>
+<p>Uno studente costruisce, l’altro annota formula, numero di legami e geometria. Scambiate i ruoli dopo due sfide.</p>
+<p>Confrontate H₂, Cl₂ e HCl. Quali atomi cambiano? Quanti legami forma ogni atomo? Provate poi a disegnare H₂O e a spiegare perché è angolare.</p>
+<p>Collegamento con la grammatica valenziale. Confrontate «Luca dorme» e «Luca legge un libro». Contate gli argomenti richiesti dal verbo in ciascun esempio. Discutete che cosa state contando nei due modelli.</p>
+</details>
+</main>
+<script>
+'use strict';
+const rounds = [
+  {name:'Idrogeno molecolare', mission:'Unisci due atomi di idrogeno.', formula:'H2', atoms:['H','H'], shape:'lineare', explanation:'H–H è una molecola biatomica. Ogni idrogeno forma un legame.'},
+  {name:'Cloro molecolare', mission:'Unisci due atomi di cloro.', formula:'Cl2', atoms:['Cl','Cl'], shape:'lineare', explanation:'Cl–Cl è lineare. Il simbolo del cloro si scrive Cl, con la l minuscola.'},
+  {name:'Cloruro di idrogeno', mission:'Unisci un atomo di idrogeno e uno di cloro.', formula:'HCl', atoms:['H','Cl'], shape:'lineare', explanation:'H–Cl è lineare. La formula contiene un atomo per elemento, quindi il pedice 1 si omette.'},
+  {name:'Acqua', mission:'Lega due atomi di idrogeno a un unico atomo di ossigeno.', formula:'H2O', atoms:['H','H','O'], shape:'angolare', explanation:'Nell’acqua l’ossigeno ha due coppie di legame e due coppie solitarie. La molecola è angolare, con un angolo H–O–H di circa 104,5°.'}
+];
+const byId = id => document.getElementById(id);
+const stage = byId('stage');
+const feedback = byId('feedback');
+const addButtons = [...document.querySelectorAll('[data-add]')];
+const valence = {H:1, Cl:1, O:2};
+const digits = '₀₁₂₃₄₅₆₇₈₉';
+let roundIndex = 0;
+let atoms = [];
+let bonds = [];
+let history = [];
+let selected = null;
+let solved = false;
+
+function say(message, state = '') {
+  feedback.textContent = message;
+  feedback.dataset.state = state;
+}
+
+function remember() {
+  history.push({atoms:[...atoms], bonds:[...bonds]});
+}
+
+function degree(index) {
+  return bonds.filter(pair => pair.includes(index)).length;
+}
+
+function positions() {
+  const center = stage.clientWidth / 2;
+  const spacing = Math.min(76, (stage.clientWidth - 60) / 2);
+  const points = atoms.map((_, index) => [center + spacing * (index - (atoms.length - 1) / 2), 124]);
+  if (atoms.length === 3) points[1][1] = 66;
+  if (solved && rounds[roundIndex].shape === 'angolare') {
+    const radians = 52.25 * Math.PI / 180;
+    const radius = Math.min(88, (stage.clientWidth - 60) / (2 * Math.sin(radians)));
+    const oxygen = atoms.indexOf('O');
+    const hydrogen = atoms.map((symbol, index) => symbol === 'H' ? index : -1).filter(index => index >= 0);
+    points[oxygen] = [center, 150];
+    hydrogen.forEach((index, side) => {
+      points[index] = [center + (side === 0 ? -1 : 1) * radius * Math.sin(radians), 150 - radius * Math.cos(radians)];
+    });
+  }
+  return points;
+}
+
+function render() {
+  const focusedIndex = document.activeElement?.dataset.atom;
+  stage.replaceChildren();
+  const points = positions();
+  for (const [first, second] of bonds) {
+    const [x, y] = points[first];
+    const [endX, endY] = points[second];
+    const line = document.createElement('span');
+    line.className = 'bond';
+    line.setAttribute('aria-hidden', 'true');
+    line.style.cssText = 'left:' + x + 'px;top:' + (y - 3) + 'px;width:' + Math.hypot(endX - x, endY - y) + 'px;transform:rotate(' + Math.atan2(endY - y, endX - x) + 'rad)';
+    stage.append(line);
+  }
+  atoms.forEach((symbol, index) => {
+    const atom = document.createElement('button');
+    atom.type = 'button';
+    atom.className = 'atom ' + symbol;
+    atom.dataset.atom = index;
+    atom.textContent = symbol;
+    atom.setAttribute('aria-label', symbol + ', atomo ' + (index + 1) + ', legami: ' + degree(index));
+    atom.setAttribute('aria-pressed', selected === index);
+    atom.style.left = points[index][0] + 'px';
+    atom.style.top = points[index][1] + 'px';
+    atom.disabled = solved;
+    atom.onclick = () => chooseAtom(index);
+    stage.append(atom);
+  });
+  if (!atoms.length) {
+    const empty = document.createElement('span');
+    empty.className = 'empty';
+    empty.textContent = 'Aggiungi un atomo per iniziare';
+    stage.append(empty);
+  }
+  if (solved && rounds[roundIndex].shape === 'angolare') {
+    const angle = document.createElement('span');
+    angle.id = 'angle';
+    angle.textContent = 'H–O–H ≈ 104,5°';
+    stage.append(angle);
+  }
+  addButtons.forEach(button => { button.disabled = solved || atoms.length === 3; });
+  byId('reset').disabled = solved || atoms.length === 0;
+  byId('undo').disabled = solved || history.length === 0;
+  if (focusedIndex !== undefined && !solved) {
+    stage.querySelector('[data-atom="' + focusedIndex + '"]')?.focus();
+  }
+}
+
+function chooseAtom(index) {
+  if (selected === null || selected === index) {
+    selected = selected === index ? null : index;
+    say(selected === null ? 'Selezione annullata.' : 'Ora seleziona il secondo atomo.');
+    render();
+    return;
+  }
+  const pair = [selected, index].sort((a,b) => a-b);
+  const existing = bonds.findIndex(bond => bond[0] === pair[0] && bond[1] === pair[1]);
+  if (existing >= 0) {
+    remember();
+    bonds.splice(existing, 1);
+    say('Legame rimosso.');
+  } else if (pair.some(atom => degree(atom) >= valence[atoms[atom]])) {
+    say('Almeno uno degli atomi ha già tutti i legami che può formare in questo gioco.', 'errore');
+  } else {
+    remember();
+    bonds.push(pair);
+    say('Legame singolo aggiunto.');
+  }
+  selected = null;
+  render();
+}
+
+function openRound() {
+  const round = rounds[roundIndex];
+  atoms = [];
+  bonds = [];
+  history = [];
+  selected = null;
+  solved = false;
+  byId('progress').textContent = 'Sfida ' + (roundIndex + 1) + ' di ' + rounds.length;
+  byId('challenge-title').textContent = round.name;
+  byId('mission').textContent = round.mission;
+  byId('challenge').reset();
+  for (const id of ['formula','shape','verify']) byId(id).disabled = false;
+  byId('next').hidden = true;
+  say('Costruisci il modello, scrivi la formula e scegli la forma.');
+  render();
+}
+
+addButtons.forEach(button => {
+  button.onclick = () => {
+    remember();
+    atoms.push(button.dataset.add);
+    selected = null;
+    say('Atomo aggiunto. Seleziona due atomi per collegarli.');
+    render();
+    if (button.disabled) stage.querySelector('.atom')?.focus();
+  };
+});
+byId('undo').onclick = () => {
+  ({atoms, bonds} = history.pop());
+  selected = null;
+  say('Ultima azione annullata.');
+  render();
+  if (byId('undo').disabled) addButtons[0].focus();
+};
+byId('reset').onclick = () => {
+  remember();
+  atoms = [];
+  bonds = [];
+  selected = null;
+  say('Banco svuotato.');
+  render();
+  addButtons[0].focus();
+};
+byId('challenge').onsubmit = event => {
+  event.preventDefault();
+  if (solved) return;
+  const round = rounds[roundIndex];
+  const formula = byId('formula').value.trim().replace(/[₀-₉]/g, digit => digits.indexOf(digit));
+  if ([...atoms].sort().join(',') !== [...round.atoms].sort().join(',')) {
+    say('Controlla quali atomi servono e quanti ne hai messi sul banco.', 'errore');
+  } else if (atoms.some((symbol, index) => degree(index) !== valence[symbol])) {
+    say('Gli atomi sono giusti. Completa i legami richiesti per ciascun atomo.', 'errore');
+  } else if (formula !== round.formula) {
+    say('Il modello è giusto. Controlla l’ordine dei simboli e i pedici della formula.', 'errore');
+    byId('formula').focus();
+  } else if (byId('shape').value !== round.shape) {
+    say('Modello e formula corretti. Riprova con la geometria.', 'errore');
+    byId('shape').focus();
+  } else {
+    solved = true;
+    selected = null;
+    const last = roundIndex === rounds.length - 1;
+    say(round.explanation + (last ? ' Hai completato tutte e quattro le sfide.' : ''), 'corretto');
+    for (const id of ['formula','shape','verify']) byId(id).disabled = true;
+    byId('next').textContent = last ? 'Ricomincia' : 'Prossima sfida';
+    byId('next').hidden = false;
+    render();
+    byId('next').focus();
+  }
+};
+byId('next').onclick = () => {
+  roundIndex = (roundIndex + 1) % rounds.length;
+  openRound();
+  addButtons[0].focus();
+};
+window.addEventListener('resize', render);
+openRound();
+</script>
+</body>
+</html>

@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="it">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UV‑Vis · Laboratorio di analisi organica</title>
+<style>
+:root{--ink:#172b30;--muted:#425861;--paper:#eef3f6;--line:#cbd9de;--accent:#185d76}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,sans-serif}a{color:var(--accent);text-underline-offset:.2em}h1,h2,h3,p{margin:0}h1{font:500 clamp(2.8rem,6vw,4.7rem)/1 Georgia,serif;letter-spacing:-.05em}h2{font-size:1.2rem}h3{font-size:1rem}p+p{margin-top:7px}.wrap{width:min(1280px,100% - 32px);margin:auto}header{background:#173449;color:white;padding:23px 0 30px}header a{color:#d8f3ff}header nav,.toolbar,.tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header nav{justify-content:space-between;margin-bottom:25px}header p{color:#cfe3ed;margin-top:12px}.tabs{margin:15px 0}.layout{display:grid;grid-template-columns:minmax(245px,295px) minmax(0,1fr);gap:14px;align-items:start}.stack{display:grid;gap:14px;min-width:0}.card{padding:15px;border:1px solid var(--line);border-radius:11px;background:white;min-width:0}.card h2{margin-bottom:8px}.fields{display:grid;gap:8px;margin:9px 0}.fields label{display:grid;gap:3px;font-size:.88rem;font-weight:650}.fields :is(input,select){width:100%;min-width:0}select,input,button{font:inherit;color:inherit}button,select,input:not([type=checkbox]){background:white;border:1px solid #9bb4c0;border-radius:6px;min-height:36px;padding:4px 8px}button{cursor:pointer}button[aria-pressed=true],.primary{background:var(--accent);color:white;border-color:var(--accent)}button:disabled{opacity:.55;cursor:default}:focus-visible{outline:3px solid #b65b23;outline-offset:2px}.toolbar{margin:9px 0}.toolbar>*{max-width:100%}.note{background:#e2f0f7;padding:8px;border-left:3px solid var(--accent);margin-top:8px}.note[data-error=true]{background:#ffede7;border-color:#a43830;color:#78271f}.muted,small{font-size:.87rem;color:var(--muted)}[hidden]{display:none!important}.plot{display:block;width:100%;height:330px;touch-action:pan-y}.table{overflow:auto}table{border-collapse:collapse;width:100%;font-size:.88rem}th,td{text-align:left;padding:5px;border-bottom:1px solid var(--line)}th{background:#e8f1f5}.flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.flow li{position:relative;min-width:0}.flow li:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:7px;color:var(--accent)}.flow button{width:100%;overflow-wrap:anywhere;font-size:.82rem}.cutaway{display:block;width:100%;background:#edf4f7;border-radius:8px}.guide{margin:15px 0}.guide h3{margin-top:10px}footer{margin:15px 0;font-size:.87rem;color:var(--muted)}@media(max-width:740px){.layout{grid-template-columns:1fr}.plot{height:275px}.card{padding:12px}.flow{grid-template-columns:1fr;gap:8px}.flow li:not(:last-child)::after{content:"↓";top:auto;bottom:-13px;right:9px}.flow button{text-align:left}}
+
+[hidden]{display:none!important}.warning{color:#982d21;background:#fff0ed}.cal{display:block;width:100%;height:195px}.bench-physical,.bench-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.bench-physical{padding:14px;background:#dbe5ed;border:1px solid #aebfce;border-radius:12px}.bench-physical svg{display:block;width:min(60px,100%);height:54px;margin:auto}.bench-physical button{min-width:0;background:#f7fbff}.bench-physical button[aria-pressed=true],.bench-flow button[aria-pressed=true]{background:#d2edfb;color:#12344b}.plot{touch-action:pan-y}@media(max-width:520px){.bench-physical,.bench-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}</style></head>
+<body><nav aria-label="Menu del laboratorio" style="display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem 1rem;padding:.65rem 1rem;background:#edf5ee;color:#132d29;border-bottom:1px solid #d3ddd7"><a style="color:inherit" href="../index.html">Laboratorio</a><a style="color:inherit" href="../guida/index.html">Guida all’uso</a><a style="color:inherit" href="../libreria/index.html">Libreria e fonti</a><a style="color:inherit" href="../identificazione/index.html">Identificazione integrata</a></nav>
+<header><div class="wrap"><nav aria-label="Percorso di spettroscopia"><strong>Laboratorio di analisi organica</strong><span><a href="Laboratorio_FTIR_Organica.html">IR/FTIR</a> · <a href="Laboratorio_Raman_Organica.html">Raman</a> · <a href="Laboratorio_NMR_Organica.html">NMR</a> · <a href="Laboratorio_MS_Organica.html">← MS</a> · <a href="Laboratorio_Fluorescenza_Organica.html">Fluorescenza</a> · <a href="Laboratorio_Polarimetria_Organica.html">Polarimetria</a> · <a href="../identificazione/index.html">Identificazione integrata →</a> · <a href="#guida">Guida e fonti</a></span></nav><h1>Spettrofotometria UV‑Vis</h1><p>Confronta spettri elettronici, riconosci coloranti e misura la concentrazione di tartrazina.</p></div></header>
+<main class="wrap">
+<nav class="tabs" aria-label="Attività"><button data-mode="known" aria-pressed="true">Analisi qualitativa</button><button data-mode="blind" aria-pressed="false">Identifica un’incognita</button><button data-mode="quant" aria-pressed="false">Analisi quantitativa</button></nav>
+<div class="layout"><aside class="card"><h2>Campione e acquisizione</h2><div class="fields">
+<label>Profilo commerciale <select id="instrument"></select></label>
+<label id="sampleLabel">Campione <select id="sample"></select></label>
+<label id="blindLabel" hidden>Incognita <select id="blind"><option value="A">Incognita A · colorante singolo</option><option value="B">Incognita B · miscela di coloranti</option></select></label>
+<label id="levelLabel" hidden>Bianco, standard o incognita <select id="level"></select></label>
+<label>Cuvetta <select id="cell"><option value="quartz">Quarzo</option><option value="glass">Vetro · visibile</option></select></label>
+<label>Cammino ottico (cm) <select id="path"><option>0.5</option><option selected>1</option><option>2</option></select></label>
+<label>Intervallo (nm) <select id="range"><option value="full">190–800 · UV e visibile</option><option value="uv">190–390 · UV</option><option value="vis">350–800 · visibile</option></select></label>
+<label>Misure mediate <select id="scans"><option>1</option><option selected>4</option><option>16</option><option>32</option></select></label>
+<label id="waveLabel" hidden>Lunghezza d’onda di misura <select id="wave"><option>426</option><option>450</option><option>520</option></select></label></div>
+<div class="toolbar"><button id="blank">Misura fondo</button><button id="acquire" class="primary">Acquisisci spettro</button></div><p id="status" class="note" role="status"></p></aside>
+<div class="stack"><section class="card"><h2 id="chartTitle">Spettro UV‑Vis</h2><p id="sampleInfo" class="muted"></p><div class="toolbar"><button id="full">Vista intera</button><button data-range="190,390">Zoom UV</button><button data-range="400,700">Zoom visibile</button><button id="labels" aria-pressed="false">Mostra massimi</button><label>Ordinata <select id="axis"><option value="a">Assorbanza</option><option value="t">Trasmittanza %</option></select></label><button id="csv">Esporta CSV</button></div><canvas id="chart" class="plot" role="img" aria-label="Spettro simulato di assorbimento UV-Vis"></canvas><p id="cursor" class="muted">Clicca per leggere un punto o trascina per ingrandire.</p><div id="signals" class="table" hidden></div></section>
+<section id="blindPanel" class="card" hidden><h2>Identificazione</h2><p id="blindHelp"></p><div class="toolbar"><label>Candidato <select id="guess"></select></label><button id="verify" class="primary">Verifica</button></div><p id="blindResult" role="status"></p></section>
+<section id="quantPanel" class="card" hidden><h2>Tartrazina in acqua · mg/L</h2><p>Misura il fondo con acqua. Poi acquisisci e registra il bianco a concentrazione zero e almeno due standard. Seleziona l’incognita e acquisiscila nella stessa cuvetta, allo stesso cammino ottico e alla stessa lunghezza d’onda.</p><div class="toolbar"><button id="register">Registra bianco o standard</button><button id="estimate" class="primary">Calcola l’incognita</button><button id="reset">Azzera taratura</button></div><canvas id="calChart" class="cal" role="img" aria-label="Retta di taratura, assorbanza e concentrazione"></canvas><div id="calTable" class="table"></div><p id="quantResult" class="note" role="status"></p></section>
+<section class="card"><h2>Banco UV‑Vis</h2><div class="toolbar"><button data-view="physical" aria-pressed="true">Vista fisica</button><button data-view="flow" aria-pressed="false">Schema a blocchi</button></div><div id="bench"></div><div class="note"><strong id="partTitle"></strong><p id="partText"></p></div><p id="instrumentLink"></p></section></div></div>
+<section id="guida" class="card guide"><h2>Guida e fonti</h2><h3>Dal fondo all’assorbanza</h3><p>Il fondo è la misura di riferimento. La trasmittanza T è il rapporto fra intensità trasmessa dal campione e intensità del riferimento. Per soluzioni diluite si usa A = −log₁₀(T) = εℓc, entro l’intervallo lineare. La lunghezza d’onda vicina al massimo dà generalmente maggiore sensibilità.</p><h3>Confronta cuvette e campioni</h3><p>Misura la caffeina nel quarzo e ripeti con il vetro. Il modello esclude la regione sotto 350 nm nella cuvetta di vetro. Prova anche a raddoppiare il cammino ottico e a confrontare l’assorbanza di una soluzione diluita.</p><h3>Riferimenti</h3><p>Le bande sono approssimazioni didattiche. La tartrazina è centrata vicino a 426 nm e la taratura simulata usa standard acquosi. I limiti della cuvetta, il rumore, la saturazione e la luce parassita dipendono nella pratica dall’allestimento.</p><p><a href="https://goldbook.iupac.org/terms/view/B00626">IUPAC · Legge di Beer–Lambert</a> · <a href="https://www.mdpi.com/2304-8158/15/7/1181">Foods · Spettro UV‑Vis e taratura della tartrazina</a></p></section>
+<footer>Laboratorio virtuale · G. Merola</footer></main>
+<script>
+const $ = id => document.getElementById(id);
+const profiles = {
+  cary: ['Agilent Cary 60', 1.5, .0039, .0008, 'Lampada flash allo xeno', 'https://www.agilent.com/en/product/molecular-spectroscopy/uv-vis-uv-vis-nir-spectroscopy/uv-vis-uv-vis-nir-systems/cary-60-uv-vis-spectrophotometer'],
+  shimadzu: ['Shimadzu UV-1900i Plus', 1, .0028, .0004, 'Lampade a deuterio e alogena', 'https://www.ssi.shimadzu.com/products/uv-vis/uv-vis-nir-spectroscopy/uv-1900i-plus/index.html']
+};
+const samples = {
+  tart: ['Tartrazina', 'C₁₆H₉N₄Na₃O₉S₂', 8, [[426,53,.04005],[257,34,.020]], 'Colorante azoico. Il massimo nel visibile è il riferimento per la taratura.'],
+  sunset: ['Giallo tramonto FCF', 'C₁₆H₁₀N₂Na₂O₇S₂', 8, [[480,63,.045],[315,35,.014]], 'Colorante azoico con banda nel blu-verde.'],
+  red: ['Rosso Allura AC', 'C₁₈H₁₄N₂Na₂O₈S₂', 8, [[504,58,.045],[315,37,.018]], 'Colorante azoico con massimo nel verde.'],
+  blue: ['Blu brillante FCF', 'C₃₇H₃₄N₂Na₂O₉S₃', 5, [[630,66,.08],[410,40,.014]], 'Ampia banda di assorbimento nel rosso.'],
+  caffeine: ['Caffeina', 'C₈H₁₀N₄O₂', 12, [[272,22,.046],[205,21,.070]], 'Le bande sono nell’UV. Confronta la misura in quarzo e in vetro.'],
+  ribo: ['Riboflavina', 'C₁₇H₂₀N₄O₆', 10, [[445,50,.032],[373,37,.027],[267,34,.082]], 'Bande UV e visibili del cromoforo isoallossazinico.']
+};
+const unknowns = {A: [['red',8]], B: [['tart',7],['blue',4]]};
+const ranges = {full:[190,800], uv:[190,390], vis:[350,800]};
+const choice = (select, entries) => entries.forEach(([value,label]) => select.add(new Option(label,value)));
+choice($('instrument'), Object.entries(profiles).map(([k,p]) => [k,p[0]]));
+choice($('sample'), Object.entries(samples).map(([k,s]) => [k,s[0]]));
+choice($('level'), [0,2,4,8,12,16].map(x => [x, x ? x + ' mg/L' : 'Bianco · 0 mg/L']).concat([['unknown','Incognita']]));
+let mode = 'known', fondo = '', recorded = null, zoom = null, showLabels = false, view = 'physical', partIndex = 0;
+const standards = new Map();
+let calibrationKey = '';
+const it = (n, decimals = 2) => n.toLocaleString('it-IT',{maximumFractionDigits:decimals,minimumFractionDigits:decimals});
+function settings() {
+  return {
+    profile:$('instrument').value, cell:$('cell').value, path:+$('path').value,
+    range:$('range').value, scans:+$('scans').value, wave:+$('wave').value,
+    sample:$('sample').value, blind:$('blind').value, level:$('level').value
+  };
+}
+const setup = s => [s.profile,s.cell,s.path,s.range,s.scans].join('/');
+const calKey = s => setup(s) + '/' + s.wave;
+function signal(id, concentration, x, s) {
+  const bandwidth = profiles[s.profile][1];
+  return s.path * concentration * samples[id][3].reduce((sum,[center,width,strength]) => {
+    const observed = Math.hypot(width,bandwidth);
+    return sum + strength * width / observed * Math.exp(-4*Math.LN2*((x-center)/observed)**2);
+  },0);
+}
+function setStatus(message, bad=false) {
+  $('status').textContent = message;
+  $('status').classList.toggle('warning',bad);
+}
+function update() {
+  const s = settings(), profile = profiles[s.profile];
+  $('sampleInfo').textContent = mode === 'known'
+    ? samples[s.sample][0] + ' · ' + samples[s.sample][1] + ' · ' + samples[s.sample][2] + ' mg/L · ' + samples[s.sample][4]
+    : mode === 'blind' ? 'Incognita ' + s.blind + ' · soluzione acquosa' : 'Tartrazina · ' + $('level').selectedOptions[0].text + ' · misura a ' + s.wave + ' nm';
+  $('chartTitle').textContent = 'Spettro UV-Vis · ' + profile[0];
+  if (fondo === setup(s)) setStatus('Fondo acquisito. Larghezza di banda ' + it(profile[1],1) + ' nm.');
+  else setStatus('Misura il fondo con il solvente prima di acquisire.',true);
+  if (s.cell === 'glass') {
+    const note = ranges[s.range][1] <= 350 ? ' Intervallo interamente escluso dal vetro.' : ' Il vetro esclude le lunghezze d’onda sotto 350 nm.';
+    setStatus($('status').textContent + note,true);
+  }
+  draw();
+  renderBench();
+  drawCalibration();
+}
+function acquire() {
+  const s = settings();
+  if (fondo !== setup(s)) return setStatus('Misura il fondo con questa configurazione.',true);
+  const components = mode === 'known' ? [[s.sample,samples[s.sample][2]]] : mode === 'blind' ? unknowns[s.blind] : [['tart',s.level === 'unknown' ? 6.4 : +s.level]];
+  const [lo,hi] = ranges[s.range], [, ,noise,stray] = profiles[s.profile];
+  const cutoff = s.cell === 'glass' ? 350 : 190;
+  const points = [];
+  for (let x=lo; x<=hi; x++) {
+    if (x < cutoff) continue;
+    const ideal = components.reduce((sum,[id,c]) => sum + signal(id,c,x,s),0);
+    const deviation = (Math.sin(x*1.17+.8) + .5*Math.sin(x*2.39+components[0][1])) * noise / Math.sqrt(s.scans);
+    const a = -Math.log10((10**(-ideal)+stray)/(1+stray)) + deviation;
+    points.push({x,a,ideal});
+  }
+  recorded = {s,mode,components,points};
+  const saturated = points.some(p => p.ideal > 2);
+  const waveOutside = mode === 'quant' && !points.some(p => p.x === s.wave);
+  setStatus(waveOutside ? 'La lunghezza d’onda di misura è fuori intervallo. Cambia scansione e rifai il fondo.'
+    : saturated ? 'Assorbanza elevata (A > 2). La luce parassita può comprimere le bande più intense.'
+    : 'Acquisizione completata.' + (lo < cutoff ? ' Regione sotto 350 nm esclusa dal vetro.' : ''), waveOutside || saturated || lo < cutoff);
+  draw();
+}
+function canvasPlot(id,[xmin,xmax],[ymin,ymax],xLabel,yLabel) {
+  const canvas = $(id), w = canvas.clientWidth, h = canvas.clientHeight;
+  if (!w || !h) return null;
+  const ratio = window.devicePixelRatio || 1;
+  canvas.width = Math.round(w*ratio);
+  canvas.height = Math.round(h*ratio);
+  const ctx = canvas.getContext('2d');
+  ctx.scale(ratio,ratio);
+  const l=56, r=w-19, t=18, b=h-42;
+  const X = x => l+(x-xmin)/(xmax-xmin)*(r-l);
+  const Y = y => b-(y-ymin)/(ymax-ymin)*(b-t);
+  ctx.fillStyle='#f8fbff'; ctx.fillRect(0,0,w,h);
+  ctx.font='12px system-ui'; ctx.lineWidth=1;
+  for(let i=0;i<=4;i++) {
+    const y=ymin+i*(ymax-ymin)/4, x=xmin+i*(xmax-xmin)/4;
+    ctx.strokeStyle='#dbe4ed'; ctx.beginPath(); ctx.moveTo(l,Y(y)); ctx.lineTo(r,Y(y)); ctx.moveTo(X(x),t); ctx.lineTo(X(x),b); ctx.stroke();
+    ctx.fillStyle='#31475b'; ctx.textAlign='right'; ctx.fillText(it(y,ymax<=3?2:0),l-7,Y(y)+4);
+    ctx.textAlign='center'; ctx.fillText(it(x,xmax>100?0:1),X(x),b+16);
+  }
+  ctx.fillText(xLabel,(l+r)/2,h-7);
+  ctx.save(); ctx.translate(14,(b+t)/2); ctx.rotate(-Math.PI/2); ctx.fillText(yLabel,0,0); ctx.restore();
+  return {ctx,X,Y,l,r,t,b,w,xmin,xmax};
+}
+function draw() {
+  const s = settings(), range = zoom || ranges[s.range], trans = $('axis').value === 't';
+  const points = (recorded?.points || []).filter(p => p.x>=range[0] && p.x<=range[1]);
+  const max = trans ? 102 : Math.max(.15,Math.ceil(Math.max(0,...points.map(p=>p.a))*12)/10);
+  const plot = canvasPlot('chart',range,trans?[0,max]:[-.02,max],'Lunghezza d’onda (nm)',trans?'Trasmittanza (%)':'Assorbanza');
+  if (!plot) return;
+  const {ctx,X,Y,l,r,t,b} = plot;
+  if (s.cell==='glass' && range[0]<350) {
+    const edge = Math.min(r,X(350));
+    ctx.fillStyle='#fce7d7'; ctx.fillRect(l,t,edge-l,b-t);
+    if (edge-l>105) {ctx.fillStyle='#8c430b'; ctx.textAlign='left'; ctx.fillText('Escluso dal vetro',l+8,t+18);}
+  }
+  if (!points.length) {
+    ctx.fillStyle='#31475b'; ctx.textAlign='center';
+    ctx.fillText(recorded ? 'Nessun dato nell’intervallo' : 'In attesa di acquisizione',(l+r)/2,(t+b)/2);
+  }
+  const ordinate = a => trans ? 100*10**(-a) : a;
+  ctx.save(); ctx.beginPath(); ctx.rect(l,t,r-l,b-t); ctx.clip();
+  ctx.strokeStyle='#156390'; ctx.lineWidth=2; ctx.beginPath();
+  points.forEach((p,i) => {const y=Y(ordinate(p.a)); if(i) ctx.lineTo(X(p.x),y); else ctx.moveTo(X(p.x),y);});
+  ctx.stroke();
+  const peaks = [...new Set((recorded?.components || []).filter(([,c])=>c>0).flatMap(([id])=>samples[id][3].map(p=>p[0])))].sort((a,b)=>a-b);
+  const markers = showLabels ? peaks.map(x=>points.find(p=>p.x===x)).filter(Boolean) : [];
+  markers.forEach(p => {
+    ctx.fillStyle='#a44117'; ctx.beginPath(); ctx.arc(X(p.x),Y(ordinate(p.a)),3.5,0,2*Math.PI); ctx.fill();
+    ctx.textAlign='center'; ctx.fillText(p.x+' nm',X(p.x),Math.max(t+12,Y(ordinate(p.a))-8));
+  });
+  if (mode==='quant' && s.wave>=range[0] && s.wave<=range[1]) {
+    ctx.strokeStyle='#b84826'; ctx.lineWidth=1; ctx.setLineDash([4,4]);
+    ctx.beginPath(); ctx.moveTo(X(s.wave),t); ctx.lineTo(X(s.wave),b); ctx.stroke();
+  }
+  ctx.restore();
+  $('signals').hidden = !markers.length;
+  $('signals').textContent = markers.length ? 'Centri delle bande del modello · ' + markers.map(p=>p.x+' nm').join(' · ') : '';
+  $('csv').disabled = !recorded?.points.length;
+}
+function regression() {
+  const rows = [...standards.entries()];
+  if (rows.length<3 || !standards.has(0)) return null;
+  const avg = index => rows.reduce((a,r)=>a+r[index],0)/rows.length;
+  const mx=avg(0), my=avg(1), sx=rows.reduce((a,[x])=>a+(x-mx)**2,0);
+  const m=rows.reduce((a,[x,y])=>a+(x-mx)*(y-my),0)/sx, q=my-m*mx;
+  const sy=rows.reduce((a,[,y])=>a+(y-my)**2,0);
+  const r2=sy ? 1-rows.reduce((a,[x,y])=>a+(y-m*x-q)**2,0)/sy : 0;
+  return {m,q,r2,max:Math.max(...standards.keys())};
+}
+function drawCalibration() {
+  if (mode!=='quant') return;
+  const rows=[...standards.entries()].sort((a,b)=>a[0]-b[0]), fit=regression();
+  const maximum=Math.max(.1,...rows.map(([,a])=>a))*1.13;
+  const plot=canvasPlot('calChart',[0,Math.max(4,...standards.keys())],[-.015,maximum],'Concentrazione (mg/L)','Assorbanza');
+  if (plot) {
+    const {ctx,X,Y}=plot;
+    if(fit) {
+      ctx.strokeStyle='#156390'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(X(0),Y(fit.q)); ctx.lineTo(X(fit.max),Y(fit.m*fit.max+fit.q)); ctx.stroke();
+    }
+    ctx.fillStyle='#a44117';
+    rows.forEach(([c,a])=>{ctx.beginPath(); ctx.arc(X(c),Y(a),4,0,Math.PI*2); ctx.fill();});
+  }
+  $('calTable').innerHTML = rows.length ? '<table><thead><tr><th>Concentrazione (mg/L)</th><th>Assorbanza</th></tr></thead><tbody>'
+    + rows.map(([c,a])=>'<tr><td>'+it(c,1)+'</td><td>'+it(a,4)+'</td></tr>').join('')+'</tbody></table>' : '';
+  if (fit) $('calTable').insertAdjacentHTML('beforeend','<p>A = '+it(fit.m,5)+' × c '+(fit.q<0?'−':'+')+' '+it(Math.abs(fit.q),4)+' · R² = '+it(fit.r2,4)+'</p>');
+}
+function quantAction(estimate) {
+  const s=settings(), actual=recorded?.points.find(p=>p.x===s.wave);
+  let message, bad=true;
+  if (recorded?.mode!=='quant' || !actual || recorded.s.level!==s.level) message='Acquisisci il campione selezionato con la lunghezza d’onda nell’intervallo.';
+  else if (actual.ideal>2) message='Misura fuori dall’intervallo lineare del modello (A > 2). Riduci il cammino ottico e ripeti la taratura.';
+  else if (calibrationKey && calKey(s)!==calibrationKey) message='La configurazione è cambiata. Ripristina le impostazioni della taratura oppure azzera la serie.';
+  else if (!estimate && s.level==='unknown') message='Seleziona un bianco o uno standard.';
+  else if (estimate && s.level!=='unknown') message='Seleziona e acquisisci l’incognita.';
+  else if (!estimate) {
+    calibrationKey=calKey(s); standards.set(+s.level,actual.a); drawCalibration();
+    message='Misura registrata a '+s.wave+' nm · A = '+it(actual.a,4)+'.'; bad=false;
+  } else {
+    const fit=regression();
+    if (!fit) message='Registra il bianco e almeno due standard.';
+    else if (fit.m<.0015 || fit.r2<.99) message='Taratura poco sensibile o poco lineare. Ripeti vicino a 426 nm.';
+    else {
+      const c=(actual.a-fit.q)/fit.m;
+      if (c<0 || c>fit.max) message='L’incognita è fuori dall’intervallo calibrato. Estendi la serie degli standard.';
+      else {message='Concentrazione stimata '+it(c)+' mg/L · A = '+it(actual.a,4)+' a '+s.wave+' nm.'; bad=false;}
+    }
+  }
+  $('quantResult').textContent=message;
+  $('quantResult').classList.toggle('warning',bad);
+}
+function updateGuess() {
+  const isMix=$('blind').value==='B';
+  $('guess').replaceChildren();
+  choice($('guess'),[['','Seleziona…'],...(isMix
+    ? [['tart+blue','Tartrazina + blu brillante'],['sunset+blue','Giallo tramonto + blu brillante'],['tart+red','Tartrazina + rosso Allura']]
+    : ['tart','sunset','red','blue'].map(k=>[k,samples[k][0]]))]);
+  $('blindHelp').textContent = isMix ? 'Confronta le due bande del visibile con le soluzioni note. In prima approssimazione le assorbanze si sommano.' : 'Confronta la posizione e la forma della banda visibile con quelle dei coloranti noti.';
+  $('blindResult').textContent='';
+}
+function renderBench() {
+  const p=profiles[$('instrument').value];
+  const parts=[['Sorgente',p[4]+'. Fornisce radiazione nell’UV e nel visibile.'],['Monocromatore','Il reticolo e le fenditure selezionano una banda di '+it(p[1],1)+' nm attorno alla lunghezza d’onda impostata.'],['Cuvetta','Contiene il solvente per il fondo o la soluzione per il campione. Il cammino ottico è lo spessore attraversato dal fascio.'],['Rivelatore','Converte la luce trasmessa in segnale elettrico. Lo strumento calcola la trasmittanza confrontandolo con il fondo.']];
+  const figures=['<circle cx="34" cy="33" r="13"/><path d="M34 10v9m0 28v9m-23-23h9m28 0h9"/>','<path d="M14 42h40L34 16z M22 36h23m-17-8h12"/>','<path d="M21 13h26v40H21z M21 33q7-5 13 0t13 0"/>','<path d="M12 48h44V18H12z M18 36l8-6 7 9 10-10 7 3"/>'];
+  $('bench').className=view==='physical'?'bench-physical':'bench-flow';
+  $('bench').innerHTML=parts.map(([name],i)=>'<button type="button" aria-pressed="'+(i===partIndex)+'" data-part="'+i+'">'
+    +(view==='physical'?'<svg aria-hidden="true" viewBox="0 0 68 64" fill="none" stroke="currentColor" stroke-width="2.5">'+figures[i]+'</svg>':(i+1)+' · ')+name+'</button>').join('');
+  $('partTitle').textContent=parts[partIndex][0];
+  $('partText').textContent=parts[partIndex][1];
+  $('instrumentLink').innerHTML='<a href="'+p[5]+'" target="_blank" rel="noopener">Foto e scheda del '+p[0]+'</a> · intervallo nominale 190–1100 nm. Il simulatore usa 190–800 nm. Rumore e luce parassita sono parametri didattici.';
+}
+document.querySelectorAll('[data-mode]').forEach(button=>button.onclick=()=>{
+  mode=button.dataset.mode; recorded=null; zoom=null; fondo='';
+  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+  $('sampleLabel').hidden=mode!=='known';
+  $('blindLabel').hidden=$('blindPanel').hidden=mode!=='blind';
+  $('levelLabel').hidden=$('waveLabel').hidden=$('quantPanel').hidden=mode!=='quant';
+  updateGuess(); update();
+});
+['instrument','cell','path','range','scans','wave','sample','blind','level'].forEach(id=>$(id).onchange=()=>{
+  recorded=null; zoom=null; $('cursor').textContent='Clicca per leggere un punto o trascina per ingrandire.';
+  if(id==='blind') updateGuess();
+  $('quantResult').textContent='';
+  update();
+});
+$('blank').onclick=()=>{fondo=setup(settings()); recorded=null; update();};
+$('acquire').onclick=acquire;
+$('labels').onclick=()=>{
+  showLabels=!showLabels;
+  $('labels').setAttribute('aria-pressed',String(showLabels));
+  $('labels').textContent=showLabels?'Nascondi massimi':'Mostra massimi';
+  draw();
+};
+$('axis').onchange=draw;
+$('full').onclick=()=>{zoom=null; draw();};
+document.querySelectorAll('[data-range]').forEach(button=>button.onclick=()=>{
+  const [a,b]=button.dataset.range.split(',').map(Number), [lo,hi]=ranges[settings().range];
+  if(Math.max(a,lo)>=Math.min(b,hi)) return setStatus('Zoom fuori dall’intervallo impostato.',true);
+  zoom=[Math.max(a,lo),Math.min(b,hi)]; draw();
+});
+const chart=$('chart');
+let start=null;
+function waveAt(event) {
+  const bounds=chart.getBoundingClientRect(), [lo,hi]=zoom||ranges[settings().range];
+  const f=Math.min(1,Math.max(0,(event.clientX-bounds.left-56)/(bounds.width-75)));
+  return lo+f*(hi-lo);
+}
+chart.onpointerdown=e=>{start={x:e.clientX,wave:waveAt(e)}; chart.setPointerCapture(e.pointerId);};
+chart.onpointercancel=()=>{start=null;};
+chart.onpointerup=e=>{
+  if(!start) return;
+  const x=waveAt(e);
+  if(Math.abs(e.clientX-start.x)>14) {zoom=[Math.min(start.wave,x),Math.max(start.wave,x)]; draw();}
+  else {
+    const p=recorded?.points.find(point=>point.x===Math.round(x));
+    $('cursor').textContent=p? p.x+' nm · A = '+it(p.a,4)+' · T = '+it(100*10**(-p.a))+' %':'Nessun punto acquisito a questa lunghezza d’onda.';
+  }
+  start=null;
+};
+$('csv').onclick=()=>{
+  if(!recorded?.points.length) return;
+  const csv=['nm,assorbanza,trasmittanza_percento',...recorded.points.map(p=>p.x+','+p.a.toFixed(5)+','+(100*10**(-p.a)).toFixed(4))].join('\n');
+  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  const a=document.createElement('a'); a.href=url; a.download='spettro-uv-vis.csv'; a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+};
+$('verify').onclick=()=>{
+  if(!recorded?.points.length) return $('blindResult').textContent='Acquisisci prima lo spettro.';
+  if(!recorded.points.some(p=>p.x>=480 && p.x<=640)) return $('blindResult').textContent='Estendi la misura al visibile per osservare le bande dei coloranti.';
+  const correct=$('guess').value===($('blind').value==='A'?'red':'tart+blue');
+  $('blindResult').textContent=correct?'Identificazione corretta. Confronta la posizione delle bande con gli standard.':'Confronta ancora i massimi di assorbimento con i campioni noti.';
+};
+$('register').onclick=()=>quantAction(false);
+$('estimate').onclick=()=>quantAction(true);
+$('reset').onclick=()=>{standards.clear(); calibrationKey=''; $('quantResult').textContent='Taratura azzerata.'; drawCalibration();};
+document.querySelectorAll('[data-view]').forEach(button=>button.onclick=()=>{
+  view=button.dataset.view;
+  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+  renderBench();
+});
+$('bench').onclick=e=>{
+  const button=e.target.closest('[data-part]');
+  if(button) {partIndex=+button.dataset.part; renderBench(); $('bench').querySelector('[data-part="'+partIndex+'"]').focus();}
+};
+new ResizeObserver(()=>{draw(); drawCalibration();}).observe(chart);
+updateGuess(); update();
+</script></body></html>

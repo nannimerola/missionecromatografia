@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Costruire le strutture di Lewis</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f1e9;color:#172e3a;font:1rem/1.5 system-ui}main{max-width:840px;margin:auto;padding:clamp(12px,4vw,36px)}
+h1{margin:0;font-size:clamp(1.85rem,5vw,3rem);line-height:1.12}h2,p{margin:.35rem 0}nav,.actions{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+button{background:#fffdf8;border:1px solid #5f706f;color:inherit;padding:.45rem .8rem;border-radius:.55rem;font:inherit;cursor:pointer}
+button[aria-pressed=true],#next{background:#172e3a;color:white}button:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:3px solid #a34e1e;outline-offset:3px}
+section{padding:clamp(12px,4vw,24px);border:1px solid #d1d8cf;background:#fffdf8;border-radius:1.1rem}
+svg{display:block;width:100%;max-height:350px;background:#edf1eb;border-radius:.8rem;margin:.75rem 0}
+#step{font-weight:700;color:#465c5d}#message{min-height:3em}
+.counts{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0}
+.counts span{border-radius:.5rem;background:#edf1eb;padding:.3rem .55rem}
+summary{cursor:pointer;font-weight:650}#formal{margin:.5rem 0}
+</style>
+</head>
+<body><main>
+<h1>Costruire le strutture di Lewis</h1>
+<nav id="menu" aria-label="Scegli una specie"></nav>
+<section aria-labelledby="title">
+<p id="step"></p>
+<h2 id="title"></h2>
+<svg id="board" viewBox="0 0 520 274" role="img"></svg>
+<p id="message" role="status"></p>
+<div class="counts" id="counts" aria-label="Conteggio dell’atomo osservato"></div>
+<div class="actions">
+<button id="back" type="button">Indietro</button>
+<button id="next" type="button">Avanti</button>
+<button id="reset" type="button">Ricomincia</button>
+</div>
+<details id="formalDetails" hidden><summary>Conta le cariche formali</summary><p id="formal"></p></details>
+</section>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const atoms=(...data)=>data;
+const colors={H:'#dceaf2',O:'#f4c4bc',C:'#e2dced',N:'#c8d9f5',Cl:'#cfe5cd',Br:'#f3d5b5',I:'#e1ccee'};
+const radii={H:19,O:28,C:27,N:27,Cl:32,Br:35,I:38};
+const valence={H:1,O:6,C:4,N:5,Cl:7,Br:7,I:7};
+const hydroxyl=atoms(['N',251,130],['O',128,130],['O',396,65],['H',43,130],['O',396,210]);
+const nitrousBonds=[[0,1],[1,3],[0,2],[0,2]];
+const ammonia=atoms(['N',260,124],['H',110,124],['H',410,124],['H',260,222],['H',260,38]);
+const baseAmmonia=[[0,1],[0,2],[0,3]];
+const halide=(symbol)=>({
+  atoms:atoms([symbol,356,137],['H',161,137]),bonds:[[0,1]],pairs:[3,0],
+  result:'L’alogeno ha un vicino, una coppia condivisa e tre doppietti solitari.'
+});
+const species={
+  'H₂O':{atoms:atoms(['O',260,85],['H',156,190],['H',364,190]),bonds:[[0,1],[0,2]],pairs:[2,0,0],result:'Due coppie condivise verso due vicini diversi.'},
+  'CO₂':{atoms:atoms(['O',90,136],['C',260,136],['O',430,136]),bonds:[[0,1],[0,1],[1,2],[1,2]],pairs:[2,0,2],observe:0,result:'Ogni ossigeno ha un solo vicino e condivide con lui due coppie.'},
+  'NH₃':{atoms:ammonia.slice(0,4),bonds:baseAmmonia,pairs:[1,0,0,0],result:'Tre legami singoli e un doppietto solitario sull’azoto.'},
+  'NH₄⁺':{atoms:ammonia,bonds:baseAmmonia,pairs:[1,0,0,0,0],donor:0,acceptor:4,enriched:[0,0,0,0,0],incoming:'H⁺',result:'Il doppietto forma il quarto legame N–H. Nel prodotto, i quattro legami N–H sono equivalenti.'},
+  'HNO₂':{atoms:hydroxyl.slice(0,4),bonds:nitrousBonds,pairs:[1,2,2,0],result:'HO–N=O. L’azoto ha due vicini, tre coppie di legame e un doppietto libero.'},
+  'HNO₃':{atoms:hydroxyl,bonds:nitrousBonds,pairs:[1,2,2,0,0],donor:0,acceptor:4,enriched:[0,2,2,0,3],incoming:'O',resonance:true,result:'Compare un nuovo legame singolo N–O. N ha carica formale +1 e l’O terminale appena collegato ha carica −1.'},
+  HCl:halide('Cl'),HBr:halide('Br'),HI:halide('I')
+};
+
+let key,stage;
+function svg(tag,attributes,body=''){
+  const props=Object.entries(attributes).map(([k,v])=>k+'="'+v+'"').join(' ');
+  return '<'+tag+' '+props+'>'+body+'</'+tag+'>';
+}
+const circle=(x,y,r,fill)=>svg('circle',{cx:x,cy:y,r,fill});
+function label(x,y,value,size=19,fill='#172e3a'){
+  return svg('text',{x,y,'text-anchor':'middle','dominant-baseline':'central','font-size':size,'font-weight':750,fill},value);
+}
+const line=(x,y,X,Y,stroke='#172e3a')=>svg('line',{x1:x,y1:y,x2:X,y2:Y,stroke,'stroke-width':5,'stroke-linecap':'round'});
+
+function render(){
+  const m=species[key],base=m.bonds.length;
+  const max=base+(m.incoming?3:0)+(m.resonance?1:0);
+  const offered=Boolean(m.incoming)&&stage>base;
+  const arrow=offered&&stage===base+2;
+  const shared=offered&&stage>=base+3;
+  const alternate=shared&&m.resonance&&stage===max;
+  const pairCounts=shared?m.enriched.slice():m.pairs.slice();
+  let links=m.bonds.slice(0,stage).map(pair=>[...pair]);
+  if(shared) links.push([m.donor,m.acceptor]);
+  if(alternate){
+    links.splice(3,1,[0,4]);
+    pairCounts[2]=3;pairCounts[4]=2;
+  }
+  const ready=stage>=base;
+  const visible=m.atoms; // Tutti gli atomi sono visibili anche prima della donazione.
+  const counts=visible.map((_,i)=>links.filter(pair=>pair.includes(i)).length);
+  const charges=visible.map(([symbol],i)=>valence[symbol]-2*pairCounts[i]-counts[i]);
+  const orientation=alternate?[[0,4],[0,2]]:[[0,2],[0,4]];
+  const pairAngles={
+    'H₂O':[[215,325]],
+    'CO₂':[[90,270],[],[90,270]],
+    'NH₃':[[270]],
+    'NH₄⁺':[[300]],
+    'HNO₂':[[270],[90,270],[270,0]],
+    'HNO₃':[[270],[90,270],alternate?[270,0,90]:[270,0],[],alternate?[90,0]:[90,0,270]]
+  }[key]??[[305,0,55]];
+  const parts=[];
+  for(let i=0;i<links.length;i++){
+    const [a,b]=links[i];
+    if(links.findIndex(([c,d])=>a===c&&b===d)!==i) continue;
+    const [,x,y]=m.atoms[a], [,X,Y]=m.atoms[b];
+    const n=links.filter(([c,d])=>a===c&&b===d).length;
+    const length=Math.hypot(X-x,Y-y), px=-(Y-y)/length,py=(X-x)/length;
+    const donated=shared&&!alternate&&a===m.donor&&b===m.acceptor;
+    const switched=alternate&&a===orientation[0][0]&&b===orientation[0][1];
+    for(const offset of n===2?[-5,5]:[0]) {
+      const accent=donated||(switched&&offset===5);
+      parts.push(line(x+px*offset,y+py*offset,X+px*offset,Y+py*offset,accent?'#aa3627':undefined));
+    }
+    if(donated){
+      const ux=(X-x)/length,uy=(Y-y)/length;
+      for(const shift of [-6,6]) parts.push(circle((x+X)/2+ux*shift,(y+Y)/2+uy*shift,3.5,'#fff6ea'));
+    }
+  }
+  visible.forEach(([symbol,x,y],i)=>{
+    const r=radii[symbol];
+    parts.push(circle(x,y,r,colors[symbol]),label(x,y,symbol,24));
+    if(m.incoming&&!shared&&i===m.acceptor){
+      // L’accettore è presente, ma non ancora legato: rappresentazione formale.
+      if(symbol==='O'){
+        for(const [dx,dy] of [[35,-5],[35,5],[-5,35],[5,35],[0,-35],[-35,0]]) parts.push(circle(x+dx,y+dy,3.4,'#172e3a'));
+      }else {
+        parts.push(circle(x+22,y-16,11,'#aa3627'),label(x+22,y-16,'+',15,'white'));
+      }
+      if(!offered) parts.push(label(x+(symbol==='H'?72:70),y,'da legare',12,'#465c5d'));
+      return;
+    }
+    if(!ready) return;
+    for(let j=0;j<pairCounts[i];j++){
+      const a=(pairAngles[i]?.[j]??(90+j*90))*Math.PI/180;
+      for(const shift of [-5,5]){
+        parts.push(circle(x+(r+9)*Math.cos(a)-shift*Math.sin(a),y+(r+9)*Math.sin(a)+shift*Math.cos(a),3.6,
+          i===m.donor&&!shared?'#aa3627':'#172e3a'));
+      }
+    }
+    if(charges[i]){
+      const sign=charges[i]>0?'+':'−';
+      parts.push(circle(x-r*.72,y-r*.72,12,sign==='+'?'#aa3627':'#22569d'),
+        label(x-r*.72,y-r*.72,sign+(Math.abs(charges[i])>1?Math.abs(charges[i]):''),14,'white'));
+    }
+  });
+  if(arrow){
+    parts.push('<defs><marker id="tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#aa3627"/></marker></defs>');
+    const path=key==='HNO₃'?'M255 91 Q330 94 369 192':'M282 95 Q333 75 283 40';
+    parts.push(svg('path',{d:path,fill:'none',stroke:'#aa3627','stroke-width':3,'marker-end':'url(#tip)'}));
+  }
+  $('board').innerHTML=parts.join('');
+  const info=alternate?'Forma limite alternativa. Il doppio legame e la carica −1 sono scambiati fra gli ossigeni terminali.':
+    shared?m.result:arrow?'La freccia segue l’intera coppia. Entrambi i puntini rossi entreranno nello stesso legame.':
+    offered?(key==='HNO₃'?'Aggiungi un O neutro, con sei elettroni di valenza. Questo è un passaggio di costruzione formale.':'Avvicina H⁺ al doppietto rosso. Il protone non porta elettroni.'):
+    ready?(m.incoming?'Lo scheletro di partenza è completo. L’atomo o ione da legare è già visibile. Il doppietto libero dell’azoto è in rosso.':m.result):
+    stage?'Ogni lineetta aggiunta rappresenta una coppia condivisa.':m.incoming?'Tutti gli atomi sono visibili. Costruisci prima lo scheletro, poi forma il legame con la specie indicata come da legare.':'Premi «Aggiungi coppia» per montare la struttura.';
+  $('board').setAttribute('aria-label',key+', passo '+stage+'. '+info);
+  $('message').textContent=info;
+  $('step').textContent='Passaggio '+stage+' di '+max;
+  $('title').textContent=key;
+  const observed=m.observe??0;
+  const neighbors=new Set(links.filter(pair=>pair.includes(observed)).map(pair=>pair.find(i=>i!==observed)));
+  $('counts').innerHTML=['Centro osservato: '+visible[observed][0],neighbors.size+' vicini',counts[observed]+' coppie condivise',
+    ready?pairCounts[observed]+' doppietti liberi':''].filter(Boolean).map(value=>'<span>'+value+'</span>').join('');
+  $('formalDetails').hidden=!ready;
+  const symbol=visible[observed][0];
+  $('formal').textContent=shared&&key==='HNO₃'?
+    'N: 5 − (0 + 4) = +1. O terminale con legame singolo: 6 − (6 + 1) = −1. La coppia del nuovo legame è condivisa; nel conteggio della carica formale si assegna un elettrone a ciascun lato.':
+    symbol+': '+valence[symbol]+' − ('+(2*pairCounts[observed])+' + '+counts[observed]+') = '+charges[observed]+'. La carica formale usa gli elettroni dei doppietti e metà di quelli di legame.';
+  $('back').disabled=stage===0;
+  $('next').disabled=stage===max;
+  $('next').textContent=stage===max?'Costruzione completata':stage<base?'Aggiungi coppia':
+    stage===base?'Prepara '+m.incoming+' al legame':stage===base+1?'Mostra la freccia':stage===base+2?'Forma il nuovo legame':'Mostra l’altra forma limite';
+}
+function load(value){
+  key=value;stage=0;$('formalDetails').open=false;
+  for(const button of $('menu').children)button.setAttribute('aria-pressed',String(button.textContent===key));
+  render();
+}
+for(const name of Object.keys(species)){
+  const button=document.createElement('button');
+  button.type='button';button.textContent=name;button.onclick=()=>load(name);
+  $('menu').append(button);
+}
+$('next').onclick=()=>{if(!$('next').disabled){stage++;render()}};
+$('back').onclick=()=>{if(stage>0){stage--;render()}};
+$('reset').onclick=()=>load(key);
+load('HNO₃');
+</script></body></html>

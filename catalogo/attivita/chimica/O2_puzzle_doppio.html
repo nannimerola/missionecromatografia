@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="it">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O₂ · Puzzle del doppio legame</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4eee5;color:#22241e;font:16px/1.45 system-ui,sans-serif}
+main{max-width:730px;margin:auto;padding:clamp(12px,5vw,42px)}
+h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.02;letter-spacing:-.055em;margin:0}
+section{background:#fffdf7;border:1px solid #cabda8;border-radius:18px;padding:clamp(12px,3vw,24px);margin-top:16px}
+h2{font-size:1.15rem;margin:0}
+button{font:inherit;color:inherit;background:#fffdf7;border:1px solid #786e5d;border-radius:10px;padding:8px 12px;cursor:pointer}
+button:focus-visible{outline:3px solid #3052bf;outline-offset:3px}
+button[aria-pressed=true]{background:#ffe1a1;border:2px solid #7f4100}
+.tray{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.tile{flex:1;display:grid;justify-items:center;gap:4px;min-width:106px;font-weight:650}
+svg{display:block;width:100%;height:auto}
+.tile svg{width:88px;height:48px}
+.single{fill:#ffbf51}.double{fill:#e89d31}.seam{fill:none;stroke:#7f4100;stroke-width:2;stroke-dasharray:4 4}
+.board{position:relative;background:#eae3d6;border-radius:14px}
+#socket{position:absolute;inset:13% 30%;display:grid;place-items:end center;background:transparent;border:0;padding:0}
+#socket span{background:#fffdf7;border-radius:6px;padding:2px 5px;font-size:clamp(.67rem,2.7vw,.94rem)}
+#socket.over{outline:3px solid #3052bf}
+#status{min-height:3em;margin-bottom:0}
+.lewis{display:flex;align-items:center;gap:14px;font-size:2rem;font-weight:750;margin:.6rem 0}
+.lewis span{display:grid;justify-items:center;line-height:1}
+.lewis small{font-size:1rem}
+[hidden]{display:none!important}
+</style>
+<main>
+<header><h1>O₂ · Puzzle del doppio legame</h1><p>Scegli il pezzo che unisce i due ossigeni. Trascinalo nello spazio tra le tessere oppure selezionalo e tocca lo spazio.</p></header>
+<section aria-labelledby="bench">
+<h2 id="bench">Scegli il pezzo</h2>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+<defs>
+<path id="half" d="M 92,26 H 76 V 20 Q 76,13 68,13 Q 60,13 60,20 V 26 H 36 V 37 H 26 Q 17,37 17,48 Q 17,59 26,59 H 36 V 70 H 60 V 76 Q 60,83 68,83 Q 76,83 76,76 V 70 H 92 Z"/>
+</defs>
+</svg>
+<div class="tray">
+<button class="tile" data-piece="single" draggable="true" aria-pressed="false">
+<svg viewBox="0 0 182 96" aria-hidden="true"><path class="single" d="M36 26H148V37H158Q167 37 167 48T158 59H148V70H36V59H26Q17 59 17 48T26 37H36Z"/></svg>Pezzo singolo
+</button>
+<button class="tile" data-piece="double" draggable="true" aria-pressed="false">
+<svg viewBox="0 0 220 168" aria-hidden="true"><use href="#half" class="single"/><use href="#half" class="double" transform="translate(220 0) scale(-1 1)"/><use href="#half" class="single" transform="translate(0 72)"/><use href="#half" class="double" transform="translate(220 72) scale(-1 1)"/><path fill="#e89d31" d="M91 26H129V142H91Z"/><path class="seam" d="M36 84H184"/></svg>Pezzo doppio
+</button>
+</div>
+<div class="board">
+<svg viewBox="0 0 500 222" role="img" id="drawing" aria-label="Due tessere O con due sedi di incastro ciascuna">
+<path fill="#233951" d="M25 30H176V64H166Q157 64 157 75T166 86H176V136H166Q157 136 157 147T166 158H176V192H25Q12 192 12 179V43Q12 30 25 30Z"/>
+<path fill="#233951" d="M25 30H176V64H166Q157 64 157 75T166 86H176V136H166Q157 136 157 147T166 158H176V192H25Q12 192 12 179V43Q12 30 25 30Z" transform="translate(500 0) scale(-1 1)"/>
+<g fill="#fff" font-family="system-ui" font-size="46" font-weight="750" text-anchor="middle"><text x="88" y="127">O</text><text x="412" y="127">O</text></g>
+<rect id="outline" x="176" y="53" width="148" height="116" rx="8" fill="none" stroke="#807566" stroke-width="2" stroke-dasharray="6 6"/>
+<g id="joined" transform="translate(140 27)" hidden>
+<use href="#half" class="single"/><use href="#half" class="double" transform="translate(220 0) scale(-1 1)"/>
+<use href="#half" class="single" transform="translate(0 72)"/><use href="#half" class="double" transform="translate(220 72) scale(-1 1)"/>
+<path fill="#e89d31" d="M91 26H129V142H91Z"/>
+<path class="seam" d="M36 84H184"/>
+</g>
+</svg>
+<button id="socket" type="button"><span id="socketLabel">Incastro</span></button>
+</div>
+<p id="status" role="status">Confronta le sporgenze dei pezzi con le sedi delle due tessere.</p>
+<button id="reset" type="button">Ricomincia</button>
+</section>
+<section id="solution" hidden aria-labelledby="solutionTitle">
+<h2 id="solutionTitle">Dall’incastro alla struttura di Lewis</h2>
+<div class="lewis" role="img" aria-label="O doppio legame O, con due doppietti solitari su ciascun ossigeno">
+<span><small>••</small>O<small>••</small></span><span>=</span><span><small>••</small>O<small>••</small></span>
+</div>
+<p>Le due parti del pezzo rappresentano <strong>due coppie di elettroni condivise tra gli stessi due atomi</strong>. I puntini sopra e sotto ciascun O rappresentano i suoi due doppietti solitari.</p>
+</section>
+</main>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const tiles = [...document.querySelectorAll('[data-piece]')];
+const socket = byId('socket');
+const dragType = 'application/x-o2-puzzle';
+let selected = '';
+let joined = false;
+
+function render(message) {
+  for (const tile of tiles) {
+    tile.setAttribute('aria-pressed',tile.dataset.piece === selected);
+    tile.disabled = joined;
+    tile.draggable = !joined;
+  }
+  byId('joined').toggleAttribute('hidden',!joined);
+  byId('outline').toggleAttribute('hidden',joined);
+  byId('solution').hidden = !joined;
+  byId('socketLabel').textContent = joined ? 'Togli il pezzo' : 'Incastro';
+  byId('status').textContent = message;
+}
+
+function place(piece) {
+  if (joined) return;
+  if (piece === 'double') {
+    joined = true;
+    selected = '';
+    render('Incastro riuscito. Entrambe le sedi di ciascun ossigeno sono occupate.');
+  } else {
+    render(piece === 'single' ?
+      'Il pezzo singolo lascerebbe una sede libera su ciascun ossigeno. Cerca un pezzo con due sporgenze per lato.' :
+      'Seleziona prima uno dei pezzi.');
+  }
+}
+
+for (const tile of tiles) {
+  tile.onclick = () => {
+    selected = tile.dataset.piece;
+    render('Pezzo selezionato. Tocca Incastro per provarlo.');
+  };
+  tile.ondragstart = event => {
+    event.dataTransfer.setData(dragType,tile.dataset.piece);
+    event.dataTransfer.effectAllowed = 'copy';
+  };
+  tile.ondragend = () => socket.classList.remove('over');
+}
+
+socket.onclick = () => {
+  if (joined) {
+    joined = false;
+    render('Pezzo rimosso. Puoi provare un altro incastro.');
+  } else {
+    place(selected);
+  }
+};
+socket.ondragover = event => {
+  if (joined || !event.dataTransfer.types.includes(dragType)) return;
+  event.preventDefault();
+  socket.classList.add('over');
+};
+socket.ondragleave = () => socket.classList.remove('over');
+socket.ondrop = event => {
+  event.preventDefault();
+  socket.classList.remove('over');
+  const piece = event.dataTransfer.getData(dragType);
+  if (piece) place(piece);
+};
+byId('reset').onclick = () => {
+  joined = false;
+  selected = '';
+  render('Confronta le sporgenze dei pezzi con le sedi delle due tessere.');
+  tiles[0].focus();
+};
+</script>
+</html>

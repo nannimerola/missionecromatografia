@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="it">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puzzle delle molecole · O₂</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4eee5;color:#233951;font:16px/1.45 system-ui,sans-serif}
+main{max-width:840px;margin:auto;padding:clamp(12px,5vw,40px)}
+h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.04;letter-spacing:-.05em;margin:0}h2{margin:.1rem 0;font-size:1.3rem}
+section{background:#fffdf7;border:1px solid #cabda8;border-radius:18px;padding:clamp(12px,3vw,24px);margin:16px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+button{font:inherit;color:inherit;background:white;border:1px solid #786e5d;border-radius:10px;padding:8px 12px;cursor:pointer}
+button[aria-pressed=true],button[aria-current=true]{background:#ffdfa0;border-color:#875009}
+button:focus-visible{outline:3px solid #3052bf;outline-offset:2px}
+.primary{background:#233951;color:white}
+.tile{display:grid;justify-items:center;min-width:110px;font-weight:650}
+.tile svg{width:70px;height:40px}
+.board{position:relative;aspect-ratio: 460 / 265;background:#eee7da;border-radius:14px;margin:14px 0;overflow:hidden}
+.board svg{width:100%;height:100%;display:block}
+.target{position:absolute;transform:translate(-50%,-50%);min-width:44px;min-height:44px;padding:3px 6px;border:2px dashed #776746;background:#fffdf7;color:#233951;font-size:clamp(.7rem,2.7vw,.95rem)}
+.target[data-full=true]{background:transparent;border-color:transparent;color:transparent}
+.target.over{outline:3px solid #3052bf}
+.target[data-full=true]:hover{border-color:#776746}
+#status{min-height:1.5em;font-weight:650}
+form label{display:block;margin:1rem 0}select{font:inherit;margin-left:.4rem;padding:.35rem}#quizStatus{font-weight:650}
+[hidden]{display:none!important}
+</style>
+<main>
+<header><h1>Puzzle delle molecole · O₂</h1><p>Unisci gli atomi con i pezzi del puzzle. Il pezzo singolo vale una coppia condivisa, il pezzo doppio ne vale due e si inserisce con una sola mossa.</p></header>
+
+<section aria-labelledby="title">
+<h2>1. Costruisci il legame</h2><p>Quale pezzo unisce i due atomi di ossigeno?</p>
+<div class="row">
+<button class="tile" type="button" draggable="true" data-order="1" aria-pressed="false">Singolo</button>
+<button class="tile" type="button" draggable="true" data-order="2" aria-pressed="false">Doppio</button>
+</div>
+<p>Trascina un pezzo sul collegamento oppure selezionalo e tocca il collegamento. Tocca il centro del pezzo inserito per rimuoverlo.</p>
+<div class="board" id="board">
+<svg id="diagram" viewBox="0 0 460 265" role="img" aria-label="Schema degli atomi e dei legami"></svg>
+</div>
+<p id="status" role="status"></p>
+<div class="row"><button class="primary" type="button" id="check">Verifica</button><button type="button" id="reset">Svuota il puzzle</button></div>
+</section>
+<section id="questions" hidden>
+<h2 id="questionTitle" tabindex="-1">2. Osserva l’incastro</h2>
+<p>Considera uno dei due atomi di ossigeno.</p>
+<form id="quiz">
+<label>Quanti atomi ha come vicini?
+<select id="neighbors" required><option value="">Scegli</option><option>1</option><option>2</option><option>3</option></select>
+</label>
+<label>Quante coppie di elettroni condivide con il vicino?
+<select id="pairs" required><option value="">Scegli</option><option>1</option><option>2</option><option>3</option></select>
+</label>
+<button class="primary" type="submit">Controlla le risposte</button>
+</form>
+<p id="quizStatus" role="status"></p>
+</section>
+<section id="solution" hidden>
+<h2 id="solutionTitle" tabindex="-1">Livello completato</h2>
+<svg viewBox="0 0 230 100" width="230" role="img" aria-label="Struttura di Lewis O doppio legame O, con due doppietti solitari su ciascun ossigeno">
+<g fill="currentColor" font-size="38" text-anchor="middle"><text x="55" y="63">O</text><text x="175" y="63">O</text></g>
+<path d="M79 46H151 M79 56H151" stroke="currentColor" stroke-width="3"/>
+<g fill="currentColor"><circle cx="49" cy="20" r="3.4"/><circle cx="61" cy="20" r="3.4"/><circle cx="169" cy="20" r="3.4"/><circle cx="181" cy="20" r="3.4"/><circle cx="49" cy="82" r="3.4"/><circle cx="61" cy="82" r="3.4"/><circle cx="169" cy="82" r="3.4"/><circle cx="181" cy="82" r="3.4"/></g>
+</svg>
+<p>Ogni O ha <strong>un solo vicino</strong> e condivide con lui <strong>due coppie</strong> di elettroni. Le due linee rappresentano il doppio legame. I puntini mostrano i due doppietti solitari su ciascun ossigeno.</p>
+</section>
+</main>
+<script>
+'use strict';
+const molecule = {
+  atoms: [['O', 120, 132], ['O', 340, 132]],
+  links: [[0, 1]]
+};
+const el = id => document.getElementById(id);
+const tiles = [...document.querySelectorAll('[data-order]')];
+const dragType = 'application/x-molecule-puzzle';
+const puzzlePart = '<path d="M10 0H94V7H101a5 5 0 0 1 0 10H94v7H10v-7H5a5 5 0 0 1 0-10h5Z" stroke="#8a530a" stroke-width="1.5"/>';
+let fitted, selected;
+
+function piece(order) {
+  if (order === 1) return '<g fill="#ffba47" transform="translate(0 11)">' + puzzlePart + '</g>';
+  return '<g fill="#ffba47">' + puzzlePart + '</g><g fill="#efa134" transform="translate(0 21)">' + puzzlePart + '</g>';
+}
+
+function redraw() {
+  el('diagram').innerHTML = molecule.atoms.map(([symbol,x,y]) => {
+    return '<circle cx="'+x+'" cy="'+y+'" r="26" fill="#233951"/><text x="'+x+'" y="'+(y+8)+'" fill="white" text-anchor="middle" font-size="25" font-weight="750">'+symbol+'</text>';
+  }).join('') + molecule.links.map(([a,b],i) => {
+    if (!fitted[i]) return '';
+    const [,x,y] = molecule.atoms[a];
+    const [,endX,endY] = molecule.atoms[b];
+    const width = Math.hypot(endX-x,endY-y)-42;
+    const angle = Math.atan2(endY-y,endX-x)*180/Math.PI;
+    return '<g transform="translate('+((x+endX)/2)+' '+((y+endY)/2)+') rotate('+angle+') scale('+(width/106)+' .8) translate(-53 -22)">'+piece(fitted[i])+'</g>';
+  }).join('');
+  el('board').querySelectorAll('.target').forEach((target,i) => {
+    target.dataset.full = Boolean(fitted[i]);
+    target.textContent = fitted[i] ? 'Togli' : '+';
+    const [a,b] = molecule.links[i];
+    const name = index => molecule.atoms[index][3] ?? molecule.atoms[index][0];
+    target.setAttribute('aria-label',(fitted[i] ? 'Togli il pezzo da ' : 'Inserisci un pezzo tra ')+name(a)+' e '+name(b));
+  });
+  tiles.forEach(tile => tile.setAttribute('aria-pressed', Number(tile.dataset.order) === selected));
+}
+
+function changeLink(i,order) {
+  fitted[i] = order;
+  selected = 0;
+  resetQuiz();
+  el('status').textContent = order ? 'Pezzo inserito.' : 'Pezzo rimosso.';
+  redraw();
+}
+
+function resetQuiz() {
+  el('quiz').reset();
+  el('quizStatus').textContent = '';
+  el('questions').hidden = true;
+  el('solution').hidden = true;
+}
+
+function loadLevel() {
+  fitted = [0];
+  selected = 0;
+  resetQuiz();
+  el('status').textContent = 'Scegli il primo pezzo.';
+  el('board').querySelectorAll('.target').forEach(node => node.remove());
+  molecule.links.forEach(([a,b],i) => {
+    const [,x,y] = molecule.atoms[a];
+    const [,endX,endY] = molecule.atoms[b];
+    const target = document.createElement('button');
+    target.type = 'button';
+    target.className = 'target';
+    const [offsetX,offsetY] = molecule.targetOffsets?.[i] ?? [0,0];
+    target.style.left = ((x+endX)/2+offsetX)/460*100+'%';
+    target.style.top = ((y+endY)/2+offsetY)/265*100+'%';
+    target.onclick = () => {
+      if (fitted[i] || selected) changeLink(i,fitted[i] ? 0 : selected);
+      else el('status').textContent = 'Seleziona prima Singolo o Doppio.';
+    };
+    target.ondragover = event => {
+      if (!event.dataTransfer.types.includes(dragType)) return;
+      event.preventDefault();
+      target.classList.add('over');
+    };
+    target.ondragleave = () => target.classList.remove('over');
+    target.ondrop = event => {
+      event.preventDefault();
+      target.classList.remove('over');
+      const order = Number(event.dataTransfer.getData(dragType));
+      if (order === 1 || order === 2) changeLink(i,order);
+    };
+    el('board').append(target);
+  });
+  redraw();
+}
+
+tiles.forEach(tile => {
+  const order = Number(tile.dataset.order);
+  tile.insertAdjacentHTML('afterbegin','<svg viewBox="-2 -2 110 49" aria-hidden="true">'+piece(order)+'</svg>');
+  tile.onclick = () => {
+    selected = order;
+    el('status').textContent = 'Ora tocca un collegamento sullo schema.';
+    redraw();
+  };
+  tile.ondragstart = event => event.dataTransfer.setData(dragType,String(order));
+  tile.ondragend = () => el('board').querySelectorAll('.over').forEach(target => target.classList.remove('over'));
+});
+el('check').onclick = () => {
+  if (fitted[0] !== 2) {
+    el('status').textContent = fitted[0]
+      ? 'Un legame singolo condivide una coppia. Nel modello di Lewis, ogni O ha bisogno di condividere due coppie per completare l’ottetto. Prova l’altro pezzo.'
+      : 'Inserisci un pezzo tra i due atomi.';
+    return;
+  }
+  el('status').textContent = 'Incastro corretto!';
+  el('questions').hidden = false;
+  el('questionTitle').focus();
+};
+el('quiz').onsubmit = event => {
+  event.preventDefault();
+  const neighbors = el('neighbors').value;
+  const pairs = el('pairs').value;
+  const correct = neighbors === '1' && pairs === '2';
+  el('solution').hidden = !correct;
+  el('quizStatus').textContent = correct ? '' : neighbors !== '1'
+    ? 'Conta gli atomi collegati a uno dei due O.'
+    : 'Conta le due fasce del pezzo doppio. Ogni fascia rappresenta una coppia.';
+  if (correct) el('solutionTitle').focus();
+};
+el('quiz').onchange = () => {
+  el('solution').hidden = true;
+  el('quizStatus').textContent = '';
+};
+el('reset').onclick = () => loadLevel();
+loadLevel();
+</script>
+</html>

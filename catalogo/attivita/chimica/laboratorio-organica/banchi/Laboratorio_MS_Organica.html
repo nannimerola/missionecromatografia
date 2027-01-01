@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="it">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MS · Laboratorio di analisi organica</title>
+<style>
+:root{--ink:#172b30;--muted:#425861;--paper:#eef3f6;--line:#cbd9de;--accent:#185d76}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,sans-serif}a{color:var(--accent);text-underline-offset:.2em}h1,h2,h3,p{margin:0}h1{font:500 clamp(2.8rem,6vw,4.7rem)/1 Georgia,serif;letter-spacing:-.05em}h2{font-size:1.2rem}h3{font-size:1rem}p+p{margin-top:7px}.wrap{width:min(1280px,100% - 32px);margin:auto}header{background:#173449;color:white;padding:23px 0 30px}header a{color:#d8f3ff}header nav,.toolbar,.tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header nav{justify-content:space-between;margin-bottom:25px}header p{color:#cfe3ed;margin-top:12px}.tabs{margin:15px 0}.layout{display:grid;grid-template-columns:minmax(245px,295px) minmax(0,1fr);gap:14px;align-items:start}.stack{display:grid;gap:14px;min-width:0}.card{padding:15px;border:1px solid var(--line);border-radius:11px;background:white;min-width:0}.card h2{margin-bottom:8px}.fields{display:grid;gap:8px;margin:9px 0}.fields label{display:grid;gap:3px;font-size:.88rem;font-weight:650}.fields :is(input,select){width:100%;min-width:0}select,input,button{font:inherit;color:inherit}button,select,input:not([type=checkbox]){background:white;border:1px solid #9bb4c0;border-radius:6px;min-height:36px;padding:4px 8px}button{cursor:pointer}button[aria-pressed=true],.primary{background:var(--accent);color:white;border-color:var(--accent)}button:disabled{opacity:.55;cursor:default}:focus-visible{outline:3px solid #b65b23;outline-offset:2px}.toolbar{margin:9px 0}.toolbar>*{max-width:100%}.note{background:#e2f0f7;padding:8px;border-left:3px solid var(--accent);margin-top:8px}.note[data-error=true]{background:#ffede7;border-color:#a43830;color:#78271f}.muted,small{font-size:.87rem;color:var(--muted)}[hidden]{display:none!important}.plot{display:block;width:100%;height:330px;touch-action:pan-y}.table{overflow:auto}table{border-collapse:collapse;width:100%;font-size:.88rem}th,td{text-align:left;padding:5px;border-bottom:1px solid var(--line)}th{background:#e8f1f5}.flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.flow li{position:relative;min-width:0}.flow li:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:7px;color:var(--accent)}.flow button{width:100%;overflow-wrap:anywhere;font-size:.82rem}.cutaway{display:block;width:100%;background:#edf4f7;border-radius:8px}.guide{margin:15px 0}.guide h3{margin-top:10px}footer{margin:15px 0;font-size:.87rem;color:var(--muted)}@media(max-width:740px){.layout{grid-template-columns:1fr}.plot{height:275px}.card{padding:12px}.flow{grid-template-columns:1fr;gap:8px}.flow li:not(:last-child)::after{content:"↓";top:auto;bottom:-13px;right:9px}.flow button{text-align:left}}
+
+.cal{display:block;width:100%;height:195px}
+</style></head>
+<body><nav aria-label="Menu del laboratorio" style="display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem 1rem;padding:.65rem 1rem;background:#edf5ee;color:#132d29;border-bottom:1px solid #d3ddd7"><a style="color:inherit" href="../index.html">Laboratorio</a><a style="color:inherit" href="../guida/index.html">Guida all’uso</a><a style="color:inherit" href="../libreria/index.html">Libreria e fonti</a><a style="color:inherit" href="../identificazione/index.html">Identificazione integrata</a></nav>
+<header><div class="wrap"><nav aria-label="Percorso di spettroscopia"><strong>Laboratorio di analisi organica</strong><span><a href="Laboratorio_FTIR_Organica.html">IR/FTIR</a> · <a href="Laboratorio_Raman_Organica.html">Raman</a> · <a href="Laboratorio_NMR_Organica.html">← NMR</a> · <a href="Laboratorio_UVVis_Organica.html">Banco UV&#8209;Vis →</a> · <a href="#guida">Guida e fonti</a></span></nav><h1>Spettrometria di massa</h1><p>Segui gli ioni dal campione al rivelatore, interpreta lo spettro e quantifica l’acetone con uno standard interno.</p></div></header>
+<main class="wrap">
+<nav class="tabs" aria-label="Attività"><button data-mode="known" aria-pressed="true">Analisi qualitativa</button><button data-mode="blind" aria-pressed="false">Identifica un’incognita</button><button data-mode="quant" aria-pressed="false">Analisi quantitativa</button></nav>
+<div class="layout"><aside class="card"><h2>Campione e acquisizione</h2><div class="fields">
+<label>Profilo commerciale <select id="instrument"></select></label>
+<label id="sampleLabel">Campione <select id="sample"></select></label>
+<label id="blindLabel" hidden>Incognita <select id="blind"></select></label>
+<label id="levelLabel" hidden>Bianco, standard o incognita <select id="level"></select></label>
+<label id="energyLabel">Energia EI (eV) <select id="energy"><option selected>70</option><option>35</option></select></label>
+<label id="gainLabel">Risposta del rivelatore <select id="gain"><option value=".6">Bassa</option><option value="1" selected>Nominale</option><option value="5">Alta</option></select></label>
+<label id="scanLabel">Intervallo di massa <select id="range"><option value="full">Intera scansione</option><option value="low">Frammenti · m/z 25–100</option><option value="high">Ioni pesanti · da m/z 100</option></select></label></div>
+<button id="acquire" class="primary">Acquisisci</button><p id="status" class="note" role="status"></p></aside>
+<div class="stack"><section class="card"><h2 id="chartTitle">Spettro di massa</h2><p id="sampleInfo" class="muted"></p><div class="toolbar"><button id="full">Vista intera</button><button id="isotopes">Zoom alte masse</button><button id="labels" aria-pressed="false">Mostra ioni e assegnazioni</button><button id="csv">Esporta CSV</button></div><canvas id="chart" class="plot" role="img" aria-label="Spettro di massa simulato"></canvas><p id="cursor" class="muted">Clicca per leggere uno ione o trascina per ingrandire.</p><div id="signals" class="table" hidden></div><p id="ref" class="muted"></p></section>
+<section id="blindPanel" class="card" hidden><h2>Identificazione</h2><p id="blindHelp"></p><div class="toolbar"><label>Candidato <select id="guess"></select></label><button id="verify" class="primary">Verifica</button></div><p id="blindResult" role="status"></p></section>
+<section id="quantPanel" class="card" hidden><h2>Acetone in GC–MS · mg/L</h2><p>Misura in SIM con acetone‑d₆ a concentrazione fissa. Registra il bianco e almeno due standard. Per ogni iniezione, integra i cromatogrammi degli ioni <strong>m/z 43</strong> (acetone) e <strong>m/z 46</strong> (standard). La retta mette in relazione il rapporto delle aree e la concentrazione di acetone.</p><div class="toolbar"><button id="register">Registra bianco o standard</button><button id="estimate" class="primary">Calcola l’incognita</button><button id="reset">Azzera taratura</button></div><canvas id="calChart" class="cal" role="img" aria-label="Retta di taratura, rapporto delle aree e concentrazione"></canvas><div id="calTable" class="table"></div><p id="quantResult" class="note" role="status"></p></section>
+<section class="card"><h2>Banco MS</h2><div class="toolbar"><button data-view="physical" aria-pressed="true">Vista fisica</button><button data-view="flow" aria-pressed="false">Schema a blocchi</button></div><div id="bench"></div><div class="note"><strong id="partTitle"></strong><p id="partText"></p></div><p id="instrumentLink"></p></section></div></div>
+<section id="guida" class="card guide"><h2>Guida e fonti</h2><h3>EI ed ESI positiva</h3><p>In EI lo ione molecolare è M⁺•. A 70 eV molti composti danno anche frammenti. Nell’ESI positiva prova la caffeina: il banco mostra [M+H]⁺ a m/z circa 195,088. Il profilo LC/Q‑TOF riporta masse accurate teoriche, mentre il quadrupolo GC lavora a massa nominale. Qui ESI mostra soltanto ioni di precursore e isotopi.</p><h3>Come riconoscere il cloro</h3><p>Un atomo di cloro dà un doppietto M/M+2 di circa 3:1. Due atomi danno tre picchi M/M+2/M+4 con rapporti approssimativi 9:6:1. L’indice d’insaturazione è (2C + 2 + N − H − X)/2 e conta Cl come alogeno.</p><h3>Da spettro a cromatogramma</h3><p>Uno spettro mostra intensità rispetto a m/z. Un cromatogramma ionico mostra il segnale di uno ione rispetto al tempo di ritenzione. Nel percorso quantitativo si integrano le due tracce ioniche nella stessa finestra temporale. I tempi, le aree e gli standard sono simulati.</p><p><a href="https://webbook.nist.gov/cgi/cbook.cgi?ID=C67641&amp;Mask=200">NIST · Spettro EI dell’acetone</a> · <a href="https://webbook.nist.gov/cgi/cbook.cgi?ID=C666524&amp;Mask=200">NIST · Acetone‑d₆</a> · <a href="https://www.ciaaw.org/chlorine.htm">CIAAW · Abbondanze isotopiche del cloro</a> · <a href="https://massbank.eu/MassBank/">MassBank · Riferimenti LC–MS</a></p><p class="muted">Le tracce didattiche usano ioni selezionati e intensità indicative. L’effetto dell’energia EI, la saturazione, le ritenzioni e le prestazioni degli strumenti sono rappresentazioni semplificate. Il confronto con le librerie richiede la stessa tecnica di ionizzazione.</p></section>
+<footer>Laboratorio virtuale · G. Merola</footer></main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const num=(n,d=2)=>n.toLocaleString("it-IT",{maximumFractionDigits:d});
+const nist=id=>"https://webbook.nist.gov/cgi/cbook.cgi?ID=C"+id+"&Mask=200";
+const massBank="https://massbank.eu/MassBank/";
+const M="Ione molecolare M⁺•";
+const samples={
+  acetone:{name:"Acetone",formula:"C₃H₆O",ref:nist("67641"),ions:[[43,100,"CH₃CO⁺"],[58,24,M],[15,11,"CH₃⁺"],[27,5,"Frammento"]]},
+  acetate:{name:"Acetato di etile",formula:"C₄H₈O₂",ref:nist("141786"),ions:[[43,100,"CH₃CO⁺"],[61,15,"Frammento ossigenato"],[70,12,"Frammento"],[88,4,M],[29,14,"Frammento"]]},
+  propionate:{name:"Propionato di metile",formula:"C₄H₈O₂",ref:nist("554121"),ions:[[57,100,"C₂H₅CO⁺"],[29,48,"Frammento"],[59,15,"Frammento"],[88,9,M]]},
+  toluene:{name:"Toluene",formula:"C₇H₈",ref:nist("108883"),ions:[[91,100,"C₇H₇⁺"],[92,67,M],[65,12,"Frammento aromatico"],[39,8,"Frammento"]]},
+  chlorobenzene:{name:"Clorobenzene",formula:"C₆H₅Cl",ref:nist("108907"),ions:[[112,100,M],[77,65,"C₆H₅⁺"],[51,20,"Frammento aromatico"]],chlorine:1},
+  dichlorobenzene:{name:"1,4-Diclorobenzene",formula:"C₆H₄Cl₂",ref:nist("106467"),ions:[[146,100,M],[111,28,"Frammento con un Cl"],[75,13,"Frammento aromatico"]],chlorine:2},
+  caffeine:{name:"Caffeina",formula:"C₈H₁₀N₄O₂",ref:massBank,ions:[[195.08765,100,"[M+H]⁺"],[196.091,9,"[M+H+1]⁺ · isotopologo"]]},
+  paracetamol:{name:"Paracetamolo",formula:"C₈H₉NO₂",ref:massBank,ions:[[152.07060,100,"[M+H]⁺"],[153.07395,9,"[M+H+1]⁺ · isotopologo"]]}
+};
+const profiles={
+  ei:{name:"Agilent 5977C · GC–MS EI",samples:["acetone","acetate","propionate","toluene","chlorobenzene","dichlorobenzene"],limit:[10,170],digits:0,width:.65,link:"https://www.agilent.com/en/p/mass-spectrometry/gc-ms/systems-analyzers/5977c-gc-msd"},
+  esi:{name:"Agilent 6546 · LC/Q‑TOF ESI⁺",samples:["caffeine","paracetamol"],limit:[100,240],digits:4,width:.008,link:"https://www.agilent.com/en/product/liquid-chromatography-mass-spectrometry-lc-ms/lc-ms-instruments/quadrupole-time-of-flight-lc-ms/6546-lc-q-tof"}
+};
+const unknowns={
+  A:{answer:"propionate",choices:["acetate","propionate"],formula:"C₄H₈O₂",help:"Indice d’insaturazione 1. I due isomeri hanno entrambi M⁺• a m/z 88. Confronta gli ioni a m/z 43 e 57.",clue:"Il frammento C₂H₅CO⁺ a m/z 57 sostiene l’assegnazione al propionato di metile."},
+  B:{answer:"dichlorobenzene",choices:["chlorobenzene","dichlorobenzene","toluene"],formula:"C₆H₄Cl₂",help:"Indice d’insaturazione 4. Ingrandisci il gruppo alle masse più alte. Cerca tre picchi separati da due unità.",clue:"La terna a m/z 146, 148 e 150 è compatibile con due atomi di cloro."}
+};
+const levels=[0,1,2.5,5,10,20];
+const calibrants=new Map();
+let mode="known",measured,view,identified=false,showLabels=false,benchView="physical",part=0,axis,drag,methodGain;
+const options=(id,entries)=>$(id).replaceChildren(...entries.map(([key,label])=>new Option(label,key)));
+options("instrument",Object.entries(profiles).map(([key,p])=>[key,p.name]));
+options("blind",Object.entries(unknowns).map(([key,u])=>[key,"Incognita "+key+" · "+u.formula]));
+options("level",[...levels.map(x=>[x,(x===0?"Bianco · ":"Standard · ")+num(x)+" mg/L"]),["unknown","Campione incognito"]]);
+function config(){
+  const profile=$("instrument").value;
+  const key=mode==="blind"?unknowns[$("blind").value].answer:mode==="quant"?"acetone":$("sample").value;
+  return {mode,profile,key,energy:+$("energy").value,gain:+$("gain").value,range:$("range").value,level:$("level").value};
+}
+function same(a,b){return JSON.stringify(a)===JSON.stringify(b);}
+function status(text,error=false){$("status").textContent=text;$("status").dataset.error=error;}
+function switchProfile(){
+  const chosen=$("sample").value,list=profiles[$("instrument").value].samples;
+  options("sample",list.map(k=>[k,samples[k].name]));
+  if(list.includes(chosen))$("sample").value=chosen;
+  $("energyLabel").hidden=$("instrument").value==="esi"||mode==="quant";
+  $("scanLabel").hidden=mode==="quant";
+  $("range").querySelector('[value="low"]').disabled=$("instrument").value==="esi";
+  if($("instrument").value==="esi"&&$("range").value==="low")$("range").value="full";
+  renderBench();
+}
+function setMode(next){
+  mode=next;identified=false;measured=undefined;view=null;
+  document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===mode));
+  $("sampleLabel").hidden=mode!=="known";$("blindLabel").hidden=$("blindPanel").hidden=mode!=="blind";
+  $("levelLabel").hidden=$("quantPanel").hidden=mode!=="quant";
+  $("instrument").disabled=mode!=="known";
+  if(mode!=="known"){$("instrument").value="ei";$("energy").value="70";$("range").value="full";}
+  switchProfile();
+  const u=unknowns[$("blind").value];
+  options("guess",[["","Scegli un candidato"],...u.choices.map(k=>[k,samples[k].name])]);
+  $("blindHelp").textContent=u.help;$("blindResult").textContent="";
+  status("Seleziona le condizioni e acquisisci il campione.");render();
+}
+function massSpectrum(s){
+  const sample=samples[s.key],p=profiles[s.profile];
+  const lines=sample.ions.map(([mz,y,label])=>({mz,y,label,molecular:label===M||label==="[M+H]⁺"}));
+  const m=lines.find(ion=>ion.label===M),ratio=.2422/.7578;
+  if(sample.chlorine&&m){
+    lines.push({mz:m.mz+2,y:m.y*sample.chlorine*ratio,label:"M+2 · un ³⁷Cl",molecular:true});
+    if(sample.chlorine===2){
+      lines.push({mz:m.mz+4,y:m.y*ratio**2,label:"M+4 · due ³⁷Cl",molecular:true});
+      lines.push({mz:113,y:28*ratio,label:"Isotopologo del frammento a 111"});
+    }
+  }
+  const [lo,hi]=s.range==="low"?[25,100]:s.range==="high"?[100,p.limit[1]]:p.limit;
+  const ions=lines.filter(x=>x.mz>=lo&&x.mz<=hi).sort((a,b)=>a.mz-b.mz).map(x=>{
+    const raw=x.y*(s.energy===35&&s.profile==="ei"&&!x.molecular ? .65 : 1)*s.gain;
+    return {...x,y:Math.min(raw,165),saturated:raw>165};
+  });
+  const max=ions.reduce((a,x)=>Math.max(a,x.y),1);
+  return {bounds:[lo,hi],ions:ions.map(x=>({...x,y:x.y/max*100})),settings:s};
+}
+function chromatogram(s){
+  const concentration=s.level==="unknown"?7.2:Number(s.level);
+  const points=Array.from({length:301},(_,i)=>{
+    const x=1.5+i/300,signal=Math.exp(-.5*((x-2.02)/.055)**2);
+    const raw43=concentration*.11*signal*s.gain,raw46=.6*signal*s.gain;
+    return {x,a:Math.min(3,raw43),b:Math.min(3,raw46),clipped:raw43>3||raw46>3};
+  });
+  const integrate=k=>points.slice(1).reduce((a,p,i)=>a+(p.x-points[i].x)*(p[k]+points[i][k])/2,0);
+  return {settings:s,points,area43:integrate("a"),area46:integrate("b"),bounds:[1.5,2.5],clipped:points.some(p=>p.clipped)};
+}
+function acquire(){
+  const s=config();
+  measured=mode==="quant"?chromatogram(s):massSpectrum(s);view=null;
+  const clipped=measured.clipped||measured.ions?.some(x=>x.saturated);
+  status((mode==="quant"?"Acquisiti i due cromatogrammi ionici.":"Spettro acquisito in "+(s.profile==="ei"?"EI a "+s.energy+" eV.":"ESI positiva."))+(clipped?" Saturazione: riduci la risposta del rivelatore.":""),Boolean(clipped));
+  render();
+}
+function openIdentity(){return mode!=="blind"||identified;}
+function render(){
+  const s=config(),sample=samples[s.key];
+  $("chartTitle").textContent=mode==="quant"?"Cromatogrammi ionici · SIM":openIdentity()?sample.name:"Spettro dell’incognita "+$("blind").value;
+  $("sampleInfo").textContent=mode==="quant"?$("level").selectedOptions[0].textContent+" · m/z 43 (blu) e m/z 46 (arancio)":openIdentity()?sample.formula:unknowns[$("blind").value].formula;
+  $("isotopes").hidden=mode==="quant";
+  $("signals").hidden=!showLabels;
+  $("signals").replaceChildren();
+  if(showLabels&&measured){
+    if(mode==="quant") $("signals").textContent="Aree misurate · m/z 43: "+num(measured.area43,6)+" · m/z 46: "+num(measured.area46,6)+".";
+    else {
+      const digits=profiles[measured.settings.profile].digits;
+      $("signals").innerHTML="<table><thead><tr><th>m/z</th><th>Intensità relativa (%)</th>"+(openIdentity()?"<th>Assegnazione</th>":"")+"</tr></thead><tbody>"+measured.ions.map(x=>"<tr><td>"+num(x.mz,digits)+"</td><td>"+num(x.y,1)+"</td>"+(openIdentity()?"<td>"+x.label+"</td>":"")+"</tr>").join("")+"</tbody></table>";
+    }
+  }
+  $("ref").replaceChildren();
+  if(openIdentity()){
+    const link=document.createElement("a");link.href=sample.ref;link.target="_blank";link.rel="noopener";
+    link.textContent=s.profile==="ei"?"NIST WebBook · spettro EI di riferimento":"MassBank · cerca il campione in modalità ESI positiva";
+    $("ref").append(link);
+  }
+  $("csv").disabled=!measured;
+  draw();drawCal();
+}
+function frame(canvas){
+  const w=Math.max(210,canvas.clientWidth),h=canvas.clientHeight||190,d=window.devicePixelRatio||1;
+  canvas.width=w*d;canvas.height=h*d;
+  const ctx=canvas.getContext("2d");ctx.scale(d,d);ctx.font="11px system-ui";ctx.fillStyle="#405a66";ctx.strokeStyle="#d6e0e6";
+  return {ctx,left:44,right:w-15,top:15,bottom:h-34};
+}
+function draw(){
+  const {ctx,left,right,top,bottom}=frame($("chart"));
+  const [lo,hi]=view||measured?.bounds||(mode==="quant"?[1.5,2.5]:profiles[config().profile].limit);
+  const max=mode==="quant"?Math.max(.5,...(measured?.points.map(p=>Math.max(p.a,p.b))||[]))*1.12:100;
+  const x=v=>left+(v-lo)/(hi-lo)*(right-left),y=v=>bottom-v/max*(bottom-top);
+  axis={left,right,value:px=>lo+(px-left)/(right-left)*(hi-lo)};
+  for(let i=0;i<=5;i++){
+    const px=left+i*(right-left)/5,py=top+i*(bottom-top)/5;
+    ctx.beginPath();ctx.moveTo(px,top);ctx.lineTo(px,bottom);ctx.moveTo(left,py);ctx.lineTo(right,py);ctx.stroke();
+    ctx.textAlign="center";ctx.fillText(num(lo+(hi-lo)*i/5,hi-lo<3?3:1),px,bottom+15);
+    ctx.textAlign="right";ctx.fillText(num(max*(1-i/5),mode==="quant"?2:0),left-4,py+4);
+  }
+  ctx.textAlign="center";ctx.fillText(mode==="quant"?"Tempo di ritenzione (min)":"Rapporto massa/carica (m/z)",(left+right)/2,bottom+30);
+  if(!measured){ctx.fillText("Acquisisci per visualizzare la traccia.",(left+right)/2,(top+bottom)/2);return;}
+  ctx.save();ctx.beginPath();ctx.rect(left,top-5,right-left,bottom-top+6);ctx.clip();
+  if(mode==="quant"){
+    for(const [k,color] of [["a","#185d76"],["b","#ac5429"]]){
+      ctx.strokeStyle=color;ctx.lineWidth=1.8;ctx.beginPath();
+      measured.points.forEach((p,i)=>{if(i)ctx.lineTo(x(p.x),y(p[k]));else ctx.moveTo(x(p.x),y(p[k]));});ctx.stroke();
+    }
+  }else{
+    const p=profiles[measured.settings.profile];
+    ctx.lineWidth=1.35;
+    for(const ion of measured.ions.filter(ion=>ion.mz>=lo&&ion.mz<=hi)){
+      const px=x(ion.mz),py=y(ion.y);
+      ctx.strokeStyle=ion.saturated?"#a43830":"#185d76";
+      if(hi-lo<12){
+        ctx.beginPath();
+        for(let i=0;i<=32;i++){
+          const shift=p.width*(i/8-2),signal=ion.y*Math.exp(-4*Math.LN2*(shift/p.width)**2);
+          if(i)ctx.lineTo(x(ion.mz+shift),y(signal));else ctx.moveTo(x(ion.mz+shift),y(signal));
+        }
+        ctx.stroke();
+      }else{ctx.beginPath();ctx.moveTo(px,bottom);ctx.lineTo(px,py);ctx.stroke();}
+      if(showLabels&&ion.y>7){ctx.fillText(num(ion.mz,p.digits),px,Math.max(top+8,py-4));}
+    }
+  }
+  ctx.restore();
+}
+function fit(){
+  if(calibrants.size<3||!calibrants.has(0))return null;
+  const rows=[...calibrants],mx=rows.reduce((s,[x])=>s+x,0)/rows.length,my=rows.reduce((s,[,y])=>s+y,0)/rows.length;
+  const slope=rows.reduce((s,[x,y])=>s+(x-mx)*(y-my),0)/rows.reduce((s,[x])=>s+(x-mx)**2,0);
+  if(!(slope>0))return null;
+  return {slope,intercept:my-slope*mx};
+}
+function drawCal(){
+  if(mode!=="quant")return;
+  const rows=[...calibrants].sort(([a],[b])=>a-b),line=fit();
+  $("calTable").innerHTML=rows.length?"<table><thead><tr><th>Acetone (mg/L)</th><th>Rapporto A₄₃/A₄₆</th></tr></thead><tbody>"+rows.map(([x,y])=>"<tr><td>"+num(x)+"</td><td>"+num(y,4)+"</td></tr>").join("")+"</tbody></table>":"";
+  const {ctx,left,right,top,bottom}=frame($("calChart")),max=Math.max(.5,...rows.map(([,y])=>y))*1.12;
+  const x=v=>left+v/20*(right-left),y=v=>bottom-v/max*(bottom-top);
+  for(let i=0;i<=5;i++){
+    const px=x(4*i),py=y(max*i/5);
+    ctx.beginPath();ctx.moveTo(px,top);ctx.lineTo(px,bottom);ctx.moveTo(left,py);ctx.lineTo(right,py);ctx.stroke();
+    ctx.textAlign="center";ctx.fillText(i*4,px,bottom+13);
+    ctx.textAlign="right";ctx.fillText(num(max*i/5,2),left-4,py+4);
+  }
+  ctx.textAlign="center";ctx.fillText("Acetone (mg/L)",(left+right)/2,bottom+28);
+  if(line){
+    const end=rows.at(-1)[0];ctx.strokeStyle="#ac5429";ctx.beginPath();
+    ctx.moveTo(x(0),y(line.intercept));ctx.lineTo(x(end),y(line.slope*end+line.intercept));ctx.stroke();
+  }
+  ctx.fillStyle="#185d76";
+  for(const [a,b] of rows){ctx.beginPath();ctx.arc(x(a),y(b),4,0,Math.PI*2);ctx.fill();}
+}
+function quantitative(estimating){
+  const s=config(),say=text=>$("quantResult").textContent=text;
+  if(!measured||!same(s,measured.settings)){say("Acquisisci il campione selezionato con le impostazioni correnti.");return;}
+  if(measured.clipped){say("Segnale saturo. Riduci la risposta del rivelatore e ripeti la taratura.");return;}
+  if(methodGain!==undefined&&methodGain!==s.gain){say("Ripristina la risposta del rivelatore usata per gli standard o azzera la taratura.");return;}
+  if((s.level==="unknown")!==estimating){say(estimating?"Seleziona e acquisisci il campione incognito.":"Registra soltanto il bianco o uno standard.");return;}
+  const ratio=measured.area43/measured.area46;
+  if(!estimating){
+    methodGain=s.gain;calibrants.set(Number(s.level),ratio);drawCal();
+    const line=fit();
+    say(line?"Retta pronta. Pendenza "+num(line.slope,5)+" L/mg · intercetta "+num(line.intercept,5)+".":"Registra almeno tre livelli distinti incluso il bianco.");return;
+  }
+  const line=fit();
+  if(!line){say("Costruisci la retta con il bianco e almeno due standard.");return;}
+  const concentration=(ratio-line.intercept)/line.slope;
+  if(concentration<0||concentration>Math.max(...calibrants.keys())){say("L’incognita è fuori dall’intervallo tarato.");return;}
+  say("Acetone stimato: "+num(concentration,2)+" mg/L · rapporto A₄₃/A₄₆ = "+num(ratio,4)+".");
+}
+const parts=[
+  ["Introduzione","Il GC separa i composti volatili lungo la colonna. Nel profilo LC un flusso liquido entra nella sorgente."],
+  ["Sorgente","In EI un fascio di elettroni ionizza le molecole nel vuoto. In ESI si formano ioni da goccioline cariche di un liquido."],
+  ["Analizzatore","Il quadrupolo seleziona m/z con campi elettrici. Nel Q‑TOF il quadrupolo precede l’analizzatore a tempo di volo."],
+  ["Rivelatore","Registra gli ioni trasmessi. In spettro si osserva il segnale rispetto a m/z. In SIM si segue nel tempo il segnale degli ioni selezionati."]
+];
+function renderBench(){
+  const s=config(),p=profiles[s.profile],physical=benchView==="physical";
+  const buttons=parts.map(([name],i)=>'<button data-part="'+i+'" aria-pressed="'+(i===part)+'">'+name+'</button>');
+  const svg='<svg class="cutaway" viewBox="0 0 760 220" role="img" aria-label="Spaccato del sistema con ingresso del campione, sorgente, analizzatore e rivelatore">'+
+    '<rect x="30" y="46" width="172" height="139" rx="13" fill="#acc6d3" stroke="#587589" stroke-width="2"/><rect x="219" y="37" width="508" height="157" rx="20" fill="#d2e6ef" stroke="#587589" stroke-width="2"/>'+
+    '<path d="M56 126h34q25 40 49 1t30-41h37" fill="none" stroke="#446d7d" stroke-width="4"/><circle cx="270" cy="106" r="26" fill="#efd4ae" stroke="#ac5429" stroke-width="3"/>'+
+    '<path d="M192 106h446" fill="none" stroke="#185d76" stroke-dasharray="6 5" stroke-width="3"/><g stroke="#668a9e" stroke-width="6"><path d="M347 88h202m-202 40h202"/></g><rect x="635" y="83" width="53" height="47" rx="8" fill="#8bb4bd"/>'+
+    '<g fill="#234641" font-size="15"><text x="64" y="165">'+(s.profile==="ei"?"Ingresso GC":"Ingresso LC")+'</text><text x="240" y="159">Sorgente</text><text x="367" y="159">'+(s.profile==="ei"?"Quadrupolo":"Quadrupolo e TOF")+'</text><text x="625" y="159">Rivelatore</text></g></svg>';
+  $("bench").innerHTML=(physical?svg:"")+'<ol class="flow">'+buttons.map(b=>"<li>"+b+"</li>").join("")+"</ol>";
+  $("partTitle").textContent=parts[part][0];$("partText").textContent=parts[part][1];
+  const link=document.createElement("a");link.href=p.link;link.target="_blank";link.rel="noopener";link.textContent=p.name+" · Caratteristiche e fotografie del costruttore";
+  $("instrumentLink").replaceChildren(link);
+}
+document.querySelector(".tabs").addEventListener("click",event=>{const next=event.target.dataset.mode;if(next&&next!==mode)setMode(next);});
+for(const id of ["sample","blind","level"])$(id).addEventListener("change",()=>{
+  if(id==="blind"){setMode(mode);return;}
+  measured=undefined;view=null;status("Campione modificato. Acquisisci di nuovo.");render();
+});
+for(const id of ["energy","gain","range"])$(id).addEventListener("change",()=>status("Configurazione modificata. Acquisisci di nuovo."));
+$("instrument").addEventListener("change",()=>{switchProfile();measured=undefined;view=null;status("Profilo modificato. Acquisisci di nuovo.");render();});
+$("acquire").addEventListener("click",acquire);
+$("full").addEventListener("click",()=>{view=null;draw();});
+$("isotopes").addEventListener("click",()=>{
+  if(!measured?.ions?.length)return;
+  const last=measured.ions.at(-1).mz;
+  view=[Math.max(measured.bounds[0],last-7),Math.min(measured.bounds[1],last+2)];draw();
+});
+$("labels").addEventListener("click",()=>{showLabels=!showLabels;$("labels").setAttribute("aria-pressed",showLabels);render();});
+$("chart").addEventListener("pointerdown",e=>{drag=e.offsetX;});
+$("chart").addEventListener("pointercancel",()=>{drag=undefined;});
+$("chart").addEventListener("pointerup",e=>{
+  if(drag===undefined||!axis)return;
+  const clamp=x=>Math.max(axis.left,Math.min(axis.right,x)),a=axis.value(clamp(drag)),b=axis.value(clamp(e.offsetX));
+  if(Math.abs(drag-e.offsetX)>8){const lo=Math.min(a,b),hi=Math.max(a,b);if(hi-lo>.002){view=[lo,hi];draw();}}
+  else if(measured?.ions?.length){
+    const nearest=measured.ions.reduce((a,x)=>Math.abs(x.mz-b)<Math.abs(a.mz-b)?x:a);
+    $("cursor").textContent="m/z "+num(nearest.mz,profiles[measured.settings.profile].digits)+" · "+num(nearest.y,1)+"%"+(openIdentity()?" · "+nearest.label:"");
+  }else if(measured?.points) $("cursor").textContent="Tempo: "+num(b,3)+" min.";
+  drag=undefined;
+});
+$("verify").addEventListener("click",()=>{
+  if(!measured||!same(config(),measured.settings)){$("blindResult").textContent="Acquisisci con le condizioni correnti.";return;}
+  const u=unknowns[$("blind").value];identified=$("guess").value===u.answer;
+  $("blindResult").textContent=identified?"Identificazione corretta. "+u.clue:"Riesamina massa molecolare, isotopi e frammenti.";render();
+});
+$("register").addEventListener("click",()=>quantitative(false));
+$("estimate").addEventListener("click",()=>quantitative(true));
+$("reset").addEventListener("click",()=>{calibrants.clear();methodGain=undefined;drawCal();$("quantResult").textContent="Taratura azzerata.";});
+$("bench").addEventListener("click",e=>{const b=e.target.closest("[data-part]");if(b){part=Number(b.dataset.part);renderBench();$("bench").querySelector('[aria-pressed="true"]').focus();}});
+for(const b of document.querySelectorAll("[data-view]"))b.addEventListener("click",()=>{
+  benchView=b.dataset.view;document.querySelectorAll("[data-view]").forEach(other=>other.setAttribute("aria-pressed",other===b));renderBench();
+});
+$("csv").addEventListener("click",()=>{
+  if(!measured)return;
+  const rows=mode==="quant"?["tempo_min,ione_43,ione_46",...measured.points.map(p=>[p.x,p.a,p.b].join(","))]:["mz,intensita_relativa",...measured.ions.map(p=>[p.mz,p.y].join(","))];
+  const url=URL.createObjectURL(new Blob([rows.join("\n")],{type:"text/csv;charset=utf-8"}));
+  const link=document.createElement("a");link.href=url;link.download="misura_MS.csv";link.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+});
+setMode("known");acquire();
+new ResizeObserver(()=>{draw();drawCal();}).observe($("chart"));
+</script></body></html>

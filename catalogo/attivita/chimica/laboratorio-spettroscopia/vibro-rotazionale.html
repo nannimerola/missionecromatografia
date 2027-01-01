@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spettroscopia vibro-rotazionale · Laboratorio di spettroscopia</title>
+<link rel="stylesheet" href="stile.css">
+<script defer src="riferimenti.js"></script>
+<script defer src="strumenti.js"></script>
+<script defer src="laboratorio.js"></script>
+</head>
+<body data-tech="vibro-rotazionale">
+<header class="top"><div class="top-inner">
+<a class="brand" href="rotazionale.html"><span class="brand-icon" aria-hidden="true">∿</span> Laboratorio di spettroscopia</a>
+<nav aria-label="Strumenti">
+<a href="rotazionale.html">Rotazionale</a>
+<a href="vibro-rotazionale.html" aria-current="page">Vibro-rotazionale</a>
+<a href="bibliografia.html">Bibliografia e dati</a>
+<a href="guida.html" class="guide-button">Guida all’uso</a>
+</nav></div></header>
+<main>
+<header class="hero"><p class="eyebrow">Banco infrarosso FTIR</p><h1>Spettroscopia vibro-rotazionale</h1><p>Risolvi la struttura rotazionale della banda di vibrazione di un gas.</p></header>
+<nav class="mode-switch" aria-label="Versione del laboratorio"><a id="didacticMode" href="vibro-rotazionale.html?modo=didattico">Didattica</a><a id="advancedMode" href="vibro-rotazionale.html">Avanzata</a><p id="modeDescription"></p></nav>
+<div class="layout">
+<aside aria-label="Preparazione dell'esperienza">
+<section class="card side"><h2>Esperienze guidate</h2><div id="cases"></div></section>
+<section class="card side" id="settings"><h2>Impostazioni dello strumento</h2><p id="caseWindow" class="case-window"></p><div id="controls"></div><button id="reset" type="button" class="quiet">Ripristina impostazioni</button></section>
+</aside>
+<div class="work">
+<section class="card instrument">
+<div class="section-head"><div><p class="eyebrow">Banco virtuale</p><h2 id="bench"></h2></div><div class="segmented" aria-label="Vista dello strumento"><button id="showPhysical" aria-pressed="true" type="button">Vista fisica</button><button id="showBlocks" aria-pressed="false" type="button">Schema a blocchi</button></div></div>
+<div id="instrument"></div>
+<div id="instrumentProfile" class="instrument-profile"></div>
+<div class="component-info" id="componentInfo" aria-live="polite"><div><h3 id="componentTitle"></h3><p id="componentText"></p><p id="componentHint"></p></div><figure id="componentDiagram" class="component-diagram"></figure></div>
+</section>
+<section class="card acquisition">
+<div class="section-head"><div><p class="eyebrow">Acquisizione</p><h2>Spettro del campione</h2></div><div class="actions"><button id="background" class="quiet" type="button">Misura fondo</button><button id="scan" class="primary" type="button">Acquisisci spettro</button></div></div>
+<p id="status" role="status"></p><ul id="validation" class="validation" aria-live="polite" hidden></ul><p id="measurementNotice" class="validation" hidden></p><progress id="progress" max="1" value="0" aria-label="Avanzamento acquisizione" hidden></progress>
+<div id="coverage" class="coverage" aria-label="Copertura dello spettro"></div>
+<div class="plot-box"><canvas id="plot" role="img" aria-label="Spettro simulato. Le righe di transizione sono riportate anche nella tabella."></canvas></div>
+<div class="zoom-tools" aria-label="Zoom orizzontale dello spettro">
+<button id="zoomIn" class="quiet" type="button" aria-label="Ingrandisci lo spettro">Zoom +</button>
+<button id="zoomOut" class="quiet" type="button" aria-label="Riduci lo zoom">Zoom −</button>
+<button id="panLeft" class="quiet" type="button" aria-label="Sposta la finestra verso sinistra">←</button>
+<button id="panRight" class="quiet" type="button" aria-label="Sposta la finestra verso destra">→</button>
+<button id="zoomReset" class="quiet" type="button">Vista intera</button>
+<span id="zoomRange"></span>
+</div>
+<p class="zoom-help">Trascina sul grafico per selezionare un intervallo. Lo zoom ingrandisce i punti acquisiti. Per distinguere righe sovrapposte, regola la risoluzione e acquisisci di nuovo.</p>
+<div class="plot-options"><div id="legend"></div><label><input id="sticks" type="checkbox" checked> Mostra righe teoriche</label></div>
+<p id="lineInfo" aria-live="polite"></p>
+<div id="referencePanel"></div>
+<details id="lineDetails"><summary>Tabella delle transizioni</summary><div class="table-wrap"><table><thead><tr><th>Transizione</th><th id="lineUnits"></th><th>Altezza teorica rel.</th></tr></thead><tbody id="lines"></tbody></table></div></details>
+</section>
+<section class="card exercise"><p class="eyebrow">Attività guidata</p><h2 id="exerciseTitle"></h2><p id="task"></p><div id="supplement" hidden></div><form id="quiz"><fieldset id="choices"></fieldset><button type="submit" class="quiet">Verifica risposta</button><p id="feedback" role="status"></p></form><details><summary>Modello, formule e fonti</summary><div id="theory"></div></details></section>
+</div></div>
+</main>
+<footer>Laboratorio virtuale · Simulazione didattica · Autore <strong>G. Merola</strong></footer>
+</body></html>

@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Titolazioni volumetriche classiche · G. Merola</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff4f4;color:#163849;font:16px/1.5 system-ui}main{max-width:1080px;margin:auto;padding:20px}a{color:#006763}nav{display:flex;gap:20px;flex-wrap:wrap}h1{font-size:clamp(28px,5vw,44px);line-height:1.12;margin:26px 0 10px}h2{font-size:21px;margin:0 0 10px}header,.panel,details{background:white;border:1px solid #d5e0df;border-radius:16px;padding:20px;margin-top:16px}header,.layout{display:grid;grid-template-columns:1fr 1.4fr;gap:16px}label{font-weight:600}select,button{font:inherit;border:1px solid #a7bcbc;padding:11px;border-radius:9px;color:inherit;background:white;max-width:100%}select{width:100%;margin-top:5px}button,summary{cursor:pointer;font-weight:600}button:hover{background:#d7efea}button.primary{background:#006c64;color:white}button:disabled{opacity:.5;cursor:default}.controls{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.bench{background:#12354c;color:white;text-align:center}.bench svg{max-width:100%;height:255px}.readout{font:700 29px monospace;color:#a6f4d9}small{color:#476570}#notice{border-left:4px solid #00887d;padding:10px;background:#ecf7f5}#notice.bad{border-color:#b73b2d;color:#992c21;background:#fff2ee}#log{padding-left:22px}#log li{margin:6px 0}#calc{overflow-wrap:anywhere}footer{margin:18px 0} @media(max-width:720px){header,.layout{grid-template-columns:1fr;gap:8px}main{padding:12px}.panel,header{padding:15px}.bench svg{height:185px}.layout>*{min-width:0}}
+
+body{background:#e8f0f2;color:#123445}main{max-width:1160px}nav{padding:9px 0;font-size:14px}nav a{text-decoration:none;font-weight:650}h1{letter-spacing:-.042em}header,.panel,details{box-shadow:0 6px 18px #153d4b09;border-color:#cddde0}
+header{margin-bottom:3px}select{font-weight:500;color:#103d4e;background:#f6fafb}button{font-size:15px;transition:background .16s}button.primary{background:#006b60}button.primary:hover{background:#004e47}
+.layout{grid-template-columns:1.04fr 1fr}.bench{background:radial-gradient(ellipse at 50% 40%,#285576,#0b2539 80%);position:relative;overflow:hidden;padding:18px}
+.bench h2{color:#dff6ff;font-size:18px;letter-spacing:.01em}.bench svg{width:100%;height:334px;display:block;filter:drop-shadow(0 5px 5px #03172250)}#art{background:linear-gradient(90deg,#ffffff06 1px,transparent 1px),linear-gradient(#ffffff06 1px,transparent 1px);background-size:22px 22px;border-radius:12px}
+.readout{background:#061f2a;border:1px solid #4f7580;letter-spacing:.04em;border-radius:10px;padding:8px;margin:10px auto;font-size:28px;max-width:300px}#color{font-size:15px;color:#daf4fa}#notice{font-size:17px;border-radius:4px;padding:16px;margin:15px 0}#title{font-size:24px;line-height:1.24}#brief{color:#476272}.controls button{min-height:48px;flex:auto}#restart{font-size:14px;padding:7px 12px}#track{display:flex;gap:4px;margin-bottom:22px}#track span{flex:1;font-size:13px;border-top:4px solid #cedee2;padding-top:7px;color:#496573}#track .active{color:#00685e;border-color:#008b79;font-weight:700}
+#swatches{display:flex;gap:10px;margin-top:16px}#swatches div{flex:1;padding:10px;border:1px solid #d5e0df;border-radius:10px;font-size:14px}#swatches i{display:block;height:19px;border:1px solid #16384930;border-radius:6px;margin:6px 0}#log{max-height:300px;overflow:auto}#log li{border-bottom:1px solid #ecf1f3;padding:6px}
+@media(max-width:720px){.layout{grid-template-columns:1fr}.bench svg{height:204px}.bench{padding:10px}.bench h2{margin:0}.readout{font-size:21px;padding:4px;margin:4px auto}#track{margin-bottom:9px}#title{font-size:19px}#notice{font-size:15px;padding:10px}#color{font-size:14px}header{grid-template-columns:minmax(0,1fr)}header label{min-width:0}}
+@media print{#log{max-height:none;overflow:visible}.bench,nav,button,details{display:none}.layout{display:block}}
+</style>
+<main><nav><a href="/#analitica-strumentale">← Chimica analitica</a><a href="../volumetria/">Volumetria</a><a href="../gravimetria/">Gravimetria</a></nav>
+<h1>Titolazioni volumetriche classiche</h1><small>Laboratorio virtuale · G. Merola · Dati simulati</small>
+<header><label>Metodo<select id="group"></select></label><label>Determinazione<select id="test"></select></label></header>
+<div class="layout"><div class="panel bench"><h2 id="apparatus"></h2><div id="art"></div><div class="readout" id="reading"></div><div id="color"></div></div>
+<section class="panel"><div id="track"></div><h2 id="title"></h2><div id="brief"></div><div id="notice" role="status"></div><div id="swatches"></div><div id="controls" class="controls"></div><button id="restart">Ricomincia</button></section></div>
+<section class="panel"><h2>Quaderno di laboratorio</h2><ol id="log"></ol><div id="calc"></div><button onclick="window.print()">Stampa o salva PDF</button></section>
+<details><summary>Guida e riferimenti</summary><p id="guide"></p><p><a href="https://tsapps.nist.gov/srmext/certificates/archives/40h.pdf">NIST · Ossalato di sodio</a> &middot; <a href="https://www.oiv.int/node/168">OIV · Acidit&agrave; del vino</a> &middot; <a href="https://adpi.org/wp-content/uploads/2024/12/007-Titratable-Acidity-v2.0-Effective-09082023.pdf">ADPI · Acidit&agrave; del latte</a></p><p>Modelli didattici con dati simulati. I colori sono indicativi e le fasi di trattamento sono abbreviate. Le prove sono esercizi virtuali.</p>
+<p>Riferimenti bibliografici e approfondimenti</p>
+<ul><li>A. Crea e L. Falchet, <i>Chimica analitica. Analisi quantitativa e qualitativa</i>, Zanichelli.</li><li><a href="https://online.scuola.zanichelli.it/cozzianalitica/analisi-non-strumentali/">Cozzi, Protti e Ruaro · COD, durezza e acidità degli oli</a></li><li><a href="https://chem.libretexts.org/Bookshelves/Analytical_Chemistry/Analytical_Chemistry_2.1_by_David_Harvey">David Harvey · Analytical Chemistry 2.1</a></li></ul></details>
+<footer>G. Merola · Chimica analitica</footer></main>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(x,n=2)=>x.toFixed(n).replace('.',',');
+function actions(...items){
+ $('controls').replaceChildren();
+ for(const [name,fn] of items){
+  const button=document.createElement('button');
+  button.textContent=name;
+  button.onclick=fn;
+  $('controls').append(button);
+ }
+ $('controls').lastElementChild?.classList.add('primary');
+}
+function note(message,error=false){
+ $('notice').textContent=message;
+ $('notice').className=error?'bad':'';
+}
+function record(message){
+ const item=document.createElement('li');
+ item.textContent=message;
+ $('log').append(item); $('log').scrollTop=$('log').scrollHeight;
+}
+function options(id,values){
+ $(id).replaceChildren(...values.map(name=>new Option(name,name)));
+}
+function initialize(groups){
+ options('group',Object.keys(groups));
+ $('group').onchange=()=>{
+  options('test',groups[$('group').value].map(row=>row[0]));
+  $('test').onchange();
+ };
+ $('restart').onclick=$('test').onchange=()=>{
+  $('log').replaceChildren();
+  $('calc').textContent='';
+  start(groups[$('group').value][$('test').selectedIndex]);
+ };
+ $('group').onchange();
+}
+// Titolante, concentrazione nominale, riferimento, mmol di riferimento,
+// rapporto titolante/riferimento, indicatore e ambiente, viraggio.
+const base=['NaOH',.1,'idrogenoftalato di potassio (KHP)',2,1,'Fenolftaleina','rosa'];
+const acid=['HCl',.1,'Na₂CO₃',1,2,'Metilarancio, seconda equivalenza','arancio'];
+const perm=['KMnO₄',.02,'ossalato di sodio',1,2/5,'Ambiente solforico, ossalato a caldo','rosa'];
+const thio=['Na₂S₂O₃',.1,'KIO₃ con KI in eccesso',.3,6,'Iodio liberato in ambiente acido, amido verso la fine','iodio'];
+const edta=['EDTA',.01,'Ca²⁺ da CaCO₃ certificato',.2,1,'Murexide a pH 12','viola'];
+const silver=['AgNO₃',.05,'NaCl',1,1,'Cromato a pH circa 7–9','mattone'];
+const scn=['KSCN',.05,'AgNO₃ certificato',1,1,'Fe³⁺ in ambiente nitrico','rosso'];
+const dich=['K₂Cr₂O₇',.016667,'Fe²⁺ certificato',2,1/6,'Difenilammina solfonato, ambiente acido','porpora'];
+const iodine=['I₂ in KI',.05,'tiosolfato già standardizzato',2,.5,'Amido vicino al punto finale','blu'];
+const ferrous=['Sale di Mohr',.1,'K₂Cr₂O₇',.3,6,'Ferroina in ambiente acido','ferroina'];
+const colors={
+ rosa:['incolore','rosa tenue','#d7ecf2','#f9a4cd'],
+ arancio:['giallo','arancio','#f6dd51','#ed903c'],
+ iodio:['blu con amido','scomparsa del blu','#30417c','#e2f1f3'],
+ viola:['rosa','viola','#eb8dac','#9c71cf'],
+ mattone:['giallo con precipitato','rosso mattone','#e6ce6b','#ac5034'],
+ rosso:['quasi incolore','rosso persistente','#eee5c3','#bf4937'],
+ porpora:['verde','viola','#7dab87','#ab79d5'],
+ blu:['incolore','blu persistente','#dae8ed','#233d7f'],
+ ferroina:['verde azzurro','rosso bruno','#68b8bb','#a74731'],
+ net:['rosso vino','blu','#ae415d','#498ee2'],
+ fajans:['bianco','rosa sul precipitato','#fff','#ed93b6']
+};
+// Massa molare in mg/mmol e rapporto molare analita/titolante.
+const groups={
+ 'Acidimetria':[
+ ['NaOH in soluzione',acid,40,1],['Carbonato di sodio · neutralizzazione completa',acid,105.99,.5],['Bicarbonato di sodio',acid,84.01,1],['Ammoniaca in soluzione',acid,17.031,1,'Metilarancio, sale di ammonio al punto equivalente','arancio']],
+ 'Alcalimetria':[
+ ['Acido cloridrico',base,36.46,1],['Acido acetico nell’aceto diluito',base,60.052,1],['Acido tartarico',base,150.09,.5],['Acido citrico anidro',base,192.12,1/3],['Acidità dell’olio come acido oleico',['KOH',.1,'KHP',2,1,'Fenolftaleina','rosa'],282.47,1,'Solvente neutralizzato e fenolftaleina','rosa','olio']],
+ 'Redox':[
+ ['Permanganometria · Fe²⁺',perm,55.845,5,'Ambiente solforico, autoindicatore','rosa'],
+ ['Permanganometria · H₂O₂',perm,34.015,2.5,'Ambiente solforico, autoindicatore','rosa'],
+ ['Dicromatometria · Fe²⁺',dich,55.845,6],
+ ['Cerimetria · Fe²⁺',['Ce(IV)',.1,'Fe²⁺ certificato',2,1,'Ferroina, ambiente solforico','ferroina'],55.845,1,'Ferroina, ambiente solforico','ferroina'],
+ ['Iodimetria · vitamina C',iodine,176.12,1],
+ ['Iodometria · rame(II)',thio,63.546,1,'KI in eccesso, precipitato di CuI, amido vicino alla fine','iodio'],
+ ['Iodometria · cloro attivo come Cl₂',thio,70.906,.5],
+ ['Iodometria · perossido di idrogeno',thio,34.015,.5],
+ ['COD delle acque · ritorno',ferrous,8,1,'Eccesso di dicromato dopo digestione simulata. Rititola il residuo con Fe²⁺ e ferroina.','ferroina','cod']],
+ 'Complessometria':[
+ ['Durezza totale come CaCO₃',edta,100.087,1,'Tampone pH 10, nero eriocromo T','net','hard'],
+ ['Calcio con murexide',edta,40.078,1],['Magnesio in soluzione',edta,24.305,1,'Tampone pH 10, nero eriocromo T','net'],
+ ['Zinco con EDTA',edta,65.38,1,'Tampone ammoniacale pH 10, nero eriocromo T','net']],
+ 'Precipitimetria':[
+ ['Mohr · cloruri',silver,35.45,1],
+ ['Fajans · cloruri',silver,35.45,1,'Diclorofluoresceina adsorbita su AgCl','fajans'],
+ ['Volhard diretto · argento',scn,107.87,1],
+ ['Volhard indiretto · cloruri',scn,35.45,1,'Aggiungi 25,00 mL di AgNO₃ 0,05000 mol/L. Filtra AgCl e titola Ag⁺ residuo con Fe³⁺ come indicatore.','rosso','back'],
+ ['Volhard indiretto · bromuri',scn,79.904,1,'Aggiungi 25,00 mL di AgNO₃ 0,05000 mol/L. Separa AgBr e titola Ag⁺ residuo con Fe³⁺.','rosso','back']]
+};
+colors.cerio=['rosso','azzurro pallido','#c15345','#acd7ec'];
+groups.Redox[3][1][5]='Ferroina in ambiente solforico';
+groups.Redox[3][1][6]=groups.Redox[3][5]='cerio';
+let trial,standard,actual,measured,volume,end,phase;
+function start(row){
+ trial=row;
+ standard=row[1];
+ actual=standard[1]*(.985+Math.random()*.03);
+ measured=null;
+ trialPrepared=false;
+ phase=0;
+ newSample();
+ begin();
+}
+groups.Acidimetria.push(
+ ['Warder · NaOH e Na₂CO₃',acid,0,0,'Due indicatori in successione','first','hydroxide'],
+ ['Warder · Na₂CO₃ e NaHCO₃',acid,0,0,'Due indicatori in successione','first','carbonate'],
+ ['Warder · miscela incognita',acid,0,0,'Due indicatori in successione','first','unknown'],
+ ['Alcalinità dell’acqua come CaCO₃',['HCl',.02,'Na₂CO₃',.2,2,'Metilarancio','arancio'],50.043,1,'Metilarancio · alcalinità totale','arancio','alk']
+);
+groups.Alcalimetria.push(
+ ['Acidità totale del vino come acido tartarico',base,150.09,.5,'Blu di bromotimolo · confronto a pH 7','wine','wine'],
+ ['Acidità titolabile del latte come acido lattico',base,90.078,1,'Fenolftaleina · pH 8,3','milk','milk'],
+ ['Succo di limone diluito 1:10 · acido citrico',base,192.12,1/3,'Fenolftaleina','rosa','lemon'],
+ ['Yogurt naturale · acidità come acido lattico',base,90.078,1,'Fenolftaleina','milk','yogurt'],
+ ['Aceto commerciale · acidità come acido acetico',base,60.052,1,'Fenolftaleina','rosa','vinegar'],
+ ['Acido solforico diluito',base,98.079,.5]
+);
+colors.first=['rosa intenso','incolore','#ee489e','#e8f4f9'];
+colors.wine=['giallo','verde azzurro','#ffce46','#16b49b'];
+colors.milk=['bianco','rosa pallido','#fffdf1','#ff98be'];
+colors.rosa[3]='#fd75ae';
+let firstEnd,firstVolume,trialPrepared;
+groups.Precipitimetria.push(['Cloruri nel vino · Volhard indiretto',scn,35.45,1,'Fe³⁺ in ambiente nitrico','rosso','wineCl']);
+groups.Complessometria.push(['Durezza totale e permanente · confronto EDTA',edta,100.087,1,'Tampone pH 10 e nero eriocromo T','net','pair']);
+let totalVolume,permanentEnd;
+const isMix=()=>['hydroxide','carbonate','unknown'].includes(trial[6]);
+function newSample(){
+ const mode=trial[6];
+ const typical={olio:2,hard:11,wine:8,milk:1.8,yogurt:10,lemon:18,vinegar:10,alk:15};
+ sampleEnd=(typical[mode]||14)*(.94+Math.random()*.15);
+ totalVolume=null;
+ if(mode==='pair'){
+  sampleEnd=15+Math.random()*12;
+  permanentEnd=sampleEnd*(.32+.35*Math.random());
+ }
+ if(mode==='wineCl'){
+  const chlorideMgL=45+Math.random()*75;
+  sampleEnd=(.5-chlorideMgL*.1/35.45)/actual;
+ }
+ if(isMix()){
+  sampleEnd=21+Math.random()*5;
+  const strong=mode==='hydroxide'||(mode==='unknown'&&Math.random()<.5);
+  firstEnd=sampleEnd*(strong ? .62+Math.random()*.12:.26+Math.random()*.12);
+ }
+}
+function mixResult(){
+ const p=firstVolume,t=volume;
+ const strong=2*p>t;
+ const carbonate=measured*(strong?t-p:p);
+ const other=measured*Math.abs(2*p-t);
+ const result='Na₂CO₃ · '+fmt(carbonate*105.99/25,3)+' g/L e '+(strong?'NaOH':'NaHCO₃')+' · '+fmt(other*(strong?40:84.01)/25,3)+' g/L';
+ $('calc').textContent='P = '+fmt(p)+' mL, T = '+fmt(t)+' mL totali. '+(strong?'2P > T. n(NaOH) = c(2P − T), n(Na₂CO₃) = c(T − P).':'2P < T. n(NaHCO₃) = c(T − 2P), n(Na₂CO₃) = cP.')+' Con V in mL, n è in mmol. OH⁻ + HCO₃⁻ → CO₃²⁻ + H₂O.';
+ note(result);
+ record(result);
+ actions(['Ripeti sullo stesso campione',begin],['Nuova incognita',()=>{newSample();begin()}]);
+}
+function illustration(tool){
+ const paths={
+ Bilancia:'<rect x="52" y="145" width="196" height="65" rx="8"/><rect x="90" y="157" width="120" height="35" fill="#133b4b"/><path d="M66 144V36H234V144M95 120H205L188 142H112Z"/><ellipse cx="150" cy="118" rx="47" ry="7" fill="#eee"/>',
+ Stufa:'<rect x="57" y="32" width="186" height="179" rx="10"/><rect x="74" y="48" width="152" height="120" fill="#b15a34"/><path d="M80 137H220M108 120q-18-14 0-27t0-27M150 120q-18-14 0-27t0-27M192 120q-18-14 0-27t0-27" fill="none"/><circle cx="200" cy="190" r="10"/>',
+ Essiccatore:'<path d="M51 90Q150 -4 249 90L209 200H91Z"/><ellipse cx="150" cy="90" rx="100" ry="13"/><path d="M78 146H222M115 134h70l-12 11h-46Z"/><circle cx="150" cy="34" r="13"/>',
+ Matraccio:'<path d="M137 20v91C31 218 124 220 150 220S269 218 163 111V20Z"/><path d="M93 169Q150 185 207 169Q222 216 150 216T93 169" fill="#44ccd7"/><path d="M128 66h44" stroke="#ffcb67"/>',
+ Menisco:'<path d="M116 14V220M184 14V220"/><path d="M118 91Q150 122 182 91V220H118Z" fill="#48cad7"/><path d="M62 106h176" stroke="#ffc35b" stroke-dasharray="6 4"/>',
+ Filtro:'<path d="M62 30h176l-82 85v46h-12v-46Z"/><path d="M91 141v77h118v-77M92 186h116"/>',
+ Pipetta:'<path d="M145 15h10v56q28 43 0 70v49l-5 12-5-12v-49q-28-27 0-70Z"/><circle cx="150" cy="215" r="5" fill="#58dbe3"/>',
+ Becher:'<path d="M84 55v150h132V55h-132l-15-9"/><path d="M86 134h128v69H86Z" fill="#55c7d7"/>',
+ Beuta:'<path d="M128 46v57L69 206h162l-59-103V46Z"/><path d="M103 153h94l28 50H75Z" fill="#6acadd"/>'
+ };
+ if(tool==='Agitatore'||tool==='Buretta'||tool==='Piastra')return benchArt('#bfedf3',tool==='Piastra');
+ const body=paths[tool]||(['Tappo','Flacone'].includes(tool)?paths.Beuta+'<rect x="124" y="29" width="52" height="24" rx="4" fill="#edb64a"/>':paths.Pipetta);
+ return '<svg viewBox="0 0 300 245"><g stroke="#c3e6ee" stroke-width="3" fill="#ffffff1f" stroke-linejoin="round">'+body+'</g></svg>';
+}
+function benchArt(fill,heating=false){
+ const y=12+volume*2.15;
+ const minor=Array.from({length:50},(_,i)=>'<path d="M159 '+(12+i*2.15)+'h5" stroke="#264257" stroke-width=".55"/>').join('');
+ const ticks=minor+Array.from({length:11},(_,i)=>'<path d="M155 '+(12+i*10.75)+'h9" stroke="#193347"/><text x="171" y="'+(16+i*10.75)+'" fill="white" font-size="10">'+i*5+'</text>').join('');
+ return '<svg viewBox="0 0 300 295"><path d="M44 277V17M44 41H143" stroke="#91b8cb" stroke-width="6"/><rect x="138" y="6" width="26" height="119" rx="3" fill="#eaf7fc"/><rect x="140" y="'+y+'" width="22" height="'+(124-y)+'" fill="'+(standard===perm?'#81278d':standard===iodine?'#ae641c':'#82cbd9')+'"/>'+ticks+
+ '<path d="M151 125v31M134 134h34" stroke="white" stroke-width="4"/><path d="M134 164v20L79 249h144l-55-65v-20Z" fill="#ffffff25" stroke="white" stroke-width="3"/><path d="M110 216Q151 226 192 216L217 246H85Z" fill="'+fill+'"/>'+
+ (stir?'<ellipse cx="151" cy="221" rx="40" ry="6" stroke="#537080" stroke-dasharray="21 9" fill="none"><animate attributeName="stroke-dashoffset" from="30" to="0" dur=".45s" repeatCount="indefinite"/></ellipse><rect x="130" y="238" width="42" height="6" rx="3" fill="#fff" stroke="#284151"><animateTransform attributeName="transform" type="rotate" from="0 151 241" to="360 151 241" dur=".65s" repeatCount="indefinite"/></rect>':'')+
+ '<rect x="67" y="251" width="168" height="39" rx="6" fill="#ccdae1"/><rect x="80" y="258" width="104" height="24" rx="3" fill="#0b2936"/><text x="132" y="275" font-size="12" text-anchor="middle" fill="#7ef3da">'+(heating?'Riscaldamento':hot?'58 °C':stir?'Agitazione':'OFF')+'</text><circle cx="211" cy="270" r="11" fill="'+(heating?'#ff7850':'#347a83')+'"/></svg>';
+}
+const preparations={
+ 'NaOH':['4,000 g di NaOH per litro nominale','Acqua a basso contenuto di CO₂. Lascia raffreddare prima del travaso.',204.22,'110 °C · 2 h'],
+ 'KOH':['5,611 g di KOH puro equivalente per litro','Soluzione alcolica per oli, protetta dalla CO₂. Usa il solvente del metodo.',204.22,'110 °C · 2 h'],
+ 'HCl':['100,00 mL di HCl 1,000 mol/L','Trasferisci la soluzione madre in acqua nel matraccio.',105.99,'250 °C · 2 h'],
+ 'KMnO₄':['3,161 g di permanganato di potassio','Sciogli in acqua e lascia maturare al buio. Filtra su vetro sinterizzato.',134.00,'105 °C · 2 h'],
+ 'Na₂S₂O₃':['24,82 g di Na₂S₂O₃·5H₂O','Acqua previamente bollita e raffreddata. Conserva al riparo dalla luce.',214.00,'110 °C · 1 h'],
+ 'EDTA':['3,722 g di EDTA disodico diidrato','Sciogli in acqua deionizzata.',100.087,'110 °C · 2 h'],
+ 'AgNO₃':['8,494 g di nitrato di argento','Acqua priva di cloruri. Conserva in vetro ambrato.',58.443,'110 °C · 2 h'],
+ 'KSCN':['4,859 g di tiocianato di potassio','Sciogli in acqua deionizzata.','20,00 mL di AgNO₃ 0,05000 mol/L'],
+ 'K₂Cr₂O₇':['4,903 g di dicromato di potassio','Sciogli in acqua. In questa prova verifichi il titolo su Fe²⁺ di riferimento.','20,00 mL di Fe²⁺ 0,1000 mol/L'],
+ 'Ce(IV)':['100,00 mL di Ce(IV) 1,000 mol/L','Usa il diluente solforico della soluzione madre.','20,00 mL di Fe²⁺ 0,1000 mol/L'],
+ 'I₂ in KI':['12,69 g di iodio','Sciogli in soluzione di KI in eccesso e conserva in bottiglia ambrata.','20,00 mL di tiosolfato 0,1000 mol/L'],
+ 'Sale di Mohr':['39,21 g di (NH₄)₂Fe(SO₄)₂·6H₂O','Sciogli nel diluente solforico. Limita il contatto con l’aria.',294.185,'120 °C · 2 h']
+};
+let timer,steps,position,waiting,hot,starch,stir,amountUsed,sampleEnd;
+const shadeNow=()=>phase&&isMix()&&firstVolume!==null?'arancio':phase?trial[5]||standard[6]:standard[6];
+function waitFor(label,seconds,done){
+ clearInterval(timer);
+ waiting=true;
+ actions();
+ let ticks=0;
+ const duration=seconds>=600?30:16;
+ timer=setInterval(()=>{
+  ticks++;
+  $('reading').textContent=fmt(seconds*(1-ticks/duration),0)+' s';
+  $('color').textContent=label+' · tempo accelerato';
+  if(ticks>=duration){
+   clearInterval(timer);
+   waiting=false;
+   done();
+  }
+ },100);
+}
+function prepare(){
+ clearInterval(timer);
+ waiting=hot=starch=stir=false;
+ position=0;
+ steps=[];
+ const [name,nominal,reference,amount]=standard;
+ const [portion,solvent,primary,drying]=preparations[name];
+ const lowAcid=nominal===.02&&name==='HCl';
+ const add=(tool,action,detail,time=0)=>steps.push({tool,action,detail,time});
+ if(!phase){
+  if(!measured && !trialPrepared){
+   add(portion.includes('mL')?'Pipetta':'Bilancia','Prepara il titolante',(lowAcid?'20,00 mL di HCl 1,000 mol/L':portion)+' · obiettivo '+fmt(nominal,5)+' mol/L in 1,000 L.');
+   add('Becher','Sciogli o diluisci',solvent);
+   if(standard===perm){
+    add('Flacone','Lascia maturare','Soluzione protetta dalla luce · 24 h simulate.',86400);
+    add('Filtro','Filtra su vetro','Elimina l’eventuale MnO₂ prima di portare a volume.');
+   }
+   add('Matraccio','Travasa e risciacqua','Trasferisci quantitativamente nel matraccio da 1 L anche le acque di lavaggio o il diluente compatibile.');
+   add('Menisco','Porta a volume','A temperatura di taratura, allinea il menisco alla tacca da 1 000 mL. Usa il bordo superiore per il permanganato scuro.');
+   add('Tappo','Tappa e capovolgi','Omogeneizza con ripetute inversioni e annota il titolo nominale.',10);
+  }
+  amountUsed=amount;
+  if(drying){
+   const substance=standard===thio?'KIO₃':standard===edta?'CaCO₃':reference;
+   add('Stufa','Essicca lo standard',substance+' · '+drying+' nel modello. In laboratorio vale il certificato del lotto.',drying.includes('2 h')?7200:3600);
+   add('Essiccatore','Raffredda a recipiente chiuso','Attendi la temperatura ambiente · 30 min simulati.',1800);
+   const multiplier=standard===edta||lowAcid?10:1;
+   const mass=+(amount*primary*multiplier/1000).toFixed(4);
+   amountUsed=mass*1000/primary/multiplier;
+   add('Bilancia','Tara e pesa lo standard',substance+' · '+fmt(mass,4)+' g · M = '+fmt(primary,3)+' g/mol. Purezza assunta 100%.');
+   if(standard===edta||lowAcid){
+    if(!lowAcid)add('Becher','Prepara la soluzione di calcio','Solubilizza CaCO₃ con HCl diluito, allontana la CO₂ e lascia raffreddare.');
+    if(lowAcid)add('Becher','Sciogli il carbonato','Usa acqua deionizzata.');
+    add('Matraccio','Porta a 250,00 mL','Travasa, risciacqua, porta a volume, tappa e omogeneizza.');
+    add('Pipetta','Preleva 25,00 mL','La frazione prelevata è 1/10 della soluzione madre.');
+   }else add('Beuta','Trasferisci e sciogli','Recupera lo standard pesato con risciacqui quantitativi di acqua deionizzata nella beuta.');
+  }else add('Pipetta','Preleva il riferimento',primary+' · usa la soluzione di riferimento già titolata e una pipetta tarata.');
+  end=amountUsed*standard[4]/actual;
+ }else{
+  end=isMix()?firstEnd:sampleEnd;
+  if(trial[6]==='wine')add('Becher','Degasa il vino','Rimuovi la CO₂ prima del prelievo. Confronta il viraggio con il riferimento a pH 7.',120);
+  if(['vinegar','lemon'].includes(trial[6]))add('Matraccio','Diluisci 1 a 10','Preleva 10,00 mL, porta a 100,00 mL con acqua, tappa e capovolgi.');
+  if(trial[6]==='pair'){
+   add('Pipetta','Preleva 100,00 mL',totalVolume===null?'Acqua tal quale per la durezza totale.':'Nuova aliquota della stessa acqua per la durezza permanente.');
+   if(totalVolume!==null){
+    end=permanentEnd;
+    add('Piastra','Porta a ebollizione','Mantieni in ebollizione per 15 min. Parte dei sali di calcio e magnesio precipita.',900);
+    add('Becher','Raffredda','Lascia tornare il campione a temperatura ambiente.',600);
+    add('Filtro','Filtra e lava','Raccogli il filtrato e i lavaggi con acqua deionizzata in un matraccio da 100 mL.');
+    add('Matraccio','Ripristina il volume','Porta a 100,00 mL con acqua deionizzata, omogeneizza e trasferisci tutto nella beuta.');
+   }
+  }else if(trial[6]==='wineCl'){
+   add('Pipetta','Preleva il vino','Trasferisci 100,00 mL di vino in una capsula. Il modello assume recupero quantitativo dei cloruri.');
+   add('Piastra','Simula evaporazione e incenerimento','La preparazione delle ceneri è simulata per eliminare il colore e la matrice organica del vino.');
+   add('Becher','Riprendi le ceneri','Tratta le ceneri raffreddate con acido nitrico diluito e trasferisci quantitativamente con acqua priva di cloruri.');
+   add('Pipetta','Precipita AgCl','Aggiungi 10,00 mL di AgNO₃ 0,05000 mol/L. Ag⁺ + Cl⁻ → AgCl ↓. Lascia sedimentare al riparo dalla luce.',120);
+   add('Filtro','Separa AgCl','Raccogli filtrato e lavaggi. Titola Ag⁺ residuo con SCN⁻. Il primo eccesso forma con Fe³⁺ il complesso rosso.');
+  }else if(trial[6]==='yogurt'){
+   add('Bilancia','Pesa 10,000 g di yogurt','Omogeneizza il campione prima della pesata.');
+   add('Beuta','Disperdi in acqua','Trasferisci quantitativamente la porzione e disperdi in acqua.');
+  }else add(trial[6]==='olio'?'Bilancia':'Pipetta','Prepara la porzione',trial[6]==='olio'?'Pesa 10,000 g di olio nella beuta.':'Trasferisci '+(['hard','alk'].includes(trial[6])?'100,00':['milk','wine'].includes(trial[6])?'10,00':trial[6]==='vinegar'?'10,00':trial[6]==='cod'?'20,00':'25,00')+' mL di campione omogeneo.');
+  if(trial[6]==='olio')add('Beuta','Sciogli il campione','Usa la miscela di solventi già neutralizzata al viraggio della fenolftaleina.');
+  if(trial[6]==='back'){
+   add('Pipetta','Precipita l’alogenuro','Aggiungi 25,00 mL di AgNO₃ 0,05000 mol/L in ambiente nitrico. Agita e lascia sedimentare.',120);
+   add('Filtro','Separa il precipitato','Recupera il filtrato e i lavaggi contenenti l’argento in eccesso.');
+  }
+  if(trial[6]==='cod'){
+   add('Piastra','Simula la digestione','Campione e bianco con lo stesso eccesso di dicromato in ambiente solforico, a riflusso per 2 h.',7200);
+   add('Beuta','Raffredda il digestato','Il bianco già titolato ha consumato 25,00 mL di sale di Mohr.',1200);
+  }
+ }
+ const shade=shadeNow();
+ if(standard===perm)add('Beuta','Acidifica con H₂SO₄ diluito','Prepara l’ambiente solforico. Il permanganato funge da autoindicatore.');
+ if(standard===thio){
+  add('Beuta','Aggiungi KI in eccesso',phase&&trial[0].includes('rame')?'In ambiente debolmente acido si forma CuI e si libera iodio.':'In ambiente acido l’ossidante libera iodio da ioduro.');
+  add('Tappo','Tappa e attendi al buio','Beuta da iodometria · tempo didattico 5 min. Riapri e lava il tappo nella beuta.',300);
+ }
+ if(standard===edta)add('Beuta','Regola il pH',shade==='net'?'Tampone ammoniacale a pH 10.':'Alcalinizza a pH 12 per il calcio.');
+ if(['rosso','cerio','porpora','ferroina','mattone'].includes(shade))add('Beuta','Controlla l’ambiente',shade==='rosso'?'Ambiente nitrico.':shade==='mattone'?'Regola il pH tra 7 e 9.':'Ambiente solforico.');
+ if(!['iodio','blu'].includes(shade)&&standard!==perm)
+ add('Contagocce','Aggiungi l’indicatore',({first:'Fenolftaleina · primo punto finale',milk:'Fenolftaleina · rosa pallido a pH 8,3',wine:'Blu di bromotimolo · confronto cromatico a pH 7',rosa:'Fenolftaleina',arancio:'Metilarancio',net:'Nero eriocromo T',viola:'Murexide',mattone:'Cromato',rosso:'Sale di Fe(III)',porpora:'Difenilammina solfonato',cerio:'Ferroina',ferroina:'Ferroina',fajans:'Diclorofluoresceina'})[shade]);
+ add('Buretta','Condiziona e riempi la buretta','Risciacqua con '+name+', riempi la punta, elimina le bolle e regola lo zero.');
+ add('Agitatore','Avvia l’agitazione','Inserisci l’ancoretta magnetica. Regola il vortice per evitare spruzzi.');
+ showStep();
+}
+function progress(current){
+ $('track').innerHTML=['Reagenti','Standard','Campione','Risultato'].map((name,i)=>'<span class="'+(i===current?'active':'')+'">'+name+'</span>').join('');
+}
+function showStep(){
+ progress(phase?2:trialPrepared||position>steps.findIndex(s=>s.tool==='Tappo')?1:0);
+ $('swatches').replaceChildren();
+ if(position===steps.length){
+  stir=true;
+  trialPrepared=true;
+  draw();
+  nextDose();
+  return;
+ }
+ const step=steps[position];
+ $('apparatus').textContent=step.tool;
+ $('reading').textContent=(position+1)+' / '+steps.length;
+ $('color').textContent=step.action;
+ $('art').innerHTML=illustration(step.tool);
+ note(step.detail);
+ if(step.tool==='Bilancia'){
+   const mass=step.detail.match(/\d+,\d+ g/);
+   if(mass)$('reading').textContent=mass[0];
+ }
+ const advance=()=>{
+  record(step.action+' · '+step.detail);
+  position++;
+  showStep();
+ };
+ actions([step.action,()=>step.time?waitFor(step.action,step.time,advance):advance()]);
+}
+function begin(){
+ volume=0;
+ firstVolume=null;
+ const mode=trial[6];
+ $('title').textContent=phase?'Determinazione · '+trial[0]:'Preparazione e standardizzazione';
+ $('brief').textContent=standard[0]+' · '+(phase?fmt(measured,5)+' mol/L standardizzato':fmt(standard[1],5)+' mol/L nominale · '+standard[2]);
+ $('calc').textContent='';
+ prepare();
+}
+function draw(){
+ const shade=shadeNow();
+ const palette=colors[shade];
+ const reached=volume>=end;
+ $('swatches').innerHTML=['Inizio','Punto finale'].map((label,i)=>'<div>'+label+'<i style="background:'+palette[i+2]+'"></i>'+palette[i]+'</div>').join('');
+ let fill=palette[reached?3:2];
+ let caption=palette[reached?1:0];
+ if(shade==='iodio'&&!starch){
+  caption=volume<end*.85?'bruno':'giallo paglierino';
+  fill=volume<end*.85?'#ac6531':'#f9df81';
+ }
+ $('apparatus').textContent='Buretta da 50 mL · '+standard[0];
+ $('reading').textContent=fmt(volume)+' mL';
+ $('color').innerHTML='<b>'+caption+'</b> · viraggio atteso verso '+palette[1]+'<br>'+(stir?'Agitazione attiva':'Agitatore fermo');
+ $('art').innerHTML=benchArt(fill);
+}
+function nextDose(){
+ draw();
+ if(standard===perm&&!phase&&!hot&&volume>=end*.9){
+  note('Attendi la decolorazione, poi completa la prova a 55–60 °C.');
+  actions(['Attendi 45 s',()=>waitFor('Decolorazione',45,()=>{
+   $('art').innerHTML=benchArt('#e4f2f4',true);
+   actions(['Scalda a 58 °C',()=>waitFor('Piastra · 58 °C',120,()=>{hot=true;record('Ossalato · completamento a 58 °C');nextDose()})]);
+  })]);return;
+ }
+ if(['iodio','blu'].includes(shadeNow())&&!starch&&volume>=end*.85){
+  note('Avvicinamento al punto finale. Introduci la salda d’amido fresca.');
+  actions(['Aggiungi amido',()=>{starch=true;record('Aggiunta di amido');nextDose()}]);return;
+ }
+ if(volume>end+.100001){note('Eccesso di titolante. Ripeti la fase con una nuova porzione.',true);actions(['Ripeti la fase',begin]);return;}
+ if(volume>=end){
+  note('Controlla se il viraggio persiste sotto agitazione.');
+  actions(['Verifica per 30 s',()=>waitFor('Persistenza',30,()=>{
+   draw();note('Viraggio confermato. Registra il volume cumulativo.');
+   actions(['Registra '+fmt(volume)+' mL',finish]);
+  })]);return;
+ }
+ note(end-volume<=5?'Rallenta. Usa piccoli incrementi e osserva la beuta.':'Aggiungi il titolante sotto agitazione.');
+ const threshold=standard===perm&&!phase&&!hot ? .9:['iodio','blu'].includes(shadeNow())&&!starch ? .85:1;
+ const buttons=[5,1,.1,.05].filter(v=>threshold===1||v===.05||volume+v<=end*threshold+.05).map(v=>['+ '+fmt(v)+' mL',()=>{
+  volume=+(volume+v).toFixed(2);
+  nextDose();
+  const svg=$('art').querySelector?.('svg');
+  if(svg)svg.insertAdjacentHTML('beforeend','<circle cx="151" cy="157" r="2.7" fill="#75e7fc"><animate attributeName="cy" from="157" to="220" dur=".42s" fill="freeze"/><animate attributeName="opacity" from="1" to="0" dur=".45s" fill="freeze"/></circle>');
+ }]);
+ actions(...buttons,['Registra lettura',()=>note('Viraggio ancora assente. Continua goccia a goccia.',true)],['Ferma agitatore',()=>{
+  stir=false;draw();note('Riavvia l’agitazione prima di dosare.');actions(['Avvia agitatore',()=>{stir=true;nextDose()}]);
+ }]);
+}
+function finish(){
+ if(phase)progress(3);
+ if(!phase){
+  measured=amountUsed*standard[4]/volume;
+  record('Standardizzazione · '+fmt(amountUsed,5)+' mmol × '+fmt(standard[4],5)+' / '+fmt(volume)+' mL = '+fmt(measured,5)+' mol/L');
+  phase=1;
+  begin();
+  return;
+ }
+ if(isMix()){
+  if(firstVolume!==null){mixResult();return;}
+  firstVolume=volume;
+  progress(2);
+  end=sampleEnd;
+  record('Fenolftaleina · P = '+fmt(volume)+' mL');
+  note('Prosegui nella stessa beuta senza azzerare la buretta. Il secondo volume T sarà cumulativo.');
+  actions(['Aggiungi metilarancio',nextDose]);
+  return;
+ }
+ const [label,,mass,factor,,,mode]=trial;
+ if(mode==='pair'||mode==='hard'){
+  const hardness=v=>measured*v*100.087/.100;
+  const units=x=>fmt(x,1)+' mg/L come CaCO₃ · '+fmt(x/10,2)+' °f';
+  const current=hardness(volume);
+  record((totalVolume===null?'Totale':'Permanente')+' · EDTA '+fmt(volume)+' mL · '+units(current));
+  if(mode==='pair'&&totalVolume===null){
+   totalVolume=volume;
+   note('Durezza totale · '+units(current));
+   actions(['Determina la permanente',begin]);
+   return;
+  }
+  const total=mode==='hard'?current:hardness(totalVolume);
+  const summary='Totale '+units(total)+(mode==='pair'?' · Permanente '+units(current)+' · Temporanea per differenza '+units(total-current):'');
+  $('calc').textContent=summary+'. D = c(EDTA) × V(EDTA in mL) × 100,087 / 0,100 L. 1 °f = 10 mg/L come CaCO₃.';
+  record(summary);
+  note(summary);
+  actions(['Ripeti sullo stesso campione',()=>{totalVolume=null;begin()}],['Nuova acqua',()=>{newSample();begin()}]);
+  return;
+ }
+ if(mode==='wineCl'){
+  const chloride=(.50000-measured*volume)*35.45/.100;
+  const result=fmt(chloride,1)+' mg/L di Cl⁻ · '+fmt(chloride*58.443/35.45,1)+' mg/L equivalenti di NaCl';
+  record(label+' · KSCN '+fmt(volume)+' mL · '+result);
+  $('calc').textContent='Ag⁺ aggiunto − Ag⁺ residuo = mmol di Cl⁻. (0,50000 − '+fmt(measured,5)+' × '+fmt(volume)+') × 35,45 / 0,100 = '+fmt(chloride,1)+' mg/L di Cl⁻ nel vino iniziale.';
+  note(result);
+  actions(['Ripeti sullo stesso vino',begin],['Nuovo vino',()=>{newSample();begin()}]);
+  return;
+ }
+ let mmol=volume*measured*factor;
+ let formula='c × V × '+fmt(factor,4);
+ if(mode==='back'){mmol=1.25-measured*volume;formula='1,250 mmol − c × V';}
+ if(mode==='cod'){mmol=(25-volume)*measured;formula='(25,00 − V) × c';}
+ const mg=mmol*mass;
+ const aliquot={hard:100,alk:100,cod:20,milk:10,wine:10,vinegar:10}[mode]||25;
+ const dilution=['lemon','vinegar'].includes(mode)?10:1;
+ let result=fmt(mg*1000/aliquot)+(mode==='cod'?' mg O₂/L':' mg/L');
+ if(['olio','yogurt'].includes(mode))result=fmt(mg/100,3)+' % m/m';
+ if(['milk','wine','vinegar','lemon'].includes(mode))result=fmt(mg*dilution/aliquot,3)+' g/L';
+ if(mode==='milk')result+=' · '+fmt(mg/100,3)+' % m/V';
+ if(mode==='olio')result+=' come acido oleico · indice di acidità '+fmt(mmol*56.1056/10,3)+' mg KOH/g';
+ record(label+' · '+fmt(volume)+' mL · '+result);
+ $('calc').textContent='Massa equivalente in mg = ('+formula+') × '+fmt(mass,3)+' = '+fmt(mg,3)+' mg. '+(mode==='cod'?'Ogni mmol di Fe²⁺ corrisponde a 8 mg di O₂.':'')+(dilution>1?' Correzione per la diluizione × 10.':'');
+ note('Risultato · '+result);
+ actions(['Ripeti sullo stesso campione',begin],['Nuova incognita',()=>{newSample();begin()}]);
+}
+$('guide').textContent='Prepara la soluzione nominale e standardizzala. Per uno standard primario solido ricava le mmol come 1000 × massa in grammi / massa molare e applica la frazione prelevata. Per i riferimenti liquidi usa c × V. Il viraggio è simulato con una soglia di volume e una tolleranza didattica di 0,10 mL. Tempi e temperature sono esempi simulati. Per le miscele usa P alla fenolftaleina e T totale al metilarancio. In acqua OH⁻ e HCO₃⁻ formano CO₃²⁻ e acqua. Le acidità alimentari esprimono equivalenti titolabili.';
+initialize(groups);
+const requested=new URLSearchParams(location.search).get('prova');
+for(const [group,rows] of Object.entries(groups)){
+ const index=rows.findIndex(row=>row[6]===requested);
+ if(index<0)continue;
+ $('group').value=group;
+ $('group').onchange();
+ $('test').selectedIndex=index;
+ $('test').onchange();
+ break;
+}
+
+
+</script></html>
