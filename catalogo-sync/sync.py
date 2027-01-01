@@ -45,13 +45,16 @@ def references(text,path):
     raw+=re.findall(r'''url\(\s*["']?([^\s"')]+)''',text)
     # Static paths embedded in JS strings and UI data attributes.
     raw+=re.findall(r'''["'`]((?:https://attivita-didattiche-merola\.lovablehazel\.chatgpt\.site)?/(?:attivita|assets|PFI|legami-e-parole)/[^"'`\s<>]{1,250})["'`]''',text)
-    raw+=re.findall(r'''["'`]((?:\./|\.\./)?[\w][\w./-]{0,180}\.(?:js|css|json|html|svg|bin|zip|pdf|png|jpg|webp))(?:\?[^"'`]*|#[^"'`]*)?["'`]''',text)
+    raw+=re.findall(r'''(?:fetch|import|new URL)\(\s*["'`]((?:\./|\.\./)?[\w][\w./-]{0,180}\.(?:js|css|json|html|svg|bin|zip|pdf|png|jpg|webp))(?:\?[^"'`]*|#[^"'`]*)?["'`]''',text)
     return {p for x in raw if (p:=candidate(x,base))}
 
 def adapt(text,path):
     text=re.sub(r'''(["'`(])/(attivita|assets|PFI|legami-e-parole)/''',lambda m:m.group(1)+PREFIX+m.group(2)+'/',text)
     text=text.replace(ORIGIN+'/attivita/',PREFIX+'attivita/').replace(ORIGIN+'/assets/',PREFIX+'assets/').replace(ORIGIN+'/PFI/',PREFIX+'PFI/').replace(ORIGIN+'/legami-e-parole/',PREFIX+'legami-e-parole/')
     text=re.sub(r'''(href\s*=\s*["'])/(?:index\.html)?(["'])''',lambda m:m.group(1)+PREFIX+m.group(2),text)
+    text=re.sub(r'''(href\s*=\s*["'])/(#[^"']+)(["'])''',lambda m:m.group(1)+PREFIX+m.group(2)+m.group(3),text)
+    if path=='attivita/chimica/laboratorio-qualitativa/download/Laboratorio_Analisi_Qualitativa.html':
+        text=text.replace('href="../../../" id="catalog"','href="../../../../" id="catalog"')
     if path=='index.html':
         text=text.replace('</footer>','<p style="text-align:center;padding:0 12px">Copia GitHub Pages del catalogo pubblico · <a href="'+ORIGIN+'/">Versione originale</a></p></footer>')
     return text
