@@ -1,6 +1,6 @@
 {
-  "revision": "R128",
-  "site_version": 60,
-  "source_commit": "252c9cc884e98019476c1f2510e05d3c3188752d",
+  "revision": "R128-fix-banchi",
+  "site_version": 61,
+  "source_commit": "1968a918031b75daaba8cbc63c302a03105a9e6e",
   "verified_source": "https://attivita-didattiche-merola.lovablehazel.chatgpt.site/"
 }
